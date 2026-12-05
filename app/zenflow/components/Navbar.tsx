@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { href: "/#platforms", id: "platforms", label: "ช่องทางโพสต์" },
   { href: "/#pricing", id: "pricing", label: "ราคา" },
   { href: "/#guide", id: "guide", label: "5 ขั้นตอน" },
+  { href: "/manual", id: "manual", label: "คู่มือ" },
   { href: "/free", id: "free", label: "คลังพรอมต์ฟรี" },
   { href: "/#faq", id: "faq", label: "FAQ" },
 ];
@@ -29,6 +30,11 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (window.location.pathname.startsWith("/manual")) {
+      const frame = window.requestAnimationFrame(() => setActiveId("manual"));
+      return () => window.cancelAnimationFrame(frame);
+    }
+
     if (window.location.pathname.startsWith("/free")) {
       const frame = window.requestAnimationFrame(() => setActiveId("free"));
       return () => window.cancelAnimationFrame(frame);
