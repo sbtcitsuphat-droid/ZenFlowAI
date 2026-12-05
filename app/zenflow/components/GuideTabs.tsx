@@ -1,10 +1,11 @@
 "use client";
 
 import { CSSProperties, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { GUIDE_STEPS } from "../content";
 import { Reveal } from "./Reveal";
 
-const STEP_TAGS = ["import(01)", "script(02)", "render(03)", "review(04)", "publish(05) · LIVE"];
+const STEP_TAGS = ["product(01)", "output(02)", "style(03)", "channels(04)", "create(05) · LIVE"];
 
 export function GuideTabs() {
   const listRef = useRef<HTMLOListElement>(null);
@@ -95,13 +96,21 @@ export function GuideTabs() {
         </Reveal>
         <Reveal index={1}>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--zf-text)] sm:text-4xl">
-            ขั้นตอนการทำงานอัตโนมัติครบวงจร (End-to-End Pipeline)
+            สร้างงานใน 5 ขั้นตอน ตั้งแต่เลือกสินค้าจนโพสต์
           </h2>
         </Reveal>
         <Reveal index={2}>
           <p className="mt-3 text-base text-[var(--zf-text-2)]">
-            รวมทุกขั้นตอนไว้ในหน้าเดียว ตั้งแต่ดึงสินค้าจาก Shopee จนถึงโพสต์และปักลิงก์ขายอัตโนมัติ
+            กดปุ่มส้ม “+ สร้างงานใหม่” แล้วทำตามแถบ 5 ขั้นตอน ตั้งแต่เลือกสินค้าจนส่งงานเข้าคิว ระบบโพสต์และปักลิงก์ขายให้อัตโนมัติ
           </p>
+        </Reveal>
+        <Reveal index={3}>
+          <Link
+            href="/manual#create"
+            className="mt-4 inline-flex text-sm font-semibold text-[var(--zf-orange-hi)] hover:underline"
+          >
+            ดูคู่มือพร้อมภาพประกอบ →
+          </Link>
         </Reveal>
       </div>
 
