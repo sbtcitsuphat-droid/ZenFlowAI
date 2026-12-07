@@ -41,6 +41,8 @@ export interface PricingTier {
   name: string;
   subtitle: string;
   priceText: string;
+  originalPriceText?: string;
+  promoBadge?: string;
   periodLabel: string;
   featured: boolean;
   ctaLabel: string;
@@ -359,7 +361,7 @@ export const PRICING_TIERS: PricingTier[] = [
     id: "monthly",
     name: "1 เดือน",
     subtitle: "เริ่มต้นใช้งานคล่องตัว จ่ายผ่าน QR พร้อมเพย์ในโปรแกรม",
-    priceText: "฿199",
+    priceText: "฿290",
     periodLabel: "บาท / 30 วัน · 1 คีย์ 1 เครื่อง",
     featured: false,
     ctaLabel: "ดาวน์โหลดแล้วสมัครในโปรแกรม",
@@ -373,14 +375,14 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: "quarterly",
     name: "3 เดือน",
-    subtitle: "เฉลี่ย 133 บาท / เดือน · ประหยัด 198 บาท",
-    priceText: "฿399",
+    subtitle: "ประหยัดกว่า 480 บาทเมื่อเทียบกับแพ็กเกจ 1 เดือน",
+    priceText: "฿390",
     periodLabel: "บาท / 90 วัน · 1 คีย์ 1 เครื่อง",
     featured: false,
     ctaLabel: "ดาวน์โหลดแล้วสมัครในโปรแกรม",
     highlights: [
       "ใช้ได้ครบทุกฟีเจอร์ใน ZenFlowAI",
-      "ประหยัด 198 บาท เทียบแพ็กเกจ 1 เดือน",
+      "ประหยัด 480 บาท เทียบแพ็กเกจ 1 เดือน",
       "สรุปผลรายวันเข้า Telegram / Discord",
       "ย้ายเครื่องด้วยตัวเองได้ 2 ครั้ง / 30 วัน",
     ],
@@ -388,26 +390,28 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: "half-year",
     name: "6 เดือน",
-    subtitle: "เฉลี่ย 100 บาท / เดือน · ประหยัด 595 บาท",
-    priceText: "฿599",
+    subtitle: "ประหยัดกว่า 850 บาทเมื่อเทียบกับแพ็กเกจ 1 เดือน",
+    priceText: "฿890",
     periodLabel: "บาท / 180 วัน · 1 คีย์ 1 เครื่อง",
     featured: false,
     ctaLabel: "ดาวน์โหลดแล้วสมัครในโปรแกรม",
     highlights: [
       "ใช้ได้ครบทุกฟีเจอร์ใน ZenFlowAI",
-      "ประหยัด 595 บาท เทียบแพ็กเกจ 1 เดือน",
+      "ประหยัด 850 บาท เทียบแพ็กเกจ 1 เดือน",
       "ได้อัปเดตฟรีตลอดอายุแพ็กเกจ",
       "ย้ายเครื่องด้วยตัวเองได้ 2 ครั้ง / 30 วัน",
     ],
   },
   {
     id: "lifetime",
-    name: "ซื้อขาด (Lifetime)",
-    subtitle: "จ่ายครั้งเดียว ใช้ได้ตลอดชีพ อัปเดตฟรีทุกเวอร์ชัน",
+    name: "ขายขาด (Lifetime)",
+    subtitle: "จ่ายครั้งเดียวจบ ใช้ได้ตลอด พร้อมอัปเดตฟรีทุกเวอร์ชัน",
     priceText: "฿999",
+    originalPriceText: "฿1,490",
+    promoBadge: "โปรตอนนี้",
     periodLabel: "บาท ครั้งเดียว · 1 คีย์ 1 เครื่อง",
     featured: true,
-    ctaLabel: "เลือกแพ็กเกจคุ้มที่สุด",
+    ctaLabel: "เลือกแพ็กเกจคุ้มสุด",
     highlights: [
       "จ่ายครั้งเดียว ใช้ได้ตลอดไม่มีรายเดือน",
       "ได้อัปเดตฟรีทุกเวอร์ชันในอนาคต",

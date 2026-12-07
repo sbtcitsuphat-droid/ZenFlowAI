@@ -114,7 +114,7 @@ export function PricingSection() {
                         <h3 className="text-lg font-bold text-[var(--zf-text)]">{tier.name}</h3>
                         {tier.featured && (
                           <span className="rounded-full bg-[var(--zf-orange)] px-2.5 py-0.5 text-[11px] font-bold text-[#09090b]">
-                            คุ้มที่สุด
+                            คุ้มสุด
                           </span>
                         )}
                       </div>
@@ -123,13 +123,25 @@ export function PricingSection() {
                       </p>
 
                       <div className="mt-5">
-                        <span className="text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
-                          <CountUp
-                            prefix="฿"
-                            target={numericPrice}
-                            durationMs={950 + idx * 120}
-                          />
-                        </span>
+                        <div className="flex flex-wrap items-baseline gap-2">
+                          <span className="text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
+                            <CountUp
+                              prefix="฿"
+                              target={numericPrice}
+                              durationMs={950 + idx * 120}
+                            />
+                          </span>
+                          {tier.originalPriceText && (
+                            <span className="text-sm font-semibold text-[var(--zf-text-3)]">
+                              จาก <span className="line-through">{tier.originalPriceText}</span>
+                            </span>
+                          )}
+                          {tier.promoBadge && (
+                            <span className="rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--zf-orange-hi)]">
+                              {tier.promoBadge}
+                            </span>
+                          )}
+                        </div>
                         <p className="mt-1 text-xs text-[var(--zf-text-2)]">{tier.periodLabel}</p>
                       </div>
 
