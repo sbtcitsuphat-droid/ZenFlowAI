@@ -96,7 +96,7 @@ export default function ZenFlowHomePage() {
         <SampleGallery />
 
         {/* Features Section */}
-        <section id="features" className="border-y border-[var(--zf-line)] bg-[var(--zf-surface)]/45">
+        <section id="features" className="scroll-mt-24 border-y border-[var(--zf-line)] bg-[var(--zf-surface)]/45">
           <div className="mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
             <div className="mx-auto mb-12 max-w-2xl text-center">
               <Reveal index={0}>
@@ -132,7 +132,7 @@ export default function ZenFlowHomePage() {
         </section>
 
         {/* Platforms Section */}
-        <section id="platforms" className="mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
+        <section id="platforms" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <Reveal index={0}>
               <h2 className="text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
@@ -278,7 +278,7 @@ export default function ZenFlowHomePage() {
         </div>
 
         {/* System Requirements Section */}
-        <section id="requirements" className="mx-auto max-w-[1160px] px-5 pt-16 sm:px-6 md:pt-24">
+        <section id="requirements" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 pt-16 sm:px-6 md:pt-24">
           <div className="mb-10 max-w-2xl">
             <Reveal index={0}>
               <h2 className="text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
@@ -323,7 +323,7 @@ export default function ZenFlowHomePage() {
         <FaqAccordion />
 
         {/* Download & TEPYLIX Trust Section */}
-        <section id="download" className="mx-auto max-w-[1160px] px-5 pb-20 sm:px-6">
+        <section id="download" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 pb-20 sm:px-6">
           <RevealGroup staggerMs={105}>
             <div className="relative overflow-hidden rounded-3xl border border-[var(--zf-orange-line)] bg-gradient-to-br from-[var(--zf-surface-2)] via-[var(--zf-surface)] to-[var(--zf-bg)] p-8 sm:p-12">
               <div className="mx-auto max-w-2xl text-center">

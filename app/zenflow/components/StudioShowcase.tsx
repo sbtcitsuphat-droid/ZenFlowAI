@@ -194,7 +194,7 @@ export function StudioShowcase() {
   const stepCounter = `${String(activeIndex + 1).padStart(2, "0")} / ${String(JOB_MODES.length).padStart(2, "0")}`;
 
   return (
-    <section id="showcase" className="mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
+    <section id="showcase" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
       {/* Section Header (centered editorial layout matching MeowFair, no orphan wrap or mono Thai) */}
       <div className="mx-auto mb-6 max-w-3xl text-center lg:mb-2">
         <Reveal index={0}>

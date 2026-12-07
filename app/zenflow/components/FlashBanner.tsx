@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 interface CountdownState {
@@ -71,12 +72,12 @@ export function FlashBanner() {
           </div>
         </div>
 
-        <a
-          href="#pricing"
+        <Link
+          href="/#pricing"
           className="font-bold underline underline-offset-4 transition-opacity hover:opacity-75"
         >
           ดูราคา
-        </a>
+        </Link>
       </div>
     </div>
   );

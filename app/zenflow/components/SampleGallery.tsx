@@ -14,7 +14,22 @@ export function SampleGallery() {
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
   useEffect(() => {
+    const onMediaAudio = (e: Event) => {
+      const sourceId = (e as CustomEvent<{ sourceId?: string }>).detail?.sourceId;
+      Object.entries(videoRefs.current).forEach(([vid, el]) => {
+        if (vid !== sourceId && el && !el.paused) {
+          el.pause();
+        }
+      });
+    };
+    window.addEventListener("zf:media-audio", onMediaAudio);
+    return () => window.removeEventListener("zf:media-audio", onMediaAudio);
+  }, []);
+
+  useEffect(() => {
     if (lightboxIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setLightboxIndex(null);
@@ -27,18 +42,17 @@ export function SampleGallery() {
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [lightboxIndex]);
 
   function handlePlayReel(id: string) {
-    Object.entries(videoRefs.current).forEach(([vid, el]) => {
-      if (vid !== id && el && !el.paused) {
-        el.pause();
-      }
-    });
+    window.dispatchEvent(new CustomEvent("zf:media-audio", { detail: { sourceId: id } }));
     const target = videoRefs.current[id];
     if (target) {
-      void target.play();
+      void target.play().catch(() => {});
       setPlayingId(id);
     }
   }
@@ -50,7 +64,7 @@ export function SampleGallery() {
   const showPosters = tab === "all" || tab === "posters";
 
   return (
-    <section id="samples" className="border-t border-[var(--zf-line)] bg-[var(--zf-bg)]">
+    <section id="samples" className="scroll-mt-24 border-t border-[var(--zf-line)] bg-[var(--zf-bg)]">
       <div className="mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
@@ -126,9 +140,7 @@ export function SampleGallery() {
                           playsInline
                           controls={isPlaying}
                           onPlay={() => {
-                            Object.entries(videoRefs.current).forEach(([vid, el]) => {
-                              if (vid !== reel.id && el && !el.paused) el.pause();
-                            });
+                            window.dispatchEvent(new CustomEvent("zf:media-audio", { detail: { sourceId: reel.id } }));
                             setPlayingId(reel.id);
                           }}
                           onEnded={() => setPlayingId(null)}

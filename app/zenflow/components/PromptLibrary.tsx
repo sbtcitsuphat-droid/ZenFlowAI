@@ -1,6 +1,6 @@
 "use client";
 
-import { CSSProperties, Fragment, useEffect, useMemo, useState } from "react";
+import { CSSProperties, Fragment, useEffect, useMemo, useRef, useState } from "react";
 import {
   PROMPT_CATEGORIES,
   PROMPT_ITEMS,
@@ -78,6 +78,15 @@ export function PromptLibrary() {
   const [category, setCategory] = useState<PromptCategoryId>("all");
   const [query, setQuery] = useState("");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
@@ -110,7 +119,10 @@ export function PromptLibrary() {
 
   function showToast(message: string) {
     setToastMessage(message);
-    setTimeout(() => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
       setToastMessage((current) => (current === message ? null : current));
     }, 2400);
   }

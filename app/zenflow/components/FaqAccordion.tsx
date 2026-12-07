@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal";
 
 export function FaqAccordion() {
   return (
-    <section id="faq" className="mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
+    <section id="faq" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
       <div className="mb-10 max-w-2xl">
         <Reveal index={0}>
           <h2 className="text-3xl font-bold tracking-tight text-[var(--zf-text)] sm:text-4xl">

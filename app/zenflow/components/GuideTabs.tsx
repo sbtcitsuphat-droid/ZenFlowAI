@@ -87,7 +87,7 @@ export function GuideTabs() {
   }, []);
 
   return (
-    <section id="guide" className="mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
+    <section id="guide" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
       <div className="mb-12 max-w-2xl">
         <Reveal index={0}>
           <span className="font-mono text-xs font-semibold tracking-wider text-[var(--zf-orange-hi)]">

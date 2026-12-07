@@ -52,7 +52,7 @@ export function PricingSection() {
   const centerOffset = (PRICING_TIERS.length - 1) / 2;
 
   return (
-    <section id="pricing" className="mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
+    <section id="pricing" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
       <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div className="max-w-2xl">
           <Reveal index={0}>

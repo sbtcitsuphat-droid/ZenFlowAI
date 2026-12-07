@@ -111,12 +111,29 @@ export function HeroSection() {
     };
   }, []);
 
+  // Mute Hero reel automatically when another showcase reel starts playing with audio
+  useEffect(() => {
+    const onMediaAudio = (e: Event) => {
+      const detail = (e as CustomEvent<{ sourceId?: string }>).detail;
+      if (detail?.sourceId !== "hero") {
+        setIsMuted(true);
+        if (videoRef.current) videoRef.current.muted = true;
+      }
+    };
+    window.addEventListener("zf:media-audio", onMediaAudio);
+    return () => window.removeEventListener("zf:media-audio", onMediaAudio);
+  }, []);
+
   function handleSelectReel(idx: number) {
     setActiveReelIdx(idx);
+    if (!isMuted) {
+      window.dispatchEvent(new CustomEvent("zf:media-audio", { detail: { sourceId: "hero" } }));
+    }
     window.requestAnimationFrame(() => {
       const vid = videoRef.current;
       if (vid) {
         vid.currentTime = 0;
+        vid.muted = isMuted;
         void vid.play().catch(() => {});
       }
     });
@@ -125,6 +142,9 @@ export function HeroSection() {
   function handleToggleSound() {
     const nextMuted = !isMuted;
     setIsMuted(nextMuted);
+    if (!nextMuted) {
+      window.dispatchEvent(new CustomEvent("zf:media-audio", { detail: { sourceId: "hero" } }));
+    }
     const vid = videoRef.current;
     if (vid) {
       vid.muted = nextMuted;
@@ -242,7 +262,7 @@ export function HeroSection() {
               </p>
 
               {/* Quick 6-Poster Strip Preview */}
-              <div className="mt-6 hidden items-center gap-2.5 lg:flex">
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
                 <span className="shrink-0 text-[11px] font-semibold text-[var(--zf-text-3)]">
                   โปสเตอร์ 9:16 จากระบบ:
                 </span>
