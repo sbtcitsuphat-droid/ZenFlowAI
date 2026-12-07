@@ -114,7 +114,7 @@ export function PricingSection() {
                         <h3 className="text-lg font-bold text-[var(--zf-text)]">{tier.name}</h3>
                         {tier.featured && (
                           <span className="rounded-full bg-[var(--zf-orange)] px-2.5 py-0.5 text-[11px] font-bold text-[#09090b]">
-                            คุ้มสุด
+                            คุ้มที่สุด
                           </span>
                         )}
                       </div>

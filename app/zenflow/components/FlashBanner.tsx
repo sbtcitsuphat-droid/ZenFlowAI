@@ -51,8 +51,8 @@ export function FlashBanner() {
     <div className="relative z-40 bg-gradient-to-r from-[var(--zf-orange-lo)] via-[var(--zf-orange)] to-[var(--zf-orange-hi)] px-4 py-2 text-[#09090b]">
       <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs font-semibold sm:text-sm">
         <span>
-          <strong className="font-extrabold">Flash Sale</strong> แพ็กเกจขายขาด{" "}
-          <strong className="font-extrabold">฿1,490</strong>{" "}
+          <strong className="font-extrabold">Flash Sale</strong> แพ็กเกจซื้อขาด{" "}
+          <strong className="font-extrabold">฿999</strong>{" "}
           <span className="opacity-85">· ทดลองใช้ฟรี 3 วัน</span>
         </span>
 
