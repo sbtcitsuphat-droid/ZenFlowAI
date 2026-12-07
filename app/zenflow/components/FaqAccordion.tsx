@@ -12,7 +12,7 @@ export function FaqAccordion() {
         </Reveal>
         <Reveal index={1}>
           <p className="mt-3 text-base text-[var(--zf-text-2)]">
-            รวมคำตอบเรื่องสเปก Windows, AI 10 ค่าย (Gemini 4), ช่องทางโพสต์ ป้าย AI, ย้าย License และตรวจเครื่อง
+            รวมคำตอบยอดฮิตเรื่องเครื่องที่รองรับ การใช้งาน AI ช่องทางโพสต์ และการย้าย License
           </p>
         </Reveal>
       </div>

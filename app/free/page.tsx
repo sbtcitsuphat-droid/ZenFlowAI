@@ -26,8 +26,8 @@ export default function FreePromptsPage() {
               อยากให้ระบบสร้างคลิปและโพสต์ให้ครบทั้งลูปอัตโนมัติ?
             </h2>
             <p className="mx-auto mt-2.5 max-w-xl text-sm text-[var(--zf-text-2)]">
-              ZenFlowAI v1.7.34 ดึงสินค้า Shopee &amp; TikTok Shop คิดบท 10 ค่าย AI สร้างคลิป 15 วินาที / รูปโฆษณา
-              และโพสต์ลง 6+ แพลตฟอร์มพร้อมป้าย AI และลิงก์ขายให้อัตโนมัติ
+              ZenFlowAI ดึงสินค้า Shopee &amp; TikTok Shop คิดบท 10 ค่าย AI สร้างคลิป 15 วินาที / รูปโฆษณา
+              และโพสต์ลงทุกช่องทางพร้อมป้าย AI และลิงก์ขายให้อัตโนมัติ
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link

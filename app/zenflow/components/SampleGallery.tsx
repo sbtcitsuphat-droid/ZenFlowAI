@@ -70,7 +70,7 @@ export function SampleGallery() {
           <div className="max-w-2xl">
             <Reveal index={0}>
               <span className="inline-flex items-center gap-2 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--zf-orange-hi)]">
-                ตัวอย่างผลงานจริง · 100% จาก ZenFlowAI
+                ตัวอย่างผลงานจริงจากโปรแกรม
               </span>
             </Reveal>
             <Reveal index={1}>
@@ -118,7 +118,7 @@ export function SampleGallery() {
           <div className="mt-10">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-lg font-bold text-[var(--zf-text)]">
-                ตัวอย่างวิดีโอ Reels (1080×1920 · 15 วินาที พร้อมเสียงพากย์ไทย)
+                ตัวอย่างวิดีโอ Reels (15 วินาที พร้อมเสียงพากย์ไทย)
               </h3>
               <span className="text-xs text-[var(--zf-text-3)]">กดปุ่มเล่นเพื่อชมคลิปพร้อมเสียงจริง</span>
             </div>

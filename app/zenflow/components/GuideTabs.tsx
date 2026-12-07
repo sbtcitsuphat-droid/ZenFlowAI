@@ -5,7 +5,7 @@ import Link from "next/link";
 import { GUIDE_STEPS } from "../content";
 import { Reveal } from "./Reveal";
 
-const STEP_TAGS = ["product(01)", "output(02)", "style(03)", "channels(04)", "create(05) · LIVE"];
+const STEP_TAGS = ["ขั้นที่ 01", "ขั้นที่ 02", "ขั้นที่ 03", "ขั้นที่ 04", "ขั้นที่ 05"];
 
 export function GuideTabs() {
   const listRef = useRef<HTMLOListElement>(null);
@@ -90,8 +90,8 @@ export function GuideTabs() {
     <section id="guide" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
       <div className="mb-12 max-w-2xl">
         <Reveal index={0}>
-          <span className="font-mono text-xs font-semibold tracking-wider text-[var(--zf-orange-hi)]">
-            zenflow-pipeline · main · 5 STEPS
+          <span className="text-xs font-semibold tracking-wider text-[var(--zf-orange-hi)]">
+            วิธีใช้งานทีละขั้น · 5 ขั้นตอน
           </span>
         </Reveal>
         <Reveal index={1}>

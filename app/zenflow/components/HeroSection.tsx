@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import {
-  APP_VERSION,
   DOWNLOAD_URL,
   HERO_METRICS,
   SAMPLE_POSTERS,
@@ -200,7 +199,7 @@ export function HeroSection() {
                     <span className="text-[var(--zf-text-2)]">ผลิตภัณฑ์ในเครือ</span>
                     <TepylixBadge size="xs" />
                     <span className="hidden opacity-45 sm:inline">·</span>
-                    <span className="text-[var(--zf-orange-hi)]">{APP_VERSION}</span>
+                    <span className="text-[var(--zf-orange-hi)]">สตูดิโอทำคอนเทนต์อัตโนมัติ</span>
                   </div>
                 </div>
               </div>
@@ -238,7 +237,7 @@ export function HeroSection() {
                   rel="noopener noreferrer"
                   className="group inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-bold sm:text-base zf-glow-btn"
                 >
-                  <span>ดาวน์โหลดทดลองฟรี 3 วัน ({APP_VERSION})</span>
+                  <span>ดาวน์โหลดทดลองฟรี 3 วัน</span>
                   <span aria-hidden="true" className="zf-arrow-nudge">
                     →
                   </span>
@@ -258,7 +257,7 @@ export function HeroSection() {
                 style={{ "--i": 5 } as CSSProperties}
                 className="zf-hero-step mt-4 text-xs text-[var(--zf-text-3)]"
               >
-                Windows 10/11 (64-bit) · ย้าย License เอง 2 ครั้ง/30 วัน · อัปเดตมีลายเซ็นดิจิทัล · กด Ctrl+K ค้นหาเมนูได้ทันที
+                สำหรับ Windows 10 / 11 · ติดตั้งง่ายใน 5 นาที · อัปเดตเวอร์ชันใหม่ฟรีอัตโนมัติ
               </p>
 
               {/* Quick 6-Poster Strip Preview */}

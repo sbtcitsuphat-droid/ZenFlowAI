@@ -8,16 +8,16 @@ import { Reveal } from "./Reveal";
 const WAVE_HEIGHTS = [16, 28, 22, 34, 18, 30, 24, 14];
 
 const STUDIO_ENGINES: string[] = [
-  "Google Flow 15s (Omni 1.2)",
-  "Meta AI 2×7.5s Auto-Stitch",
-  "FB Photo AI Info Tag",
-  "Ctrl + K Global Search",
-  "Shopee Open API",
-  "TikTok Showcase + Only You",
-  "IG · YT Shorts · Threads R2",
-  "Shopee Video USB / Wi-Fi",
-  "Self-Heal Watchdog Queue",
-  "Signed Auto-Update",
+  "ดึงสินค้าอัตโนมัติ",
+  "คิดบทพากย์ไทย",
+  "สร้างคลิป 15 วินาที",
+  "รูปโฆษณา 9:16",
+  "ทำภาพปกคลิปอัตโนมัติ",
+  "ตัดต่อคลิปในตัว",
+  "ติดป้าย AI อัตโนมัติ",
+  "โพสต์ครบทุกแพลตฟอร์ม",
+  "ตั้งเวลาโพสต์ล่วงหน้า",
+  "อัปเดตฟรีอัตโนมัติ",
 ];
 
 const MODE_VISUAL_META: Record<
@@ -25,42 +25,42 @@ const MODE_VISUAL_META: Record<
   { toastTitle: string; toastSub: string; fileLabel: string; previewImg: string; metrics: [string, string][] }
 > = {
   reels: {
-    toastTitle: "Render Ready · 1080×1920",
-    toastSub: "Flow 15 วิ / Meta AI ต่อ 2×7.5 วิอัตโนมัติ",
-    fileLabel: "reels-9x16.mp4",
+    toastTitle: "คลิปแนวตั้งพร้อมโพสต์ · 15 วิ",
+    toastSub: "เสียงพากย์ไทย + ปกคลิปอัตโนมัติ",
+    fileLabel: "โหมดวิดีโอ Reels",
     previewImg: "/showcase/reel-bag-vintage-poster.jpg",
     metrics: [
       ["ความยาว", "15 วิ / 4 ซีน"],
-      ["เอนจิน", "Flow · Meta AI"],
+      ["สร้างคลิป", "Flow · Meta AI"],
     ],
   },
   photo: {
-    toastTitle: "FB Photo AI Info · 9:16",
-    toastSub: "ฝังป้ายสร้างโดย AI โดยไม่แก้ต้นฉบับ",
-    fileLabel: "poster-ad-ai.png",
+    toastTitle: "รูปโฆษณา 9:16 พร้อมป้ายจุดขาย",
+    toastSub: "โพสต์ลง Facebook ติดป้าย AI ให้อัตโนมัติ",
+    fileLabel: "โหมดรูปโฆษณา AI",
     previewImg: "/showcase/ad-poomsoft-wipes.jpg",
     metrics: [
-      ["เอนจินรูป", "ChatGPT · Muse"],
-      ["ป้าย AI", "FB Photo + Reels"],
+      ["รูปแบบ", "โปสเตอร์ 9:16"],
+      ["แคปชัน", "AI คิดพร้อมลิงก์ขาย"],
     ],
   },
   "all-in-one": {
-    toastTitle: "Shopee & TikTok Showcase",
-    toastSub: "เรนเดอร์คลิป + รูปโฆษณาในคิวเดียว",
-    fileLabel: "batch-queue.json",
+    toastTitle: "สร้างครบทั้งคลิปและรูปในงานเดียว",
+    toastSub: "ตั้งเวลาโพสต์ล่วงหน้าได้สูงสุด 200 งาน",
+    fileLabel: "โหมดวิดีโอ + รูป",
     previewImg: "/showcase/ad-cat-mat.jpg",
     metrics: [
       ["ผลลัพธ์", "Reels + Cover + รูป"],
-      ["ตั้งเวลา", "ภาษาไทย (สูงสุด 200)"],
+      ["ตั้งเวลา", "เหลื่อมเวลาอัตโนมัติ"],
     ],
   },
   "ready-media": {
-    toastTitle: "My Clip · Watermark Ready",
-    toastSub: "ไม่ติดป้าย AI เป็นค่าเริ่มต้น + คอมเมนต์ลิงก์",
-    fileLabel: "ready-upload.mp4",
+    toastTitle: "ใช้คลิปที่ถ่ายเอง + ใส่ลายน้ำ",
+    toastSub: "คิดแคปชัน + แปลงลิงก์ขาย + โพสต์ให้ครบ",
+    fileLabel: "โหมดใช้สื่อของฉัน",
     previewImg: "/showcase/ad-yuedpao-tee.jpg",
     metrics: [
-      ["รองรับ", "หลายไฟล์ (1=1 งาน)"],
+      ["รองรับ", "หลายไฟล์พร้อมกัน"],
       ["ลายน้ำ", "ใส่จากคลังตั้งต้น"],
     ],
   },
@@ -214,8 +214,8 @@ export function StudioShowcase() {
         </Reveal>
         <Reveal index={2}>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[var(--zf-text-2)] sm:text-base">
-            รองรับทั้ง Job Modes และ Ready Media — สร้างคลิป Reels 9:16, โปสเตอร์โฆษณา AI 9:16,
-            ทำทั้งสองอย่างในคิวเดียว หรืออัปโหลดสื่อสำเร็จรูปเพื่อข้ามขั้นเรนเดอร์และเข้าสู่การโพสต์ทันที
+            เลือกได้ครบทุกสไตล์ — สร้างคลิป Reels 15 วิ, รูปโฆษณา 9:16, ทำทั้งสองอย่างพร้อมกัน
+            หรือนำคลิปและรูปที่คุณถ่ายเองมาให้ระบบช่วยคิดแคปชันและโพสต์ให้อัตโนมัติ
           </p>
         </Reveal>
       </div>
@@ -297,7 +297,7 @@ export function StudioShowcase() {
                     </span>
                   </div>
                   <span className="rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--zf-orange-hi)]">
-                    1080×1920 · 9:16
+                    แนวตั้ง 9:16
                   </span>
                 </div>
 
@@ -413,21 +413,21 @@ export function StudioShowcase() {
         <div className="mx-auto mb-8 max-w-2xl text-center">
           <Reveal index={0}>
             <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--zf-orange-hi)]">
-              เทคโนโลยี &amp; เอนจินเบื้องหลัง
+              เครื่องมือเบื้องหลังทั้งหมด
             </span>
           </Reveal>
           <Reveal index={1}>
             <h3 className="mt-3.5 text-2xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-3xl">
-              รองรับ 10 ค่าย AI และเอนจินสตูดิโอ{" "}
+              รองรับ 10 ค่าย AI และงานโพสต์ครบ{" "}
               <span className="inline-block whitespace-nowrap rounded-xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 text-[var(--zf-orange-hi)]">
-                ครบในที่เดียว
+                จบในที่เดียว
               </span>
             </h3>
           </Reveal>
           <Reveal index={2}>
             <p className="mt-3 text-sm leading-relaxed text-[var(--zf-text-2)] sm:text-base">
-              สลับคีย์และค่ายสำรองอัตโนมัติ (Multi-Key Rotation &amp; Auto-Fallback) พร้อมเอนจินสร้างคลิป
-              รูปโฆษณา ตัดต่อ FFmpeg และระบบกระจายโพสต์ครบวงจร
+              สลับคีย์และค่ายสำรองอัตโนมัติไม่สะดุด พร้อมระบบสร้างคลิป ทำรูปโฆษณา
+              ตัดต่อในตัว และโพสต์ลงทุกช่องทางให้ครบวงจร
             </p>
           </Reveal>
         </div>
