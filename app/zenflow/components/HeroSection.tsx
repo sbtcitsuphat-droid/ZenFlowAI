@@ -2,7 +2,13 @@
 
 import Image from "next/image";
 import { CSSProperties, useEffect, useRef, useState } from "react";
-import { APP_VERSION, DOWNLOAD_URL, HERO_METRICS } from "../content";
+import {
+  APP_VERSION,
+  DOWNLOAD_URL,
+  HERO_METRICS,
+  SAMPLE_POSTERS,
+  SAMPLE_REELS,
+} from "../content";
 import { CountUp } from "./CountUp";
 import { RevealGroup, RevealItem } from "./Reveal";
 import { TepylixBadge } from "./TepylixBadge";
@@ -23,10 +29,18 @@ function parseMetricValue(raw: string): { num: number; suffix: string } {
 
 export function HeroSection() {
   const stageRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [typedText, setTypedText] = useState(TYPEWRITER_PHRASES[0]);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  const [activeReelIdx, setActiveReelIdx] = useState(0);
+  const [isMuted, setIsMuted] = useState(true);
+
+  const activeReel = SAMPLE_REELS[activeReelIdx] ?? SAMPLE_REELS[0];
+  const leftPoster = SAMPLE_POSTERS[(activeReelIdx * 2 + 2) % SAMPLE_POSTERS.length];
+  const rightPoster = SAMPLE_POSTERS[(activeReelIdx * 2 + 5) % SAMPLE_POSTERS.length];
 
   // Typewriter cycling effect (character-by-character typing & backspacing)
   useEffect(() => {
@@ -97,119 +111,306 @@ export function HeroSection() {
     };
   }, []);
 
+  function handleSelectReel(idx: number) {
+    setActiveReelIdx(idx);
+    window.requestAnimationFrame(() => {
+      const vid = videoRef.current;
+      if (vid) {
+        vid.currentTime = 0;
+        void vid.play().catch(() => {});
+      }
+    });
+  }
+
+  function handleToggleSound() {
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+    const vid = videoRef.current;
+    if (vid) {
+      vid.muted = nextMuted;
+      if (vid.paused) {
+        void vid.play().catch(() => {});
+      }
+    }
+  }
+
   return (
     <section className="relative overflow-hidden border-b border-[var(--zf-line)]">
       {/* Ambient studio backdrop */}
       <div
         aria-hidden="true"
-        className="zf-grid-floor pointer-events-none absolute inset-x-0 top-0 h-[460px] opacity-60"
+        className="zf-grid-floor pointer-events-none absolute inset-x-0 top-0 h-[540px] opacity-60"
       />
       <div
         aria-hidden="true"
-        className="zf-ambient-glow pointer-events-none absolute inset-x-0 -top-36 mx-auto h-[420px] max-w-3xl rounded-full bg-[radial-gradient(circle,rgba(255,107,0,0.22)_0%,rgba(255,107,0,0)_70%)] blur-2xl"
+        className="zf-ambient-glow pointer-events-none absolute inset-x-0 -top-36 mx-auto h-[460px] max-w-4xl rounded-full bg-[radial-gradient(circle,rgba(255,107,0,0.22)_0%,rgba(255,107,0,0)_70%)] blur-2xl"
       />
 
-      {/* Hero Stage (clean centered layout, zero dead space) */}
-      <div ref={stageRef} className="zf-hero-stage relative pt-14 pb-10 sm:pt-16 md:pt-20 md:pb-12">
+      {/* Hero Stage: 2-Column Editorial Copy + Live 9:16 Reels & Poster Showcase */}
+      <div ref={stageRef} className="zf-hero-stage relative pt-10 pb-10 sm:pt-14 md:pt-16 md:pb-12">
         <div className="relative mx-auto w-full max-w-[1160px] px-5 sm:px-6">
-          <div className="zf-hero-copy relative z-10 mx-auto max-w-[760px] text-center">
-            {/* Brand Emblem + Pill */}
-            <div className="flex flex-col items-center gap-4">
-              <div style={{ "--i": 0 } as CSSProperties} className="zf-hero-step relative">
-                <div
-                  aria-hidden="true"
-                  className="zf-orbit-ring pointer-events-none absolute -inset-4 rounded-full border border-dashed border-[var(--zf-orange-line)]/45"
-                />
-                <div className="zf-float-slow zf-conic-card relative rounded-2xl p-1.5">
-                  <div className="relative h-16 w-16 overflow-hidden rounded-xl sm:h-20 sm:w-20">
-                    <Image
-                      src="/zenflow-logo.jpg"
-                      alt="ZenFlowAI Brand Icon"
-                      width={80}
-                      height={80}
-                      className="h-full w-full object-cover"
-                      priority
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+            {/* Left Column: Brand Pill, Headline, Copy, CTAs */}
+            <div className="zf-hero-copy relative z-10 text-center lg:col-span-6 lg:text-left">
+              <div className="flex flex-col items-center gap-3.5 lg:items-start">
+                <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+                  <div style={{ "--i": 0 } as CSSProperties} className="zf-hero-step relative">
+                    <div
+                      aria-hidden="true"
+                      className="zf-orbit-ring pointer-events-none absolute -inset-2.5 rounded-full border border-dashed border-[var(--zf-orange-line)]/45"
                     />
+                    <div className="zf-float-slow zf-conic-card relative rounded-2xl p-1">
+                      <div className="relative h-12 w-12 overflow-hidden rounded-xl sm:h-14 sm:w-14">
+                        <Image
+                          src="/zenflow-logo.jpg"
+                          alt="ZenFlowAI Brand Icon"
+                          width={56}
+                          height={56}
+                          className="h-full w-full object-cover"
+                          priority
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    style={{ "--i": 1 } as CSSProperties}
+                    className="zf-hero-step tpx-pill-chip inline-flex flex-wrap items-center justify-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold"
+                  >
+                    <span className="text-[var(--zf-text-2)]">ผลิตภัณฑ์ในเครือ</span>
+                    <TepylixBadge size="xs" />
+                    <span className="hidden opacity-45 sm:inline">·</span>
+                    <span className="text-[var(--zf-orange-hi)]">{APP_VERSION}</span>
                   </div>
                 </div>
               </div>
 
-              <div
-                style={{ "--i": 1 } as CSSProperties}
-                className="zf-hero-step tpx-pill-chip inline-flex flex-wrap items-center justify-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold"
+              <h1
+                style={{ "--i": 2 } as CSSProperties}
+                className="zf-hero-step mt-5 text-3xl font-extrabold leading-[1.22] tracking-tight text-[var(--zf-text)] sm:text-5xl lg:text-[48px]"
               >
-                <span className="text-[var(--zf-text-2)]">ผลิตภัณฑ์ในเครือ</span>
-                <TepylixBadge size="xs" />
-                <span className="hidden opacity-45 sm:inline">·</span>
-                <span className="text-[var(--zf-orange-hi)]">
-                  เวอร์ชันล่าสุด {APP_VERSION} · AI Affiliate Studio
+                สร้าง{" "}
+                <span className="inline-flex items-center rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-0.5 align-baseline">
+                  <span className="bg-gradient-to-r from-[var(--zf-orange)] to-[var(--zf-orange-hi)] bg-clip-text text-transparent">
+                    {typedText || "\u00A0"}
+                  </span>
+                  <span aria-hidden="true" className="zf-caret" />
                 </span>
+                <span className="mt-2 block">และโพสต์ขาย Affiliate อัตโนมัติ</span>
+              </h1>
+
+              <p
+                style={{ "--i": 3 } as CSSProperties}
+                className="zf-hero-step mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[var(--zf-text-2)] sm:text-base lg:mx-0"
+              >
+                โปรแกรมบน Windows 10/11 ที่ดึงสินค้า Shopee &amp; TikTok Shop ให้ AI เขียนบทพากย์ไทย
+                สร้างคลิป Reels 15 วินาที หรือรูปโฆษณา 9:16 แล้วโพสต์ลง Facebook, TikTok, Instagram,
+                YouTube Shorts และ Threads พร้อมลิงก์และป้าย AI ให้อัตโนมัติ
+              </p>
+
+              <div
+                style={{ "--i": 4 } as CSSProperties}
+                className="zf-hero-step mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+              >
+                <a
+                  href={DOWNLOAD_URL}
+                  download
+                  rel="noopener noreferrer"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-bold sm:text-base zf-glow-btn"
+                >
+                  <span>ดาวน์โหลดทดลองฟรี 3 วัน ({APP_VERSION})</span>
+                  <span aria-hidden="true" className="zf-arrow-nudge">
+                    →
+                  </span>
+                </a>
+                <a
+                  href="#samples"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold sm:text-base zf-ghost-btn"
+                >
+                  <span>ดูผลงานจริงทั้งหมด</span>
+                  <span aria-hidden="true" className="zf-arrow-nudge text-xs text-[var(--zf-orange-hi)]">
+                    ↓
+                  </span>
+                </a>
+              </div>
+
+              <p
+                style={{ "--i": 5 } as CSSProperties}
+                className="zf-hero-step mt-4 text-xs text-[var(--zf-text-3)]"
+              >
+                Windows 10/11 (64-bit) · ย้าย License เอง 2 ครั้ง/30 วัน · อัปเดตมีลายเซ็นดิจิทัล · กด Ctrl+K ค้นหาเมนูได้ทันที
+              </p>
+
+              {/* Quick 6-Poster Strip Preview */}
+              <div className="mt-6 hidden items-center gap-2.5 lg:flex">
+                <span className="shrink-0 text-[11px] font-semibold text-[var(--zf-text-3)]">
+                  โปสเตอร์ 9:16 จากระบบ:
+                </span>
+                <div className="flex items-center -space-x-2">
+                  {SAMPLE_POSTERS.map((poster) => (
+                    <a
+                      key={poster.id}
+                      href="#samples"
+                      title={poster.title}
+                      className="relative h-12 w-7 overflow-hidden rounded-md border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] shadow-md transition-transform hover:z-10 hover:-translate-y-1 hover:scale-110 hover:border-[var(--zf-orange)]"
+                    >
+                      <Image
+                        src={poster.imageSrc}
+                        alt={poster.title}
+                        width={56}
+                        height={96}
+                        className="h-full w-full object-cover"
+                      />
+                    </a>
+                  ))}
+                </div>
+                <a
+                  href="#samples"
+                  className="text-xs font-semibold text-[var(--zf-orange-hi)] hover:underline"
+                >
+                  ดูครบทั้ง 6 แบบ →
+                </a>
               </div>
             </div>
 
-            <h1
-              style={{ "--i": 2 } as CSSProperties}
-              className="zf-hero-step mt-5 text-4xl font-extrabold leading-[1.2] tracking-tight text-[var(--zf-text)] sm:text-5xl lg:text-[54px]"
-            >
-              สร้าง{" "}
-              <span className="inline-flex items-center rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-0.5 align-baseline">
-                <span className="bg-gradient-to-r from-[var(--zf-orange)] to-[var(--zf-orange-hi)] bg-clip-text text-transparent">
-                  {typedText || "\u00A0"}
-                </span>
-                <span aria-hidden="true" className="zf-caret" />
-              </span>
-              <span className="mt-2 block">และโพสต์ขาย Affiliate อัตโนมัติ</span>
-            </h1>
+            {/* Right Column: Fanned 9:16 Reels + Ad Posters Studio Stage */}
+            <div className="relative lg:col-span-6">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 m-auto h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(255,107,0,0.26)_0%,rgba(255,107,0,0)_70%)] blur-2xl"
+              />
 
-            <p
-              style={{ "--i": 3 } as CSSProperties}
-              className="zf-hero-step mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--zf-text-2)] sm:text-lg"
-            >
-              โปรแกรมทำคอนเทนต์ขายของแบบ Affiliate บน Windows 10/11 ดึงสินค้า Shopee &amp; TikTok Shop
-              ให้ AI คิดบทพากย์ไทย สร้างคลิป Reels 15 วิ หรือรูปโฆษณา 9:16 แล้วโพสต์ลง
-              Facebook, TikTok, Instagram, YouTube Shorts และ Threads พร้อมลิงก์และป้าย AI ให้อัตโนมัติ
-            </p>
+              <div className="relative mx-auto flex max-w-[540px] items-center justify-center py-4">
+                {/* Back-Left Tilted 9:16 AI Ad Poster */}
+                <a
+                  href="#samples"
+                  title={leftPoster.title}
+                  className="group relative -mr-10 hidden aspect-[9/16] w-[170px] -rotate-[9deg] translate-y-3 overflow-hidden rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] shadow-[0_24px_48px_rgba(0,0,0,0.75)] transition-all duration-500 [transition-timing-function:var(--ease-enter)] hover:z-20 hover:-translate-y-1 hover:-rotate-[4deg] hover:border-[var(--zf-orange-line)] sm:block xl:w-[186px]"
+                >
+                  <Image
+                    src={leftPoster.imageSrc}
+                    alt={leftPoster.title}
+                    width={576}
+                    height={1024}
+                    priority
+                    className="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-2.5">
+                    <span className="inline-block rounded-md border border-[var(--zf-orange-line)] bg-black/75 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--zf-orange-hi)]">
+                      รูปโฆษณา 9:16
+                    </span>
+                    <p className="mt-1 truncate text-[11px] font-semibold text-white">
+                      {leftPoster.title}
+                    </p>
+                  </div>
+                </a>
 
-            <div
-              style={{ "--i": 4 } as CSSProperties}
-              className="zf-hero-step mt-8 flex flex-wrap items-center justify-center gap-3.5"
-            >
-              <a
-                href={DOWNLOAD_URL}
-                download
-                rel="noopener noreferrer"
-                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-base zf-glow-btn"
-              >
-                <span>ดาวน์โหลดทดลองฟรี 3 วัน ({APP_VERSION})</span>
-                <span aria-hidden="true" className="zf-arrow-nudge">
-                  →
-                </span>
-              </a>
-              <a
-                href="#pricing"
-                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold zf-ghost-btn"
-              >
-                <span>ดูแพ็กเกจราคา</span>
-                <span aria-hidden="true" className="zf-arrow-nudge text-xs text-[var(--zf-text-2)]">
-                  ↓
-                </span>
-              </a>
+                {/* Centerpiece Live 9:16 Reels Video Phone Frame */}
+                <div className="zf-conic-card relative z-10 w-[238px] shrink-0 overflow-hidden rounded-[26px] p-1.5 shadow-[0_28px_64px_rgba(0,0,0,0.85)] sm:w-[264px]">
+                  <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[20px] bg-black">
+                    <video
+                      ref={videoRef}
+                      key={activeReel.id}
+                      src={activeReel.videoSrc}
+                      poster={activeReel.posterSrc}
+                      autoPlay
+                      muted={isMuted}
+                      loop
+                      playsInline
+                      className="h-full w-full object-cover"
+                    />
+
+                    {/* Top Live Pill + Sound Toggle */}
+                    <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/70 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--zf-ok)]" />
+                        <span>ผลงานจริง · 15 วิ</span>
+                      </span>
+
+                      <button
+                        type="button"
+                        onClick={handleToggleSound}
+                        aria-label={isMuted ? "เปิดเสียงคลิปตัวอย่าง" : "ปิดเสียงคลิปตัวอย่าง"}
+                        className="inline-flex items-center gap-1 rounded-full border border-[var(--zf-orange-line)] bg-black/75 px-2.5 py-1 text-[10px] font-bold text-[var(--zf-orange-hi)] backdrop-blur-md hover:bg-[var(--zf-orange)] hover:text-[#09090b]"
+                      >
+                        <span>{isMuted ? "🔇 เปิดเสียง" : "🔊 เสียงเปิด"}</span>
+                      </button>
+                    </div>
+
+                    {/* Bottom Info Overlay */}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-3.5 pt-10">
+                      <span className="inline-block rounded-md border border-[var(--zf-orange-line)] bg-[var(--zf-orange)]/90 px-2 py-0.5 text-[10px] font-bold text-[#09090b]">
+                        {activeReel.category}
+                      </span>
+                      <p className="mt-1.5 text-xs font-bold leading-snug text-white sm:text-sm">
+                        {activeReel.title}
+                      </p>
+                      <p className="mt-0.5 text-[10px] text-white/75">{activeReel.presenterLabel}</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Back-Right Tilted 9:16 AI Ad Poster */}
+                <a
+                  href="#samples"
+                  title={rightPoster.title}
+                  className="group relative -ml-10 hidden aspect-[9/16] w-[170px] rotate-[9deg] translate-y-3 overflow-hidden rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] shadow-[0_24px_48px_rgba(0,0,0,0.75)] transition-all duration-500 [transition-timing-function:var(--ease-enter)] hover:z-20 hover:-translate-y-1 hover:rotate-[4deg] hover:border-[var(--zf-orange-line)] sm:block xl:w-[186px]"
+                >
+                  <Image
+                    src={rightPoster.imageSrc}
+                    alt={rightPoster.title}
+                    width={576}
+                    height={1024}
+                    priority
+                    className="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-2.5">
+                    <span className="inline-block rounded-md border border-[var(--tpx-line)] bg-black/75 px-1.5 py-0.5 text-[10px] font-semibold text-[#b7f4ff]">
+                      โปสเตอร์ AI 9:16
+                    </span>
+                    <p className="mt-1 truncate text-[11px] font-semibold text-white">
+                      {rightPoster.title}
+                    </p>
+                  </div>
+                </a>
+              </div>
+
+              {/* Interactive Reel Switcher Pills under the Hero Deck */}
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+                {SAMPLE_REELS.map((reel, idx) => {
+                  const selected = idx === activeReelIdx;
+                  return (
+                    <button
+                      key={reel.id}
+                      type="button"
+                      onClick={() => handleSelectReel(idx)}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
+                        selected
+                          ? "border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] text-[var(--zf-orange-hi)] shadow-[0_0_16px_rgba(255,107,0,0.2)]"
+                          : "border-[var(--zf-line)] bg-[var(--zf-surface)] text-[var(--zf-text-2)] hover:border-[var(--zf-line-strong)] hover:text-[var(--zf-text)]"
+                      }`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          selected ? "bg-[var(--zf-orange-hi)]" : "bg-[var(--zf-text-3)]"
+                        }`}
+                      />
+                      <span>
+                        คลิป {idx + 1}: {reel.category}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-
-            <p
-              style={{ "--i": 5 } as CSSProperties}
-              className="zf-hero-step mt-4 text-xs text-[var(--zf-text-3)]"
-            >
-              Windows 10/11 (64-bit) · ย้าย License เอง 2 ครั้ง/30 วัน · อัปเดตมีลายเซ็นดิจิทัล · กด Ctrl+K ค้นหาได้ทั้งเมนูและตั้งค่า
-            </p>
           </div>
         </div>
       </div>
 
-      {/* Metrics Bar sitting snugly right beneath Hero Copy */}
+      {/* Metrics Bar sitting snugly right beneath Hero Stage */}
       <div
         id="metrics"
-        className="relative mx-auto max-w-[1160px] px-5 pb-16 pt-2 sm:px-6 md:pb-20"
+        className="relative mx-auto max-w-[1160px] px-5 pb-14 pt-2 sm:px-6 md:pb-18"
       >
         <RevealGroup staggerMs={110} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {HERO_METRICS.map((metric, idx) => {
