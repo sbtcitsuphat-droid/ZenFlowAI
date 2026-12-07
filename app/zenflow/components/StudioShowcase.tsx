@@ -22,12 +22,13 @@ const STUDIO_ENGINES: string[] = [
 
 const MODE_VISUAL_META: Record<
   string,
-  { toastTitle: string; toastSub: string; fileLabel: string; metrics: [string, string][] }
+  { toastTitle: string; toastSub: string; fileLabel: string; previewImg: string; metrics: [string, string][] }
 > = {
   reels: {
     toastTitle: "Render Ready · 1080×1920",
     toastSub: "Flow 15 วิ / Meta AI ต่อ 2×7.5 วิอัตโนมัติ",
     fileLabel: "reels-9x16.mp4",
+    previewImg: "/showcase/reel-bag-vintage-poster.jpg",
     metrics: [
       ["ความยาว", "15 วิ / 4 ซีน"],
       ["เอนจิน", "Flow · Meta AI"],
@@ -37,6 +38,7 @@ const MODE_VISUAL_META: Record<
     toastTitle: "FB Photo AI Info · 9:16",
     toastSub: "ฝังป้ายสร้างโดย AI โดยไม่แก้ต้นฉบับ",
     fileLabel: "poster-ad-ai.png",
+    previewImg: "/showcase/ad-poomsoft-wipes.jpg",
     metrics: [
       ["เอนจินรูป", "ChatGPT · Muse"],
       ["ป้าย AI", "FB Photo + Reels"],
@@ -46,6 +48,7 @@ const MODE_VISUAL_META: Record<
     toastTitle: "Shopee & TikTok Showcase",
     toastSub: "เรนเดอร์คลิป + รูปโฆษณาในคิวเดียว",
     fileLabel: "batch-queue.json",
+    previewImg: "/showcase/ad-cat-mat.jpg",
     metrics: [
       ["ผลลัพธ์", "Reels + Cover + รูป"],
       ["ตั้งเวลา", "ภาษาไทย (สูงสุด 200)"],
@@ -55,6 +58,7 @@ const MODE_VISUAL_META: Record<
     toastTitle: "My Clip · Watermark Ready",
     toastSub: "ไม่ติดป้าย AI เป็นค่าเริ่มต้น + คอมเมนต์ลิงก์",
     fileLabel: "ready-upload.mp4",
+    previewImg: "/showcase/ad-yuedpao-tee.jpg",
     metrics: [
       ["รองรับ", "หลายไฟล์ (1=1 งาน)"],
       ["ลายน้ำ", "ใส่จากคลังตั้งต้น"],
@@ -299,41 +303,51 @@ export function StudioShowcase() {
 
                 <div
                   key={`preview-${currentMode.id}`}
-                  className="zf-blur-swap mt-5 flex flex-col items-center rounded-2xl border border-[var(--zf-orange-line)]/50 bg-[var(--zf-bg)] p-6 text-center"
+                  className="zf-blur-swap mt-5 flex flex-col items-center rounded-2xl border border-[var(--zf-orange-line)]/50 bg-[var(--zf-bg)] p-5 text-center"
                 >
-                  <div className="relative h-24 w-24 overflow-hidden rounded-2xl border border-[var(--zf-orange-line)] shadow-[0_0_32px_rgba(255,107,0,0.3)]">
-                    <Image
-                      src="/zenflow-logo.jpg"
-                      alt="ZenFlowAI Studio Preview"
-                      width={96}
-                      height={96}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-
-                  <div className="mt-4 flex h-9 items-center gap-1.5" aria-hidden="true">
-                    {WAVE_HEIGHTS.map((barHeight, idx) => (
-                      <span
-                        key={idx}
-                        className="zf-wave-bar w-1.5 rounded-full bg-gradient-to-t from-[var(--zf-orange)] to-[var(--zf-orange-hi)]"
-                        style={{
-                          height: `${barHeight}px`,
-                          animationDelay: `${idx * 0.12}s`,
-                        }}
+                  <div className="flex w-full flex-col items-center gap-4 sm:flex-row sm:text-left">
+                    <a
+                      href="#samples"
+                      className="group relative aspect-[9/16] w-36 shrink-0 overflow-hidden rounded-xl border border-[var(--zf-orange-line)] shadow-[0_0_28px_rgba(255,107,0,0.28)]"
+                    >
+                      <Image
+                        src={visualMeta.previewImg}
+                        alt={currentMode.title}
+                        width={216}
+                        height={384}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                    ))}
-                  </div>
+                      <span className="absolute inset-x-1.5 bottom-1.5 rounded-full bg-black/75 px-2 py-0.5 text-center text-[10px] font-semibold text-[var(--zf-orange-hi)] backdrop-blur-sm">
+                        ดูตัวอย่างจริง ↓
+                      </span>
+                    </a>
 
-                  <div className="mt-5 grid w-full grid-cols-2 gap-3 text-left">
-                    {visualMeta.metrics.map(([label, val]) => (
-                      <div
-                        key={label}
-                        className="rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface)] p-3"
-                      >
-                        <p className="text-[11px] text-[var(--zf-text-3)]">{label}</p>
-                        <p className="mt-0.5 text-xs font-bold text-[var(--zf-text)]">{val}</p>
+                    <div className="flex flex-1 flex-col items-center sm:items-start">
+                      <div className="flex h-8 items-center gap-1.5" aria-hidden="true">
+                        {WAVE_HEIGHTS.map((barHeight, idx) => (
+                          <span
+                            key={idx}
+                            className="zf-wave-bar w-1.5 rounded-full bg-gradient-to-t from-[var(--zf-orange)] to-[var(--zf-orange-hi)]"
+                            style={{
+                              height: `${barHeight}px`,
+                              animationDelay: `${idx * 0.12}s`,
+                            }}
+                          />
+                        ))}
                       </div>
-                    ))}
+
+                      <div className="mt-4 grid w-full grid-cols-2 gap-2.5 text-left">
+                        {visualMeta.metrics.map(([label, val]) => (
+                          <div
+                            key={label}
+                            className="rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface)] p-3"
+                          >
+                            <p className="text-[11px] text-[var(--zf-text-3)]">{label}</p>
+                            <p className="mt-0.5 text-xs font-bold text-[var(--zf-text)]">{val}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

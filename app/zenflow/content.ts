@@ -61,6 +61,110 @@ export interface FaqEntry {
   answer: string;
 }
 
+export interface SampleReelSpec {
+  id: string;
+  title: string;
+  category: string;
+  presenterLabel: string;
+  videoSrc: string;
+  posterSrc: string;
+  durationLabel: string;
+  summary: string;
+}
+
+export interface SamplePosterSpec {
+  id: string;
+  title: string;
+  category: string;
+  presenterLabel: string;
+  imageSrc: string;
+  summary: string;
+}
+
+export const SAMPLE_REELS: SampleReelSpec[] = [
+  {
+    id: "reel-bag-vintage",
+    title: "กระเป๋าสะพายไหล่สานสไตล์วินเทจ",
+    category: "แฟชั่น & กระเป๋า",
+    presenterLabel: "พรีเซนเตอร์หญิง · พากย์ไทย + ซับหัวข้อ",
+    videoSrc: "/showcase/reel-bag-vintage.mp4",
+    posterSrc: "/showcase/reel-bag-vintage-poster.jpg",
+    durationLabel: "15 วิ · 1080×1920",
+    summary: "คลิปแนวตั้ง 9:16 พร้อมพรีเซนเตอร์ถือสินค้าจริง เสียงพากย์ไทย และข้อความฮุกเปิดคลิป",
+  },
+  {
+    id: "reel-cat-mat",
+    title: "พรมปูพื้นรูปแมวน่ารัก ขนฟูนุ่ม",
+    category: "ของแต่งบ้าน & สัตว์เลี้ยง",
+    presenterLabel: "พรีเซนเตอร์หญิง · พากย์ไทย + เอฟเฟกต์",
+    videoSrc: "/showcase/reel-cat-mat.mp4",
+    posterSrc: "/showcase/reel-cat-mat-poster.jpg",
+    durationLabel: "15 วิ · 1080×1920",
+    summary: "โชว์ผิวสัมผัสสินค้าจริงครบ 15 วินาที พร้อมหัวข้อขายจุดเด่น “กันลื่น ซับน้ำได้”",
+  },
+  {
+    id: "reel-poomsoft",
+    title: "Poomsoft ทิชชู่เปียกสำหรับเด็ก 80 แผ่น",
+    category: "แม่และเด็ก",
+    presenterLabel: "พรีเซนเตอร์หญิง · เดโมหยิบใช้จริง",
+    videoSrc: "/showcase/reel-poomsoft.mp4",
+    posterSrc: "/showcase/reel-poomsoft-poster.jpg",
+    durationLabel: "15 วิ · 1080×1920",
+    summary: "สาธิตเปิดซองหยิบใช้จริงพร้อมเสียงบรรยายไทยและข้อความสรุปจุดขายอ่านง่ายบนมือถือ",
+  },
+];
+
+export const SAMPLE_POSTERS: SamplePosterSpec[] = [
+  {
+    id: "ad-bag-vintage",
+    title: "กระเป๋าสะพายไหล่สานสไตล์วินเทจ",
+    category: "แฟชั่น",
+    presenterLabel: "นางแบบ + ภาพเทียบจุดขาย",
+    imageSrc: "/showcase/ad-bag-vintage.jpg",
+    summary: "วางเลย์เอาต์ภาพคู่สินค้าจริง พร้อมไอคอนจุดเด่น “น้ำหนักเบา · ทนทาน · จุของได้เยอะ”",
+  },
+  {
+    id: "ad-poomsoft-wipes",
+    title: "Poomsoft ทิชชู่เปียก อ่อนโยนต่อผิวลูกน้อย",
+    category: "แม่และเด็ก",
+    presenterLabel: "นางแบบ + เด็กน้อย",
+    imageSrc: "/showcase/ad-poomsoft-wipes.jpg",
+    summary: "ภาพโฆษณา 9:16 คมชัดทั้งตัวอักษรไทย โปรโมชัน 80 แผ่น x 5 แพ็ค และจุดขาย 3 ข้อ",
+  },
+  {
+    id: "ad-cat-cookies",
+    title: "คุกกี้หญ้าแมว LOVE PET PROSPER 100g",
+    category: "สัตว์เลี้ยง",
+    presenterLabel: "นายแบบ + น้องแมว",
+    imageSrc: "/showcase/ad-cat-cookies.jpg",
+    summary: "ดึงจุดเด่นผลิตภัณฑ์และฉลากตรงบรรจุภัณฑ์ พร้อมแทรกไอคอนสรรพคุณและขนาดบรรจุ",
+  },
+  {
+    id: "ad-cat-sticks",
+    title: "ขนมหญ้าแมวฟรีซดรายแบบแท่ง 15 ชิ้น",
+    category: "สัตว์เลี้ยง",
+    presenterLabel: "นางแบบ + น้องแมว",
+    imageSrc: "/showcase/ad-cat-sticks.jpg",
+    summary: "ภาพแนวตั้งพร้อมแทรกวงกลมซูมเนื้อสินค้าและป้ายสรรพคุณอ่านง่ายทันทีในฟีด",
+  },
+  {
+    id: "ad-cat-mat",
+    title: "พรมปูพื้นรูปแมวน่ารัก ขนฟูนุ่ม",
+    category: "ของแต่งบ้าน",
+    presenterLabel: "นางแบบ + ซูมรายละเอียดผ้า",
+    imageSrc: "/showcase/ad-cat-mat.jpg",
+    summary: "มีช่องซูม 3 จุด (ขนนุ่มฟู · กันลื่น · เย็บขอบแน่น) เพิ่มความน่าเชื่อถือให้โพสต์ขาย",
+  },
+  {
+    id: "ad-yuedpao-tee",
+    title: "เสื้อยืด Yuedpao Ultrasoft Non-Iron",
+    category: "แฟชั่น Unisex",
+    presenterLabel: "นายแบบ & นางแบบคู่",
+    imageSrc: "/showcase/ad-yuedpao-tee.jpg",
+    summary: "พรีเซนเตอร์คู่พร้อมจุดขาย “ใส่สบาย ไม่ต้องรีด” และภาพซูมเนื้อผ้าแบบร้านแบรนด์ดัง",
+  },
+];
+
 export const HERO_METRICS: StatMetric[] = [
   {
     value: "6+",

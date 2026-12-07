@@ -9,6 +9,7 @@ import { HeroSection } from "./zenflow/components/HeroSection";
 import { Navbar } from "./zenflow/components/Navbar";
 import { PricingSection } from "./zenflow/components/PricingSection";
 import { Reveal, RevealGroup, RevealItem } from "./zenflow/components/Reveal";
+import { SampleGallery } from "./zenflow/components/SampleGallery";
 import { StudioShowcase } from "./zenflow/components/StudioShowcase";
 import { TepylixBadge } from "./zenflow/components/TepylixBadge";
 import {
@@ -91,6 +92,8 @@ export default function ZenFlowHomePage() {
         <HeroSection />
 
         <StudioShowcase />
+
+        <SampleGallery />
 
         {/* Features Section */}
         <section id="features" className="border-y border-[var(--zf-line)] bg-[var(--zf-surface)]/45">
@@ -460,6 +463,11 @@ export default function ZenFlowHomePage() {
                 <li>
                   <a href="#showcase" className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]">
                     โหมดการทำงาน
+                  </a>
+                </li>
+                <li>
+                  <a href="#samples" className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]">
+                    ตัวอย่างผลงานจริง
                   </a>
                 </li>
                 <li>

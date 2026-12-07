@@ -7,6 +7,7 @@ import { TepylixBadge } from "./TepylixBadge";
 
 const NAV_ITEMS = [
   { href: "/#showcase", id: "showcase", label: "โหมดงาน" },
+  { href: "/#samples", id: "samples", label: "ตัวอย่างผลงาน" },
   { href: "/#features", id: "features", label: "ฟีเจอร์" },
   { href: "/#platforms", id: "platforms", label: "ช่องทางโพสต์" },
   { href: "/#pricing", id: "pricing", label: "ราคา" },
@@ -16,7 +17,7 @@ const NAV_ITEMS = [
   { href: "/#faq", id: "faq", label: "FAQ" },
 ];
 
-const SECTION_IDS = ["showcase", "features", "platforms", "pricing", "guide", "faq"];
+const SECTION_IDS = ["showcase", "samples", "features", "platforms", "pricing", "guide", "faq"];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
