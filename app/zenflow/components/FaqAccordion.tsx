@@ -12,7 +12,7 @@ export function FaqAccordion() {
         </Reveal>
         <Reveal index={1}>
           <p className="mt-3 text-base text-[var(--zf-text-2)]">
-            รวมคำตอบเรื่องระบบ AI Multi-Key, Multi-Account Pool, Android USB และ License
+            รวมคำตอบเรื่องสเปก Windows, AI 10 ค่าย (Gemini 4), ช่องทางโพสต์ ป้าย AI, ย้าย License และตรวจเครื่อง
           </p>
         </Reveal>
       </div>

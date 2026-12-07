@@ -20,9 +20,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ZenFlowAI by TEPYLIX — ทำคลิปป้ายยา Shopee และโพสต์ให้อัตโนมัติ",
+  title: "ZenFlowAI v1.7.34 by TEPYLIX — ทำคอนเทนต์ Affiliate และโพสต์อัตโนมัติ",
   description:
-    "ZenFlowAI โดย TEPYLIX ช่วยดึงสินค้าจาก Shopee Affiliate ให้ AI เขียนบท ทำคลิปแนวตั้ง 15 วินาที หรือรูปโฆษณา พร้อมแคปชันไทยและโพสต์หลายช่องทางอัตโนมัติ ทดลองใช้ฟรี 3 วัน",
+    "ZenFlowAI v1.7.34 โดย TEPYLIX ช่วยเลือกสินค้า Shopee & TikTok Shop ให้ AI เขียนบท สร้างคลิป 15 วินาที หรือรูปโฆษณา แล้วโพสต์พร้อมลิงก์ Affiliate และป้าย AI ลง Facebook, TikTok, Instagram, YouTube Shorts, Threads และ Shopee Video ทดลองใช้ฟรี 3 วัน",
   icons: {
     icon: "/zenflow-logo.jpg",
     apple: "/zenflow-logo.jpg",

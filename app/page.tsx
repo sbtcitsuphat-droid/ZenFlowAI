@@ -12,29 +12,32 @@ import { Reveal, RevealGroup, RevealItem } from "./zenflow/components/Reveal";
 import { StudioShowcase } from "./zenflow/components/StudioShowcase";
 import { TepylixBadge } from "./zenflow/components/TepylixBadge";
 import {
+  APP_VERSION,
   DOWNLOAD_URL,
   FEATURE_SPECS,
+  LINE_SUPPORT_URL,
   PLATFORM_SPECS,
 } from "./zenflow/content";
 
 const SYSTEM_REQUIREMENTS = [
   {
-    platform: "Windows",
+    platform: "Windows 10 / 11 (ความต้องการของเครื่อง)",
     specs: [
-      { label: "ระบบ", value: "Windows 10 หรือ 11 แบบ 64 บิต" },
-      { label: "การประมวลผล", value: "รองรับ FFmpeg / ไดรเวอร์การ์ดจอรุ่นใหม่" },
-      { label: "หน่วยความจำ", value: "16 GB" },
-      { label: "CPU", value: "Core i5/i7 รุ่น 8 หรือ Ryzen 5 3000 ขึ้นไป" },
-      { label: "อินเทอร์เน็ต", value: "เสถียร แนะนำสายแลน" },
+      { label: "ระบบปฏิบัติการ", value: "Windows 10 หรือ 11 แบบ 64 บิต" },
+      { label: "เบราว์เซอร์", value: "Google Chrome หรือ Microsoft Edge (มีเบราว์เซอร์สำรองโหลดให้อัตโนมัติ)" },
+      { label: "พื้นที่ว่างแนะนำ", value: "5 GB ขึ้นไปสำหรับเก็บไฟล์วิดีโอ" },
+      { label: "อินเทอร์เน็ต", value: "เสถียร (เชื่อมต่อซิงก์ License และสร้างวิดีโอ AI)" },
+      { label: "ความปลอดภัย", value: "คีย์ โทเคน และ Secret เข้ารหัสเก็บในเครื่อง · อัปเดตมีลายเซ็นดิจิทัล" },
     ],
   },
   {
-    platform: "Mac",
+    platform: "บัญชีและอุปกรณ์ที่รองรับ",
     specs: [
-      { label: "เครื่อง", value: "Mac ชิป Apple (M1 ขึ้นไป)" },
-      { label: "หน่วยความจำ", value: "16 GB" },
-      { label: "อุปกรณ์เสริม", value: "มือถือ Android (สำหรับ Shopee Video USB)" },
-      { label: "อินเทอร์เน็ต", value: "เสถียร แนะนำสายแลน" },
+      { label: "บัญชีสร้างวิดีโอ/รูป", value: "Google (Google Flow) หรือ Meta AI · ChatGPT / OpenAI / Muse Image" },
+      { label: "ค่าย AI คิดบท", value: "Gemini (ฟรี/ประหยัด อ่านโมเดลสดรวม Gemini 4) หรืออีก 9 ค่าย" },
+      { label: "แหล่งสินค้า", value: "Shopee Affiliate / Shopee Open API · TikTok Shop Showcase" },
+      { label: "มือถือ Android", value: "เฉพาะเมื่อโพสต์ Shopee Video (เชื่อมต่อสาย USB หรือ Wi-Fi Android 11+)" },
+      { label: "สิทธิ์ใช้งาน", value: "1 คีย์ต่อ 1 เครื่อง Windows · ย้ายเครื่องเองได้ 2 ครั้ง / 30 วัน" },
     ],
   },
 ];
@@ -182,12 +185,12 @@ export default function ZenFlowHomePage() {
           <Reveal index={0}>
             <div className="mt-5 space-y-2 text-xs leading-relaxed text-[var(--zf-text-3)]">
               <p>
-                Facebook Page รองรับทั้งโพสต์ Reels, รูปโฆษณา และคอมเมนต์แรกลิงก์ขายของอัตโนมัติ
-                ส่วน Shopee Video เลือกใช้งานได้ทั้งโหมดเว็บ, โหมดดาวน์โหลดโพสต์เอง และโหมด Android USB Automation
+                Facebook Page รองรับทั้งโพสต์ Reels (Made with AI) และโพสต์รูปภาพ (ฝังป้าย “สร้างโดย AI” ในไฟล์สำเนาโดยไม่แก้ต้นฉบับ)
+                พร้อมวางลิงก์ Affiliate ในคอมเมนต์แรกอัตโนมัติ (IG Reels, YouTube Shorts, Threads ปักลิงก์ในคอมเมนต์/คำอธิบายครบทุกช่อง)
               </p>
               <p>
-                ทุกแพลตฟอร์มแยก Chrome Profile ถาวร พร้อมตัวช่วย Login Helper ตรวจสถานะคุกกี้หมดอายุ
-                และสามารถตั้งโควต้าโพสต์ต่อวันต่อเพจ + หน่วงเวลาสุ่ม (Jitter) เพื่อความเป็นธรรมชาติ
+                Shopee Video เลือกส่งเข้ามือถือ Android ได้ทั้งผ่านสาย USB (ตัวช่วย 5 ขั้น ตรวจทุก 5 วิ) และ Wi-Fi (Android 11+)
+                ส่วน TikTok Studio ตั้งค่า “Only you” เทสต์คลิปและตะกร้าก่อนปล่อยจริงได้ พร้อมจำกัดโควตาต่อวันและ Cooldown
               </p>
             </div>
           </Reveal>
@@ -340,31 +343,32 @@ export default function ZenFlowHomePage() {
                 </RevealItem>
                 <RevealItem index={1}>
                   <h2 className="text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
-                    ทดลองใช้ฟรี 3 วัน บน Windows
+                    ทดลองใช้ฟรี 3 วัน บน Windows ({APP_VERSION})
                   </h2>
                 </RevealItem>
                 <RevealItem index={2}>
                   <p className="mt-3 text-base text-[var(--zf-text-2)]">
-                    ดาวน์โหลด ติดตั้ง แล้วกดปุ่ม &ldquo;ทดลองใช้ฟรี 3 วัน&rdquo; ในโปรแกรมได้ทันที ไม่ต้องผูกบัตรหรือจ่ายก่อน
-                    ครบทั้งระบบดึงสินค้า คิดบท 10 ค่าย AI, Google Flow / Meta Vibes, Built-in FFmpeg และโพสต์อัตโนมัติ
+                    ดาวน์โหลด ติดตั้ง แล้วเปิดใช้งานสิทธิ์ทดลอง 3 วันอัตโนมัติ (สูงสุด 5 งาน/วัน)
+                    ครบทั้งระบบดึงสินค้า Shopee &amp; TikTok Shop, 10 ค่าย AI (รวม Gemini 4), Google Flow / Meta AI
+                    และโพสต์ลง 6+ ช่องทางพร้อมป้าย AI อัตโนมัติ
                   </p>
                 </RevealItem>
 
                 <RevealItem index={3}>
                   <div className="mt-8 flex flex-wrap items-start justify-center gap-3.5">
                     <DownloadButton
-                      label="ดาวน์โหลดทดลองฟรี 3 วัน (Windows)"
+                      label={`ดาวน์โหลดทดลองฟรี 3 วัน (${APP_VERSION})`}
                       className="inline-flex h-12 items-center justify-center rounded-full px-7 text-sm font-bold zf-glow-btn"
                     />
-                    <a
-                      href="#pricing"
+                    <Link
+                      href="/manual"
                       className="group inline-flex h-12 items-center justify-center gap-1.5 rounded-full px-6 text-sm font-semibold zf-ghost-btn"
                     >
-                      <span>ดูแพ็กเกจทั้งหมด</span>
+                      <span>คู่มือการใช้งาน (47 หน้า)</span>
                       <span aria-hidden="true" className="zf-arrow-nudge">
-                        ↑
+                        →
                       </span>
-                    </a>
+                    </Link>
                   </div>
                 </RevealItem>
 
@@ -372,15 +376,15 @@ export default function ZenFlowHomePage() {
                   <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-[var(--zf-line)] pt-5 text-xs text-[var(--zf-text-2)]">
                     <span className="inline-flex items-center gap-1.5">
                       <span className="h-1.5 w-1.5 rounded-full bg-[var(--tpx-cyan)]" />
-                      อัปเดตเวอร์ชันใหม่อัตโนมัติในโปรแกรม
+                      อัปเดตมีลายเซ็นดิจิทัล + SHA-256
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <span className="h-1.5 w-1.5 rounded-full bg-[var(--tpx-cyan)]" />
-                      อัปเดตและซัพพอร์ตตรงจากทีม TEPYLIX
+                      ย้าย License เองได้ 2 ครั้ง/30 วัน
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <span className="h-1.5 w-1.5 rounded-full bg-[var(--tpx-cyan)]" />
-                      ระบบ License ปลอดภัยผูกเครื่องชัดเจน
+                      ติดต่อทีมงาน LINE @845lmspf
                     </span>
                   </div>
                 </RevealItem>
@@ -474,8 +478,23 @@ export default function ZenFlowHomePage() {
                   </a>
                 </li>
                 <li>
+                  <Link href="/manual" className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]">
+                    คู่มือการใช้งาน ({APP_VERSION})
+                  </Link>
+                </li>
+                <li>
                   <a href="#faq" className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]">
                     คำถามที่พบบ่อย
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={LINE_SUPPORT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
+                  >
+                    LINE @845lmspf
                   </a>
                 </li>
               </ul>

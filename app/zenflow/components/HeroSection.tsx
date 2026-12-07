@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { CSSProperties, useEffect, useRef, useState } from "react";
-import { DOWNLOAD_URL, HERO_METRICS } from "../content";
+import { APP_VERSION, DOWNLOAD_URL, HERO_METRICS } from "../content";
 import { CountUp } from "./CountUp";
 import { RevealGroup, RevealItem } from "./Reveal";
 import { TepylixBadge } from "./TepylixBadge";
@@ -112,7 +112,7 @@ export function HeroSection() {
       {/* Hero Stage (clean centered layout, zero dead space) */}
       <div ref={stageRef} className="zf-hero-stage relative pt-14 pb-10 sm:pt-16 md:pt-20 md:pb-12">
         <div className="relative mx-auto w-full max-w-[1160px] px-5 sm:px-6">
-          <div className="zf-hero-copy relative z-10 mx-auto max-w-[740px] text-center">
+          <div className="zf-hero-copy relative z-10 mx-auto max-w-[760px] text-center">
             {/* Brand Emblem + Pill */}
             <div className="flex flex-col items-center gap-4">
               <div style={{ "--i": 0 } as CSSProperties} className="zf-hero-step relative">
@@ -142,7 +142,7 @@ export function HeroSection() {
                 <TepylixBadge size="xs" />
                 <span className="hidden opacity-45 sm:inline">·</span>
                 <span className="text-[var(--zf-orange-hi)]">
-                  AI Affiliate Content &amp; Auto-Publishing Studio
+                  เวอร์ชันล่าสุด {APP_VERSION} · AI Affiliate Studio
                 </span>
               </div>
             </div>
@@ -163,11 +163,11 @@ export function HeroSection() {
 
             <p
               style={{ "--i": 3 } as CSSProperties}
-              className="zf-hero-step mx-auto mt-5 max-w-xl text-base leading-relaxed text-[var(--zf-text-2)] sm:text-lg"
+              className="zf-hero-step mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--zf-text-2)] sm:text-lg"
             >
-              โปรแกรมสตูดิโออัตโนมัติบน Windows สำหรับสายขายสินค้า Shopee Affiliate
-              รวมทุกขั้นตอนไว้ในหน้าเดียว ตั้งแต่ดึงสินค้า คัดกรองภาพจริง คิดบทพากย์ไทย
-              สร้างวิดีโอ 9:16 ตัดต่อ ตรวจอนุมัติ และโพสต์พร้อมคอมเมนต์ปักลิงก์อัตโนมัติ
+              โปรแกรมทำคอนเทนต์ขายของแบบ Affiliate บน Windows 10/11 ดึงสินค้า Shopee &amp; TikTok Shop
+              ให้ AI คิดบทพากย์ไทย สร้างคลิป Reels 15 วิ หรือรูปโฆษณา 9:16 แล้วโพสต์ลง
+              Facebook, TikTok, Instagram, YouTube Shorts และ Threads พร้อมลิงก์และป้าย AI ให้อัตโนมัติ
             </p>
 
             <div
@@ -180,7 +180,7 @@ export function HeroSection() {
                 rel="noopener noreferrer"
                 className="group inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-base zf-glow-btn"
               >
-                <span>ดาวน์โหลดทดลองฟรี 3 วัน</span>
+                <span>ดาวน์โหลดทดลองฟรี 3 วัน ({APP_VERSION})</span>
                 <span aria-hidden="true" className="zf-arrow-nudge">
                   →
                 </span>
@@ -200,7 +200,7 @@ export function HeroSection() {
               style={{ "--i": 5 } as CSSProperties}
               className="zf-hero-step mt-4 text-xs text-[var(--zf-text-3)]"
             >
-              รองรับ Windows 10/11 · แยก Chrome Profile ถาวร · อัปเดตเวอร์ชันใหม่อัตโนมัติ
+              Windows 10/11 (64-bit) · ย้าย License เอง 2 ครั้ง/30 วัน · อัปเดตมีลายเซ็นดิจิทัล · กด Ctrl+K ค้นหาได้ทั้งเมนูและตั้งค่า
             </p>
           </div>
         </div>

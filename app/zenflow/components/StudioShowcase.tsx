@@ -8,16 +8,16 @@ import { Reveal } from "./Reveal";
 const WAVE_HEIGHTS = [16, 28, 22, 34, 18, 30, 24, 14];
 
 const STUDIO_ENGINES: string[] = [
-  "Google Flow 9:16",
-  "Meta Vibes Multi-Pool",
-  "Master Prompt V4",
-  "Built-in FFmpeg",
-  "Facebook Reels Auto",
-  "TikTok Studio 10-Day",
-  "Shopee Video USB",
-  "Dual-Layer Image Filter",
-  "Review Gate QC",
-  "Auto-Update Engine",
+  "Google Flow 15s (Omni 1.2)",
+  "Meta AI 2×7.5s Auto-Stitch",
+  "FB Photo AI Info Tag",
+  "Ctrl + K Global Search",
+  "Shopee Open API",
+  "TikTok Showcase + Only You",
+  "IG · YT Shorts · Threads R2",
+  "Shopee Video USB / Wi-Fi",
+  "Self-Heal Watchdog Queue",
+  "Signed Auto-Update",
 ];
 
 const MODE_VISUAL_META: Record<
@@ -26,38 +26,38 @@ const MODE_VISUAL_META: Record<
 > = {
   reels: {
     toastTitle: "Render Ready · 1080×1920",
-    toastSub: "เสียงพากย์ไทย + ปก Reels อัตโนมัติ",
+    toastSub: "Flow 15 วิ / Meta AI ต่อ 2×7.5 วิอัตโนมัติ",
     fileLabel: "reels-9x16.mp4",
     metrics: [
       ["ความยาว", "15 วิ / 4 ซีน"],
-      ["เอนจิน", "Google Flow · Meta"],
+      ["เอนจิน", "Flow · Meta AI"],
     ],
   },
   photo: {
-    toastTitle: "Master Prompt V4 · 9:16",
-    toastSub: "Ref A สินค้า + Ref B พรีเซนเตอร์",
-    fileLabel: "poster-ad-v4.png",
+    toastTitle: "FB Photo AI Info · 9:16",
+    toastSub: "ฝังป้ายสร้างโดย AI โดยไม่แก้ต้นฉบับ",
+    fileLabel: "poster-ad-ai.png",
     metrics: [
-      ["เอนจินรูป", "GPT · Gemini · Muse"],
-      ["แคปชัน", "AI คิดพร้อมแฮชแท็ก"],
+      ["เอนจินรูป", "ChatGPT · Muse"],
+      ["ป้าย AI", "FB Photo + Reels"],
     ],
   },
   "all-in-one": {
-    toastTitle: "Parallel Queue Active",
-    toastSub: "เรนเดอร์คลิป + รูปโฆษณาพร้อมกัน",
+    toastTitle: "Shopee & TikTok Showcase",
+    toastSub: "เรนเดอร์คลิป + รูปโฆษณาในคิวเดียว",
     fileLabel: "batch-queue.json",
     metrics: [
       ["ผลลัพธ์", "Reels + Cover + รูป"],
-      ["ตั้งเวลา", "เหลื่อมเวลาอัตโนมัติ"],
+      ["ตั้งเวลา", "ภาษาไทย (สูงสุด 200)"],
     ],
   },
   "ready-media": {
-    toastTitle: "Skip AI Render · Fast Post",
-    toastSub: "ประหยัดเครดิต เข้าสู่โพสต์ทันที",
+    toastTitle: "My Clip · Watermark Ready",
+    toastSub: "ไม่ติดป้าย AI เป็นค่าเริ่มต้น + คอมเมนต์ลิงก์",
     fileLabel: "ready-upload.mp4",
     metrics: [
-      ["รองรับ", "หลายไฟล์พร้อมกัน"],
-      ["การทำงาน", "คิดแคปชัน → โพสต์"],
+      ["รองรับ", "หลายไฟล์ (1=1 งาน)"],
+      ["ลายน้ำ", "ใส่จากคลังตั้งต้น"],
     ],
   },
 };
