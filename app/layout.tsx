@@ -22,7 +22,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "ZenFlowAI by TEPYLIX — ทำคอนเทนต์ Affiliate และโพสต์ให้อัตโนมัติ",
   description:
-    "ZenFlowAI โดย TEPYLIX ช่วยเลือกสินค้า Shopee & TikTok Shop ให้ AI เขียนบท สร้างคลิป 15 วินาที หรือรูปโฆษณา แล้วโพสต์พร้อมลิงก์ Affiliate และป้าย AI ลง Facebook, TikTok, Instagram, YouTube Shorts, Threads และ Shopee Video ทดลองใช้ฟรี 3 วัน",
+    "ZenFlowAI โดย TEPYLIX ช่วยเลือกสินค้า Shopee & TikTok Shop ให้ AI เขียนบท สร้างคลิป 15–20 วินาที หรือรูปโฆษณา พร้อมตารางโพสต์รายวัน รายงานยอดขาย และป้าย AI ลง Facebook, TikTok, Instagram, YouTube Shorts, Threads และ Shopee Video ทดลองใช้ฟรี 3 วัน",
   icons: {
     icon: "/zenflow-logo.jpg",
     apple: "/zenflow-logo.jpg",
