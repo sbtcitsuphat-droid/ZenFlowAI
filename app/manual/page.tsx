@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FlashBanner } from "../zenflow/components/FlashBanner";
 import { Navbar } from "../zenflow/components/Navbar";
 import { TepylixBadge } from "../zenflow/components/TepylixBadge";
+import { TutorialSection } from "../zenflow/components/TutorialSection";
 import { APP_VERSION, LINE_SUPPORT_URL, MANUAL_PDF_URL } from "../zenflow/content";
 
 export const metadata: Metadata = {
@@ -791,9 +792,15 @@ export default function ManualPage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
+              href="#video-tutorial"
+              className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm zf-glow-btn"
+            >
+              ▶ ดูวิดีโอสอนใช้งาน (08:56 นาที)
+            </a>
+            <a
               href={MANUAL_PDF_URL}
               download
-              className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm zf-glow-btn"
+              className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold zf-ghost-btn"
             >
               ดาวน์โหลดคู่มือ PDF (47 หน้า · {APP_VERSION})
             </a>
@@ -813,6 +820,10 @@ export default function ManualPage() {
             </a>
           </div>
         </header>
+
+        <div className="mt-10">
+          <TutorialSection compact />
+        </div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[260px_1fr]">
           <aside className="lg:sticky lg:top-28 lg:self-start">
