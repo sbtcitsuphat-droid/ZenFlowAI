@@ -1,7 +1,7 @@
 "use client";
 
 import { CSSProperties, useEffect, useRef } from "react";
-import { PRICING_TIERS } from "../content";
+import { LINE_SUPPORT_URL, PRICING_TIERS, buyUrl } from "../content";
 import { CountUp } from "./CountUp";
 import { Reveal, RevealGroup, RevealItem } from "./Reveal";
 
@@ -67,8 +67,14 @@ export function PricingSection() {
           </Reveal>
           <Reveal index={2}>
             <p className="mt-3 text-base text-[var(--zf-text-2)]">
-              เริ่มทดลองฟรี 3 วันได้ทันทีในโปรแกรม เมื่อพร้อมใช้งานต่อค่อยเลือกแพ็กเกจและชำระผ่าน QR พร้อมเพย์
-              ระบบเปิดใช้งานให้อัตโนมัติหลังยืนยันสลิป
+              เริ่มทดลองฟรี 3 วันได้ทันทีในโปรแกรม เมื่อพร้อมใช้งานต่อ กดซื้อแพ็กเกจแล้วชำระผ่าน QR พร้อมเพย์หรือบัตร
+              รับ License Key บนหน้าจอทันทีหลังชำระเงิน
+            </p>
+            <p className="mt-2 text-xs text-[var(--zf-text-3)]">
+              ชำระเงินผ่าน Stripe อย่างปลอดภัย · มีปัญหาทัก{" "}
+              <a href={LINE_SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-[var(--zf-text)]">
+                LINE @845lmspf
+              </a>
             </p>
           </Reveal>
         </div>
@@ -191,7 +197,8 @@ export function PricingSection() {
                     </div>
 
                     <a
-                      href="#download"
+                      href={buyUrl(tier.buyPlan)}
+                      rel="noopener"
                       className={`group mt-6 inline-flex h-11 items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-bold ${
                         tier.featured ? "zf-glow-btn" : "zf-ghost-btn"
                       }`}

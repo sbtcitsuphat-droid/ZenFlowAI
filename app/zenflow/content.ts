@@ -7,6 +7,14 @@ export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
 
 export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
 
+// Online checkout (Stripe: card + PromptPay). The license Worker opens the payment page,
+// issues the key after payment and shows it on its own success page.
+export const SHOP_URL = "https://reels-license-api.reelflow-studio.workers.dev";
+
+export function buyUrl(plan: string): string {
+  return `${SHOP_URL}/buy?plan=${encodeURIComponent(plan)}`;
+}
+
 export interface StatMetric {
   value: string;
   label: string;
@@ -46,6 +54,8 @@ export interface PricingTier {
   periodLabel: string;
   featured: boolean;
   ctaLabel: string;
+  /** Plan id the shop Worker sells: 1m, 3m, 6m or life. */
+  buyPlan: string;
   highlights: string[];
 }
 
@@ -360,11 +370,12 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: "monthly",
     name: "1 เดือน",
-    subtitle: "เริ่มต้นใช้งานคล่องตัว จ่ายผ่าน QR พร้อมเพย์ในโปรแกรม",
+    subtitle: "เริ่มต้นใช้งานคล่องตัว จ่ายผ่าน QR พร้อมเพย์หรือบัตร รับคีย์ทันที",
     priceText: "฿290",
     periodLabel: "บาท / 30 วัน · 1 คีย์ 1 เครื่อง",
     featured: false,
-    ctaLabel: "ดาวน์โหลดแล้วสมัครในโปรแกรม",
+    ctaLabel: "ซื้อเลย รับคีย์ทันที",
+    buyPlan: "1m",
     highlights: [
       "ใช้ได้ครบทุกฟีเจอร์ใน ZenFlowAI",
       "สรุปผลรายวันเข้า Telegram / Discord",
@@ -379,7 +390,8 @@ export const PRICING_TIERS: PricingTier[] = [
     priceText: "฿390",
     periodLabel: "บาท / 90 วัน · 1 คีย์ 1 เครื่อง",
     featured: false,
-    ctaLabel: "ดาวน์โหลดแล้วสมัครในโปรแกรม",
+    ctaLabel: "ซื้อเลย รับคีย์ทันที",
+    buyPlan: "3m",
     highlights: [
       "ใช้ได้ครบทุกฟีเจอร์ใน ZenFlowAI",
       "ประหยัด 480 บาท เทียบแพ็กเกจ 1 เดือน",
@@ -394,7 +406,8 @@ export const PRICING_TIERS: PricingTier[] = [
     priceText: "฿890",
     periodLabel: "บาท / 180 วัน · 1 คีย์ 1 เครื่อง",
     featured: false,
-    ctaLabel: "ดาวน์โหลดแล้วสมัครในโปรแกรม",
+    ctaLabel: "ซื้อเลย รับคีย์ทันที",
+    buyPlan: "6m",
     highlights: [
       "ใช้ได้ครบทุกฟีเจอร์ใน ZenFlowAI",
       "ประหยัด 850 บาท เทียบแพ็กเกจ 1 เดือน",
@@ -412,6 +425,7 @@ export const PRICING_TIERS: PricingTier[] = [
     periodLabel: "บาท ครั้งเดียว · ไม่มีรายเดือนอีกต่อไป · 1 คีย์ 1 เครื่อง",
     featured: true,
     ctaLabel: "รับโปร ฿999 ตอนนี้",
+    buyPlan: "life",
     highlights: [
       "โปรพิเศษตอนนี้ ฿999 จากปกติ ฿1,490 (ประหยัด ฿491)",
       "จ่ายครั้งเดียว ใช้ได้ตลอดไม่มีรายเดือน",
