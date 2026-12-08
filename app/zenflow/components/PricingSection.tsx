@@ -86,6 +86,26 @@ export function PricingSection() {
         </Reveal>
       </div>
 
+      <Reveal index={2}>
+        <div className="mb-8 flex flex-col justify-between gap-4 rounded-2xl border border-[var(--zf-orange-line)] bg-[linear-gradient(120deg,rgba(255,107,0,0.16)_0%,rgba(255,158,0,0.06)_55%,rgba(20,22,29,0.9)_100%)] px-5 py-4 shadow-[0_0_32px_rgba(255,107,0,0.12)] sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[var(--zf-orange)] to-[var(--zf-orange-hi)] px-3 py-1 text-xs font-black text-[#09090b] shadow-sm">
+              ⚡ โปรโมชั่นพิเศษตอนนี้
+            </span>
+            <p className="text-sm font-semibold text-[var(--zf-text)] sm:text-base">
+              แพ็กเกจขายขาด (Lifetime) เหลือเพียง{" "}
+              <span className="text-lg font-black text-[var(--zf-orange-hi)]">฿999</span>{" "}
+              <span className="text-xs font-medium text-[var(--zf-text-2)] sm:text-sm">
+                จากปกติ <span className="line-through">฿1,490</span> (ประหยัดทันที ฿491 · ลด 33%)
+              </span>
+            </p>
+          </div>
+          <span className="shrink-0 text-xs font-semibold text-[var(--zf-orange-hi)]">
+            จ่ายครั้งเดียว · ใช้ได้ตลอดชีพไม่มีรายเดือน
+          </span>
+        </div>
+      </Reveal>
+
       <RevealGroup staggerMs={120}>
         <div ref={fanRef} className="zf-pricing-fan grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PRICING_TIERS.map((tier, idx) => {
@@ -106,15 +126,17 @@ export function PricingSection() {
                 <RevealItem index={idx} className="h-full">
                   <article
                     className={`relative flex h-full flex-col justify-between rounded-2xl p-6 ${
-                      tier.featured ? "zf-conic-card" : "zf-rim-card"
+                      tier.featured
+                        ? "zf-conic-card shadow-[0_14px_45px_rgba(255,107,0,0.22)]"
+                        : "zf-rim-card"
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <h3 className="text-lg font-bold text-[var(--zf-text)]">{tier.name}</h3>
                         {tier.featured && (
-                          <span className="rounded-full bg-[var(--zf-orange)] px-2.5 py-0.5 text-[11px] font-bold text-[#09090b]">
-                            คุ้มสุด
+                          <span className="rounded-full bg-gradient-to-r from-[var(--zf-orange)] to-[var(--zf-orange-hi)] px-2.5 py-0.5 text-[11px] font-extrabold text-[#09090b] shadow-sm">
+                            คุ้มที่สุด
                           </span>
                         )}
                       </div>
@@ -123,8 +145,20 @@ export function PricingSection() {
                       </p>
 
                       <div className="mt-5">
-                        <div className="flex flex-wrap items-baseline gap-2">
-                          <span className="text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
+                        {tier.promoBadge && (
+                          <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--zf-orange-hi)]">
+                            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--zf-orange-hi)]" />
+                            <span>โปรตอนนี้ · {tier.promoBadge}</span>
+                          </div>
+                        )}
+                        <div className="flex flex-wrap items-baseline gap-2.5">
+                          <span
+                            className={`font-extrabold tracking-tight ${
+                              tier.featured
+                                ? "bg-gradient-to-r from-white via-[#ffe0b8] to-[var(--zf-orange-hi)] bg-clip-text text-4xl text-transparent sm:text-5xl"
+                                : "text-3xl text-[var(--zf-text)] sm:text-4xl"
+                            }`}
+                          >
                             <CountUp
                               prefix="฿"
                               target={numericPrice}
@@ -132,17 +166,15 @@ export function PricingSection() {
                             />
                           </span>
                           {tier.originalPriceText && (
-                            <span className="text-sm font-semibold text-[var(--zf-text-3)]">
-                              จาก <span className="line-through">{tier.originalPriceText}</span>
-                            </span>
-                          )}
-                          {tier.promoBadge && (
-                            <span className="rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--zf-orange-hi)]">
-                              {tier.promoBadge}
+                            <span className="text-sm font-bold text-[var(--zf-text-2)]">
+                              จากปกติ{" "}
+                              <span className="text-[var(--zf-text-3)] line-through">
+                                {tier.originalPriceText}
+                              </span>
                             </span>
                           )}
                         </div>
-                        <p className="mt-1 text-xs text-[var(--zf-text-2)]">{tier.periodLabel}</p>
+                        <p className="mt-1.5 text-xs text-[var(--zf-text-2)]">{tier.periodLabel}</p>
                       </div>
 
                       <ul className="mt-5 space-y-2.5 border-t border-[var(--zf-line)] pt-5">

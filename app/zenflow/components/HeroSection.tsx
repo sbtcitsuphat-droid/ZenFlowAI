@@ -260,6 +260,22 @@ export function HeroSection() {
                 สำหรับ Windows 10 / 11 · ติดตั้งง่ายใน 5 นาที · อัปเดตเวอร์ชันใหม่ฟรีอัตโนมัติ
               </p>
 
+              <div style={{ "--i": 5 } as CSSProperties} className="zf-hero-step mt-4 flex justify-center lg:justify-start">
+                <a
+                  href="#pricing"
+                  className="group inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-[var(--zf-orange-line)] bg-[linear-gradient(135deg,rgba(255,107,0,0.16),rgba(255,158,0,0.05))] px-3.5 py-2 text-xs transition-all hover:border-[var(--zf-orange-hi)] hover:shadow-[0_0_24px_rgba(255,107,0,0.22)]"
+                >
+                  <span className="rounded-full bg-gradient-to-r from-[var(--zf-orange)] to-[var(--zf-orange-hi)] px-2 py-0.5 text-[10px] font-black text-[#09090b]">
+                    โปรขายขาดตอนนี้
+                  </span>
+                  <span className="font-bold text-[var(--zf-text)]">
+                    ฿999 <span className="font-normal text-[var(--zf-text-2)]">จากปกติ</span>{" "}
+                    <span className="font-normal text-[var(--zf-text-3)] line-through">฿1,490</span>
+                  </span>
+                  <span className="font-semibold text-[var(--zf-orange-hi)]">ประหยัด ฿491 →</span>
+                </a>
+              </div>
+
               {/* Quick 6-Poster Strip Preview */}
               <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
                 <span className="shrink-0 text-[11px] font-semibold text-[var(--zf-text-3)]">

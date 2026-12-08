@@ -48,13 +48,23 @@ export function FlashBanner() {
   }, []);
 
   return (
-    <div className="relative z-40 bg-gradient-to-r from-[var(--zf-orange-lo)] via-[var(--zf-orange)] to-[var(--zf-orange-hi)] px-4 py-2 text-[#09090b]">
+    <div className="relative z-40 border-b border-[#ffd18a]/30 bg-gradient-to-r from-[var(--zf-orange-lo)] via-[var(--zf-orange)] to-[var(--zf-orange-hi)] px-4 py-2.5 text-[#09090b] shadow-[0_6px_24px_rgba(255,107,0,0.28)]">
       <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs font-semibold sm:text-sm">
-        <span>
-          <strong className="font-extrabold">Flash Sale</strong> แพ็กเกจขายขาด{" "}
-          <strong className="font-extrabold">โปรตอนนี้ ฿999</strong>{" "}
-          <span className="opacity-85">
-            จาก <span className="line-through">฿1,490</span> · ทดลองใช้ฟรี 3 วัน
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#09090b] px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide text-[#ff9e00]">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#ff6b00]" />
+          FLASH SALE · ลด 33%
+        </span>
+
+        <span className="flex flex-wrap items-center justify-center gap-x-1.5">
+          <span>แพ็กเกจขายขาดตลอดชีพ</span>
+          <strong className="rounded-md bg-[#09090b]/12 px-1.5 py-0.5 text-sm font-black tracking-tight sm:text-base">
+            โปรตอนนี้ ฿999
+          </strong>
+          <span className="font-bold opacity-85">
+            จากปกติ <span className="line-through">฿1,490</span>
+          </span>
+          <span className="hidden rounded-full bg-[#09090b]/12 px-2 py-0.5 text-[11px] font-extrabold sm:inline">
+            ประหยัดทันที ฿491
           </span>
         </span>
 
@@ -62,23 +72,24 @@ export function FlashBanner() {
           <span className="opacity-85">เหลือเวลา</span>
           <div className="flex items-center gap-1 font-mono text-xs font-bold text-[var(--zf-text)]">
             {countdown.days > 0 && (
-              <span className="rounded-md bg-[#09090b]/80 px-2 py-0.5">
+              <span className="rounded-md bg-[#09090b]/85 px-2 py-0.5">
                 {countdown.days} วัน
               </span>
             )}
-            <span className="rounded-md bg-[#09090b]/80 px-1.5 py-0.5">{countdown.hours}</span>
+            <span className="rounded-md bg-[#09090b]/85 px-1.5 py-0.5">{countdown.hours}</span>
             <span className="text-[#09090b]">:</span>
-            <span className="rounded-md bg-[#09090b]/80 px-1.5 py-0.5">{countdown.minutes}</span>
+            <span className="rounded-md bg-[#09090b]/85 px-1.5 py-0.5">{countdown.minutes}</span>
             <span className="text-[#09090b]">:</span>
-            <span className="rounded-md bg-[#09090b]/80 px-1.5 py-0.5">{countdown.seconds}</span>
+            <span className="rounded-md bg-[#09090b]/85 px-1.5 py-0.5">{countdown.seconds}</span>
           </div>
         </div>
 
         <Link
           href="/#pricing"
-          className="font-bold underline underline-offset-4 transition-opacity hover:opacity-75"
+          className="inline-flex items-center gap-1 rounded-full bg-[#09090b] px-3 py-1 text-xs font-extrabold text-[var(--zf-orange-hi)] shadow-sm transition-transform hover:scale-105"
         >
-          ดูราคา
+          <span>รับโปร ฿999</span>
+          <span aria-hidden="true">→</span>
         </Link>
       </div>
     </div>
