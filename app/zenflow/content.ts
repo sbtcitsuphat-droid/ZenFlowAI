@@ -11,8 +11,26 @@ export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
 // issues the key after payment and shows it on its own success page.
 export const SHOP_URL = "https://reels-license-api.reelflow-studio.workers.dev";
 
+const ALLOWED_BUY_PLANS = new Set(["1m", "3m", "6m", "life"]);
+
 export function buyUrl(plan: string): string {
-  return `${SHOP_URL}/buy?plan=${encodeURIComponent(plan)}`;
+  const safePlan = ALLOWED_BUY_PLANS.has(plan) ? plan : "life";
+  return `${SHOP_URL}/buy?plan=${encodeURIComponent(safePlan)}`;
+}
+
+/** Allow only same-page anchors, relative site paths, or HTTPS URLs (blocks javascript:, data:, //). */
+export function safeHref(raw: string): string {
+  const value = raw.trim();
+  if (!value) return "#";
+  if (value.startsWith("#")) return value;
+  if (value.startsWith("/") && !value.startsWith("//")) return value;
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol === "https:") return parsed.toString();
+  } catch {
+    return "#";
+  }
+  return "#";
 }
 
 export interface StatMetric {

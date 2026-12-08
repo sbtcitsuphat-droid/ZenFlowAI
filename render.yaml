@@ -7,7 +7,7 @@ services:
     headers:
       - path: /*
         name: Strict-Transport-Security
-        value: max-age=31536000; includeSubDomains
+        value: max-age=63072000; includeSubDomains
       - path: /*
         name: X-Frame-Options
         value: DENY
@@ -24,8 +24,35 @@ services:
         name: Cross-Origin-Resource-Policy
         value: same-origin
       - path: /*
+        name: Origin-Agent-Cluster
+        value: "?1"
+      - path: /*
+        name: X-Permitted-Cross-Domain-Policies
+        value: none
+      - path: /*
+        name: X-DNS-Prefetch-Control
+        value: "off"
+      - path: /*
         name: Permissions-Policy
-        value: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+        value: accelerometer=(), autoplay=(self), bluetooth=(), browsing-topics=(), camera=(), display-capture=(), document-domain=(), encrypted-media=(), fullscreen=(self), gamepad=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), local-fonts=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(self), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; worker-src 'none'; child-src 'none'; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+      - path: /_next/static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /*.html
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+      - path: /
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+      - path: /manual
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+      - path: /free
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+      - path: /ZenFlowAI_User_Manual_TH.pdf
+        name: Cache-Control
+        value: public, max-age=3600, must-revalidate

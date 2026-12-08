@@ -139,6 +139,8 @@ export function SampleGallery() {
                           preload="none"
                           playsInline
                           controls={isPlaying}
+                          controlsList="nodownload"
+                          disablePictureInPicture
                           onPlay={() => {
                             window.dispatchEvent(new CustomEvent("zf:media-audio", { detail: { sourceId: reel.id } }));
                             setPlayingId(reel.id);

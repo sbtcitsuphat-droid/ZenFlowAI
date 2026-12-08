@@ -352,6 +352,8 @@ export function HeroSection() {
                       muted={isMuted}
                       loop
                       playsInline
+                      controlsList="nodownload"
+                      disablePictureInPicture
                       className="h-full w-full object-cover"
                     />
 

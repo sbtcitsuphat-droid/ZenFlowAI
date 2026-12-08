@@ -691,3 +691,13 @@ select {
     transform: none;
   }
 }
+
+/* ============================================================
+   Media Asset Protection (Anti-drag / Long-press save guard)
+   ============================================================ */
+img,
+video {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}

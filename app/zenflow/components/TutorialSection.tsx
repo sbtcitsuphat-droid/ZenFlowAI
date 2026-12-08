@@ -135,6 +135,8 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
                 src={TUTORIAL_VIDEO.videoSrc}
                 poster={TUTORIAL_VIDEO.posterSrc}
                 controls
+                controlsList="nodownload"
+                disablePictureInPicture
                 playsInline
                 preload="metadata"
                 onPlay={() => {

@@ -22,6 +22,14 @@ const STORAGE_KEYS: Record<keyof ProductVars, string> = {
   audience: "zf_pp_audience",
 };
 
+const MAX_VAR_LENGTH = 120;
+const MAX_QUERY_LENGTH = 80;
+
+function sanitizeUserInput(raw: unknown, maxLength: number): string {
+  if (typeof raw !== "string") return "";
+  return raw.replace(/[\u0000-\u001F\u007F]/g, "").slice(0, maxLength);
+}
+
 const TOKEN_PATTERN = /(\[สินค้า\]|\[จุดเด่น\]|\[ราคา\]|\[กลุ่มลูกค้า\])/g;
 
 function resolvePromptText(template: string, vars: ProductVars): string {
@@ -96,10 +104,10 @@ export function PromptLibrary() {
       }
       try {
         setVars({
-          product: window.localStorage.getItem(STORAGE_KEYS.product) ?? "",
-          feature: window.localStorage.getItem(STORAGE_KEYS.feature) ?? "",
-          price: window.localStorage.getItem(STORAGE_KEYS.price) ?? "",
-          audience: window.localStorage.getItem(STORAGE_KEYS.audience) ?? "",
+          product: sanitizeUserInput(window.localStorage.getItem(STORAGE_KEYS.product), MAX_VAR_LENGTH),
+          feature: sanitizeUserInput(window.localStorage.getItem(STORAGE_KEYS.feature), MAX_VAR_LENGTH),
+          price: sanitizeUserInput(window.localStorage.getItem(STORAGE_KEYS.price), MAX_VAR_LENGTH),
+          audience: sanitizeUserInput(window.localStorage.getItem(STORAGE_KEYS.audience), MAX_VAR_LENGTH),
         });
       } catch {
         // Ignore storage errors in restricted contexts
@@ -109,9 +117,10 @@ export function PromptLibrary() {
   }, []);
 
   function updateField(field: keyof ProductVars, value: string) {
-    setVars((prev) => ({ ...prev, [field]: value }));
+    const clean = sanitizeUserInput(value, MAX_VAR_LENGTH);
+    setVars((prev) => ({ ...prev, [field]: clean }));
     try {
-      window.localStorage.setItem(STORAGE_KEYS[field], value);
+      window.localStorage.setItem(STORAGE_KEYS[field], clean);
     } catch {
       // Ignore storage errors
     }
@@ -199,6 +208,7 @@ export function PromptLibrary() {
             <span>ชื่อสินค้า [สินค้า]</span>
             <input
               type="text"
+              maxLength={MAX_VAR_LENGTH}
               value={vars.product}
               onChange={(e) => updateField("product", e.target.value)}
               placeholder="เช่น กระบอกน้ำเก็บเย็น 900ml"
@@ -209,6 +219,7 @@ export function PromptLibrary() {
             <span>จุดเด่น [จุดเด่น]</span>
             <input
               type="text"
+              maxLength={MAX_VAR_LENGTH}
               value={vars.feature}
               onChange={(e) => updateField("feature", e.target.value)}
               placeholder="เช่น เก็บความเย็น 24 ชม."
@@ -219,6 +230,7 @@ export function PromptLibrary() {
             <span>ราคา [ราคา]</span>
             <input
               type="text"
+              maxLength={MAX_VAR_LENGTH}
               value={vars.price}
               onChange={(e) => updateField("price", e.target.value)}
               placeholder="เช่น 299 บาท"
@@ -229,6 +241,7 @@ export function PromptLibrary() {
             <span>กลุ่มลูกค้า [กลุ่มลูกค้า]</span>
             <input
               type="text"
+              maxLength={MAX_VAR_LENGTH}
               value={vars.audience}
               onChange={(e) => updateField("audience", e.target.value)}
               placeholder="เช่น พนักงานออฟฟิศ"
@@ -264,8 +277,9 @@ export function PromptLibrary() {
 
         <input
           type="search"
+          maxLength={MAX_QUERY_LENGTH}
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => setQuery(sanitizeUserInput(e.target.value, MAX_QUERY_LENGTH))}
           placeholder="ค้นหาพรอมต์ เช่น ฮุก, 15 วิ, แคปชัน, Before/After..."
           className="w-full rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] px-4 py-2.5 text-sm text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
         />

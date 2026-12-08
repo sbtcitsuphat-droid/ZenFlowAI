@@ -34,8 +34,14 @@ export function HashScroll() {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function scrollToHash(hash: string) {
-      if (!hash || hash === "#") return false;
-      const targetId = decodeURIComponent(hash.slice(1));
+      if (!hash || hash === "#" || hash.length > 128) return false;
+      let targetId = "";
+      try {
+        targetId = decodeURIComponent(hash.slice(1)).trim();
+      } catch {
+        return false;
+      }
+      if (!targetId) return false;
       const targetEl = document.getElementById(targetId);
       if (!targetEl) return false;
 

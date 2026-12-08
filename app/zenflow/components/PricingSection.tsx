@@ -198,7 +198,7 @@ export function PricingSection() {
 
                     <a
                       href={buyUrl(tier.buyPlan)}
-                      rel="noopener"
+                      rel="noopener noreferrer"
                       className={`group mt-6 inline-flex h-11 items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-bold ${
                         tier.featured ? "zf-glow-btn" : "zf-ghost-btn"
                       }`}

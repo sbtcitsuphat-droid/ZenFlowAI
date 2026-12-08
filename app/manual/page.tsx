@@ -5,7 +5,7 @@ import { FlashBanner } from "../zenflow/components/FlashBanner";
 import { Navbar } from "../zenflow/components/Navbar";
 import { TepylixBadge } from "../zenflow/components/TepylixBadge";
 import { TutorialSection } from "../zenflow/components/TutorialSection";
-import { APP_VERSION, LINE_SUPPORT_URL, MANUAL_PDF_URL } from "../zenflow/content";
+import { APP_VERSION, LINE_SUPPORT_URL, MANUAL_PDF_URL, safeHref } from "../zenflow/content";
 import {
   InlineRun,
   MANUAL_CHAPTERS,
@@ -86,18 +86,21 @@ function renderRuns(runs: InlineRun[]) {
             {run.v}
           </span>
         );
-      case "link":
+      case "link": {
+        const cleanHref = safeHref(run.href);
+        const isExternal = cleanHref.startsWith("https://");
         return (
           <a
             key={idx}
-            href={run.href}
-            target={run.href.startsWith("http") ? "_blank" : undefined}
-            rel={run.href.startsWith("http") ? "noopener noreferrer" : undefined}
+            href={cleanHref}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
             className="font-semibold text-[var(--zf-orange-hi)] underline underline-offset-4 hover:opacity-85"
           >
             {run.v}
           </a>
         );
+      }
     }
   });
 }
