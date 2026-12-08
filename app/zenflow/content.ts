@@ -93,6 +93,102 @@ export interface SamplePosterSpec {
   summary: string;
 }
 
+export interface TutorialChapter {
+  id: string;
+  no: string;
+  timeLabel: string;
+  startSec: number;
+  title: string;
+  summary: string;
+}
+
+export const TUTORIAL_VIDEO = {
+  version: "v1.7.46",
+  title: "วิดีโอสอนใช้งาน ZenFlowAI แบบจับมือทำ",
+  subtitle:
+    "ดูหน้าจอโปรแกรมจริงคมชัด Full HD 1080p พร้อมเมาส์นำทางทีละจุด เสียงพากย์ไทยธรรมชาติ และซับไตเติลไทยครบทั้ง 9 บท ตั้งแต่ติดตั้งจนถึงดูรายงานยอดขาย",
+  durationLabel: "08:56",
+  chapterCount: 9,
+  videoSrc: "/tutorial/zenflow-tutorial-v1.7.46.mp4",
+  posterSrc: "/tutorial/zenflow-tutorial-poster.jpg",
+  vttSrc: "/tutorial/zenflow-tutorial-v1.7.46.vtt",
+};
+
+export const TUTORIAL_CHAPTERS: TutorialChapter[] = [
+  {
+    id: "ch01",
+    no: "01",
+    timeLabel: "00:00",
+    startSec: 0,
+    title: "รู้จัก ZenFlowAI และแถบเมนูซ้าย",
+    summary: "ภาพรวมการทำงาน 3 ขั้นตอน เมนูเรียงตามลำดับงาน และคีย์ลัด Ctrl + K",
+  },
+  {
+    id: "ch02",
+    no: "02",
+    timeLabel: "00:57",
+    startSec: 57,
+    title: "License และตัวช่วยตั้งค่าเริ่มต้น",
+    summary: "เปิดทดลองฟรี 3 วัน ใส่คีย์ PRO และเช็กความพร้อมด้วย Setup Wizard",
+  },
+  {
+    id: "ch03",
+    no: "03",
+    timeLabel: "01:46",
+    startSec: 106,
+    title: "เชื่อมต่อบัญชี AI และช่องทางโพสต์",
+    summary: "Google Flow, Meta AI, สลับคีย์ Gemini อัตโนมัติ, Shopee, FB, TikTok และมือถือ",
+  },
+  {
+    id: "ch04",
+    no: "04",
+    timeLabel: "03:04",
+    startSec: 184,
+    title: "สร้างงานทีละชิ้น (5 ขั้นตอน)",
+    summary: "วางลิงก์ดึงสินค้า ตั้งพรีเซนเตอร์ สไตล์บทพูด ลายน้ำ แล้วส่งเข้าคิวทันที",
+  },
+  {
+    id: "ch05",
+    no: "05",
+    timeLabel: "04:23",
+    startSec: 263,
+    title: "คลังสินค้าและสร้างงานแบบชุด (Batch)",
+    summary: "คัดสินค้าขายดี/ค่าคอมสูง กันทำซ้ำ 7 วัน และสั่งผลิตหลายคลิปพร้อมกัน",
+  },
+  {
+    id: "ch06",
+    no: "06",
+    timeLabel: "05:09",
+    startSec: 309,
+    title: "คิวงาน ตรวจคลิปก่อนโพสต์ และคลังสื่อ",
+    summary: "ติดตามสถานะสด เปิดโหมดตรวจเทียบสินค้าจริง และเข้าเครื่องมือตัดต่อวิดีโอ",
+  },
+  {
+    id: "ch07",
+    no: "07",
+    timeLabel: "06:20",
+    startSec: 380,
+    title: "ช่องทางโพสต์ และตารางโพสต์รายวัน",
+    summary: "ทยอยปล่อยคลิปตามช่วงเวลาที่คนไทยดูเยอะ (08:00–20:30) แยกอิสระต่อช่องทาง",
+  },
+  {
+    id: "ch08",
+    no: "08",
+    timeLabel: "07:11",
+    startSec: 431,
+    title: "รายงานยอดขาย สรุปรายวัน และอัปเดต",
+    summary: "ดูวิว ไลก์ ออเดอร์ ค่าคอม แจ้งเตือน Discord/Telegram สำรองข้อมูล และอัปเดต 1 คลิก",
+  },
+  {
+    id: "ch09",
+    no: "09",
+    timeLabel: "07:59",
+    startSec: 479,
+    title: "ตรวจเครื่องและส่งไฟล์ให้ทีมงานเมื่อติดปัญหา",
+    summary: "สแกนเครื่อง 6 จุด และกดส่งเคสแบบซ่อนรหัสลับอัตโนมัติพร้อมเลขเคสแจ้ง LINE",
+  },
+];
+
 export const SAMPLE_REELS: SampleReelSpec[] = [
   {
     id: "reel-bag-vintage",

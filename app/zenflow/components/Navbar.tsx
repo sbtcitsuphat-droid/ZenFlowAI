@@ -9,6 +9,7 @@ import { TepylixBadge } from "./TepylixBadge";
 const NAV_ITEMS = [
   { href: "/#showcase", id: "showcase", label: "โหมดงาน" },
   { href: "/#samples", id: "samples", label: "ตัวอย่างผลงาน" },
+  { href: "/#tutorial", id: "tutorial", label: "วิดีโอสอนใช้" },
   { href: "/#features", id: "features", label: "ฟีเจอร์" },
   { href: "/#platforms", id: "platforms", label: "ช่องทางโพสต์" },
   { href: "/#pricing", id: "pricing", label: "ราคา" },
@@ -18,7 +19,7 @@ const NAV_ITEMS = [
   { href: "/#faq", id: "faq", label: "FAQ" },
 ];
 
-const SECTION_IDS = ["showcase", "samples", "features", "platforms", "pricing", "guide", "faq"];
+const SECTION_IDS = ["showcase", "samples", "tutorial", "features", "platforms", "pricing", "guide", "faq"];
 
 export function Navbar() {
   const pathname = usePathname() || "/";
@@ -103,8 +104,8 @@ export function Navbar() {
       <div
         className={`zf-nav-inner mx-auto flex items-center justify-between gap-3 ${
           scrolled
-            ? "h-14 max-w-[1140px] rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface)]/92 px-3 pl-4 backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.65),0_0_24px_rgba(255,107,0,0.12)]"
-            : "h-16 max-w-[1200px] px-5 sm:px-6"
+            ? "h-14 max-w-[1220px] rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface)]/92 px-3 pl-4 backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.65),0_0_24px_rgba(255,107,0,0.12)]"
+            : "h-16 max-w-[1220px] px-5 sm:px-6"
         }`}
       >
         <Link
@@ -158,7 +159,7 @@ export function Navbar() {
         <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/free"
-            className="hidden whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-semibold zf-ghost-btn xl:inline-flex"
+            className="hidden whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-semibold zf-ghost-btn 2xl:inline-flex"
           >
             พรอมต์ฟรี 50 แบบ
           </Link>

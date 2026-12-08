@@ -12,6 +12,7 @@ import { Reveal, RevealGroup, RevealItem } from "./zenflow/components/Reveal";
 import { SampleGallery } from "./zenflow/components/SampleGallery";
 import { StudioShowcase } from "./zenflow/components/StudioShowcase";
 import { TepylixBadge } from "./zenflow/components/TepylixBadge";
+import { TutorialVideoSection } from "./zenflow/components/TutorialVideoSection";
 import {
   DOWNLOAD_URL,
   FEATURE_SPECS,
@@ -93,6 +94,8 @@ export default function ZenFlowHomePage() {
         <StudioShowcase />
 
         <SampleGallery />
+
+        <TutorialVideoSection variant="home" />
 
         {/* Features Section */}
         <section id="features" className="scroll-mt-24 border-y border-[var(--zf-line)] bg-[var(--zf-surface)]/45">
@@ -465,6 +468,11 @@ export default function ZenFlowHomePage() {
                 <li>
                   <a href="#samples" className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]">
                     ตัวอย่างผลงานจริง
+                  </a>
+                </li>
+                <li>
+                  <a href="#tutorial" className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]">
+                    วิดีโอสอนใช้งาน (9 บท)
                   </a>
                 </li>
                 <li>

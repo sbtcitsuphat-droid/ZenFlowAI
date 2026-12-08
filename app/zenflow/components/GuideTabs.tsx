@@ -105,12 +105,20 @@ export function GuideTabs() {
           </p>
         </Reveal>
         <Reveal index={3}>
-          <Link
-            href="/manual#create"
-            className="mt-4 inline-flex text-sm font-semibold text-[var(--zf-orange-hi)] hover:underline"
-          >
-            ดูคู่มือพร้อมภาพประกอบ →
-          </Link>
+          <div className="mt-4 flex flex-wrap items-center gap-5">
+            <a
+              href="#tutorial"
+              className="inline-flex text-sm font-semibold text-[var(--zf-orange-hi)] hover:underline"
+            >
+              ▶ ดูวิดีโอสอนใช้งาน 9 บท →
+            </a>
+            <Link
+              href="/manual#create"
+              className="inline-flex text-sm font-semibold text-[var(--zf-text-2)] hover:text-[var(--zf-text)] hover:underline"
+            >
+              ดูคู่มือพร้อมภาพประกอบ →
+            </Link>
+          </div>
         </Reveal>
       </div>
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FlashBanner } from "../zenflow/components/FlashBanner";
 import { Navbar } from "../zenflow/components/Navbar";
 import { TepylixBadge } from "../zenflow/components/TepylixBadge";
+import { TutorialVideoSection } from "../zenflow/components/TutorialVideoSection";
 import { APP_VERSION, LINE_SUPPORT_URL, MANUAL_PDF_URL } from "../zenflow/content";
 
 export const metadata: Metadata = {
@@ -791,9 +792,15 @@ export default function ManualPage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
+              href="#video-tutorial"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl px-6 text-sm zf-glow-btn"
+            >
+              <span>▶ ดูวิดีโอสอนใช้งาน (9 บท)</span>
+            </a>
+            <a
               href={MANUAL_PDF_URL}
               download
-              className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm zf-glow-btn"
+              className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold zf-ghost-btn"
             >
               ดาวน์โหลดคู่มือ PDF (47 หน้า · {APP_VERSION})
             </a>
@@ -814,7 +821,9 @@ export default function ManualPage() {
           </div>
         </header>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[260px_1fr]">
+        <TutorialVideoSection variant="manual" />
+
+        <div className="mt-14 grid gap-10 lg:grid-cols-[260px_1fr]">
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <nav
               aria-label="สารบัญคู่มือ"
@@ -822,6 +831,15 @@ export default function ManualPage() {
             >
               <p className="mb-2 text-xs font-bold text-[var(--zf-text-3)]">สารบัญ (47 หน้า)</p>
               <ol className="space-y-1">
+                <li>
+                  <a
+                    href="#video-tutorial"
+                    className="flex gap-2 rounded-lg border border-[var(--zf-orange-line)]/50 bg-[var(--zf-orange-soft)] px-2 py-1.5 text-sm font-semibold text-[var(--zf-orange-hi)] hover:bg-[var(--zf-orange)]/20"
+                  >
+                    <span>▶</span>
+                    <span>วิดีโอสอนใช้งาน (9 บท)</span>
+                  </a>
+                </li>
                 {CHAPTERS.map((c) => (
                   <li key={c.id}>
                     <a
