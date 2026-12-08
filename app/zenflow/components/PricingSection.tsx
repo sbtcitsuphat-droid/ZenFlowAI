@@ -68,7 +68,7 @@ export function PricingSection() {
           <Reveal index={2}>
             <p className="mt-3 text-base text-[var(--zf-text-2)]">
               เริ่มทดลองฟรี 3 วันได้ทันทีในโปรแกรม เมื่อพร้อมใช้งานต่อ กดซื้อแพ็กเกจแล้วชำระผ่าน QR พร้อมเพย์หรือบัตร
-              รับ License Key บนหน้าจอและทางอีเมลทันทีหลังชำระเงิน
+              รับ License Key บนหน้าจอทันทีหลังชำระเงิน
             </p>
             <p className="mt-2 text-xs text-[var(--zf-text-3)]">
               ชำระเงินผ่าน Stripe อย่างปลอดภัย · มีปัญหาทัก{" "}
