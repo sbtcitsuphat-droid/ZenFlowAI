@@ -61,6 +61,7 @@ async function checkOfflineBuild() {
     path.join(".well-known", "security.txt"),
     "ZenFlowAI_User_Manual_TH.pdf",
     "zenflow-logo.jpg",
+    "zenflow-wordmark.png",
     "tepylix-logo.png",
   ];
   for (const rel of requiredOutFiles) {

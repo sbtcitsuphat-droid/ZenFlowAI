@@ -14,6 +14,7 @@ import { StudioShowcase } from "./zenflow/components/StudioShowcase";
 import { TepylixBadge } from "./zenflow/components/TepylixBadge";
 import { TutorialSection } from "./zenflow/components/TutorialSection";
 import {
+  APP_VERSION,
   DOWNLOAD_URL,
   FEATURE_SPECS,
   INSTALLER_VERSION,
@@ -459,40 +460,37 @@ export default function ZenFlowHomePage() {
               </p>
             </div>
 
-            {/* Ecosystem Products */}
+            {/* ZenFlowAI Flagship Column */}
             <div className="md:col-span-4">
               <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--zf-text-3)]">
                 ผลิตภัณฑ์ในเครือ TEPYLIX
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <Link
-                    href="/#top"
-                    className="inline-flex items-center gap-2 font-semibold text-[var(--zf-text)] hover:text-[var(--zf-orange-hi)]"
-                  >
-                    <span className="italic">
-                      ZenFlow<span className="text-[var(--zf-orange-hi)]">AI</span>
-                    </span>
-                    <span className="rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--zf-orange-hi)]">
-                      Flagship
-                    </span>
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/free"
-                    className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
-                  >
-                    คลังพรอมต์ป้ายยา ฟรี 50 แบบ
-                  </Link>
-                </li>
-                <li className="inline-flex items-center gap-2 text-[var(--zf-text-3)]">
-                  <span>เครื่องมือ AI รุ่นถัดไปในเครือ</span>
-                  <span className="rounded-full border border-[var(--tpx-line)] bg-[var(--tpx-soft)] px-2 py-0.5 text-[10px] font-semibold text-[#b7f4ff]">
-                    เร็ว ๆ นี้
-                  </span>
-                </li>
-              </ul>
+              <div className="mt-3">
+                <Link href="/#top" className="inline-block">
+                  <Image
+                    src="/zenflow-wordmark.png"
+                    alt="ZenFlowAI — Affiliate Studio by TEPYLIX"
+                    width={615}
+                    height={173}
+                    className="h-14 w-auto select-none object-contain"
+                  />
+                </Link>
+              </div>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--zf-text-2)]">
+                ซอฟต์แวร์ AI บน Windows สำหรับทำการตลาด Affiliate อัตโนมัติ ดึงสินค้า Shopee &amp; TikTok Shop
+                คิดบทพากย์ไทย สร้างคลิป Reels 10–20 วิ และรูปโฆษณา 9:16 พร้อมทยอยโพสต์ลง 6 ช่องทางและรายงานยอดขายในตัว
+              </p>
+              <div className="mt-3.5 flex flex-wrap items-center gap-3 text-xs">
+                <span className="rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 font-bold text-[var(--zf-orange-hi)]">
+                  {APP_VERSION} · Windows 10/11
+                </span>
+                <Link
+                  href="/free"
+                  className="font-medium text-[var(--zf-text-2)] transition-colors hover:text-[var(--zf-orange-hi)]"
+                >
+                  คลังพรอมต์ป้ายยา ฟรี 50 แบบ →
+                </Link>
+              </div>
             </div>
 
             {/* Quick Links */}
