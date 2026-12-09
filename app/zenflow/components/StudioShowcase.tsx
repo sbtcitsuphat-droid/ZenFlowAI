@@ -10,7 +10,7 @@ const WAVE_HEIGHTS = [16, 28, 22, 34, 18, 30, 24, 14];
 const STUDIO_ENGINES: string[] = [
   "ดึงสินค้าอัตโนมัติ",
   "คิดบทพากย์ไทย",
-  "สร้างคลิป 15–20 วิ",
+  "สร้างคลิป 10–20 วิ",
   "โหมดสินค้าล้วน",
   "รูปโฆษณา 9:16",
   "ตารางโพสต์รายวัน",
@@ -25,12 +25,12 @@ const MODE_VISUAL_META: Record<
   { toastTitle: string; toastSub: string; fileLabel: string; previewImg: string; metrics: [string, string][] }
 > = {
   reels: {
-    toastTitle: "คลิปแนวตั้งพร้อมโพสต์ · 15–20 วิ",
-    toastSub: "เสียงพากย์ไทย + โหมดสินค้าล้วน + ปกคลิป",
+    toastTitle: "คลิปแนวตั้งพร้อมโพสต์ · 10–20 วิ",
+    toastSub: "เสียงพากย์ตามหมวดสินค้า + สินค้าล้วน + ปกคลิป",
     fileLabel: "โหมดวิดีโอ Reels",
     previewImg: "/showcase/reel-bag-vintage-poster.jpg",
     metrics: [
-      ["ความยาว", "15 วิ / 20 วิ (Meta)"],
+      ["ความยาว", "10 / 15 / 20 วิ"],
       ["สร้างคลิป", "Flow · Meta AI"],
     ],
   },
@@ -214,7 +214,7 @@ export function StudioShowcase() {
         </Reveal>
         <Reveal index={2}>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[var(--zf-text-2)] sm:text-base">
-            เลือกได้ครบทุกสไตล์ — สร้างคลิป Reels 15 วิ, รูปโฆษณา 9:16, ทำทั้งสองอย่างพร้อมกัน
+            เลือกได้ครบทุกสไตล์ — สร้างคลิป Reels 10–20 วิ, รูปโฆษณา 9:16, ทำทั้งสองอย่างพร้อมกัน
             หรือนำคลิปและรูปที่คุณถ่ายเองมาให้ระบบช่วยคิดแคปชันและโพสต์ให้อัตโนมัติ
           </p>
         </Reveal>

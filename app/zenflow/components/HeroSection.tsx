@@ -223,7 +223,7 @@ export function HeroSection() {
                 className="zf-hero-step mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[var(--zf-text-2)] sm:text-base lg:mx-0"
               >
                 โปรแกรมบน Windows 10/11 ที่ดึงสินค้า Shopee &amp; TikTok Shop ให้ AI เขียนบทพากย์ไทย
-                สร้างคลิป Reels 15–20 วินาที (หรือโหมดสินค้าล้วน) และรูปโฆษณา 9:16 แล้วทยอยโพสต์ตามตารางรายวันลง
+                สร้างคลิป Reels 10–20 วินาที (หรือโหมดสินค้าล้วน) และรูปโฆษณา 9:16 แล้วทยอยโพสต์ตามตารางรายวันลง
                 Facebook, TikTok, Instagram, YouTube Shorts และ Threads พร้อมรายงานยอดขายในตัว
               </p>
 
