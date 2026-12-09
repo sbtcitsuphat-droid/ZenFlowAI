@@ -1,0 +1,172 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = process.cwd();
+const OUT_DIR = path.join(ROOT, "out");
+const PUBLIC_DIR = path.join(ROOT, "public");
+const args = new Set(process.argv.slice(2));
+const checkLive = args.has("--live");
+const urlArg = process.argv.find((a) => a.startsWith("--url="));
+const LIVE_SITE_URL = (urlArg ? urlArg.slice(6) : "https://zenflowai-1.onrender.com").replace(/\/+$/, "");
+
+let failures = 0;
+
+function pass(label, detail = "") {
+  console.log(`PASS  ${label}${detail ? ` — ${detail}` : ""}`);
+}
+
+function fail(label, detail = "") {
+  failures += 1;
+  console.error(`FAIL  ${label}${detail ? ` — ${detail}` : ""}`);
+}
+
+function assertExists(filePath, label) {
+  if (!fs.existsSync(filePath)) {
+    fail(label, `missing ${path.relative(ROOT, filePath)}`);
+    return false;
+  }
+  const stat = fs.statSync(filePath);
+  if (stat.isFile() && stat.size === 0) {
+    fail(label, `empty file ${path.relative(ROOT, filePath)}`);
+    return false;
+  }
+  pass(label);
+  return true;
+}
+
+function extractConst(content, name) {
+  const match = content.match(new RegExp(`export const ${name}\\s*=\\s*[\\r\\n\\s]*"([^"]+)"`));
+  return match ? match[1] : null;
+}
+
+async function checkOfflineBuild() {
+  console.log("=== Phase 1: Static Export & Asset Verification ===");
+  if (!fs.existsSync(OUT_DIR)) {
+    fail("out/ directory", "run `npm run build` first");
+    return {};
+  }
+
+  const requiredOutFiles = [
+    "index.html",
+    "manual.html",
+    "free.html",
+    "404.html",
+    "_headers",
+    "robots.txt",
+    path.join(".well-known", "security.txt"),
+    "ZenFlowAI_User_Manual_TH.pdf",
+    "zenflow-logo.jpg",
+    "tepylix-logo.png",
+  ];
+  for (const rel of requiredOutFiles) {
+    assertExists(path.join(OUT_DIR, rel), `out/${rel}`);
+  }
+
+  const contentTs = fs.readFileSync(path.join(ROOT, "app", "zenflow", "content.ts"), "utf8");
+  const manualDataTs = fs.readFileSync(path.join(ROOT, "app", "manual", "manualData.ts"), "utf8");
+
+  const assetRefs = new Set();
+  for (const source of [contentTs, manualDataTs]) {
+    for (const match of source.matchAll(/"\/((?:manual|showcase)\/[^"]+)"/g)) {
+      assetRefs.add(match[1]);
+    }
+  }
+
+  let missingAssets = 0;
+  for (const rel of assetRefs) {
+    const inPublic = path.join(PUBLIC_DIR, rel);
+    const inOut = path.join(OUT_DIR, rel);
+    if (!fs.existsSync(inPublic) || !fs.existsSync(inOut)) {
+      missingAssets += 1;
+      fail("asset reference", `/${rel} missing in public/ or out/`);
+    }
+  }
+  if (missingAssets === 0) {
+    pass("referenced media & manual assets", `${assetRefs.size} unique files verified in public/ & out/`);
+  }
+
+  const headersFile = fs.readFileSync(path.join(PUBLIC_DIR, "_headers"), "utf8");
+  const renderYaml = fs.readFileSync(path.join(ROOT, "render.yaml"), "utf8");
+  for (const requiredHeader of [
+    "Strict-Transport-Security",
+    "Content-Security-Policy",
+    "X-Frame-Options",
+    "X-Content-Type-Options",
+    "Permissions-Policy",
+    "Cross-Origin-Opener-Policy",
+    "Cross-Origin-Resource-Policy",
+  ]) {
+    if (headersFile.includes(requiredHeader) && renderYaml.includes(requiredHeader)) {
+      pass(`security header (${requiredHeader})`);
+    } else {
+      fail(`security header (${requiredHeader})`, "missing in public/_headers or render.yaml");
+    }
+  }
+
+  return {
+    downloadUrl: extractConst(contentTs, "DOWNLOAD_URL"),
+    shopUrl: extractConst(contentTs, "SHOP_URL"),
+    lineUrl: extractConst(contentTs, "LINE_SUPPORT_URL"),
+  };
+}
+
+async function checkRemoteUrl(url, { expectedStatuses = [200], followRedirects = true, checkRedirectHost = null } = {}) {
+  const res = await fetch(url, {
+    method: "HEAD",
+    redirect: followRedirects ? "follow" : "manual",
+    signal: AbortSignal.timeout(15000),
+  });
+  const okStatus = expectedStatuses.includes(res.status);
+  if (!okStatus) {
+    fail(url, `HTTP ${res.status}`);
+    return;
+  }
+  if (checkRedirectHost) {
+    const loc = res.headers.get("location") || "";
+    if (!loc.startsWith(checkRedirectHost)) {
+      fail(url, `unexpected redirect location: ${loc}`);
+      return;
+    }
+  }
+  pass(url, `HTTP ${res.status}`);
+}
+
+async function checkLiveEndpoints(meta) {
+  console.log("\n=== Phase 2: Live Endpoint Verification ===");
+  if (meta.downloadUrl) {
+    await checkRemoteUrl(meta.downloadUrl, { expectedStatuses: [200] });
+  } else {
+    fail("DOWNLOAD_URL", "not found in content.ts");
+  }
+
+  if (meta.shopUrl) {
+    for (const plan of ["1m", "3m", "6m", "life"]) {
+      await checkRemoteUrl(`${meta.shopUrl}/buy?plan=${plan}`, {
+        expectedStatuses: [302, 303],
+        followRedirects: false,
+        checkRedirectHost: "https://checkout.stripe.com/",
+      });
+    }
+  } else {
+    fail("SHOP_URL", "not found in content.ts");
+  }
+
+  if (meta.lineUrl) {
+    await checkRemoteUrl(meta.lineUrl, { expectedStatuses: [200, 301, 302] });
+  }
+
+  for (const route of ["/", "/manual", "/free", "/robots.txt", "/.well-known/security.txt"]) {
+    await checkRemoteUrl(`${LIVE_SITE_URL}${route}`, { expectedStatuses: [200] });
+  }
+  await checkRemoteUrl(`${LIVE_SITE_URL}/nonexistent-qa-check-404`, { expectedStatuses: [404] });
+}
+
+const meta = await checkOfflineBuild();
+if (checkLive) {
+  await checkLiveEndpoints(meta);
+}
+
+console.log(`\nVerification complete: ${failures} failure(s).`);
+if (failures > 0) {
+  process.exit(1);
+}
