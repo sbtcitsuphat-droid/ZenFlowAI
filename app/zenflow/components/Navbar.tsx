@@ -101,10 +101,10 @@ export function Navbar() {
       }`}
     >
       <div
-        className={`zf-nav-inner mx-auto flex items-center justify-between gap-3 ${
+        className={`zf-nav-inner mx-auto flex items-center justify-between gap-2 lg:gap-3 ${
           scrolled
-            ? "h-14 max-w-[1140px] rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface)]/92 px-3 pl-4 backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.65),0_0_24px_rgba(255,107,0,0.12)]"
-            : "h-16 max-w-[1200px] px-5 sm:px-6"
+            ? "h-14 max-w-[1220px] rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface)]/92 px-3 pl-4 backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.65),0_0_24px_rgba(255,107,0,0.12)]"
+            : "h-16 max-w-[1220px] px-5 sm:px-6"
         }`}
       >
         <Link
@@ -136,14 +136,14 @@ export function Navbar() {
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label="เมนูหลัก">
+        <nav className="hidden min-w-0 items-center gap-0.5 lg:flex xl:gap-1" aria-label="เมนูหลัก">
           {NAV_ITEMS.map((navItem) => {
             const isActive = activeId === navItem.id;
             return (
               <Link
                 key={navItem.href}
                 href={navItem.href}
-                className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-medium lg:px-3 ${
+                className={`whitespace-nowrap rounded-full px-2 py-1.5 text-xs font-medium xl:px-2.5 xl:text-[13px] ${
                   isActive
                     ? "bg-white/10 text-[var(--zf-text)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
                     : "text-[var(--zf-text-2)] hover:bg-white/[0.06] hover:text-[var(--zf-text)]"
@@ -157,15 +157,9 @@ export function Navbar() {
 
         <div className="flex shrink-0 items-center gap-2">
           <Link
-            href="/free"
-            className="hidden whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-semibold zf-ghost-btn xl:inline-flex"
-          >
-            พรอมต์ฟรี 50 แบบ
-          </Link>
-          <Link
             href="/#download"
             onClick={() => setMobileOpen(false)}
-            className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-1.5 text-[13px] zf-glow-btn"
+            className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs sm:px-4 sm:text-[13px] zf-glow-btn"
           >
             <span>ทดลองฟรี 3 วัน</span>
             <span aria-hidden="true" className="zf-arrow-nudge text-xs">
@@ -179,7 +173,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? "ปิดเมนูนำทาง" : "เปิดเมนูนำทาง"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface-2)] text-[var(--zf-text)] md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface-2)] text-[var(--zf-text)] lg:hidden"
           >
             {mobileOpen ? (
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -199,7 +193,7 @@ export function Navbar() {
         <nav
           id="mobile-nav"
           aria-label="เมนูมือถือ"
-          className="mx-auto mt-2 max-w-[1140px] rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)]/95 p-3 shadow-2xl backdrop-blur-xl md:hidden"
+          className="mx-auto mt-2 max-w-[1220px] rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)]/95 p-3 shadow-2xl backdrop-blur-xl lg:hidden"
         >
           <div className="grid grid-cols-2 gap-1.5">
             {NAV_ITEMS.map((navItem) => {
