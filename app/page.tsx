@@ -523,7 +523,15 @@ export default function ZenFlowHomePage() {
               </span>
               <span>by TEPYLIX · AI Affiliate Content &amp; Auto-Publishing Studio</span>
             </div>
-            <p>โปรแกรมนี้ไม่ได้เป็นของหรือรับรองโดย Shopee, Meta, Google หรือ TikTok</p>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+              <Link href="/privacy" className="hover:text-[var(--zf-text)]">
+                นโยบายความเป็นส่วนตัว
+              </Link>
+              <Link href="/terms" className="hover:text-[var(--zf-text)]">
+                ข้อกำหนดการใช้งาน
+              </Link>
+              <span>โปรแกรมนี้ไม่ได้เป็นของหรือรับรองโดย Shopee, Meta, Google หรือ TikTok</span>
+            </div>
           </div>
         </div>
       </footer>

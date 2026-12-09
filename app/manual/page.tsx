@@ -487,7 +487,15 @@ export default function ManualPage() {
             <TepylixBadge size="xs" />
             <span>· ผลิตภัณฑ์ในเครือ TEPYLIX (ZenFlowAI {APP_VERSION})</span>
           </div>
-          <p>© {new Date().getFullYear()} TEPYLIX. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/privacy" className="hover:text-[var(--zf-text)]">
+              นโยบายความเป็นส่วนตัว
+            </Link>
+            <Link href="/terms" className="hover:text-[var(--zf-text)]">
+              ข้อกำหนดการใช้งาน
+            </Link>
+            <span>© {new Date().getFullYear()} TEPYLIX. All rights reserved.</span>
+          </div>
         </div>
       </footer>
     </div>

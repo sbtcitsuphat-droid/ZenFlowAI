@@ -53,6 +53,12 @@ services:
       - path: /free
         name: Cache-Control
         value: public, max-age=0, must-revalidate
+      - path: /privacy
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+      - path: /terms
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
       - path: /ZenFlowAI_User_Manual_TH.pdf
         name: Cache-Control
         value: public, max-age=3600, must-revalidate

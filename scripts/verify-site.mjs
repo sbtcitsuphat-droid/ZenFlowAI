@@ -50,9 +50,13 @@ async function checkOfflineBuild() {
     "index.html",
     "manual.html",
     "free.html",
+    "privacy.html",
+    "terms.html",
     "404.html",
     "_headers",
     "robots.txt",
+    "sitemap.xml",
+    "og-image.png",
     path.join(".well-known", "security.txt"),
     "ZenFlowAI_User_Manual_TH.pdf",
     "zenflow-logo.jpg",
@@ -135,6 +139,20 @@ async function checkLiveEndpoints(meta) {
   console.log("\n=== Phase 2: Live Endpoint Verification ===");
   if (meta.downloadUrl) {
     await checkRemoteUrl(meta.downloadUrl, { expectedStatuses: [200] });
+    try {
+      const trialUrl = new URL("/version-trial.json", meta.downloadUrl).toString();
+      const res = await fetch(trialUrl, { signal: AbortSignal.timeout(15000) });
+      if (res.ok) {
+        const manifest = await res.json();
+        if (manifest?.download_url && manifest.download_url !== meta.downloadUrl) {
+          fail("version-trial.json sync", `website uses ${meta.downloadUrl} but R2 manifest points to ${manifest.download_url}`);
+        } else {
+          pass("version-trial.json sync", `matches DOWNLOAD_URL (v${manifest?.version || "?"})`);
+        }
+      }
+    } catch (err) {
+      fail("version-trial.json fetch", String(err));
+    }
   } else {
     fail("DOWNLOAD_URL", "not found in content.ts");
   }
@@ -155,7 +173,7 @@ async function checkLiveEndpoints(meta) {
     await checkRemoteUrl(meta.lineUrl, { expectedStatuses: [200, 301, 302] });
   }
 
-  for (const route of ["/", "/manual", "/free", "/robots.txt", "/.well-known/security.txt"]) {
+  for (const route of ["/", "/manual", "/free", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/og-image.png", "/.well-known/security.txt"]) {
     await checkRemoteUrl(`${LIVE_SITE_URL}${route}`, { expectedStatuses: [200] });
   }
   await checkRemoteUrl(`${LIVE_SITE_URL}/nonexistent-qa-check-404`, { expectedStatuses: [404] });

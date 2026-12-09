@@ -26,5 +26,11 @@
 /free
   Cache-Control: public, max-age=0, must-revalidate
 
+/privacy
+  Cache-Control: public, max-age=0, must-revalidate
+
+/terms
+  Cache-Control: public, max-age=0, must-revalidate
+
 /ZenFlowAI_User_Manual_TH.pdf
   Cache-Control: public, max-age=3600, must-revalidate
