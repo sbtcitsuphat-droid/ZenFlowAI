@@ -87,6 +87,7 @@ export function KeyPortal() {
       const resp = await fetch(`${SHOP_URL}/v1/shop/key-status`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(15000),
         body: JSON.stringify({ license_key: trimmed }),
       });
       const data = await resp.json().catch(() => null);
@@ -116,6 +117,7 @@ export function KeyPortal() {
       const resp = await fetch(`${SHOP_URL}/v1/shop/resend`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(15000),
         body: JSON.stringify({ email: trimmed }),
       });
       const data = await resp.json().catch(() => null);
@@ -257,13 +259,24 @@ export function KeyPortal() {
                   <dd className="mt-1 font-semibold text-[var(--zf-text)]">
                     {statusResult.device_bound ? "ผูกใช้งานอยู่ 1 เครื่อง" : "ยังไม่ผูกเครื่อง (พร้อมเปิดใช้)"}
                   </dd>
+                  {statusResult.activated && statusResult.first_activated_at && (
+                    <p className="mt-1 text-[11px] text-[var(--zf-text-3)]">
+                      เปิดใช้ครั้งแรก: {formatThaiDateTime(statusResult.first_activated_at)}
+                    </p>
+                  )}
                 </div>
                 <div className="rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface)] p-3.5">
                   <dt className="text-xs text-[var(--zf-text-3)]">
-                    สิทธิ์ย้ายเครื่องเอง ({statusResult.move_window_days} วันล่าสุด)
+                    {statusResult.key_type === "trial"
+                      ? "สิทธิ์ย้ายเครื่อง"
+                      : `สิทธิ์ย้ายเครื่องเอง (${statusResult.move_window_days} วันล่าสุด)`}
                   </dt>
                   <dd className="mt-1 font-semibold text-[var(--zf-text)]">
-                    เหลือ {movesRemaining} / {statusResult.move_limit} ครั้ง
+                    {statusResult.key_type === "trial"
+                      ? "ไม่รองรับการย้ายเครื่อง (รุ่นทดลอง)"
+                      : statusResult.move_limit === 0
+                        ? "ปิดการย้ายเครื่องเอง (ติดต่อแอดมิน)"
+                        : `เหลือ ${movesRemaining} / ${statusResult.move_limit} ครั้ง`}
                   </dd>
                 </div>
               </dl>

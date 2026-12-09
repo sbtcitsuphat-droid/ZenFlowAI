@@ -178,6 +178,22 @@ async function checkLiveEndpoints(meta) {
     await checkRemoteUrl(`${LIVE_SITE_URL}${route}`, { expectedStatuses: [200] });
   }
   await checkRemoteUrl(`${LIVE_SITE_URL}/nonexistent-qa-check-404`, { expectedStatuses: [404] });
+
+  const homeRes = await fetch(`${LIVE_SITE_URL}/`, { method: "HEAD", signal: AbortSignal.timeout(15000) });
+  for (const hdr of [
+    "strict-transport-security",
+    "content-security-policy",
+    "x-frame-options",
+    "x-content-type-options",
+    "cross-origin-opener-policy",
+  ]) {
+    const val = homeRes.headers.get(hdr);
+    if (!val) {
+      fail(`live header (${hdr})`, "missing on live homepage");
+    } else {
+      pass(`live header (${hdr})`);
+    }
+  }
 }
 
 const meta = await checkOfflineBuild();

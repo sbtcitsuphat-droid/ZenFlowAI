@@ -39,6 +39,7 @@ export function PricingSection() {
       const resp = await fetch(`${SHOP_URL}/v1/shop/checkout`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(15000),
         body: JSON.stringify({ plan: planId, renew_key: trimmed }),
       });
       const data = await resp.json().catch(() => null);
@@ -47,7 +48,18 @@ export function PricingSection() {
         setRenewError(msg);
         return;
       }
-      window.location.assign(String(data.url));
+      let checkoutTarget: URL;
+      try {
+        checkoutTarget = new URL(String(data.url));
+      } catch {
+        setRenewError("ลิงก์ชำระเงินไม่ถูกต้อง กรุณาลองใหม่หรือทัก LINE @845lmspf");
+        return;
+      }
+      if (checkoutTarget.protocol !== "https:" || (checkoutTarget.hostname !== "checkout.stripe.com" && !checkoutTarget.hostname.endsWith(".stripe.com"))) {
+        setRenewError("ลิงก์ชำระเงินปลายทางไม่ปลอดภัย กรุณาติดต่อ LINE @845lmspf");
+        return;
+      }
+      window.location.assign(checkoutTarget.toString());
     } catch {
       setRenewError("ไม่สามารถเชื่อมต่อระบบชำระเงินได้ กรุณาลองใหม่หรือทัก LINE @845lmspf");
     } finally {
