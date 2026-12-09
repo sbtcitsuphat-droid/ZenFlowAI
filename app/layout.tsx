@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anuphan, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { FloatingSupport } from "./zenflow/components/FloatingSupport";
 import { HashScroll } from "./zenflow/components/HashScroll";
 import { SourceGuard } from "./zenflow/components/SourceGuard";
 
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <HashScroll />
         <SourceGuard />
         {children}
+        <FloatingSupport />
       </body>
     </html>
   );

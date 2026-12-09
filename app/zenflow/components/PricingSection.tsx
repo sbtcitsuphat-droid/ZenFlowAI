@@ -1,9 +1,19 @@
 "use client";
 
-import { CSSProperties, useEffect, useRef } from "react";
-import { LINE_SUPPORT_URL, PRICING_TIERS, buyUrl } from "../content";
+import Link from "next/link";
+import { CSSProperties, useEffect, useRef, useState } from "react";
+import { LINE_SUPPORT_URL, PRICING_TIERS, SHOP_URL, buyUrl } from "../content";
 import { CountUp } from "./CountUp";
 import { Reveal, RevealGroup, RevealItem } from "./Reveal";
+
+const RENEW_ERROR_TH: Record<string, string> = {
+  INVALID_KEY: "ไม่พบ License Key นี้ในระบบ กรุณาตรวจสอบตัวอักษรอีกครั้ง",
+  TRIAL_NOT_RENEWABLE: "คีย์ทดลองใช้ 3 วันต่ออายุไม่ได้ กรุณาเลือกโหมดซื้อคีย์ใหม่",
+  ALREADY_PERMANENT: "คีย์นี้เป็นแพ็กเกจขายขาด (ตลอดชีพ) อยู่แล้ว ไม่ต้องต่ออายุเพิ่ม",
+  REVOKED: "คีย์นี้ถูกระงับสิทธิ์ กรุณาติดต่อทีมงาน LINE @845lmspf",
+  RENEW_NOT_ALLOWED: "แพ็กเกจนี้ไม่สามารถใช้ต่ออายุคีย์เดิมได้",
+  RATE_LIMITED: "ส่งคำขอบ่อยเกินไป กรุณารอสักครู่แล้วลองใหม่",
+};
 
 function parseBaht(priceText: string): number {
   const digits = priceText.replace(/[^\d]/g, "");
@@ -12,6 +22,38 @@ function parseBaht(priceText: string): number {
 
 export function PricingSection() {
   const fanRef = useRef<HTMLDivElement>(null);
+  const [purchaseMode, setPurchaseMode] = useState<"new" | "renew">("new");
+  const [renewKey, setRenewKey] = useState("");
+  const [renewBusyPlan, setRenewBusyPlan] = useState<string | null>(null);
+  const [renewError, setRenewError] = useState<string | null>(null);
+
+  async function handleRenewCheckout(planId: string) {
+    const trimmed = renewKey.trim();
+    if (!trimmed) {
+      setRenewError("กรุณากรอก License Key เดิมของคุณก่อนกดต่ออายุครับ");
+      return;
+    }
+    setRenewBusyPlan(planId);
+    setRenewError(null);
+    try {
+      const resp = await fetch(`${SHOP_URL}/v1/shop/checkout`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan: planId, renew_key: trimmed }),
+      });
+      const data = await resp.json().catch(() => null);
+      if (!resp.ok || !data?.ok || !data?.url) {
+        const msg = (data?.code && RENEW_ERROR_TH[data.code]) || data?.detail || "ไม่สามารถเปิดหน้าชำระเงินได้ กรุณาลองใหม่";
+        setRenewError(msg);
+        return;
+      }
+      window.location.assign(String(data.url));
+    } catch {
+      setRenewError("ไม่สามารถเชื่อมต่อระบบชำระเงินได้ กรุณาลองใหม่หรือทัก LINE @845lmspf");
+    } finally {
+      setRenewBusyPlan(null);
+    }
+  }
 
   // Scroll-driven viewport progress (--vp: 0 -> 1) to fan out the pricing deck smoothly
   useEffect(() => {
@@ -112,6 +154,77 @@ export function PricingSection() {
         </div>
       </Reveal>
 
+      <Reveal index={2}>
+        <div className="mb-6 rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] p-4 sm:p-5">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div className="inline-flex w-fit rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] p-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setPurchaseMode("new");
+                  setRenewError(null);
+                }}
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                  purchaseMode === "new"
+                    ? "bg-[var(--zf-orange)] text-[#09090b]"
+                    : "text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
+                }`}
+              >
+                ซื้อคีย์ใหม่ (เครื่องใหม่)
+              </button>
+              <button
+                type="button"
+                onClick={() => setPurchaseMode("renew")}
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                  purchaseMode === "renew"
+                    ? "bg-[var(--zf-orange)] text-[#09090b]"
+                    : "text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
+                }`}
+              >
+                ต่ออายุ / อัปเกรดคีย์เดิม
+              </button>
+            </div>
+
+            <Link
+              href="/key"
+              className="text-xs font-semibold text-[var(--zf-orange-hi)] underline-offset-4 hover:underline"
+            >
+              เช็กวันหมดอายุ / ลืมคีย์ กู้คืนที่นี่ →
+            </Link>
+          </div>
+
+          {purchaseMode === "renew" && (
+            <div className="mt-4 border-t border-[var(--zf-line)] pt-4">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                <label className="text-xs font-semibold text-[var(--zf-silver)] shrink-0" htmlFor="zf-renew-key">
+                  กรอก License Key เดิมของคุณ:
+                </label>
+                <input
+                  id="zf-renew-key"
+                  type="text"
+                  maxLength={120}
+                  value={renewKey}
+                  onChange={(e) => {
+                    setRenewKey(e.target.value);
+                    if (renewError) setRenewError(null);
+                  }}
+                  placeholder="REELS-TIME-XXXX-XXXX"
+                  className="flex-1 rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] px-3.5 py-2.5 font-mono text-xs text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)] sm:text-sm"
+                />
+              </div>
+              <p className="mt-2 text-[11px] text-[var(--zf-text-3)]">
+                ใส่คีย์เดิมแล้วกดเลือกแพ็กเกจด้านล่าง เพื่อบวกวันเพิ่มหรืออัปเกรดเป็นขายขาด ฿999 โดยไม่ต้องเปลี่ยนคีย์ใหม่
+              </p>
+              {renewError && (
+                <p className="mt-2 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-200">
+                  {renewError}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      </Reveal>
+
       <RevealGroup staggerMs={120}>
         <div ref={fanRef} className="zf-pricing-fan grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PRICING_TIERS.map((tier, idx) => {
@@ -196,18 +309,40 @@ export function PricingSection() {
                       </ul>
                     </div>
 
-                    <a
-                      href={buyUrl(tier.buyPlan)}
-                      rel="noopener noreferrer"
-                      className={`group mt-6 inline-flex h-11 items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-bold ${
-                        tier.featured ? "zf-glow-btn" : "zf-ghost-btn"
-                      }`}
-                    >
-                      <span>{tier.ctaLabel}</span>
-                      <span aria-hidden="true" className="zf-arrow-nudge">
-                        →
-                      </span>
-                    </a>
+                    {purchaseMode === "renew" ? (
+                      <button
+                        type="button"
+                        disabled={renewBusyPlan !== null}
+                        onClick={() => handleRenewCheckout(tier.buyPlan)}
+                        className={`group mt-6 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-bold disabled:opacity-60 ${
+                          tier.featured ? "zf-glow-btn" : "zf-ghost-btn"
+                        }`}
+                      >
+                        <span>
+                          {renewBusyPlan === tier.buyPlan
+                            ? "กำลังเปิดหน้าชำระเงิน..."
+                            : tier.buyPlan === "life"
+                              ? "อัปเกรดคีย์เดิมเป็นขายขาด ฿999"
+                              : `ต่ออายุคีย์เดิม (${tier.name})`}
+                        </span>
+                        <span aria-hidden="true" className="zf-arrow-nudge">
+                          →
+                        </span>
+                      </button>
+                    ) : (
+                      <a
+                        href={buyUrl(tier.buyPlan)}
+                        rel="noopener noreferrer"
+                        className={`group mt-6 inline-flex h-11 items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-bold ${
+                          tier.featured ? "zf-glow-btn" : "zf-ghost-btn"
+                        }`}
+                      >
+                        <span>{tier.ctaLabel}</span>
+                        <span aria-hidden="true" className="zf-arrow-nudge">
+                          →
+                        </span>
+                      </a>
+                    )}
                   </article>
                 </RevealItem>
               </div>

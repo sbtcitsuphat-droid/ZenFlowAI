@@ -16,6 +16,7 @@ import { TutorialSection } from "./zenflow/components/TutorialSection";
 import {
   DOWNLOAD_URL,
   FEATURE_SPECS,
+  INSTALLER_VERSION,
   LINE_SUPPORT_URL,
   PLATFORM_SPECS,
 } from "./zenflow/content";
@@ -375,6 +376,44 @@ export default function ZenFlowHomePage() {
                       </span>
                     </Link>
                   </div>
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-[var(--zf-text-3)]">
+                    <span>
+                      ไฟล์ติดตั้งล่าสุด:{" "}
+                      <strong className="font-mono text-[var(--zf-silver)]">{INSTALLER_VERSION}</strong> (108.9 MB · Windows 10/11)
+                    </span>
+                    <Link href="/manual#whats-new" className="font-semibold text-[var(--zf-orange-hi)] hover:underline">
+                      ดูสรุปของใหม่ในโปรแกรม →
+                    </Link>
+                  </div>
+
+                  {/* Visual 2-Step Windows SmartScreen Guide */}
+                  <details className="mx-auto mt-5 max-w-xl rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-bg)]/80 px-4 py-3 text-left">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold text-[var(--zf-silver)]">
+                      <span>🛡️ หาก Windows ขึ้นหน้าจอสีฟ้า SmartScreen ให้กดตาม 2 ขั้นนี้</span>
+                      <span className="text-[var(--zf-orange-hi)]">ดูภาพวิธีแก้ ▾</span>
+                    </summary>
+                    <div className="mt-3 grid gap-3 border-t border-[var(--zf-line)] pt-3 sm:grid-cols-2">
+                      <div className="rounded-xl border border-[#2563eb]/40 bg-[#0b3b75] p-3 text-white">
+                        <p className="text-[11px] font-bold text-white/80">ขั้นที่ 1 · หน้าต่าง Windows protected your PC</p>
+                        <p className="mt-1 text-xs leading-snug text-white/90">
+                          กดคำว่า{" "}
+                          <span className="rounded bg-white/15 px-1.5 py-0.5 font-semibold underline">
+                            More info (ข้อมูลเพิ่มเติม)
+                          </span>
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-[#2563eb]/40 bg-[#0b3b75] p-3 text-white">
+                        <p className="text-[11px] font-bold text-white/80">ขั้นที่ 2 · ปุ่มล่างขวาจะปรากฏขึ้น</p>
+                        <p className="mt-1 text-xs leading-snug text-white/90">
+                          กดปุ่ม{" "}
+                          <span className="inline-block rounded border border-white/50 bg-white/20 px-2 py-0.5 font-bold">
+                            Run anyway
+                          </span>{" "}
+                          เพื่อติดตั้งทันที
+                        </p>
+                      </div>
+                    </div>
+                  </details>
                 </RevealItem>
 
                 <RevealItem index={4}>
@@ -495,6 +534,11 @@ export default function ZenFlowHomePage() {
                 <li>
                   <Link href="/manual" className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]">
                     คู่มือการใช้งาน
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/key" className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]">
+                    เช็กสถานะคีย์ / กู้คีย์
                   </Link>
                 </li>
                 <li>

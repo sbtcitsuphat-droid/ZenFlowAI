@@ -50,6 +50,7 @@ async function checkOfflineBuild() {
     "index.html",
     "manual.html",
     "free.html",
+    "key.html",
     "privacy.html",
     "terms.html",
     "404.html",
@@ -173,7 +174,7 @@ async function checkLiveEndpoints(meta) {
     await checkRemoteUrl(meta.lineUrl, { expectedStatuses: [200, 301, 302] });
   }
 
-  for (const route of ["/", "/manual", "/free", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/og-image.png", "/.well-known/security.txt"]) {
+  for (const route of ["/", "/manual", "/free", "/key", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/og-image.png", "/.well-known/security.txt"]) {
     await checkRemoteUrl(`${LIVE_SITE_URL}${route}`, { expectedStatuses: [200] });
   }
   await checkRemoteUrl(`${LIVE_SITE_URL}/nonexistent-qa-check-404`, { expectedStatuses: [404] });
