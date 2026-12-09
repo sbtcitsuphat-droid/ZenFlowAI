@@ -84,7 +84,7 @@ export function FloatingSupport() {
               onClick={() => setOpen(false)}
               className="flex items-center justify-between rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface-2)]/70 px-3.5 py-2 text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
             >
-              <span>คู่มือ 50 หน้า &amp; วิดีโอ 9 บท</span>
+              <span>คู่มือ 54 หน้า &amp; วิดีโอ 9 บท</span>
               <span aria-hidden="true">→</span>
             </Link>
           </div>
