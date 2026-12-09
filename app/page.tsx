@@ -341,10 +341,9 @@ export default function ZenFlowHomePage() {
                         className="h-full w-full object-cover"
                       />
                     </div>
-                    <div className="tpx-pill-chip inline-flex max-w-full items-center justify-center rounded-2xl px-4 py-1.5 text-center text-xs font-medium leading-relaxed sm:rounded-full">
-                      <span>
-                        ZenFlowAI คือซอฟต์แวร์ AI สำหรับทำการตลาดออนไลน์และสร้างคอนเทนต์ขายสินค้าแบบ Affiliate อัตโนมัติ
-                      </span>
+                    <div className="tpx-pill-chip inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium">
+                      <span>พัฒนาและดูแลโดย</span>
+                      <TepylixBadge size="xs" />
                     </div>
                   </div>
                 </RevealItem>
