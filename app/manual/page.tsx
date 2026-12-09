@@ -121,6 +121,7 @@ function FigureView({ img }: { img: ManualFigure }) {
         width={img.w}
         height={img.h}
         loading="lazy"
+        style={{ aspectRatio: `${img.w} / ${img.h}` }}
         className="h-auto w-full rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] shadow-lg"
       />
       {img.caption && (

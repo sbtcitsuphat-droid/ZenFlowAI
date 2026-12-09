@@ -80,9 +80,10 @@ export function CountUp({
   }, [target, durationMs]);
 
   const formatted = formatLocale ? value.toLocaleString("en-US") : String(value);
+  const targetLabel = `${prefix}${formatLocale ? target.toLocaleString("en-US") : String(target)}${suffix}`;
 
   return (
-    <span ref={ref} className={`tabular-nums ${className}`}>
+    <span ref={ref} aria-label={targetLabel} className={`tabular-nums ${className}`}>
       {prefix}
       {formatted}
       {suffix}
