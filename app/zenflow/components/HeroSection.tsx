@@ -276,7 +276,7 @@ export function HeroSection() {
                 </a>
               </div>
 
-              {/* Quick 6-Poster Strip Preview */}
+              {/* Quick Poster Strip Preview */}
               <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
                 <span className="shrink-0 text-[11px] font-semibold text-[var(--zf-text-3)]">
                   โปสเตอร์ 9:16 จากระบบ:
@@ -303,7 +303,7 @@ export function HeroSection() {
                   href="#samples"
                   className="text-xs font-semibold text-[var(--zf-orange-hi)] hover:underline"
                 >
-                  ดูครบทั้ง 6 แบบ →
+                  ดูครบทั้ง {SAMPLE_POSTERS.length} แบบ →
                 </a>
               </div>
             </div>

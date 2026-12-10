@@ -213,6 +213,46 @@ export const SAMPLE_POSTERS: SamplePosterSpec[] = [
     imageSrc: "/showcase/ad-yuedpao-tee.jpg",
     summary: "พรีเซนเตอร์คู่พร้อมจุดขาย “ใส่สบาย ไม่ต้องรีด” และภาพซูมเนื้อผ้าแบบร้านแบรนด์ดัง",
   },
+  {
+    id: "ad-tumbler-cartoon",
+    title: "แก้วเก็บอุณหภูมิ ลายการ์ตูนน่ารัก 600ml",
+    category: "ของใช้",
+    presenterLabel: "นางแบบ + ภาพเจาะจุดเด่น",
+    imageSrc: "/showcase/ad-tumbler-cartoon.jpg",
+    summary: "ชูจุดขายสแตนเลส 316 เก็บความเย็นยาวนาน ขนาด 600ml และวงกลมซูมฝาดื่ม 2 แบบครบในภาพเดียว",
+  },
+  {
+    id: "ad-vaseline-gluta",
+    title: "Vaseline Gluta-Hya Dewy Radiance 300ml",
+    category: "สกินแคร์",
+    presenterLabel: "นางแบบ + สินค้าจริง",
+    imageSrc: "/showcase/ad-vaseline-gluta.jpg",
+    summary: "เน้นจุดเด่นเซรั่มแตกตัวเป็นน้ำ ผสานกลูต้าโกลว์และไฮยาลูรอน พร้อมแถบคุณสมบัติ 3 ข้อ",
+  },
+  {
+    id: "ad-mizumi-uv",
+    title: "MizuMi UV Bright Body Serum SPF50+ PA++++",
+    category: "กันแดด & ผิวกาย",
+    presenterLabel: "นางแบบถือสินค้า + จุดเด่น",
+    imageSrc: "/showcase/ad-mizumi-uv.jpg",
+    summary: "ภาพโฆษณาโทนสดใสโชว์เนื้อเซรั่มบนผิว ป้าย SPF50+ PA++++ และขนาดบรรจุ 180ml ชัดเจน",
+  },
+  {
+    id: "ad-pet-repellent",
+    title: "ผลิตภัณฑ์ไล่สุนัขขับถ่าย นาน 70 วัน",
+    category: "สัตว์เลี้ยง & บ้าน",
+    presenterLabel: "นางแบบ + ภาพประกอบปัญหา",
+    imageSrc: "/showcase/ad-pet-repellent.jpg",
+    summary: "สื่อสารจุดขายชัดเจนทั้งหน้าบ้าน-สวน ระยะเวลาใช้งาน 70 วัน และป้ายจุดเด่น 3 ข้อด้านล่าง",
+  },
+  {
+    id: "ad-crispy-pork-chili",
+    title: "น้ำพริกกากหมู แม่มดน้อย สูตรโฮมเมด 110g",
+    category: "อาหาร & ของกิน",
+    presenterLabel: "สินค้าล้วน + โลโก้ร้าน",
+    imageSrc: "/showcase/ad-crispy-pork-chili.jpg",
+    summary: "ตัวอย่างโหมดสินค้าล้วนไม่ใช้พรีเซนเตอร์ โชว์ซองสินค้า ถ้วยเสิร์ฟ ปริมาณ 110 กรัม และจุดเด่น 3 ข้อ",
+  },
 ];
 
 export const HERO_METRICS: StatMetric[] = [
