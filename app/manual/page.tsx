@@ -15,9 +15,9 @@ import {
 } from "./manualData";
 
 export const metadata: Metadata = {
-  title: `คู่มือการใช้งาน ZenFlowAI ${APP_VERSION} · ติดตั้งจนโพสต์คลิปแรก (54 หน้า)`,
+  title: `คู่มือการใช้งาน ZenFlowAI ${APP_VERSION} · ติดตั้งจนโพสต์คลิปแรก (55 หน้า)`,
   description:
-    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${APP_VERSION} (54 หน้า · บทที่ 00–11 + สรุปของใหม่ v1.7.35–v1.7.56) ตั้งแต่ติดตั้ง ซื้อ/ต่ออายุคีย์ในโปรแกรม ย้าย License เอง Setup Wizard 4 ขั้น Ctrl+K ตั้งค่า AI 10 ค่าย ให้ AI ช่วยหาปุ่ม คลิปสั้น 10/15/20 วิ เสียงพากย์เข้ากับหมวดสินค้า สลับทำรูป Gemini แทน ChatGPT ตารางโพสต์รายวัน รายงานยอดขาย ส่งไฟล์ทีมงานได้รับแจ้งทันที และ FAQ`,
+    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${APP_VERSION} (55 หน้า · บทที่ 00–11 + สรุปของใหม่ v1.7.35–v1.7.61) ตั้งแต่ติดตั้ง ซื้อ/ต่ออายุคีย์ในโปรแกรม เช็กหรือกู้คีย์ที่ /key Setup Wizard 4 ขั้น Ctrl+K ตั้งค่า AI 10 ค่าย ป้ายล็อกอิน Google Flow ให้ AI ช่วยหาปุ่ม คลิปสั้น 10/15/20 วิ เสียงพากย์เข้ากับหมวดสินค้า สลับทำรูป Gemini แทน ChatGPT ตารางโพสต์รายวัน รายงานยอดขาย ส่งไฟล์ทีมงานได้รับแจ้งทันที และ FAQ`,
 };
 
 function renderRuns(runs: InlineRun[]) {
@@ -380,8 +380,8 @@ export default function ManualPage() {
             <h1 className="mt-2 text-3xl font-extrabold sm:text-5xl">คู่มือการใช้งาน ZenFlowAI</h1>
             <p className="mt-4 text-sm leading-relaxed text-[var(--zf-text-2)] sm:text-base">
               ตั้งแต่ติดตั้งจนโพสต์คลิปแรก อธิบายตามเมนูทีละขั้น สำหรับ Windows 10 / 11 (ฉบับสมบูรณ์{" "}
-              {APP_VERSION} · 54 หน้า) ครอบคลุมซื้อ/ต่ออายุคีย์ในโปรแกรม Setup Wizard 4 ขั้น,
-              AI ช่วยหาปุ่ม, คลิปสั้น 10/15/20 วิ ทีละงาน, โหมดสินค้าล้วน, ตารางโพสต์รายวัน,
+              {APP_VERSION} · 55 หน้า) ครอบคลุมซื้อ/ต่ออายุคีย์ในโปรแกรม Setup Wizard 4 ขั้น,
+              AI ช่วยหาปุ่ม, คลิปสั้น 10/15/20 วิ ทีละงาน, ป้ายสถานะ Flow, โหมดสินค้าล้วน, ตารางโพสต์รายวัน,
               รายงานยอดขาย และส่งไฟล์ทีมงานใน 1 คลิก
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -396,7 +396,7 @@ export default function ManualPage() {
                 download
                 className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold zf-ghost-btn"
               >
-                ดาวน์โหลดคู่มือ PDF (54 หน้า · {APP_VERSION})
+                ดาวน์โหลดคู่มือ PDF (55 หน้า · {APP_VERSION})
               </a>
               <Link
                 href="/#download"
@@ -440,7 +440,7 @@ export default function ManualPage() {
               className="rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-surface)] p-4"
             >
               <p className="mb-2 text-xs font-bold text-[var(--zf-text-3)]">
-                สารบัญ (54 หน้า · {APP_VERSION})
+                สารบัญ (55 หน้า · {APP_VERSION})
               </p>
               <ol className="space-y-1">
                 {MANUAL_CHAPTERS.map((c) => (
