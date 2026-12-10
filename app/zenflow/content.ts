@@ -253,6 +253,14 @@ export const SAMPLE_POSTERS: SamplePosterSpec[] = [
     imageSrc: "/showcase/ad-crispy-pork-chili.jpg",
     summary: "ตัวอย่างโหมดสินค้าล้วนไม่ใช้พรีเซนเตอร์ โชว์ซองสินค้า ถ้วยเสิร์ฟ ปริมาณ 110 กรัม และจุดเด่น 3 ข้อ",
   },
+  {
+    id: "ad-led-lamp",
+    title: "โคมไฟตั้งโต๊ะ LED แสงอบอุ่น ฐานไม้จีบ",
+    category: "ของแต่งบ้าน",
+    presenterLabel: "นายแบบ + ภาพมุมห้อง 3 แบบ",
+    imageSrc: "/showcase/ad-led-lamp.jpg",
+    summary: "โฆษณา 9:16 พร้อมพรีเซนเตอร์ชาย ไอคอนจุดเด่น 4 ข้อ และภาพตัวอย่างจัดวาง 3 ห้อง (ห้องนอน · ห้องทำงาน · ห้องนั่งเล่น)",
+  },
 ];
 
 export const HERO_METRICS: StatMetric[] = [
