@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { CSSProperties, useEffect, useRef, useState } from "react";
-import { LINE_SUPPORT_URL, PRICING_TIERS, SHOP_URL, buyUrl } from "../content";
+import { LINE_SUPPORT_URL, PRICING_TIERS, PROMO_END_LABEL, SHOP_URL, buyUrl } from "../content";
 import { CountUp } from "./CountUp";
 import { Reveal, RevealGroup, RevealItem } from "./Reveal";
 
@@ -147,21 +147,21 @@ export function PricingSection() {
       </div>
 
       <Reveal index={2}>
-        <div className="mb-8 flex flex-col justify-between gap-4 rounded-2xl border border-[var(--zf-orange-line)] bg-[linear-gradient(120deg,rgba(255,107,0,0.16)_0%,rgba(255,158,0,0.06)_55%,rgba(20,22,29,0.9)_100%)] px-5 py-4 shadow-[0_0_32px_rgba(255,107,0,0.12)] sm:flex-row sm:items-center">
+        <div className="mb-8 flex flex-col justify-between gap-4 rounded-2xl border border-[#ff8c2b]/35 bg-[linear-gradient(120deg,rgba(255,107,0,0.16)_0%,rgba(255,158,0,0.06)_55%,rgba(20,22,29,0.92)_100%)] px-5 py-4 shadow-[0_0_32px_rgba(255,107,0,0.12)] sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[var(--zf-orange)] to-[var(--zf-orange-hi)] px-3 py-1 text-xs font-black text-[#09090b] shadow-sm">
-              ⚡ โปรโมชั่นพิเศษตอนนี้
+              ⚡ โปรส่งท้ายปี · ลด 33%
             </span>
             <p className="text-sm font-semibold text-[var(--zf-text)] sm:text-base">
               แพ็กเกจขายขาด (Lifetime) เหลือเพียง{" "}
               <span className="text-lg font-black text-[var(--zf-orange-hi)]">฿999</span>{" "}
               <span className="text-xs font-medium text-[var(--zf-text-2)] sm:text-sm">
-                จากปกติ <span className="line-through">฿1,490</span> (ประหยัดทันที ฿491 · ลด 33%)
+                จากปกติ <span className="line-through">฿1,490</span> (ประหยัดทันที ฿491)
               </span>
             </p>
           </div>
-          <span className="shrink-0 text-xs font-semibold text-[var(--zf-orange-hi)]">
-            จ่ายครั้งเดียว · ใช้ได้ตลอดชีพไม่มีรายเดือน
+          <span className="shrink-0 rounded-full border border-[#ff8c2b]/30 bg-[#ff6b00]/10 px-3 py-1 text-xs font-bold text-[#ffb347]">
+            หมดเขตสิ้นปี ({PROMO_END_LABEL})
           </span>
         </div>
       </Reveal>

@@ -8,6 +8,10 @@ export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
 
 export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
 
+// Year-end Lifetime 999 THB promotion deadline (Asia/Bangkok UTC+7)
+export const PROMO_END_ISO = "2026-12-31T23:59:59+07:00";
+export const PROMO_END_LABEL = "ถึง 31 ธ.ค. 2569";
+
 // Online checkout (Stripe: card + PromptPay). The license Worker opens the payment page,
 // issues the key after payment and shows it on its own success page.
 export const SHOP_URL = "https://reels-license-api.reelflow-studio.workers.dev";
@@ -507,13 +511,13 @@ export const PRICING_TIERS: PricingTier[] = [
     subtitle: "จ่ายครั้งเดียวจบ ใช้ได้ตลอดชีพ พร้อมอัปเดตฟรีทุกเวอร์ชัน",
     priceText: "฿999",
     originalPriceText: "฿1,490",
-    promoBadge: "ลด 33% · ประหยัด ฿491",
+    promoBadge: "ลด 33% · ประหยัด ฿491 · ถึง 31 ธ.ค. 69",
     periodLabel: "บาท ครั้งเดียว · ไม่มีรายเดือนอีกต่อไป · 1 คีย์ 1 เครื่อง",
     featured: true,
     ctaLabel: "รับโปร ฿999 ตอนนี้",
     buyPlan: "life",
     highlights: [
-      "โปรพิเศษตอนนี้ ฿999 จากปกติ ฿1,490 (ประหยัด ฿491)",
+      "โปรส่งท้ายปี ฿999 จากปกติ ฿1,490 (ประหยัด ฿491 · ถึง 31 ธ.ค. 69)",
       "จ่ายครั้งเดียว ใช้ได้ตลอดไม่มีรายเดือน",
       "ได้อัปเดตฟรีทุกเวอร์ชันในอนาคต",
       "สรุปผลรายวันเข้า Telegram / Discord",
