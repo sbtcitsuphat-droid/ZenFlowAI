@@ -380,7 +380,7 @@ export default function ZenFlowHomePage() {
                   <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-[var(--zf-text-3)]">
                     <span>
                       ไฟล์ติดตั้งล่าสุด:{" "}
-                      <strong className="font-mono text-[var(--zf-silver)]">{INSTALLER_VERSION}</strong> (130.0 MB · Windows 10/11)
+                      <strong className="font-mono text-[var(--zf-silver)]">{INSTALLER_VERSION}</strong> (130.1 MB · Windows 10/11)
                     </span>
                     <Link href="/manual#whats-new" className="font-semibold text-[var(--zf-orange-hi)] hover:underline">
                       ดูสรุปของใหม่ในโปรแกรม →

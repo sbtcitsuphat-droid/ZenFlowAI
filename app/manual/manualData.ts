@@ -1,4 +1,4 @@
-// Auto-generated structured manual data from ZenFlowAI_User_Manual_TH.html (v1.7.67)
+// Auto-generated structured manual data from ZenFlowAI_User_Manual_TH.html (v1.7.68)
 export type InlineRun =
   | { t: 'text'; v: string }
   | { t: 'k'; v: string }
@@ -339,14 +339,14 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
   {
     "id": "whats-new",
     "no": "✦",
-    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.67)",
+    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.68)",
     "summary": "",
     "blocks": [
       {
         "kind": "news",
         "cards": [
           {
-            "title": "ใหม่ล่าสุดใน v1.7.65 – v1.7.67",
+            "title": "ใหม่ล่าสุดใน v1.7.65 – v1.7.68",
             "items": [
               [
                 {

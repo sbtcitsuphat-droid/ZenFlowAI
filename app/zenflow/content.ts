@@ -1,8 +1,8 @@
-export const APP_VERSION = "v1.7.67";
-export const INSTALLER_VERSION = "v1.7.67";
+export const APP_VERSION = "v1.7.68";
+export const INSTALLER_VERSION = "v1.7.68";
 
 export const DOWNLOAD_URL =
-  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.67.exe";
+  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.68.exe";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
 
@@ -446,9 +446,9 @@ export const PLATFORM_SPECS: PlatformSpec[] = [
   {
     id: "shopee-video",
     name: "Shopee Video (มือถือ Android)",
-    publishMethod: "หมุนสลับแจกงานเข้ามือถือหลายเครื่องอัตโนมัติผ่าน USB / Wi-Fi",
-    productLink: "ผูกสินค้า Shopee Affiliate + ตั้งป้าย AI และปิดใช้ซ้ำได้",
-    safetyControl: "ดูจอมือถือสด H.264/MJPEG ลื่นไหล พร้อมปุ่มตรวจเครื่องจุดเดียว",
+    publishMethod: "หมุนสลับแจกงานเข้ามือถือหลายเครื่องอัตโนมัติผ่าน USB / Wi-Fi / mDNS (รองรับ Dual Messenger)",
+    productLink: "ผูกสินค้า Shopee Affiliate + ลิงก์ shp.ee + ตั้งป้าย AI และปิดใช้ซ้ำได้",
+    safetyControl: "ดูจอมือถือสด H.264/MJPEG ลื่นไหล พร้อมปุ่มทดสอบขั้นตอน (ไม่โพสต์) และปุ่มตรวจเครื่องจุดเดียว",
   },
 ];
 
@@ -586,18 +586,18 @@ export const GUIDE_STEPS: GuideStep[] = [
 ];
 
 export const TUTORIAL_VIDEO: TutorialVideoSpec = {
-  title: "วิดีโอสอนการใช้งาน ZenFlowAI v1.7.67 ครบทุกขั้นตอน",
+  title: "วิดีโอสอนการใช้งาน ZenFlowAI v1.7.68 ครบทุกขั้นตอน",
   subtitle:
-    "อธิบายตั้งแต่แนะนำหน้าจอ เปิด/ซื้อ/ต่ออายุ/เช็กคีย์ เชื่อมบัญชี AI 10/15/20 วิ ค้นหา Shopee 1,000 รายการ หน้ามือถือโฉมใหม่สลับหลายเครื่อง & ดูจอสด ปุ่มโพสต์ Shopee Video คิวงาน ตารางโพสต์ รายงานยอดขาย จนถึงส่งไฟล์ทีมงานอัตโนมัติ",
-  videoSrc: "/showcase/tutorial-v1.7.67.mp4",
-  posterSrc: "/showcase/tutorial-v1.7.67-poster.jpg",
-  durationLabel: "10:20 นาที · 9 บท",
+    "อธิบายตั้งแต่แนะนำหน้าจอ เปิด/ซื้อ/ต่ออายุ/เช็กคีย์ เชื่อมบัญชี AI 10/15/20 วิ ค้นหา Shopee 1,000 รายการ หน้ามือถือโฉมใหม่สลับหลายเครื่อง ดูจอสด ปุ่มทดสอบขั้นตอน Dual Messenger & shp.ee ปุ่มโพสต์ Shopee Video คิวงาน ตารางโพสต์ รายงานยอดขาย จนถึงส่งไฟล์ทีมงานอัตโนมัติ",
+  videoSrc: "/showcase/tutorial-v1.7.68.mp4",
+  posterSrc: "/showcase/tutorial-v1.7.68-poster.jpg",
+  durationLabel: "10:27 นาที · 9 บท",
   resolutionLabel: "Full HD 1080p",
   chapters: [
     {
       id: "ch-1",
       number: "01",
-      title: "รู้จัก ZenFlowAI v1.7.67",
+      title: "รู้จัก ZenFlowAI v1.7.68",
       timeLabel: "00:00",
       startSec: 0,
       summary: "ภาพรวมหน้าจอหลัก เมนูสำคัญ และการเริ่มใช้งานครั้งแรก",
@@ -606,8 +606,8 @@ export const TUTORIAL_VIDEO: TutorialVideoSpec = {
       id: "ch-2",
       number: "02",
       title: "License และตัวช่วยตั้งค่าเริ่มต้น",
-      timeLabel: "00:53",
-      startSec: 53.24,
+      timeLabel: "00:54",
+      startSec: 53.83,
       summary: "ทดลอง 3 วัน คีย์ PRO ซื้อ/ต่ออายุในโปรแกรม เช็ก/กู้คีย์ และตัวช่วยตั้งค่า",
     },
     {
@@ -615,55 +615,55 @@ export const TUTORIAL_VIDEO: TutorialVideoSpec = {
       number: "03",
       title: "เชื่อมต่อบัญชี AI และช่องทางโพสต์",
       timeLabel: "01:48",
-      startSec: 107.81,
-      summary: "Flow/Meta AI 10/15/20 วิ, สลับคีย์ AI, หน้ามือถือโฉมใหม่หลายเครื่อง & ดูจอสด",
+      startSec: 108.40,
+      summary: "Flow/Meta AI 10/15/20 วิ, สลับคีย์ AI, มือถือหลายเครื่อง ดูจอสด ทดสอบขั้นตอน & shp.ee",
     },
     {
       id: "ch-4",
       number: "04",
       title: "สร้างงานทีละชิ้น (5 ขั้นตอน)",
-      timeLabel: "03:23",
-      startSec: 202.62,
+      timeLabel: "03:30",
+      startSec: 210.15,
       summary: "จำค่าโมเดล/ความยาวคลิป สลับ Gemini อัตโนมัติ และคลิปของฉันเตือนลิงก์",
     },
     {
       id: "ch-5",
       number: "05",
       title: "คลังสินค้าและสร้างงานแบบชุด (Batch)",
-      timeLabel: "05:16",
-      startSec: 315.54,
+      timeLabel: "05:23",
+      startSec: 323.07,
       summary: "ดึงสินค้า Shopee 1,000 รายการ เรียง 5 แบบ ตั้งความยาวคลิปและเวลาโพสต์",
     },
     {
       id: "ch-6",
       number: "06",
       title: "คิวงาน ตรวจคลิปก่อนโพสต์ และคลังสื่อ",
-      timeLabel: "06:07",
-      startSec: 367.21,
+      timeLabel: "06:15",
+      startSec: 374.74,
       summary: "ปุ่มโพสต์ Shopee Video, กล่องหมายเหตุสีส้ม, แก้แคปชัน/ปก และคลังสื่อ",
     },
     {
       id: "ch-7",
       number: "07",
       title: "ช่องทางโพสต์ และตารางโพสต์รายวัน",
-      timeLabel: "07:28",
-      startSec: 448.34,
+      timeLabel: "07:36",
+      startSec: 455.87,
       summary: "FB ยืนยันขึ้นเพจจริง, TikTok, IG, Shorts, Threads, Shopee Video และตารางเวลา",
     },
     {
       id: "ch-8",
       number: "08",
       title: "รายงานยอดขาย สรุปรายวัน และอัปเดต",
-      timeLabel: "08:32",
-      startSec: 511.93,
+      timeLabel: "08:39",
+      startSec: 519.46,
       summary: "เช็กค่าคอมมิชชัน ตั้งค่าแจ้งเตือน Telegram/Discord และอัปเดตโปรแกรม",
     },
     {
       id: "ch-9",
       number: "09",
       title: "ตรวจเครื่องและส่งไฟล์ให้ทีมงานเมื่อติดปัญหา",
-      timeLabel: "09:20",
-      startSec: 560.16,
+      timeLabel: "09:28",
+      startSec: 567.69,
       summary: "ปุ่มตรวจระบบ ช่องติดต่อกลับ และแจ้งทีมงานอัตโนมัติใน 1 คลิก",
     },
   ],
