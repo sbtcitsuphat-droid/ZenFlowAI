@@ -1,8 +1,8 @@
-export const APP_VERSION = "v1.7.70";
-export const INSTALLER_VERSION = "v1.7.70";
+export const APP_VERSION = "v1.7.71";
+export const INSTALLER_VERSION = "v1.7.71";
 
 export const DOWNLOAD_URL =
-  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.70.exe";
+  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.71.exe";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
 
@@ -379,7 +379,7 @@ export const FEATURE_SPECS: FeatureSpec[] = [
     badge: "10–20 วิ · สินค้าล้วน · สลับสำรองอัตโนมัติ",
     title: "สร้างคลิป 10–20 วิ เลือกได้ทีละงาน พร้อมเสียงพากย์เป็นธรรมชาติ",
     description:
-      "เลือกความยาวคลิปได้ทั้ง Google Flow (10/15 วิ) และ Meta AI (10/15/20 วิ) พร้อมจำค่าล่าสุด จัดการรูปสินค้าลบทีละรูป (+ เพิ่มรูป) ได้สะดวก สินค้าข้อมูลน้อยใช้ข้อมูลจากฉลาก โหมดสินค้าล้วนไร้คน/มือชี้ ChatGPT/Gemini กดส่งซ้ำอัตโนมัติเมื่อปุ่มค้าง สลับทันทีเมื่อ Meta AI จำกัดวิดีโอหรือ ChatGPT ช้า และข้ามคีย์ติดโควตา",
+      "เลือกความยาวคลิปได้ทั้ง Google Flow (10/15 วิ) และ Meta AI (10/15/20 วิ) พร้อมจำค่าล่าสุด จัดการรูปสินค้าลบทีละรูป (+ เพิ่มรูป) ได้สะดวก สินค้าข้อมูลน้อยใช้ข้อมูลจากฉลาก โหมดสินค้าล้วนไร้คน/มือชี้ ChatGPT/Gemini กดส่งซ้ำอัตโนมัติเมื่อปุ่มค้าง แยกแจ้งเตือนบัญชี Meta AI ยังไม่มีสิทธิ์วิดีโอออกจากโควตาเต็มพร้อมสลับบัญชี/Google Flow ทันที และข้ามคีย์ติดโควตา",
   },
   {
     id: "multi-platform-ai-label",
@@ -590,18 +590,18 @@ export const GUIDE_STEPS: GuideStep[] = [
 ];
 
 export const TUTORIAL_VIDEO: TutorialVideoSpec = {
-  title: "วิดีโอสอนการใช้งาน ZenFlowAI v1.7.70 ครบทุกขั้นตอน",
+  title: "วิดีโอสอนการใช้งาน ZenFlowAI v1.7.71 ครบทุกขั้นตอน",
   subtitle:
-    "อธิบายตั้งแต่แนะนำหน้าจอ เปิด/ซื้อ/ต่ออายุ/เช็กคีย์ เชื่อมบัญชี AI 10/15/20 วิ (Meta AI สลับบัญชีทันที) ลบรูปสินค้าทีละรูป ค้นหา Shopee 1,000 รายการ หน้ามือถือสลับหลายเครื่อง ดูจอสด ปุ่มทดสอบขั้นตอน ปุ่มโพสต์ Shopee Video คิวงาน ตารางโพสต์ รายงานยอดขาย จนถึงส่งไฟล์ทีมงานอัตโนมัติ",
-  videoSrc: "/showcase/tutorial-v1.7.70.mp4",
-  posterSrc: "/showcase/tutorial-v1.7.70-poster.jpg",
-  durationLabel: "10:32 นาที · 9 บท",
+    "อธิบายตั้งแต่แนะนำหน้าจอ เปิด/ซื้อ/ต่ออายุ/เช็กคีย์ เชื่อมบัญชี AI 10/15/20 วิ (Meta AI แยกแจ้งสิทธิ์วิดีโอ/สลับบัญชีทันที) ลบรูปสินค้าทีละรูป ค้นหา Shopee 1,000 รายการ หน้ามือถือสลับหลายเครื่อง ดูจอสด ปุ่มทดสอบขั้นตอน ปุ่มโพสต์ Shopee Video คิวงาน ตารางโพสต์ รายงานยอดขาย จนถึงส่งไฟล์ทีมงานอัตโนมัติ",
+  videoSrc: "/showcase/tutorial-v1.7.71.mp4",
+  posterSrc: "/showcase/tutorial-v1.7.71-poster.jpg",
+  durationLabel: "10:31 นาที · 9 บท",
   resolutionLabel: "Full HD 1080p",
   chapters: [
     {
       id: "ch-1",
       number: "01",
-      title: "รู้จัก ZenFlowAI v1.7.70",
+      title: "รู้จัก ZenFlowAI v1.7.71",
       timeLabel: "00:00",
       startSec: 0,
       summary: "ภาพรวมหน้าจอหลัก เมนูสำคัญ และการเริ่มใช้งานครั้งแรก",
@@ -611,7 +611,7 @@ export const TUTORIAL_VIDEO: TutorialVideoSpec = {
       number: "02",
       title: "License และตัวช่วยตั้งค่าเริ่มต้น",
       timeLabel: "00:53",
-      startSec: 53.24,
+      startSec: 53.08,
       summary: "ทดลอง 3 วัน คีย์ PRO ซื้อ/ต่ออายุในโปรแกรม เช็ก/กู้คีย์ และตัวช่วยตั้งค่า",
     },
     {
@@ -619,7 +619,7 @@ export const TUTORIAL_VIDEO: TutorialVideoSpec = {
       number: "03",
       title: "เชื่อมต่อบัญชี AI และช่องทางโพสต์",
       timeLabel: "01:48",
-      startSec: 107.81,
+      startSec: 107.65,
       summary: "Flow/Meta AI 10/15/20 วิ, สลับเมื่อ Meta AI จำกัดวิดีโอ, มือถือหลายเครื่อง & ดูจอสด",
     },
     {
@@ -627,7 +627,7 @@ export const TUTORIAL_VIDEO: TutorialVideoSpec = {
       number: "04",
       title: "สร้างงานทีละชิ้น (5 ขั้นตอน)",
       timeLabel: "03:31",
-      startSec: 211.26,
+      startSec: 211.10,
       summary: "ลบรูปสินค้าทีละรูป/เพิ่มรูป, จำค่าโมเดล/ความยาวคลิป และคลิปของฉันเตือนลิงก์",
     },
     {
@@ -635,7 +635,7 @@ export const TUTORIAL_VIDEO: TutorialVideoSpec = {
       number: "05",
       title: "คลังสินค้าและสร้างงานแบบชุด (Batch)",
       timeLabel: "05:27",
-      startSec: 327.21,
+      startSec: 327.05,
       summary: "ดึงสินค้า Shopee 1,000 รายการ เรียง 5 แบบ ตั้งความยาวคลิปและเวลาโพสต์",
     },
     {
@@ -643,7 +643,7 @@ export const TUTORIAL_VIDEO: TutorialVideoSpec = {
       number: "06",
       title: "คิวงาน ตรวจคลิปก่อนโพสต์ และคลังสื่อ",
       timeLabel: "06:19",
-      startSec: 378.88,
+      startSec: 378.72,
       summary: "ปุ่มโพสต์ Shopee Video, กล่องหมายเหตุสีส้ม, แก้แคปชัน/ปก และคลังสื่อ",
     },
     {
@@ -651,15 +651,15 @@ export const TUTORIAL_VIDEO: TutorialVideoSpec = {
       number: "07",
       title: "ช่องทางโพสต์ และตารางโพสต์รายวัน",
       timeLabel: "07:40",
-      startSec: 460.01,
+      startSec: 459.85,
       summary: "FB ยืนยันขึ้นเพจจริง, TikTok, IG, Shorts, Threads, Shopee Video และตารางเวลา",
     },
     {
       id: "ch-8",
       number: "08",
       title: "รายงานยอดขาย สรุปรายวัน และอัปเดต",
-      timeLabel: "08:44",
-      startSec: 523.60,
+      timeLabel: "08:43",
+      startSec: 523.44,
       summary: "เช็กค่าคอมมิชชัน ตั้งค่าแจ้งเตือน Telegram/Discord และอัปเดตโปรแกรม",
     },
     {
@@ -667,7 +667,7 @@ export const TUTORIAL_VIDEO: TutorialVideoSpec = {
       number: "09",
       title: "ตรวจเครื่องและส่งไฟล์ให้ทีมงานเมื่อติดปัญหา",
       timeLabel: "09:32",
-      startSec: 571.83,
+      startSec: 571.67,
       summary: "ปุ่มตรวจระบบ ช่องติดต่อกลับ และแจ้งทีมงานอัตโนมัติใน 1 คลิก",
     },
   ],
@@ -690,7 +690,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     id: "video-and-ai-label",
     question: "คลิปทำได้ยาวกี่วินาที และมีโหมดตรวจคลิปหรือสินค้าล้วนไหม?",
     answer:
-      "Google Flow เลือกได้ 10 วิ (รองรับโมเดล Omni 1.1) และ 15 วิ ส่วน Meta AI เลือกได้ทั้ง 10 วิ (คลิปเดียวไม่ต้องต่อ), 15 วิ (10+5 วิต่อเนียน) และ 20 วิแบบรายชิ้น เสียงพากย์ปรับคำเข้ากับหมวดสินค้าไม่ซ้ำประโยคเดิม มีโหมดสินค้าล้วน 100% ลบรูปสินค้าทีละรูป/เพิ่มรูปได้ หาก Meta AI จำกัดวิดีโอหรือปฏิเสธรูปพรีเซนเตอร์ระบบจะสลับบัญชี/สลับไป Google Flow หรือทำคลิปสินค้าให้อัตโนมัติ พร้อมสวิตช์ตรวจคลิปเทียบสินค้าจริงและติดป้าย AI ให้ครบ",
+      "Google Flow เลือกได้ 10 วิ (รองรับโมเดล Omni 1.1) และ 15 วิ ส่วน Meta AI เลือกได้ทั้ง 10 วิ (คลิปเดียวไม่ต้องต่อ), 15 วิ (10+5 วิต่อเนียน) และ 20 วิแบบรายชิ้น เสียงพากย์ปรับคำเข้ากับหมวดสินค้าไม่ซ้ำประโยคเดิม มีโหมดสินค้าล้วน 100% ลบรูปสินค้าทีละรูป/เพิ่มรูปได้ หาก Meta AI ยังไม่มีสิทธิ์สร้างวิดีโอระบบจะแจ้งตรงๆ (ไม่ขึ้นโควตาเต็ม) และสลับบัญชี/ไป Google Flow ให้อัตโนมัติ พร้อมสวิตช์ตรวจคลิปเทียบสินค้าจริงและติดป้าย AI ให้ครบ",
   },
   {
     id: "channels-and-mobile",

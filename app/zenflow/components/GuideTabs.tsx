@@ -110,7 +110,7 @@ export function GuideTabs() {
               href="#tutorial"
               className="inline-flex text-sm font-semibold text-[var(--zf-orange-hi)] hover:underline"
             >
-              ↑ ดูวิดีโอสอนใช้งาน 9 บท (10:32 นาที)
+              ↑ ดูวิดีโอสอนใช้งาน 9 บท (10:31 นาที)
             </a>
             <span className="text-xs text-[var(--zf-text-3)]">·</span>
             <Link
