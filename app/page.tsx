@@ -14,7 +14,6 @@ import { StudioShowcase } from "./zenflow/components/StudioShowcase";
 import { TepylixBadge } from "./zenflow/components/TepylixBadge";
 import { TutorialSection } from "./zenflow/components/TutorialSection";
 import {
-  APP_VERSION,
   DOWNLOAD_URL,
   FEATURE_SPECS,
   INSTALLER_VERSION,
@@ -482,7 +481,7 @@ export default function ZenFlowHomePage() {
               </p>
               <div className="mt-3.5 flex flex-wrap items-center gap-3 text-xs">
                 <span className="rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 font-bold text-[var(--zf-orange-hi)]">
-                  {APP_VERSION} · Windows 10/11
+                  {INSTALLER_VERSION} · Windows 10/11
                 </span>
                 <Link
                   href="/free"

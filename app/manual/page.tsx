@@ -5,7 +5,13 @@ import { FlashBanner } from "../zenflow/components/FlashBanner";
 import { Navbar } from "../zenflow/components/Navbar";
 import { TepylixBadge } from "../zenflow/components/TepylixBadge";
 import { TutorialSection } from "../zenflow/components/TutorialSection";
-import { APP_VERSION, LINE_SUPPORT_URL, MANUAL_PDF_URL, safeHref } from "../zenflow/content";
+import {
+  APP_VERSION,
+  INSTALLER_VERSION,
+  LINE_SUPPORT_URL,
+  MANUAL_PDF_URL,
+  safeHref,
+} from "../zenflow/content";
 import {
   InlineRun,
   MANUAL_CHAPTERS,
@@ -402,7 +408,7 @@ export default function ManualPage() {
                 href="/#download"
                 className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold zf-ghost-btn"
               >
-                ดาวน์โหลดโปรแกรม ({APP_VERSION})
+                ดาวน์โหลดโปรแกรม ({INSTALLER_VERSION})
               </Link>
               <a
                 href={LINE_SUPPORT_URL}
