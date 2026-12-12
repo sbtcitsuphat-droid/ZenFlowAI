@@ -395,7 +395,7 @@ export default function ManualPage() {
                 href="#video-tutorial"
                 className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm zf-glow-btn"
               >
-                ▶ ดูวิดีโอสอนใช้งาน (10:31 นาที)
+                ▶ ดูวิดีโอสอนและคลิปทดสอบจริง
               </a>
               <a
                 href={MANUAL_PDF_URL}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { TUTORIAL_VIDEO } from "../content";
+import { TUTORIAL_VIDEOS } from "../content";
 import { Reveal } from "./Reveal";
 
 interface TutorialSectionProps {
@@ -13,10 +13,13 @@ const SPEED_OPTIONS = [1, 1.25, 1.5] as const;
 
 export function TutorialSection({ compact = false }: TutorialSectionProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [activeVideoIdx, setActiveVideoIdx] = useState(0);
   const [hasStarted, setHasStarted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeChapterIdx, setActiveChapterIdx] = useState(0);
   const [playbackRate, setPlaybackRate] = useState<number>(1);
+
+  const activeVideo = TUTORIAL_VIDEOS[activeVideoIdx] ?? TUTORIAL_VIDEOS[0];
 
   useEffect(() => {
     const onMediaAudio = (e: Event) => {
@@ -30,7 +33,7 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
   }, []);
 
   function syncChapterFromTime(timeSec: number) {
-    const chapters = TUTORIAL_VIDEO.chapters;
+    const chapters = activeVideo.chapters;
     let found = 0;
     for (let i = 0; i < chapters.length; i++) {
       if (timeSec + 0.4 >= chapters[i].startSec) {
@@ -40,8 +43,26 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
     setActiveChapterIdx(found);
   }
 
+  function handleSelectVideo(idx: number) {
+    if (idx === activeVideoIdx) return;
+    const vid = videoRef.current;
+    if (vid && !vid.paused) {
+      vid.pause();
+    }
+    setActiveVideoIdx(idx);
+    setHasStarted(false);
+    setIsPlaying(false);
+    setActiveChapterIdx(0);
+    window.requestAnimationFrame(() => {
+      if (videoRef.current) {
+        videoRef.current.currentTime = 0;
+        videoRef.current.load();
+      }
+    });
+  }
+
   function handleJumpToChapter(idx: number) {
-    const chapter = TUTORIAL_VIDEO.chapters[idx];
+    const chapter = activeVideo.chapters[idx];
     const vid = videoRef.current;
     if (!chapter || !vid) return;
 
@@ -69,7 +90,7 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
     }
   }
 
-  const activeChapter = TUTORIAL_VIDEO.chapters[activeChapterIdx] ?? TUTORIAL_VIDEO.chapters[0];
+  const activeChapter = activeVideo.chapters[activeChapterIdx] ?? activeVideo.chapters[0];
 
   return (
     <section
@@ -80,7 +101,7 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
           : "scroll-mt-24 mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24"
       }
     >
-      <div className={compact ? "mb-6" : "mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end"}>
+      <div className={compact ? "mb-6" : "mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end"}>
         <div className="max-w-2xl">
           <Reveal index={0}>
             <div className="inline-flex flex-wrap items-center gap-2">
@@ -88,7 +109,7 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
                 ▶ วิดีโอสอนใช้งานจริง
               </span>
               <span className="rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface-2)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--zf-text-2)]">
-                {TUTORIAL_VIDEO.durationLabel} · {TUTORIAL_VIDEO.resolutionLabel}
+                {activeVideo.durationLabel} · {activeVideo.resolutionLabel}
               </span>
             </div>
           </Reveal>
@@ -100,12 +121,12 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
                   : "mt-3 text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl"
               }
             >
-              {TUTORIAL_VIDEO.title}
+              {activeVideo.title}
             </h2>
           </Reveal>
           <Reveal index={2}>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--zf-text-2)] sm:text-base">
-              {TUTORIAL_VIDEO.subtitle}
+              {activeVideo.subtitle}
             </p>
           </Reveal>
         </div>
@@ -125,15 +146,50 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
         )}
       </div>
 
+      {/* Video Track Switcher Tabs */}
+      {TUTORIAL_VIDEOS.length > 1 && (
+        <div
+          role="tablist"
+          aria-label="เลือกชุดวิดีโอสอนใช้งาน"
+          className="mb-6 flex flex-wrap gap-2.5"
+        >
+          {TUTORIAL_VIDEOS.map((vid, idx) => {
+            const selected = idx === activeVideoIdx;
+            return (
+              <button
+                key={vid.id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => handleSelectVideo(idx)}
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
+                  selected
+                    ? "border-[var(--zf-orange)] bg-[var(--zf-orange-soft)] text-[var(--zf-text)] shadow-[0_0_20px_rgba(255,107,0,0.18)]"
+                    : "border-[var(--zf-line)] bg-[var(--zf-surface-2)]/70 text-[var(--zf-text-2)] hover:border-[var(--zf-line-strong)] hover:text-[var(--zf-text)]"
+                }`}
+              >
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    selected ? "bg-[var(--zf-orange-hi)]" : "bg-[var(--zf-text-3)]"
+                  }`}
+                />
+                <span>{vid.tabLabel}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div className="grid items-start gap-6 lg:grid-cols-12">
         {/* Left: 16:9 HD Player */}
         <div className="lg:col-span-7 xl:col-span-8">
           <div className="zf-conic-card overflow-hidden rounded-2xl p-1.5 shadow-[0_18px_50px_rgba(0,0,0,0.45)]">
             <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
               <video
+                key={activeVideo.id}
                 ref={videoRef}
-                src={TUTORIAL_VIDEO.videoSrc}
-                poster={TUTORIAL_VIDEO.posterSrc}
+                src={activeVideo.videoSrc}
+                poster={activeVideo.posterSrc}
                 controls
                 controlsList="nodownload"
                 disablePictureInPicture
@@ -156,7 +212,7 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
                 <button
                   type="button"
                   onClick={handleStartOrResume}
-                  aria-label="เล่นวิดีโอสอนการใช้งาน ZenFlowAI"
+                  aria-label={`เล่น${activeVideo.title}`}
                   className="group absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-t from-black/75 via-black/35 to-black/20 p-4 text-center transition-colors hover:bg-black/45"
                 >
                   <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[var(--zf-orange)] to-[var(--zf-orange-hi)] text-[#09090b] shadow-[0_0_32px_rgba(255,107,0,0.65)] transition-transform group-hover:scale-110 sm:h-20 sm:w-20">
@@ -166,7 +222,7 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
                   </span>
                   <div className="rounded-full border border-white/15 bg-black/70 px-4 py-1.5 backdrop-blur-md">
                     <span className="text-xs font-bold text-white sm:text-sm">
-                      กดดูวิดีโอสอนใช้งานจริง ({TUTORIAL_VIDEO.durationLabel})
+                      กดดูวิดีโอ ({activeVideo.durationLabel})
                     </span>
                   </div>
                 </button>
@@ -210,18 +266,20 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
           </div>
         </div>
 
-        {/* Right: Interactive 9-Chapter Jump List */}
+        {/* Right: Interactive Chapter Jump List */}
         <div className="lg:col-span-5 xl:col-span-4">
           <div className="rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-surface)] p-4">
             <div className="mb-3 flex items-center justify-between border-b border-[var(--zf-line)] pb-2.5">
-              <h3 className="text-sm font-bold text-[var(--zf-text)]">เลือกดูตามบท (9 บท)</h3>
+              <h3 className="text-sm font-bold text-[var(--zf-text)]">
+                เลือกดูตามช่วง ({activeVideo.chapters.length} ช่วง)
+              </h3>
               <span className="text-[11px] font-medium text-[var(--zf-text-3)]">
                 คลิกเพื่อข้ามช่วงทันที
               </span>
             </div>
 
-            <div className="max-h-[380px] space-y-1.5 overflow-y-auto pr-1">
-              {TUTORIAL_VIDEO.chapters.map((chapter, idx) => {
+            <div className="max-h-[410px] space-y-1.5 overflow-y-auto pr-1">
+              {activeVideo.chapters.map((chapter, idx) => {
                 const isActive = idx === activeChapterIdx;
                 return (
                   <button
