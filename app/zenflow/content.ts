@@ -1,8 +1,8 @@
 export const APP_VERSION = "v1.7.72";
-export const INSTALLER_VERSION = "v1.7.77";
+export const INSTALLER_VERSION = "v1.7.78";
 
 export const DOWNLOAD_URL =
-  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.77.exe";
+  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.78.exe";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
 
