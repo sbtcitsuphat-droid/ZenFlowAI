@@ -5,6 +5,7 @@ export const DOWNLOAD_URL =
   "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.80.exe";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
+export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.7.80_TH.pdf";
 
 export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
 
@@ -844,5 +845,196 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     question: "ซื้อ/ต่ออายุหรือย้ายเครื่องเองได้ไหม และถ้าเจอปัญหาติดต่อใคร?",
     answer:
       "ซื้อคีย์ใหม่หรือต่ออายุคีย์เดิมผ่านบัตร/PromptPay ได้จากในโปรแกรมและบนหน้าเว็บ (วันคงเหลือไม่หาย) เช็กวันหมดอายุ สิทธิ์ย้ายเครื่อง หรือส่งคีย์เข้าอีเมลเองได้ตลอดเวลาที่หน้า /key ย้ายสิทธิ์เองได้ 2 ครั้งต่อ 30 วัน หากติดปัญหากด “ส่งไฟล์ให้ทีมงาน” ใน 1 คลิก ทีมงานได้รับแจ้งทันที (ตัดคีย์ลับ/โทเคนออกอัตโนมัติ) พร้อมใส่ช่องทางติดต่อกลับหรือทัก LINE @845lmspf ได้เลยครับ",
+  },
+];
+
+export interface AiRoleSpec {
+  id: string;
+  tag: string;
+  name: string;
+  roleTitle: string;
+  summary: string;
+  highlight?: boolean;
+}
+
+export interface FlowQuotaRow {
+  plan: string;
+  priceText: string;
+  poolText: string;
+  clips15s720p: string;
+  clips10s720p: string;
+  clipsLowOrVeo: string;
+  note?: string;
+}
+
+export interface ProviderPlanRow {
+  service: string;
+  tier: string;
+  priceText: string;
+  limitsText: string;
+  zenflowNote: string;
+}
+
+export interface AiStrategyCard {
+  id: string;
+  badge: string;
+  title: string;
+  target: string;
+  points: string[];
+  accent?: "green" | "orange" | "neutral";
+}
+
+export const AI_ROLE_SPECS: AiRoleSpec[] = [
+  {
+    id: "gemini",
+    tag: "1. Google Gemini",
+    name: "gemini.google.com + API",
+    roleTitle: "คิดบทพูด + ปก + รูปสำรอง",
+    summary:
+      "ใช้ Gemini API ฟรี (ใส่หลายคีย์สลับอัตโนมัติ) คิดบทพากย์และแคปชัน ส่วนเว็บ Free สร้างรูป Nano Banana 2 (4 ภาพ/คำสั่ง 1K) แต่ยังไม่รวมสร้างวิดีโอ",
+  },
+  {
+    id: "flow",
+    tag: "2. Google Flow",
+    name: "flow.google.com",
+    roleTitle: "วิดีโอหลัก 10–15 วิ",
+    summary:
+      "ใช้ Omni 1.2 Flash / Veo 3.1 Lite คิด 30 เครดิต (10 วิ 720p) และ 60 เครดิต (15 วิ 720p) ZenFlowAI โหลดไฟล์ 720p ฟรี (0 เครดิตอัปสเกล) รูปภาพ 0 เครดิต",
+    highlight: true,
+  },
+  {
+    id: "meta",
+    tag: "3. Meta AI (Vibes)",
+    name: "meta.ai",
+    roleTitle: "วิดีโอคู่ขนาน 10/15/20 วิ",
+    summary:
+      "คลิป 10 วิ ใช้ 1 คำสั่ง · 15 วิ (10+5) และ 20 วิ (10+10) ใช้ 2 คำสั่ง · เต็มโควตาหรือไม่มีสิทธิ์วิดีโอ ระบบสลับบัญชีสำรองหรือย้ายไป Flow ทันที",
+    highlight: true,
+  },
+  {
+    id: "chatgpt",
+    tag: "4. ChatGPT",
+    name: "chatgpt.com",
+    roleTitle: "รูปโฆษณา 9:16 เท่านั้น",
+    summary:
+      "ใช้เฉพาะสร้างรูปโฆษณา 9:16 (1 ภาพ/งาน ไม่เสียโควตาเมื่อทำคลิปอย่างเดียว) หากถึงขีดจำกัดจะพักบัญชี 1 ชม. แล้วสลับใช้ Gemini แทนอัตโนมัติ",
+  },
+];
+
+export const FLOW_CLIP_QUOTAS: FlowQuotaRow[] = [
+  {
+    plan: "Free",
+    priceText: "฿0 / ด.",
+    poolText: "50 เครดิต/วัน (ไม่ทบวัน)",
+    clips15s720p: "ไม่ได้ (จำกัด ≤10 วิ)",
+    clips10s720p: "1 คลิป/วัน (เหลือ 20)",
+    clipsLowOrVeo: "5 คลิป/วัน (10 วิ 360p / Veo 8 วิ · 150/ด.)",
+    note: "สร้างได้ช่วงไม่ติดคิวหนาแน่น",
+  },
+  {
+    plan: "Google AI Plus",
+    priceText: "฿189–฿350 / ด.",
+    poolText: "50/วัน + 200/ด. (สูงสุด 1,700)",
+    clips15s720p: "~0.67 คลิป/วัน (20 คลิป/ด.)",
+    clips10s720p: "1–2 คลิป/วัน (สูงสุด 50/ด.)",
+    clipsLowOrVeo: "2–3 คลิป/วัน (15 วิ 360p) · 5–6/วัน (10 วิ)",
+    note: "ปลดล็อก 15 วิ (วันละ 1 คลิป 720p ได้ 20 วัน)",
+  },
+  {
+    plan: "Google AI Pro",
+    priceText: "฿750–฿1,750 / ด.",
+    poolText: "50/วัน + 1,000/ด. (โปร 2 ด.แรก ฿375)",
+    clips15s720p: "1–2 คลิป/วัน (สูงสุด 41/ด.)",
+    clips10s720p: "2–3 คลิป/วัน (สูงสุด 83/ด.)",
+    clipsLowOrVeo: "4 คลิป/วัน (15 วิ 360p) · 8/วัน (10 วิ)",
+    note: "ซื้อเครดิตเสริมได้ 2.5k / 5k / 20k",
+  },
+  {
+    plan: "Google AI Ultra (5×)",
+    priceText: "฿3,500 / ด.",
+    poolText: "50/วัน + 10,000/ด. (สูงสุด 11,500)",
+    clips15s720p: "6–7 คลิป/วัน (สูงสุด 191/ด.)",
+    clips10s720p: "12–13 คลิป/วัน (สูงสุด 383/ด.)",
+    clipsLowOrVeo: "19 คลิป/วัน (15 วิ 360p) · Veo 76/วัน",
+    note: "Veo 3.1 Lite ลดเหลือ 5 เครดิต",
+  },
+  {
+    plan: "Google AI Ultra (20×)",
+    priceText: "฿7,500 / ด.",
+    poolText: "50/วัน + 25,000/ด. (สูงสุด 26,500)",
+    clips15s720p: "14–15 คลิป/วัน (สูงสุด 441/ด.)",
+    clips10s720p: "29–30 คลิป/วัน (สูงสุด 883/ด.)",
+    clipsLowOrVeo: "Veo คิวรอง 0 เครดิต · 15 วิ 360p 44/วัน",
+    note: "โหมดประหยัด Veo 3.1 Lite ไม่เสียเครดิต",
+  },
+];
+
+export const AI_PROVIDER_PLANS: ProviderPlanRow[] = [
+  {
+    service: "Google Gemini",
+    tier: "Free · Plus · Pro · Ultra",
+    priceText: "฿0 · ฿189 · ฿750 · ฿3,500–฿7,500",
+    limitsText: "Free รีเฟรชทุก 5 ชม. (32K) + Nano Banana 2 (4 ภาพ/1K) ไม่มีวิดีโอ | Plus 2× | Pro 4× (10 ภาพ/2K) | Ultra วิดีโอ 15 วิ",
+    zenflowNote: "แนะนำเชื่อม Gemini API ฟรี 2–3 คีย์ใน ZenFlowAI เว็บใช้เป็นตัวสำรองอัตโนมัติ",
+  },
+  {
+    service: "Google Flow",
+    tier: "Free · Plus · Pro · Ultra",
+    priceText: "฿0 · $4.99* · $19.99* · $99.99–$199.99*",
+    limitsText: "50 เครดิต/วัน + รายเดือน 0 / 200 / 1,000 / 10,000 / 25,000 | Omni 1.2 Flash 720p: 3 cr/s (1–10s) + 6 cr/s (11–15s) | รูป 0 cr",
+    zenflowNote: "รองรับเพิ่มหลายบัญชี Flow เพื่อหมุนสลับอัตโนมัติเมื่อเครดิตหมด (โหลด 720p ฟรี 0 เครดิต)",
+  },
+  {
+    service: "Meta AI (Vibes)",
+    tier: "Free · Core · Premium",
+    priceText: "฿0 · ฿139/ด. · ฿539/ด. (ทดลอง 7 วัน)",
+    limitsText: "Free มีเพดานรายวัน (รอรีเฟรชพรุ่งนี้) · Core/Premium ขยายสิทธิ์รายเดือน (Meta ไม่เปิดเผยตัวเลขจำนวนครั้ง/วัน)",
+    zenflowNote: "10 วิ = 1 เจน · 15/20 วิ = 2 เจน · เต็มหรือไม่มีสิทธิ์วิดีโอระบบสลับบัญชี/ไป Flow ทันที",
+  },
+  {
+    service: "ChatGPT",
+    tier: "Free · Go · Plus · Pro",
+    priceText: "฿0 · ฿259 · ฿699 · ฿3,350–฿16,490",
+    limitsText: "Free สร้างภาพจำกัด · Go มากขึ้น · Plus ภาพซับซ้อน + Thinking · Pro สร้างภาพไม่จำกัดตาม guardrail (ไม่มี Sora ในตารางไทย)",
+    zenflowNote: "ใช้เฉพาะสร้างรูปโฆษณา 9:16 (1 ภาพ/งาน) เต็มสลับไป Gemini อัตโนมัติ",
+  },
+];
+
+export const AI_ACCOUNT_STRATEGIES: AiStrategyCard[] = [
+  {
+    id: "starter-free",
+    badge: "งบ ฿0 · สายเริ่มต้น",
+    title: "ผลิต 5–10 คลิป/วัน แบบไม่เสียค่าแพ็กเกจ",
+    target: "เน้นคลิป 10 วิ @ 720p",
+    accent: "green",
+    points: [
+      "เชื่อมต่อบัญชี Google Flow ฟรี 5–10 บัญชี (ได้ 50 เครดิต/วัน/บัญชี → 1 คลิป 10 วิ 720p/บัญชี/วัน)",
+      "เสริมด้วย Meta AI ฟรี 2–4 บัญชี สำหรับคลิป 10/15/20 วิ เพื่อหมุนสลับเวลา Flow เครดิตหมด",
+      "ใส่ Gemini API Key ฟรี 2–3 คีย์ สำหรับคิดบทและทำรูปโฆษณา/ปกคลิปโดยไม่ต้องจ่ายรายเดือน",
+    ],
+  },
+  {
+    id: "growth-pro",
+    badge: "คุ้มสุด · สายปั้นช่อง",
+    title: "ผลิต 5–15 คลิป/วัน เน้นคลิป 15 วิ 720p",
+    target: "ความละเอียดสูง + ปักตะกร้า/ลิงก์",
+    accent: "orange",
+    points: [
+      "สมัคร Google AI Pro 1–2 บัญชี (โปร 2 เดือนแรก ฿375/ด.) ได้ Flow 15 วิ เฉลี่ย ~1.4–2.8 คลิป/วัน + พูลบัญชีฟรี 10 วิ",
+      "หรือจับคู่ AI Plus (฿189/ด.) + Meta One Core (฿139/ด.) รวม ~฿328/ด. เพื่อสลับใช้ 15 วิ ทั้ง 2 ค่าย",
+      "ถ้าทำรูปโฆษณา 9:16 เยอะ ใช้ ChatGPT Go (฿259/ด.) หรือ Plus (฿699/ด.) คู่กับ Gemini",
+    ],
+  },
+  {
+    id: "scale-batch",
+    badge: "Batch 200 งาน · ผลิตหนัก",
+    title: "ผลิต 20–30+ คลิป/วัน เปิดยาวทั้งเดือน",
+    target: "ยิงหลายเพจ + Shopee + TikTok",
+    accent: "neutral",
+    points: [
+      "Google AI Ultra 5× (฿3,500/ด.) หรือ 20× (฿7,500/ด.) ทำ 15 วิ 720p ได้ถึง 6–15 คลิป/วัน ในบัญชีเดียว",
+      "หรือกระจายสมัคร AI Pro 5 บัญชี (~฿3,750/ด. ได้รวม 12,500 เครดิต/ด. ≈ 205 คลิป 15 วิ/ด.) ช่วยกระจายโหลดและคิวไม่กระจุก",
+      "เปิดตารางโพสต์รายวันใน ZenFlowAI ทยอยปล่อยตามเวลาที่คนไทยดูเยอะ",
+    ],
   },
 ];

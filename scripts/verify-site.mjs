@@ -60,6 +60,7 @@ async function checkOfflineBuild() {
     "og-image.png",
     path.join(".well-known", "security.txt"),
     "ZenFlowAI_User_Manual_TH.pdf",
+    "ZenFlowAI_AI_Quota_Estimate_v1.7.80_TH.pdf",
     "zenflow-logo.jpg",
     "zenflow-wordmark.png",
     "tepylix-logo.png",
@@ -175,7 +176,7 @@ async function checkLiveEndpoints(meta) {
     await checkRemoteUrl(meta.lineUrl, { expectedStatuses: [200, 301, 302] });
   }
 
-  for (const route of ["/", "/manual", "/free", "/key", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/og-image.png", "/.well-known/security.txt"]) {
+  for (const route of ["/", "/manual", "/free", "/key", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/og-image.png", "/.well-known/security.txt", "/ZenFlowAI_AI_Quota_Estimate_v1.7.80_TH.pdf"]) {
     await checkRemoteUrl(`${LIVE_SITE_URL}${route}`, { expectedStatuses: [200] });
   }
   await checkRemoteUrl(`${LIVE_SITE_URL}/nonexistent-qa-check-404`, { expectedStatuses: [404] });

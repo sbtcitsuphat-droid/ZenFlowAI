@@ -6,6 +6,7 @@ import { Navbar } from "../zenflow/components/Navbar";
 import { TepylixBadge } from "../zenflow/components/TepylixBadge";
 import { TutorialSection } from "../zenflow/components/TutorialSection";
 import {
+  AI_QUOTA_PDF_URL,
   APP_VERSION,
   INSTALLER_VERSION,
   LINE_SUPPORT_URL,
@@ -403,6 +404,13 @@ export default function ManualPage() {
                 className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold zf-ghost-btn"
               >
                 ดาวน์โหลดคู่มือ PDF (57 หน้า · {APP_VERSION})
+              </a>
+              <a
+                href={AI_QUOTA_PDF_URL}
+                download
+                className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold zf-ghost-btn"
+              >
+                สรุปโควตา AI &amp; คลิป/วัน (PDF)
               </a>
               <Link
                 href="/#download"

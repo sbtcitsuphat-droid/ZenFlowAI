@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CSSProperties } from "react";
+import { AiQuotaSection } from "./zenflow/components/AiQuotaSection";
 import { DownloadButton } from "./zenflow/components/DownloadButton";
 import { FaqAccordion } from "./zenflow/components/FaqAccordion";
 import { FlashBanner } from "./zenflow/components/FlashBanner";
@@ -324,6 +325,8 @@ export default function ZenFlowHomePage() {
           </div>
         </section>
 
+        <AiQuotaSection />
+
         <FaqAccordion />
 
         {/* Download & TEPYLIX Trust Section */}
@@ -526,6 +529,11 @@ export default function ZenFlowHomePage() {
                 <li>
                   <a href="#guide" className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]">
                     5 ขั้นตอนอัตโนมัติ
+                  </a>
+                </li>
+                <li>
+                  <a href="#ai-quota" className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]">
+                    โควตา AI &amp; คลิป/วัน
                   </a>
                 </li>
                 <li>
