@@ -593,13 +593,13 @@ export const GUIDE_STEPS: GuideStep[] = [
 
 export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
   {
-    id: "live-demo-v1.7.78",
-    tabLabel: "ทดสอบโพสต์จริงตั้งแต่ต้น (05:40 · v1.7.78)",
+    id: "live-demo-v1.7.80",
+    tabLabel: "ทดสอบโพสต์จริงตั้งแต่ต้น (05:40 · v1.7.80)",
     title: "ทดสอบสร้างงานใหม่ & โพสต์จริง Facebook Reels + Shopee Video",
     subtitle:
-      "พาทำช้าๆ ทีละขั้นตอนตั้งแต่กดสร้างงานใหม่ วางลิงก์ Shopee ดึงข้อมูลและรูปจริง ดูหน้าจอ AI ทำงานสด (ChatGPT, Gemini, Google Flow 15 วิ) จนถึงโพสต์จริงขึ้นเพจ Facebook Reels พร้อมปักคอมเมนต์ และส่งเข้ามือถือ Samsung SM A207F โพสต์ Shopee Video ติดตะกร้าสินค้า + ป้ายกำกับ AI อัตโนมัติ",
-    videoSrc: "/showcase/live-demo-v1.7.78.mp4",
-    posterSrc: "/showcase/live-demo-v1.7.78-poster.jpg",
+      "พาทำช้าๆ ทีละขั้นตอนบน UI เวอร์ชัน v1.7.80 ตั้งแต่กดสร้างงานใหม่ วางลิงก์ Shopee ดึงข้อมูลและรูปจริง ดูหน้าจอ AI ทำงานสด (ChatGPT, Gemini, Google Flow 15 วิ) จนถึงโพสต์จริงขึ้นเพจ Facebook Reels พร้อมปักคอมเมนต์ และส่งเข้ามือถือ Samsung SM A207F โพสต์ Shopee Video ติดตะกร้าสินค้า + ป้ายกำกับ AI อัตโนมัติ",
+    videoSrc: "/showcase/live-demo-v1.7.80.mp4",
+    posterSrc: "/showcase/live-demo-v1.7.80-poster.jpg",
     durationLabel: "05:40 นาที · 15 ขั้นตอน",
     resolutionLabel: "Full HD 1080p",
     chapters: [
