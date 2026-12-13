@@ -1,8 +1,8 @@
-export const APP_VERSION = "v1.7.72";
-export const INSTALLER_VERSION = "v1.7.78";
+export const APP_VERSION = "v1.7.80";
+export const INSTALLER_VERSION = "v1.7.80";
 
 export const DOWNLOAD_URL =
-  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.78.exe";
+  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.80.exe";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
 
@@ -726,87 +726,87 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     ],
   },
   {
-    id: "full-manual-v1.7.72",
-    tabLabel: "คู่มือสอนครบทุกเมนู 9 บท (10:31 · v1.7.72)",
-    title: "วิดีโอสอนการใช้งาน ZenFlowAI v1.7.72 ครบทุกขั้นตอน",
+    id: "full-manual-v1.7.80",
+    tabLabel: "คู่มือสอนครบทุกเมนู 9 บท (10:47 · v1.7.80)",
+    title: "วิดีโอสอนการใช้งาน ZenFlowAI v1.7.80 ครบทุกขั้นตอน",
     subtitle:
-      "อธิบายตั้งแต่แนะนำหน้าจอ เปิด/ซื้อ/ต่ออายุ/เช็กคีย์ เชื่อมบัญชี AI 10/15/20 วิ (Meta AI แยกแจ้งสิทธิ์วิดีโอ/สลับ Flow สำรองอัตโนมัติ) ลบรูปสินค้าทีละรูป ค้นหา Shopee 1,000 รายการ หน้ามือถือสลับหลายเครื่อง ดูจอสดแสดงผลทันที ปุ่มทดสอบขั้นตอน คิวงาน ตารางโพสต์ รายงานยอดขาย จนถึงส่งไฟล์ทีมงานอัตโนมัติ",
-    videoSrc: "/showcase/tutorial-v1.7.72.mp4",
-    posterSrc: "/showcase/tutorial-v1.7.72-poster.jpg",
-    durationLabel: "10:31 นาที · 9 บท",
+      "อธิบายครบทุกเมนูใหม่ v1.7.80: หน้าแรกและแถบเมนูจัดกลุ่มใหม่ เปิด/ซื้อ/ต่ออายุ/เช็กคีย์ เชื่อมบัญชี AI 10/15/20 วิ เลือกสินค้า TikTok Showcase & จับคู่อัตโนมัติ ค้นหา Shopee 1,000 รายการ แยกการ์ด YouTube Shorts / IG Reels / Threads หน้ามือถือสลับหลายเครื่อง USB+Wi-Fi ดูจอสด และแนบรูป/วิดีโอส่งข้อมูลทีมงาน 1 คลิก",
+    videoSrc: "/showcase/tutorial-v1.7.80.mp4",
+    posterSrc: "/showcase/tutorial-v1.7.80-poster.jpg",
+    durationLabel: "10:47 นาที · 9 บท",
     resolutionLabel: "Full HD 1080p",
     chapters: [
       {
         id: "ch-1",
         number: "01",
-        title: "รู้จัก ZenFlowAI v1.7.72",
+        title: "รู้จัก ZenFlowAI v1.7.80",
         timeLabel: "00:00",
         startSec: 0,
-        summary: "ภาพรวมหน้าจอหลัก เมนูสำคัญ และการเริ่มใช้งานครั้งแรก",
+        summary: "หน้าแรกโฉมใหม่ เมนูซ้ายจัดกลุ่มตามขั้นตอนงานจริง และ Ctrl+K",
       },
       {
         id: "ch-2",
         number: "02",
         title: "License และตัวช่วยตั้งค่าเริ่มต้น",
-        timeLabel: "00:53",
-        startSec: 52.84,
+        timeLabel: "00:56",
+        startSec: 56.18,
         summary: "ทดลอง 3 วัน คีย์ PRO ซื้อ/ต่ออายุในโปรแกรม เช็ก/กู้คีย์ และตัวช่วยตั้งค่า",
       },
       {
         id: "ch-3",
         number: "03",
         title: "เชื่อมต่อบัญชี AI และช่องทางโพสต์",
-        timeLabel: "01:47",
-        startSec: 107.41,
+        timeLabel: "01:51",
+        startSec: 110.75,
         summary: "Flow/Meta AI 10/15/20 วิ, สลับเมื่อ Meta AI จำกัดวิดีโอ, มือถือหลายเครื่อง & ดูจอสด",
       },
       {
         id: "ch-4",
         number: "04",
         title: "สร้างงานทีละชิ้น (5 ขั้นตอน)",
-        timeLabel: "03:31",
-        startSec: 210.86,
-        summary: "ลบรูปสินค้าทีละรูป/เพิ่มรูป, จำค่าโมเดล/ความยาวคลิป และคลิปของฉันเตือนลิงก์",
+        timeLabel: "03:34",
+        startSec: 214.20,
+        summary: "ลบรูปทีละรูป, เลือก/จับคู่ TikTok Showcase อัตโนมัติ, จำค่าโมเดล & คลิปของฉัน",
       },
       {
         id: "ch-5",
         number: "05",
         title: "คลังสินค้าและสร้างงานแบบชุด (Batch)",
-        timeLabel: "05:27",
-        startSec: 326.81,
+        timeLabel: "05:37",
+        startSec: 337.26,
         summary: "ดึงสินค้า Shopee 1,000 รายการ เรียง 5 แบบ ตั้งความยาวคลิปและเวลาโพสต์",
       },
       {
         id: "ch-6",
         number: "06",
         title: "คิวงาน ตรวจคลิปก่อนโพสต์ และคลังสื่อ",
-        timeLabel: "06:18",
-        startSec: 378.48,
-        summary: "ปุ่มโพสต์ Shopee Video, กล่องหมายเหตุสีส้ม, แก้แคปชัน/ปก และคลังสื่อ",
+        timeLabel: "06:29",
+        startSec: 388.93,
+        summary: "ปุ่มโพสต์ Shopee Video, กล่องหมายเหตุสีส้ม, แก้แคปชัน/ปก และคลังสื่อ + ตัดต่อ",
       },
       {
         id: "ch-7",
         number: "07",
         title: "ช่องทางโพสต์ และตารางโพสต์รายวัน",
-        timeLabel: "07:40",
-        startSec: 459.61,
-        summary: "FB ยืนยันขึ้นเพจจริง, TikTok, IG, Shorts, Threads, Shopee Video และตารางเวลา",
+        timeLabel: "07:53",
+        startSec: 473.23,
+        summary: "FB, TikTok, Shopee และแยกการ์ด YouTube Shorts, IG Reels, Threads พร้อมตารางเวลา",
       },
       {
         id: "ch-8",
         number: "08",
         title: "รายงานยอดขาย สรุปรายวัน และอัปเดต",
-        timeLabel: "08:43",
-        startSec: 523.20,
+        timeLabel: "08:57",
+        startSec: 537.31,
         summary: "เช็กค่าคอมมิชชัน ตั้งค่าแจ้งเตือน Telegram/Discord และอัปเดตโปรแกรม",
       },
       {
         id: "ch-9",
         number: "09",
         title: "ตรวจเครื่องและส่งไฟล์ให้ทีมงานเมื่อติดปัญหา",
-        timeLabel: "09:31",
-        startSec: 571.43,
-        summary: "ปุ่มตรวจระบบ ช่องติดต่อกลับ และแจ้งทีมงานอัตโนมัติใน 1 คลิก",
+        timeLabel: "09:46",
+        startSec: 585.54,
+        summary: "ปุ่มตรวจระบบ ช่องอาการ แนบรูป/วิดีโอ 5 ไฟล์ และส่งข้อมูลทีมงานใน 1 คลิก",
       },
     ],
   },
