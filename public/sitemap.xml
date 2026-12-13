@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sbtcitsuphat-droid.github.io/ZenFlowAI/</loc>
+    <loc>https://zenflowai.reelflow-studio.workers.dev/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sbtcitsuphat-droid.github.io/ZenFlowAI/manual</loc>
+    <loc>https://zenflowai.reelflow-studio.workers.dev/manual</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sbtcitsuphat-droid.github.io/ZenFlowAI/free</loc>
+    <loc>https://zenflowai.reelflow-studio.workers.dev/free</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sbtcitsuphat-droid.github.io/ZenFlowAI/key</loc>
+    <loc>https://zenflowai.reelflow-studio.workers.dev/key</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://sbtcitsuphat-droid.github.io/ZenFlowAI/privacy</loc>
+    <loc>https://zenflowai.reelflow-studio.workers.dev/privacy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://sbtcitsuphat-droid.github.io/ZenFlowAI/terms</loc>
+    <loc>https://zenflowai.reelflow-studio.workers.dev/terms</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>

@@ -31,9 +31,15 @@ jobs:
         run: npm ci
 
       - name: Build static site
+        env:
+          NEXT_PUBLIC_BASE_PATH: /ZenFlowAI
+          NEXT_PUBLIC_SITE_URL: https://sbtcitsuphat-droid.github.io/ZenFlowAI
         run: npm run build
 
       - name: Verify static output
+        env:
+          NEXT_PUBLIC_BASE_PATH: /ZenFlowAI
+          NEXT_PUBLIC_SITE_URL: https://sbtcitsuphat-droid.github.io/ZenFlowAI
         run: npm run verify
 
       - name: Configure GitHub Pages

@@ -1277,7 +1277,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
                 },
                 {
                   "t": "mono",
-                  "v": "sbtcitsuphat-droid.github.io/ZenFlowAI/key"
+                  "v": "zenflowai.reelflow-studio.workers.dev/key"
                 },
                 {
                   "t": "text",

@@ -7,9 +7,12 @@ const PUBLIC_DIR = path.join(ROOT, "public");
 const args = new Set(process.argv.slice(2));
 const checkLive = args.has("--live");
 const urlArg = process.argv.find((a) => a.startsWith("--url="));
+const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
 const LIVE_SITE_URL = (
-  urlArg ? urlArg.slice(6) : "https://sbtcitsuphat-droid.github.io/ZenFlowAI"
+  urlArg ? urlArg.slice(6) : "https://zenflowai.reelflow-studio.workers.dev"
 ).replace(/\/+$/, "");
+const R2_PUBLIC_URL = "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev";
+const CF_MAX_FILE_BYTES = 25 * 1024 * 1024;
 
 let failures = 0;
 
@@ -74,15 +77,32 @@ async function checkOfflineBuild() {
 
   const indexHtml = fs.readFileSync(path.join(OUT_DIR, "index.html"), "utf8");
   const manualHtml = fs.readFileSync(path.join(OUT_DIR, "manual.html"), "utf8");
+  const expectedNextPrefix = `${BASE_PATH}/_next/`;
+  const expectedLogoPrefix = `${BASE_PATH}/zenflow-logo.jpg`;
+  const unprefixedRe = BASE_PATH ? /(src|poster)="\/(showcase|manual|zenflow-|tepylix-|og-image)/ : null;
   if (
-    indexHtml.includes("/ZenFlowAI/_next/") &&
-    indexHtml.includes("/ZenFlowAI/zenflow-logo.jpg") &&
-    !/(src|poster)="\/(showcase|manual|zenflow-|tepylix-|og-image)/.test(indexHtml) &&
-    !/(src|poster)="\/(showcase|manual|zenflow-|tepylix-|og-image)/.test(manualHtml)
+    indexHtml.includes(expectedNextPrefix) &&
+    indexHtml.includes(expectedLogoPrefix) &&
+    (!unprefixedRe || (!unprefixedRe.test(indexHtml) && !unprefixedRe.test(manualHtml)))
   ) {
-    pass("basePath asset prefix", "HTML uses /ZenFlowAI/ prefixes cleanly");
+    pass("basePath asset prefix", `HTML uses ${BASE_PATH || "/"} prefixes cleanly`);
   } else {
-    fail("basePath asset prefix", "found unprefixed root asset URL in out/index.html or out/manual.html");
+    fail("basePath asset prefix", `prefix mismatch for BASE_PATH=${BASE_PATH || "/"} in out/index.html or out/manual.html`);
+  }
+
+  let oversized = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (fs.statSync(full).size > CF_MAX_FILE_BYTES) oversized.push(path.relative(OUT_DIR, full));
+    }
+  };
+  walk(OUT_DIR);
+  if (oversized.length === 0) {
+    pass("Cloudflare 25 MiB limit", "all files in out/ are under 25 MiB");
+  } else {
+    fail("Cloudflare 25 MiB limit", `oversized files: ${oversized.join(", ")}`);
   }
 
   const contentTs = fs.readFileSync(path.join(ROOT, "app", "zenflow", "content.ts"), "utf8");
@@ -204,14 +224,14 @@ async function checkLiveEndpoints(meta) {
     "/og-image.png",
     "/zenflow-logo.jpg",
     "/manual/overview.jpg",
-    "/showcase/tutorial-v1.7.80.mp4",
-    "/showcase/live-demo-v1.7.80.mp4",
     "/.well-known/security.txt",
     "/ZenFlowAI_User_Manual_TH.pdf",
     "/ZenFlowAI_AI_Quota_Estimate_v1.7.80_TH.pdf",
   ]) {
     await checkRemoteUrl(`${LIVE_SITE_URL}${route}`, { expectedStatuses: [200] });
   }
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/tutorial-v1.7.80.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/live-demo-v1.7.80.mp4`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${LIVE_SITE_URL}/nonexistent-qa-check-404`, { expectedStatuses: [404] });
 
   const isGitHubPages = new URL(LIVE_SITE_URL).hostname.endsWith(".github.io");

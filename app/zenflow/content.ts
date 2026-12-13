@@ -1,14 +1,17 @@
 export const APP_VERSION = "v1.7.80";
 export const INSTALLER_VERSION = "v1.7.83";
 
-export const BASE_PATH = "/ZenFlowAI";
-export const SITE_URL = "https://sbtcitsuphat-droid.github.io/ZenFlowAI";
+export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://zenflowai.reelflow-studio.workers.dev"
+).replace(/\/+$/, "");
+export const R2_PUBLIC_URL = "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev";
 
-/** Prefix root-relative public asset paths with Next.js basePath for GitHub Pages static export. */
+/** Prefix root-relative public asset paths with Next.js basePath for static export. */
 export function assetUrl(rawPath: string): string {
   if (!rawPath) return "";
   if (rawPath.startsWith("http://") || rawPath.startsWith("https://")) return rawPath;
-  if (rawPath === BASE_PATH || rawPath.startsWith(`${BASE_PATH}/`)) return rawPath;
+  if (BASE_PATH && (rawPath === BASE_PATH || rawPath.startsWith(`${BASE_PATH}/`))) return rawPath;
   const normalized = rawPath.startsWith("/") ? rawPath : `/${rawPath}`;
   return `${BASE_PATH}${normalized}`;
 }
@@ -611,7 +614,7 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     title: "ทดสอบสร้างงานใหม่ & โพสต์จริง Facebook Reels + Shopee Video",
     subtitle:
       "พาทำช้าๆ ทีละขั้นตอนบน UI เวอร์ชัน v1.7.80 ตั้งแต่กดสร้างงานใหม่ วางลิงก์ Shopee ดึงข้อมูลและรูปจริง ดูหน้าจอ AI ทำงานสด (ChatGPT, Gemini, Google Flow 15 วิ) จนถึงโพสต์จริงขึ้นเพจ Facebook Reels พร้อมปักคอมเมนต์ และส่งเข้ามือถือ Samsung SM A207F โพสต์ Shopee Video ติดตะกร้าสินค้า + ป้ายกำกับ AI อัตโนมัติ",
-    videoSrc: "/showcase/live-demo-v1.7.80.mp4",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/live-demo-v1.7.80.mp4`,
     posterSrc: "/showcase/live-demo-v1.7.80-poster.jpg",
     durationLabel: "05:40 นาที · 15 ขั้นตอน",
     resolutionLabel: "Full HD 1080p",
@@ -744,7 +747,7 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     title: "วิดีโอสอนการใช้งาน ZenFlowAI v1.7.80 ครบทุกขั้นตอน",
     subtitle:
       "อธิบายครบทุกเมนูใหม่ v1.7.80: หน้าแรกและแถบเมนูจัดกลุ่มใหม่ เปิด/ซื้อ/ต่ออายุ/เช็กคีย์ เชื่อมบัญชี AI 10/15/20 วิ เลือกสินค้า TikTok Showcase & จับคู่อัตโนมัติ ค้นหา Shopee 1,000 รายการ แยกการ์ด YouTube Shorts / IG Reels / Threads หน้ามือถือสลับหลายเครื่อง USB+Wi-Fi ดูจอสด และแนบรูป/วิดีโอส่งข้อมูลทีมงาน 1 คลิก",
-    videoSrc: "/showcase/tutorial-v1.7.80.mp4",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/tutorial-v1.7.80.mp4`,
     posterSrc: "/showcase/tutorial-v1.7.80-poster.jpg",
     durationLabel: "10:47 นาที · 9 บท",
     resolutionLabel: "Full HD 1080p",

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sbtcitsuphat-droid.github.io/ZenFlowAI/sitemap.xml
+Sitemap: https://zenflowai.reelflow-studio.workers.dev/sitemap.xml
