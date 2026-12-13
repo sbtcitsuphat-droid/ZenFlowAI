@@ -1,5 +1,5 @@
 export const APP_VERSION = "v1.7.80";
-export const INSTALLER_VERSION = "v1.7.81";
+export const INSTALLER_VERSION = "v1.7.83";
 
 export const BASE_PATH = "/ZenFlowAI";
 export const SITE_URL = "https://sbtcitsuphat-droid.github.io/ZenFlowAI";
@@ -14,7 +14,7 @@ export function assetUrl(rawPath: string): string {
 }
 
 export const DOWNLOAD_URL =
-  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.81.exe";
+  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.83.exe";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
 export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.7.80_TH.pdf";
