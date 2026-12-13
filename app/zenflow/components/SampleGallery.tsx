@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { SAMPLE_POSTERS, SAMPLE_REELS, SamplePosterSpec } from "../content";
+import { assetUrl, SAMPLE_POSTERS, SAMPLE_REELS, SamplePosterSpec } from "../content";
 import { Reveal } from "./Reveal";
 
 type FilterTab = "all" | "reels" | "posters";
@@ -134,8 +134,8 @@ export function SampleGallery() {
                           ref={(el) => {
                             videoRefs.current[reel.id] = el;
                           }}
-                          src={reel.videoSrc}
-                          poster={reel.posterSrc}
+                          src={assetUrl(reel.videoSrc)}
+                          poster={assetUrl(reel.posterSrc)}
                           preload="none"
                           playsInline
                           controls={isPlaying}
@@ -206,7 +206,7 @@ export function SampleGallery() {
                       className="relative aspect-[9/16] w-full overflow-hidden rounded-xl border border-[var(--zf-line)] bg-[var(--zf-bg)] focus-visible:outline-none"
                     >
                       <Image
-                        src={poster.imageSrc}
+                        src={assetUrl(poster.imageSrc)}
                         alt={poster.title}
                         width={576}
                         height={1024}
@@ -266,7 +266,7 @@ export function SampleGallery() {
 
             <div className="relative aspect-[9/16] max-h-[70vh] w-auto overflow-hidden rounded-xl border border-[var(--zf-line)]">
               <Image
-                src={activePoster.imageSrc}
+                src={assetUrl(activePoster.imageSrc)}
                 alt={activePoster.title}
                 width={576}
                 height={1024}

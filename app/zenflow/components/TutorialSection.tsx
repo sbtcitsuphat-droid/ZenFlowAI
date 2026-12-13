@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { TUTORIAL_VIDEOS } from "../content";
+import { assetUrl, TUTORIAL_VIDEOS } from "../content";
 import { Reveal } from "./Reveal";
 
 interface TutorialSectionProps {
@@ -188,8 +188,8 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
               <video
                 key={activeVideo.id}
                 ref={videoRef}
-                src={activeVideo.videoSrc}
-                poster={activeVideo.posterSrc}
+                src={assetUrl(activeVideo.videoSrc)}
+                poster={assetUrl(activeVideo.posterSrc)}
                 controls
                 controlsList="nodownload"
                 disablePictureInPicture

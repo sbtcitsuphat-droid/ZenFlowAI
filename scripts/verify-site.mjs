@@ -7,7 +7,9 @@ const PUBLIC_DIR = path.join(ROOT, "public");
 const args = new Set(process.argv.slice(2));
 const checkLive = args.has("--live");
 const urlArg = process.argv.find((a) => a.startsWith("--url="));
-const LIVE_SITE_URL = (urlArg ? urlArg.slice(6) : "https://zenflowai-1.onrender.com").replace(/\/+$/, "");
+const LIVE_SITE_URL = (
+  urlArg ? urlArg.slice(6) : "https://sbtcitsuphat-droid.github.io/ZenFlowAI"
+).replace(/\/+$/, "");
 
 let failures = 0;
 
@@ -20,13 +22,13 @@ function fail(label, detail = "") {
   console.error(`FAIL  ${label}${detail ? ` — ${detail}` : ""}`);
 }
 
-function assertExists(filePath, label) {
+function assertExists(filePath, label, { allowEmpty = false } = {}) {
   if (!fs.existsSync(filePath)) {
     fail(label, `missing ${path.relative(ROOT, filePath)}`);
     return false;
   }
   const stat = fs.statSync(filePath);
-  if (stat.isFile() && stat.size === 0) {
+  if (!allowEmpty && stat.isFile() && stat.size === 0) {
     fail(label, `empty file ${path.relative(ROOT, filePath)}`);
     return false;
   }
@@ -67,6 +69,20 @@ async function checkOfflineBuild() {
   ];
   for (const rel of requiredOutFiles) {
     assertExists(path.join(OUT_DIR, rel), `out/${rel}`);
+  }
+  assertExists(path.join(OUT_DIR, ".nojekyll"), "out/.nojekyll", { allowEmpty: true });
+
+  const indexHtml = fs.readFileSync(path.join(OUT_DIR, "index.html"), "utf8");
+  const manualHtml = fs.readFileSync(path.join(OUT_DIR, "manual.html"), "utf8");
+  if (
+    indexHtml.includes("/ZenFlowAI/_next/") &&
+    indexHtml.includes("/ZenFlowAI/zenflow-logo.jpg") &&
+    !/(src|poster)="\/(showcase|manual|zenflow-|tepylix-|og-image)/.test(indexHtml) &&
+    !/(src|poster)="\/(showcase|manual|zenflow-|tepylix-|og-image)/.test(manualHtml)
+  ) {
+    pass("basePath asset prefix", "HTML uses /ZenFlowAI/ prefixes cleanly");
+  } else {
+    fail("basePath asset prefix", "found unprefixed root asset URL in out/index.html or out/manual.html");
   }
 
   const contentTs = fs.readFileSync(path.join(ROOT, "app", "zenflow", "content.ts"), "utf8");
@@ -176,19 +192,40 @@ async function checkLiveEndpoints(meta) {
     await checkRemoteUrl(meta.lineUrl, { expectedStatuses: [200, 301, 302] });
   }
 
-  for (const route of ["/", "/manual", "/free", "/key", "/privacy", "/terms", "/robots.txt", "/sitemap.xml", "/og-image.png", "/.well-known/security.txt", "/ZenFlowAI_AI_Quota_Estimate_v1.7.80_TH.pdf"]) {
+  for (const route of [
+    "/",
+    "/manual",
+    "/free",
+    "/key",
+    "/privacy",
+    "/terms",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/og-image.png",
+    "/zenflow-logo.jpg",
+    "/manual/overview.jpg",
+    "/showcase/tutorial-v1.7.80.mp4",
+    "/showcase/live-demo-v1.7.80.mp4",
+    "/.well-known/security.txt",
+    "/ZenFlowAI_User_Manual_TH.pdf",
+    "/ZenFlowAI_AI_Quota_Estimate_v1.7.80_TH.pdf",
+  ]) {
     await checkRemoteUrl(`${LIVE_SITE_URL}${route}`, { expectedStatuses: [200] });
   }
   await checkRemoteUrl(`${LIVE_SITE_URL}/nonexistent-qa-check-404`, { expectedStatuses: [404] });
 
+  const isGitHubPages = new URL(LIVE_SITE_URL).hostname.endsWith(".github.io");
   const homeRes = await fetch(`${LIVE_SITE_URL}/`, { method: "HEAD", signal: AbortSignal.timeout(15000) });
-  for (const hdr of [
-    "strict-transport-security",
-    "content-security-policy",
-    "x-frame-options",
-    "x-content-type-options",
-    "cross-origin-opener-policy",
-  ]) {
+  const headerChecks = isGitHubPages
+    ? ["strict-transport-security"]
+    : [
+        "strict-transport-security",
+        "content-security-policy",
+        "x-frame-options",
+        "x-content-type-options",
+        "cross-origin-opener-policy",
+      ];
+  for (const hdr of headerChecks) {
     const val = homeRes.headers.get(hdr);
     if (!val) {
       fail(`live header (${hdr})`, "missing on live homepage");

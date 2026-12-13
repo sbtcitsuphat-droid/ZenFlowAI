@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { CSSProperties, useEffect, useRef, useState } from "react";
-import { AI_PROVIDERS, JOB_MODES } from "../content";
+import { AI_PROVIDERS, assetUrl, JOB_MODES } from "../content";
 import { Reveal } from "./Reveal";
 
 const WAVE_HEIGHTS = [16, 28, 22, 34, 18, 30, 24, 14];
@@ -311,7 +311,7 @@ export function StudioShowcase() {
                       className="group relative aspect-[9/16] w-36 shrink-0 overflow-hidden rounded-xl border border-[var(--zf-orange-line)] shadow-[0_0_28px_rgba(255,107,0,0.28)]"
                     >
                       <Image
-                        src={visualMeta.previewImg}
+                        src={assetUrl(visualMeta.previewImg)}
                         alt={currentMode.title}
                         width={216}
                         height={384}

@@ -6,6 +6,7 @@ import {
   AI_PROVIDER_PLANS,
   AI_QUOTA_PDF_URL,
   AI_ROLE_SPECS,
+  assetUrl,
   FLOW_CLIP_QUOTAS,
 } from "../content";
 import { Reveal } from "./Reveal";
@@ -48,7 +49,7 @@ export function AiQuotaSection() {
 
         <Reveal index={2}>
           <a
-            href={AI_QUOTA_PDF_URL}
+            href={assetUrl(AI_QUOTA_PDF_URL)}
             download
             className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold zf-ghost-btn"
           >

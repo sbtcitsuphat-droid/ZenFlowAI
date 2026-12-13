@@ -15,6 +15,7 @@ import { StudioShowcase } from "./zenflow/components/StudioShowcase";
 import { TepylixBadge } from "./zenflow/components/TepylixBadge";
 import { TutorialSection } from "./zenflow/components/TutorialSection";
 import {
+  assetUrl,
   DOWNLOAD_URL,
   FEATURE_SPECS,
   INSTALLER_VERSION,
@@ -338,7 +339,7 @@ export default function ZenFlowHomePage() {
                   <div className="mb-5 flex flex-col items-center gap-3">
                     <div className="zf-float-slow h-16 w-16 overflow-hidden rounded-2xl border border-[var(--zf-orange-line)] shadow-[0_0_24px_rgba(255,107,0,0.3)]">
                       <Image
-                        src="/zenflow-logo.jpg"
+                        src={assetUrl("/zenflow-logo.jpg")}
                         alt="ZenFlowAI"
                         width={64}
                         height={64}
@@ -470,7 +471,7 @@ export default function ZenFlowHomePage() {
               <div className="mt-3">
                 <Link href="/#top" className="inline-block">
                   <Image
-                    src="/zenflow-wordmark.png"
+                    src={assetUrl("/zenflow-wordmark.png")}
                     alt="ZenFlowAI — Affiliate Studio by TEPYLIX"
                     width={615}
                     height={173}

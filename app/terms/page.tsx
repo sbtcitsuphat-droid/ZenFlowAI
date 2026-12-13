@@ -3,13 +3,13 @@ import Link from "next/link";
 import { FlashBanner } from "../zenflow/components/FlashBanner";
 import { Navbar } from "../zenflow/components/Navbar";
 import { TepylixBadge } from "../zenflow/components/TepylixBadge";
-import { LINE_SUPPORT_URL } from "../zenflow/content";
+import { LINE_SUPPORT_URL, SITE_URL } from "../zenflow/content";
 
 export const metadata: Metadata = {
   title: "ข้อกำหนดการใช้งาน · ZenFlowAI by TEPYLIX",
   description:
     "ข้อกำหนดและเงื่อนไขการใช้งานซอฟต์แวร์ ZenFlowAI สิทธิ์ License Key 1 เครื่อง การย้ายเครื่อง การทดลองใช้ 3 วัน และการชำระเงิน",
-  alternates: { canonical: "/terms" },
+  alternates: { canonical: `${SITE_URL}/terms` },
 };
 
 export default function TermsPage() {

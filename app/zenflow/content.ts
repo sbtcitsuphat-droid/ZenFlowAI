@@ -1,6 +1,18 @@
 export const APP_VERSION = "v1.7.80";
 export const INSTALLER_VERSION = "v1.7.81";
 
+export const BASE_PATH = "/ZenFlowAI";
+export const SITE_URL = "https://sbtcitsuphat-droid.github.io/ZenFlowAI";
+
+/** Prefix root-relative public asset paths with Next.js basePath for GitHub Pages static export. */
+export function assetUrl(rawPath: string): string {
+  if (!rawPath) return "";
+  if (rawPath.startsWith("http://") || rawPath.startsWith("https://")) return rawPath;
+  if (rawPath === BASE_PATH || rawPath.startsWith(`${BASE_PATH}/`)) return rawPath;
+  const normalized = rawPath.startsWith("/") ? rawPath : `/${rawPath}`;
+  return `${BASE_PATH}${normalized}`;
+}
+
 export const DOWNLOAD_URL =
   "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.81.exe";
 

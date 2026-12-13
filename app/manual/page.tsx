@@ -8,10 +8,12 @@ import { TutorialSection } from "../zenflow/components/TutorialSection";
 import {
   AI_QUOTA_PDF_URL,
   APP_VERSION,
+  assetUrl,
   INSTALLER_VERSION,
   LINE_SUPPORT_URL,
   MANUAL_PDF_URL,
   safeHref,
+  SITE_URL,
 } from "../zenflow/content";
 import {
   InlineRun,
@@ -25,6 +27,7 @@ export const metadata: Metadata = {
   title: `คู่มือการใช้งาน ZenFlowAI ${APP_VERSION} · ติดตั้งจนโพสต์คลิปแรก (57 หน้า)`,
   description:
     `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${APP_VERSION} (57 หน้า · บทที่ 00–11 + สรุปของใหม่ v1.7.35–v1.7.80) ตั้งแต่ติดตั้ง ซื้อ/ต่ออายุคีย์ในโปรแกรม เช็กหรือกู้คีย์ที่ /key Setup Wizard 4 ขั้น Ctrl+K ตั้งค่า AI 10 ค่าย ให้ AI ช่วยหาปุ่ม เลือก/จับคู่สินค้า TikTok Showcase อัตโนมัติ แยกการ์ด YouTube Shorts / IG Reels / Threads คลิปสั้น 10/15/20 วิ ลบรูปสินค้าทีละรูป ดึง Shopee 1,000 รายการ หน้ามือถือสลับหลายเครื่อง USB+Wi-Fi ดูจอสด ตารางโพสต์ รายงานยอดขาย แนบรูป/วิดีโอส่งข้อมูลทีมงาน 1 คลิก และ FAQ`,
+  alternates: { canonical: `${SITE_URL}/manual` },
 };
 
 function renderRuns(runs: InlineRun[]) {
@@ -123,7 +126,7 @@ function FigureView({ img }: { img: ManualFigure }) {
   return (
     <figure className={wrapClass}>
       <Image
-        src={img.src}
+        src={assetUrl(img.src)}
         alt={img.alt || img.caption}
         width={img.w}
         height={img.h}
@@ -399,14 +402,14 @@ export default function ManualPage() {
                 ▶ ดูวิดีโอสอนและคลิปทดสอบจริง
               </a>
               <a
-                href={MANUAL_PDF_URL}
+                href={assetUrl(MANUAL_PDF_URL)}
                 download
                 className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold zf-ghost-btn"
               >
                 ดาวน์โหลดคู่มือ PDF (57 หน้า · {APP_VERSION})
               </a>
               <a
-                href={AI_QUOTA_PDF_URL}
+                href={assetUrl(AI_QUOTA_PDF_URL)}
                 download
                 className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold zf-ghost-btn"
               >
@@ -432,7 +435,7 @@ export default function ManualPage() {
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-[var(--zf-orange-line)]/50 bg-[var(--zf-surface)] p-1.5 shadow-xl">
               <Image
-                src={MANUAL_OVERVIEW_IMAGE.src}
+                src={assetUrl(MANUAL_OVERVIEW_IMAGE.src)}
                 alt={MANUAL_OVERVIEW_IMAGE.alt}
                 width={MANUAL_OVERVIEW_IMAGE.w}
                 height={MANUAL_OVERVIEW_IMAGE.h}

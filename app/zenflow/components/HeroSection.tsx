@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import {
+  assetUrl,
   DOWNLOAD_URL,
   HERO_METRICS,
   SAMPLE_POSTERS,
@@ -181,7 +182,7 @@ export function HeroSection() {
                     <div className="zf-float-slow zf-conic-card relative rounded-2xl p-1">
                       <div className="relative h-12 w-12 overflow-hidden rounded-xl sm:h-14 sm:w-14">
                         <Image
-                          src="/zenflow-logo.jpg"
+                          src={assetUrl("/zenflow-logo.jpg")}
                           alt="ZenFlowAI Brand Icon"
                           width={56}
                           height={56}
@@ -290,7 +291,7 @@ export function HeroSection() {
                       className="relative h-12 w-7 overflow-hidden rounded-md border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] shadow-md transition-transform hover:z-10 hover:-translate-y-1 hover:scale-110 hover:border-[var(--zf-orange)]"
                     >
                       <Image
-                        src={poster.imageSrc}
+                        src={assetUrl(poster.imageSrc)}
                         alt={poster.title}
                         width={56}
                         height={96}
@@ -323,7 +324,7 @@ export function HeroSection() {
                   className="group relative -mr-10 hidden aspect-[9/16] w-[170px] -rotate-[9deg] translate-y-3 overflow-hidden rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] shadow-[0_24px_48px_rgba(0,0,0,0.75)] transition-all duration-500 [transition-timing-function:var(--ease-enter)] hover:z-20 hover:-translate-y-1 hover:-rotate-[4deg] hover:border-[var(--zf-orange-line)] sm:block xl:w-[186px]"
                 >
                   <Image
-                    src={leftPoster.imageSrc}
+                    src={assetUrl(leftPoster.imageSrc)}
                     alt={leftPoster.title}
                     width={576}
                     height={1024}
@@ -346,8 +347,8 @@ export function HeroSection() {
                     <video
                       ref={videoRef}
                       key={activeReel.id}
-                      src={activeReel.videoSrc}
-                      poster={activeReel.posterSrc}
+                      src={assetUrl(activeReel.videoSrc)}
+                      poster={assetUrl(activeReel.posterSrc)}
                       autoPlay
                       muted={isMuted}
                       loop
@@ -394,7 +395,7 @@ export function HeroSection() {
                   className="group relative -ml-10 hidden aspect-[9/16] w-[170px] rotate-[9deg] translate-y-3 overflow-hidden rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] shadow-[0_24px_48px_rgba(0,0,0,0.75)] transition-all duration-500 [transition-timing-function:var(--ease-enter)] hover:z-20 hover:-translate-y-1 hover:rotate-[4deg] hover:border-[var(--zf-orange-line)] sm:block xl:w-[186px]"
                 >
                   <Image
-                    src={rightPoster.imageSrc}
+                    src={assetUrl(rightPoster.imageSrc)}
                     alt={rightPoster.title}
                     width={576}
                     height={1024}

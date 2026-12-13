@@ -3,13 +3,14 @@ import { FlashBanner } from "../zenflow/components/FlashBanner";
 import { KeyPortal } from "../zenflow/components/KeyPortal";
 import { Navbar } from "../zenflow/components/Navbar";
 import { TepylixBadge } from "../zenflow/components/TepylixBadge";
+import { SITE_URL } from "../zenflow/content";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "ตรวจสอบคีย์ & กู้คืน License Key · ZenFlowAI by TEPYLIX",
   description:
     "ตรวจสอบวันหมดอายุ สิทธิ์ย้ายเครื่อง หรือส่ง License Key ZenFlowAI เข้าอีเมลเดิมของคุณอีกครั้งอัตโนมัติ",
-  alternates: { canonical: "/key" },
+  alternates: { canonical: `${SITE_URL}/key` },
 };
 
 export default function KeyPortalPage() {

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "./zenflow/components/Navbar";
+import { assetUrl } from "./zenflow/content";
 
 export default function NotFoundPage() {
   return (
@@ -20,7 +21,7 @@ export default function NotFoundPage() {
         <div className="zf-conic-card relative z-10 w-full max-w-lg rounded-3xl p-8 text-center sm:p-10">
           <div className="mx-auto mb-5 h-16 w-16 overflow-hidden rounded-2xl border border-[var(--zf-orange-line)] shadow-[0_0_24px_rgba(255,107,0,0.35)]">
             <Image
-              src="/zenflow-logo.jpg"
+              src={assetUrl("/zenflow-logo.jpg")}
               alt="ZenFlowAI"
               width={64}
               height={64}

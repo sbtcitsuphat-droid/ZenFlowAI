@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { assetUrl } from "../content";
 
 interface TepylixBadgeProps {
   size?: "xs" | "sm" | "md" | "lg";
@@ -38,7 +39,7 @@ export function TepylixBadge({ size = "sm", className = "" }: TepylixBadgeProps)
   return (
     <span className={`tpx-light-badge ${preset.wrap} ${className}`}>
       <Image
-        src="/tepylix-logo.png"
+        src={assetUrl("/tepylix-logo.png")}
         alt="TEPYLIX"
         width={preset.width}
         height={preset.height}

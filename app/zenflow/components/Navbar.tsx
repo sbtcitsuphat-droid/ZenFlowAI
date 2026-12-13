@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { assetUrl } from "../content";
 import { TepylixBadge } from "./TepylixBadge";
 
 const NAV_ITEMS = [
@@ -114,7 +115,7 @@ export function Navbar() {
         >
           <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-[var(--zf-orange-line)] shadow-[0_0_16px_rgba(255,107,0,0.28)]">
             <Image
-              src="/zenflow-logo.jpg"
+              src={assetUrl("/zenflow-logo.jpg")}
               alt="ZenFlowAI Logo"
               width={36}
               height={36}

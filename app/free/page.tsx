@@ -4,11 +4,13 @@ import { FlashBanner } from "../zenflow/components/FlashBanner";
 import { Navbar } from "../zenflow/components/Navbar";
 import { PromptLibrary } from "../zenflow/components/PromptLibrary";
 import { TepylixBadge } from "../zenflow/components/TepylixBadge";
+import { SITE_URL } from "../zenflow/content";
 
 export const metadata: Metadata = {
   title: "คลังพรอมต์ป้ายยา ฟรี 50 แบบ · ZenFlowAI by TEPYLIX",
   description:
     "ฮุกเปิดคลิป สคริปต์ 15 วิ แคปชัน รูปโฆษณา และพรอมต์คลิป AI ฟรี 50 แบบ จาก ZenFlowAI ในเครือ TEPYLIX ใส่ข้อมูลสินค้าครั้งเดียวระบบเติมให้ครบอัตโนมัติ",
+  alternates: { canonical: `${SITE_URL}/free` },
 };
 
 export default function FreePromptsPage() {

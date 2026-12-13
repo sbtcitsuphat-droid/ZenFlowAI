@@ -3,13 +3,13 @@ import Link from "next/link";
 import { FlashBanner } from "../zenflow/components/FlashBanner";
 import { Navbar } from "../zenflow/components/Navbar";
 import { TepylixBadge } from "../zenflow/components/TepylixBadge";
-import { LINE_SUPPORT_URL } from "../zenflow/content";
+import { LINE_SUPPORT_URL, SITE_URL } from "../zenflow/content";
 
 export const metadata: Metadata = {
   title: "นโยบายความเป็นส่วนตัว · ZenFlowAI by TEPYLIX",
   description:
     "นโยบายความเป็นส่วนตัวของเว็บไซต์ ZenFlowAI และโปรแกรมเดสก์ท็อปโดย TEPYLIX การจัดเก็บข้อมูลบนเครื่องผู้ใช้ ระบบ License และการชำระเงินผ่าน Stripe",
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: `${SITE_URL}/privacy` },
 };
 
 export default function PrivacyPage() {
