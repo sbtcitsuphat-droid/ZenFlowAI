@@ -231,7 +231,7 @@ async function checkLiveEndpoints(meta) {
     await checkRemoteUrl(`${LIVE_SITE_URL}${route}`, { expectedStatuses: [200] });
   }
   await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/tutorial-v1.7.93.mp4`, { expectedStatuses: [200] });
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/live-demo-v1.7.80.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/live-demo-v1.7.99.mp4`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${LIVE_SITE_URL}/nonexistent-qa-check-404`, { expectedStatuses: [404] });
 
   const isGitHubPages = new URL(LIVE_SITE_URL).hostname.endsWith(".github.io");
