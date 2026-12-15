@@ -1,5 +1,5 @@
-export const APP_VERSION = "v1.7.80";
-export const INSTALLER_VERSION = "v1.7.83";
+export const APP_VERSION = "v1.7.93";
+export const INSTALLER_VERSION = "v1.7.93";
 
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
 export const SITE_URL = (
@@ -17,10 +17,10 @@ export function assetUrl(rawPath: string): string {
 }
 
 export const DOWNLOAD_URL =
-  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.83.exe";
+  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.93.exe";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
-export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.7.80_TH.pdf";
+export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.7.93_TH.pdf";
 
 export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
 
@@ -390,7 +390,7 @@ export const FEATURE_SPECS: FeatureSpec[] = [
     badge: "10 ค่าย AI · AI ช่วยหาปุ่ม",
     title: "คิดบทพากย์และแคปชันด้วย AI 10 ค่าย สลับคีย์อัตโนมัติ",
     description:
-      "แนะนำ Gemini เพราะมีโควตาฟรี ใส่คีย์ได้หลายบรรทัดเมื่อเต็มสลับให้เอง มี AI ช่วยหาปุ่มเมื่อ Flow/Meta/ChatGPT เปลี่ยนหน้าตา และกด Ctrl + K ค้นหาเมนูหรือช่องตั้งค่าได้ทันที",
+      "แนะนำ Gemini เพราะมีโควตาฟรี ใส่คีย์ได้หลายบรรทัดเมื่อเต็มสลับให้เอง บันทึก «ชุด Prompt» ไว้ใช้ซ้ำหรือให้ AI ช่วยร่างจากไอเดียสั้นๆ มี AI ช่วยหาปุ่มเมื่อ Flow/Meta/ChatGPT เปลี่ยนหน้าตา และกด Ctrl + K ค้นหาเมนูหรือช่องตั้งค่าได้ทันที",
   },
   {
     id: "video-multipool",
@@ -404,7 +404,7 @@ export const FEATURE_SPECS: FeatureSpec[] = [
     badge: "ตารางโพสต์รายวัน · ป้าย AI ครบ",
     title: "ทยอยโพสต์ตามตารางเวลา พร้อมตรวจคลิปเทียบสินค้าจริง",
     description:
-      "ตั้งตารางโพสต์รายวันแยกตามช่องทาง Facebook Reels ยืนยันขึ้นเพจจริงก่อนนับ หน้ามือถือโฉมใหม่หมุนสลับส่งงานหลายเครื่องอัตโนมัติ พร้อมดูจอมือถือ/เว็บสดลื่นไหลไม่หายตอนสลับแท็บ และปุ่มโพสต์ Shopee Video บนการ์ดคิวงาน",
+      "ตั้งตารางโพสต์รายวันแยกตามช่องทาง Facebook Reels ยืนยันขึ้นเพจจริงก่อนนับ หน้ามือถือโฉมใหม่หมุนสลับส่งงานหลายเครื่องอัตโนมัติ พร้อมดูจอมือถือ/เว็บสดลื่นไหลไม่หายตอนสลับแท็บ ปุ่มโพสต์ Shopee Video บนการ์ดคิวงาน และเมนู «โพสต์คลิป/รูปที่มีแล้ว» ส่งคลิปที่ทำไว้เองเข้าคิวโพสต์ได้ทันที",
   },
   {
     id: "self-heal-queue",
