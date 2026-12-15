@@ -26,7 +26,7 @@ import {
 export const metadata: Metadata = {
   title: `คู่มือการใช้งาน ZenFlowAI ${APP_VERSION} · ติดตั้งจนโพสต์คลิปแรก (59 หน้า)`,
   description:
-    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${APP_VERSION} (59 หน้า · บทที่ 00–11 + สรุปของใหม่ v1.7.35–v1.7.93) ตั้งแต่ติดตั้ง ซื้อ/ต่ออายุคีย์ในโปรแกรม เช็กหรือกู้คีย์ที่ /key Setup Wizard 4 ขั้น Ctrl+K ตั้งค่า AI 10 ค่าย ให้ AI ช่วยหาปุ่ม เลือก/จับคู่สินค้า TikTok Showcase อัตโนมัติ แยกการ์ด YouTube Shorts / IG Reels / Threads คลิปสั้น 10/15/20 วิ ลบรูปสินค้าทีละรูป ดึง Shopee 1,000 รายการ หน้ามือถือสลับหลายเครื่อง USB+Wi-Fi ดูจอสด ตารางโพสต์ รายงานยอดขาย แนบรูป/วิดีโอส่งข้อมูลทีมงาน 1 คลิก และ FAQ`,
+    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${APP_VERSION} (59 หน้า · บทที่ 00–11 + สรุปของใหม่ v1.7.35–v1.7.93) ตั้งแต่ติดตั้ง ซื้อ/ต่ออายุคีย์ในโปรแกรม (เปิดชำระเงินใน Chrome) เช็กหรือกู้คีย์ที่ /key เมนูโพสต์คลิป/รูปที่มีแล้ว ชุด Prompt ใช้ซ้ำ โพสต์กลุ่ม Facebook ออกจากระบบแยกบัญชี Setup Wizard 4 ขั้น Ctrl+K ตั้งค่า AI 10 ค่าย ให้ AI ช่วยหาปุ่ม เลือก/จับคู่สินค้า TikTok Showcase อัตโนมัติ แยกการ์ด YouTube Shorts / IG Reels / Threads คลิปสั้น 10/15/20 วิ ลบรูปสินค้าทีละรูป ดึง Shopee 1,000 รายการ หน้ามือถือสลับหลายเครื่อง USB+Wi-Fi ดูจอสด ตารางโพสต์ รายงานยอดขาย แนบรูป/วิดีโอส่งข้อมูลทีมงาน 1 คลิก และ FAQ`,
   alternates: { canonical: `${SITE_URL}/manual` },
 };
 
@@ -390,7 +390,7 @@ export default function ManualPage() {
             <h1 className="mt-2 text-3xl font-extrabold sm:text-5xl">คู่มือการใช้งาน ZenFlowAI</h1>
             <p className="mt-4 text-sm leading-relaxed text-[var(--zf-text-2)] sm:text-base">
               ตั้งแต่ติดตั้งจนโพสต์คลิปแรก อธิบายตามเมนูทีละขั้น สำหรับ Windows 10 / 11 (ฉบับสมบูรณ์{" "}
-              {APP_VERSION} · 59 หน้า) ครอบคลุมซื้อ/ต่ออายุคีย์ในโปรแกรม Setup Wizard 4 ขั้น,
+              {APP_VERSION} · 59 หน้า) ครอบคลุมซื้อ/ต่ออายุคีย์ในโปรแกรม, เมนูโพสต์คลิป/รูปที่มีแล้ว, ชุด Prompt, โพสต์กลุ่ม Facebook, Setup Wizard 4 ขั้น,
               AI ช่วยหาปุ่ม, คลิปสั้น 10/15/20 วิ, TikTok Showcase, แยกการ์ด YT/IG/Threads, หน้ามือถือ USB/Wi-Fi & ดูจอสด, ตารางโพสต์รายวัน,
               รายงานยอดขาย และส่งข้อมูลพร้อมแนบรูป/วิดีโอให้ทีมงานใน 1 คลิก
             </p>
