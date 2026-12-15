@@ -118,7 +118,7 @@ export function SampleGallery() {
           <div className="mt-10">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-lg font-bold text-[var(--zf-text)]">
-                ตัวอย่างวิดีโอ Reels (15 วินาที พร้อมเสียงพากย์ไทย)
+                ตัวอย่างวิดีโอ Reels (10–15 วินาที พร้อมเสียงพากย์ไทย)
               </h3>
               <span className="text-xs text-[var(--zf-text-3)]">กดปุ่มเล่นเพื่อชมคลิปพร้อมเสียงจริง</span>
             </div>

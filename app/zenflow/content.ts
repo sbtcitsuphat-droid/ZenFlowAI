@@ -184,6 +184,26 @@ export const SAMPLE_REELS: SampleReelSpec[] = [
     durationLabel: "15 วิ · พากย์ไทย",
     summary: "สาธิตเปิดซองหยิบใช้จริงพร้อมเสียงบรรยายไทยและข้อความสรุปจุดขายอ่านง่าย",
   },
+  {
+    id: "reel-mizumi-sunscreen",
+    title: "MizuMi UV Bright Body Serum SPF50+ กันแดดทาผิวกาย",
+    category: "สกินแคร์ & กันแดด",
+    presenterLabel: "พรีเซนเตอร์หญิง · สาธิตทาจริง",
+    videoSrc: "/showcase/reel-mizumi-sunscreen.mp4",
+    posterSrc: "/showcase/reel-mizumi-sunscreen-poster.jpg",
+    durationLabel: "10 วิ · พากย์ไทย",
+    summary: "บีบเนื้อเซรั่มทาบนแขนให้เห็นจริง พากย์จุดขาย “ปกป้องผิวสูงสุดจากรังสี” ตรงตามหน้าสินค้า",
+  },
+  {
+    id: "reel-gianxi-tumbler",
+    title: "GIANXI แก้วเก็บความเย็น 1000ml ลายการ์ตูน",
+    category: "ของใช้ในบ้าน",
+    presenterLabel: "พรีเซนเตอร์หญิง · ถือโชว์สินค้า",
+    videoSrc: "/showcase/reel-gianxi-tumbler.mp4",
+    posterSrc: "/showcase/reel-gianxi-tumbler-poster.jpg",
+    durationLabel: "10 วิ · พากย์ไทย",
+    summary: "ลายแมวดำ หูจับ และฝาหลอดตรงกับรูปสินค้า เปิดฝาโชว์ด้านใน พร้อมพากย์ความจุ 1,000 มล.",
+  },
 ];
 
 export const SAMPLE_POSTERS: SamplePosterSpec[] = [
