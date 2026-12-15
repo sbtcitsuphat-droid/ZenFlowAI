@@ -20,7 +20,7 @@ export const DOWNLOAD_URL =
   "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.99.exe";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
-export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.7.93_TH.pdf";
+export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.7.99_TH.pdf";
 
 export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
 

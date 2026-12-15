@@ -65,7 +65,7 @@ async function checkOfflineBuild() {
     "og-image.png",
     path.join(".well-known", "security.txt"),
     "ZenFlowAI_User_Manual_TH.pdf",
-    "ZenFlowAI_AI_Quota_Estimate_v1.7.93_TH.pdf",
+    "ZenFlowAI_AI_Quota_Estimate_v1.7.99_TH.pdf",
     "zenflow-logo.jpg",
     "zenflow-wordmark.png",
     "tepylix-logo.png",
@@ -226,7 +226,7 @@ async function checkLiveEndpoints(meta) {
     "/manual/overview.jpg",
     "/.well-known/security.txt",
     "/ZenFlowAI_User_Manual_TH.pdf",
-    "/ZenFlowAI_AI_Quota_Estimate_v1.7.93_TH.pdf",
+    "/ZenFlowAI_AI_Quota_Estimate_v1.7.99_TH.pdf",
   ]) {
     await checkRemoteUrl(`${LIVE_SITE_URL}${route}`, { expectedStatuses: [200] });
   }
