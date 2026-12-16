@@ -2427,7 +2427,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "ZenFlowAI_Trial_3Days_v1.7.99.exe"
+                  "v": "ZenFlowAI_Trial_3Days_v1.7.102.exe"
                 }
               ]
             },
@@ -2447,7 +2447,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "Setup_Shopee_Affiliate_Automation_v1.7.99.exe"
+                  "v": "Setup_Shopee_Affiliate_Automation_v1.7.102.exe"
                 }
               ]
             },
