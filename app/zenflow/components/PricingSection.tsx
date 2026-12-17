@@ -20,12 +20,36 @@ function parseBaht(priceText: string): number {
   return Number(digits) || 0;
 }
 
+const PROMO_ZFA100_CODE = "ZFA100";
+
 export function PricingSection() {
   const fanRef = useRef<HTMLDivElement>(null);
+  const copyTimerRef = useRef<number | null>(null);
   const [purchaseMode, setPurchaseMode] = useState<"new" | "renew">("new");
   const [renewKey, setRenewKey] = useState("");
   const [renewBusyPlan, setRenewBusyPlan] = useState<string | null>(null);
   const [renewError, setRenewError] = useState<string | null>(null);
+  const [promoCopied, setPromoCopied] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  function handleCopyPromo() {
+    navigator.clipboard?.writeText(PROMO_ZFA100_CODE).catch(() => {});
+    setPromoCopied(true);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setPromoCopied(false);
+      copyTimerRef.current = null;
+    }, 2000);
+  }
 
   async function handleRenewCheckout(planId: string) {
     const trimmed = renewKey.trim();
@@ -164,6 +188,68 @@ export function PricingSection() {
             หมดเขตสิ้นปี ({PROMO_END_LABEL})
           </span>
         </div>
+      </Reveal>
+
+      <Reveal index={2}>
+        <section
+          id="promo-zfa100"
+          className="mx-auto mb-8 max-w-[920px] rounded-[16px] border border-[rgba(249,115,22,0.45)] bg-[linear-gradient(135deg,#181412_0%,#141418_65%,#1f1510_100%)] px-6 py-[22px] text-[#f4f4f5] shadow-[0_0_32px_rgba(249,115,22,0.12)]"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-[18px]">
+            <div className="flex-[1_1_360px]">
+              <span className="inline-block rounded-full bg-[#f97316] px-3 py-1 text-xs font-bold text-[#09090b]">
+                โปรโมชั่นลูกค้าใหม่ PC
+              </span>
+              <h3 className="mt-2.5 mb-1.5 text-[21px] font-bold leading-[1.35] text-[#f4f4f5]">
+                ลดเพิ่ม ฿100 ทันที เมื่อเลือกแพ็ก 3 เดือน หรือ ตลอดชีพ
+              </h3>
+              <p className="m-0 text-sm leading-[1.6] text-[#a1a1aa]">
+                • <strong className="text-[#f4f4f5]">PC 3 เดือน</strong>:{" "}
+                <del>฿390</del> → <strong className="text-[#4ade80]">฿290</strong> (คุ้มเท่าราคา 1 เดือน!)
+                <br />
+                • <strong className="text-[#f4f4f5]">PC ตลอดชีพ</strong>:{" "}
+                <del>฿999</del> → <strong className="text-[#4ade80]">฿899</strong> (จ่ายครั้งเดียว ไม่มีรายเดือน)
+              </p>
+            </div>
+
+            <div className="w-full min-w-[260px] flex-[0_0_auto] rounded-[12px] border border-dashed border-[#f97316] bg-[#0d0d0f] px-4 py-3.5 text-center sm:w-auto">
+              <div className="mb-1.5 text-xs text-[#a1a1aa]">
+                กดปุ่มซื้อด้านล่างเพื่อใช้โค้ดอัตโนมัติ
+              </div>
+              <div className="mb-2.5 flex items-center justify-center gap-2">
+                <code
+                  id="zfa100-code"
+                  className="font-mono text-[20px] font-bold tracking-[1.5px] text-[#fb923c]"
+                >
+                  {PROMO_ZFA100_CODE}
+                </code>
+                <button
+                  type="button"
+                  onClick={handleCopyPromo}
+                  className="cursor-pointer rounded-[8px] border border-[#3f3f46] bg-[#27272a] px-3 py-1.5 text-xs font-medium text-[#fafafa] transition-colors hover:border-[#f97316]"
+                >
+                  {promoCopied ? "คัดลอกแล้ว ✓" : "คัดลอก"}
+                </button>
+              </div>
+              <div className="flex justify-center gap-2">
+                <a
+                  href={`${SHOP_URL}/buy?plan=3m&promo=${PROMO_ZFA100_CODE}`}
+                  rel="noopener noreferrer"
+                  className="flex-1 rounded-[8px] bg-[#f97316] px-3 py-[9px] text-[13px] font-bold text-[#09090b] no-underline transition-all hover:brightness-110"
+                >
+                  ซื้อ 3 เดือน (฿290)
+                </a>
+                <a
+                  href={`${SHOP_URL}/buy?plan=life&promo=${PROMO_ZFA100_CODE}`}
+                  rel="noopener noreferrer"
+                  className="flex-1 rounded-[8px] border border-[#3f3f46] bg-[#1a1a1f] px-3 py-[9px] text-[13px] font-bold text-[#fafafa] no-underline transition-colors hover:border-[#f97316]"
+                >
+                  ตลอดชีพ (฿899)
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
       </Reveal>
 
       <Reveal index={2}>
