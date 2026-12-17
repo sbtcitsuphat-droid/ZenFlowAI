@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { CSSProperties, useEffect, useRef, useState } from "react";
-import { LINE_SUPPORT_URL, PRICING_TIERS, PROMO_END_LABEL, SHOP_URL, buyUrl } from "../content";
+import { assetUrl, LINE_SUPPORT_URL, PRICING_TIERS, PROMO_END_LABEL, SHOP_URL, buyUrl } from "../content";
 import { CountUp } from "./CountUp";
 import { Reveal, RevealGroup, RevealItem } from "./Reveal";
 
@@ -30,6 +31,7 @@ export function PricingSection() {
   const [renewBusyPlan, setRenewBusyPlan] = useState<string | null>(null);
   const [renewError, setRenewError] = useState<string | null>(null);
   const [promoCopied, setPromoCopied] = useState(false);
+  const [promoLightboxOpen, setPromoLightboxOpen] = useState(false);
 
   useEffect(() => {
     return () => {
@@ -38,6 +40,20 @@ export function PricingSection() {
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (!promoLightboxOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPromoLightboxOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [promoLightboxOpen]);
 
   function handleCopyPromo() {
     navigator.clipboard?.writeText(PROMO_ZFA100_CODE).catch(() => {});
@@ -193,30 +209,52 @@ export function PricingSection() {
       <Reveal index={2}>
         <section
           id="promo-zfa100"
-          className="relative mb-7 overflow-hidden rounded-2xl border border-[rgba(249,115,22,0.45)] bg-[linear-gradient(135deg,#181412_0%,#13141c_60%,#211610_100%)] px-6 py-5 text-[#f4f4f5] shadow-[inset_0_1px_0_rgba(255,210,160,0.16),0_14px_40px_-16px_rgba(249,115,22,0.25)] backdrop-blur-md"
+          className="relative mb-7 overflow-hidden rounded-2xl border border-[rgba(249,115,22,0.45)] bg-[linear-gradient(135deg,#181412_0%,#13141c_60%,#211610_100%)] p-5 sm:p-6 text-[#f4f4f5] shadow-[inset_0_1px_0_rgba(255,210,160,0.16),0_14px_40px_-16px_rgba(249,115,22,0.25)] backdrop-blur-md"
         >
-          <div className="flex flex-wrap items-center justify-between gap-5">
-            <div className="flex-[1_1_360px]">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#ff6b00] to-[#ffa62b] px-3 py-1 text-xs font-extrabold text-[#09090b] shadow-sm">
-                โปรโมชั่นลูกค้าใหม่ PC
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            {/* Visual Promo Poster */}
+            <button
+              type="button"
+              onClick={() => setPromoLightboxOpen(true)}
+              aria-label="ขยายดูโปสเตอร์โปรโมชั่น ZFA100 ขนาดเต็ม"
+              className="group relative mx-auto aspect-square w-52 shrink-0 overflow-hidden rounded-2xl border border-[var(--zf-orange-line)] bg-black shadow-[0_14px_34px_-10px_rgba(255,107,0,0.35)] transition-transform duration-300 hover:scale-[1.02] sm:w-48 lg:mx-0 lg:w-44"
+            >
+              <Image
+                src={assetUrl("/showcase/promo-zfa100.jpg")}
+                alt="โปรเด็ด ZenFlowAI โค้ดลูกค้าใหม่ ZFA100 ลดทันที ฿100 แพ็ก 3 เดือน ฿290 / ตลอดชีพ ฿899"
+                width={512}
+                height={512}
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span className="pointer-events-none absolute inset-x-2 bottom-2 rounded-full border border-white/15 bg-black/75 px-2.5 py-0.5 text-center text-[10px] font-semibold text-[var(--zf-orange-hi)] backdrop-blur-sm">
+                คลิกดูภาพเต็ม
               </span>
-              <h3 className="mt-2.5 mb-1.5 text-[21px] font-bold leading-[1.35] text-white">
+            </button>
+
+            <div className="min-w-0 flex-1">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#ff6b00] to-[#ffa62b] px-3 py-1 text-xs font-extrabold text-[#09090b] shadow-sm">
+                โปรโมชั่นลูกค้าใหม่ PC · โค้ด ZFA100
+              </span>
+              <h3 className="mt-2.5 mb-1.5 text-xl font-bold leading-[1.35] text-white sm:text-[22px]">
                 ลดเพิ่ม ฿100 ทันที เมื่อเลือกแพ็ก 3 เดือน หรือ ตลอดชีพ
               </h3>
               <p className="m-0 text-sm leading-[1.65] text-[#a6b0bf]">
                 • <strong className="text-white">PC 3 เดือน</strong>:{" "}
                 <del className="text-[#6c7587]">฿390</del> →{" "}
                 <strong className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[#4ade80]">฿290</strong>{" "}
-                (คุ้มเท่าราคา 1 เดือน!)
+                (จ่ายราคาเท่า 1 เดือน ใช้ยาว 3 เดือน!)
                 <br />
                 • <strong className="text-white">PC ตลอดชีพ</strong>:{" "}
                 <del className="text-[#6c7587]">฿999</del> →{" "}
                 <strong className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[#4ade80]">฿899</strong>{" "}
                 (จ่ายครั้งเดียว ไม่มีรายเดือน)
               </p>
+              <p className="mt-2 text-xs text-[#8b94a5]">
+                เงื่อนไข: ใช้ได้เฉพาะลูกค้าใหม่สำหรับแพ็ก 3 เดือน (ขั้นต่ำ ฿390) หรือ ตลอดชีพ · หมดเขตสิ้นเดือนนี้
+              </p>
             </div>
 
-            <div className="w-full min-w-[270px] flex-[0_0_auto] rounded-xl border border-dashed border-[#f97316]/75 bg-[#090a0e]/90 px-4 py-3.5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:w-auto">
+            <div className="w-full shrink-0 rounded-xl border border-dashed border-[#f97316]/75 bg-[#090a0e]/90 px-4 py-3.5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] lg:w-[290px]">
               <div className="mb-1.5 text-xs text-[#a1a1aa]">
                 กดปุ่มซื้อด้านล่างเพื่อใช้โค้ดอัตโนมัติ
               </div>
@@ -452,6 +490,62 @@ export function PricingSection() {
           })}
         </div>
       </RevealGroup>
+
+      {/* Lightbox Modal for Full Promo Poster */}
+      {promoLightboxOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="โปสเตอร์โปรโมชั่นโค้ด ZFA100"
+          onClick={() => setPromoLightboxOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative flex max-h-[92vh] w-full max-w-xl flex-col items-center rounded-3xl border border-[var(--zf-orange-line)] bg-[var(--zf-surface)] p-4 shadow-2xl"
+          >
+            <div className="mb-3 flex w-full items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-bold text-white">โปรเด็ดลูกค้าใหม่ PC · โค้ด {PROMO_ZFA100_CODE}</p>
+                <p className="text-xs text-[var(--zf-text-3)]">ลดทันที ฿100 สำหรับแพ็ก 3 เดือน (฿290) หรือ ตลอดชีพ (฿899)</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPromoLightboxOpen(false)}
+                aria-label="ปิดหน้าต่างรูปโปรโมชั่น"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[var(--zf-bg)] text-sm text-white hover:border-[var(--zf-orange)]"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="relative aspect-square w-full max-w-[480px] overflow-hidden rounded-2xl border border-white/10">
+              <Image
+                src={assetUrl("/showcase/promo-zfa100.jpg")}
+                alt="โปรเด็ด ZenFlowAI โค้ด ZFA100 ลดทันที ฿100"
+                width={1024}
+                height={1024}
+                className="h-full w-full object-contain"
+              />
+            </div>
+            <div className="mt-4 flex w-full flex-wrap gap-2">
+              <a
+                href={`${SHOP_URL}/buy?plan=3m&promo=${PROMO_ZFA100_CODE}`}
+                rel="noopener noreferrer"
+                className="inline-flex flex-1 items-center justify-center rounded-xl px-4 py-2.5 text-xs font-bold zf-glow-btn"
+              >
+                สมัครแพ็ก 3 เดือน (฿290) →
+              </a>
+              <a
+                href={`${SHOP_URL}/buy?plan=life&promo=${PROMO_ZFA100_CODE}`}
+                rel="noopener noreferrer"
+                className="inline-flex flex-1 items-center justify-center rounded-xl px-4 py-2.5 text-xs font-bold zf-ghost-btn"
+              >
+                ตลอดชีพ (฿899) →
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

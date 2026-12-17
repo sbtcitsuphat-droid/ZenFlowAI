@@ -265,7 +265,7 @@ export function HeroSection() {
                 สำหรับ Windows 10 / 11 · ติดตั้งง่ายใน 5 นาที · อัปเดตเวอร์ชันใหม่ฟรีอัตโนมัติ
               </p>
 
-              <div style={{ "--i": 5 } as CSSProperties} className="zf-hero-step mt-4 flex justify-center lg:justify-start">
+              <div style={{ "--i": 5 } as CSSProperties} className="zf-hero-step mt-4 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
                 <a
                   href="#pricing"
                   className="group inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-[var(--zf-orange-line)] bg-[linear-gradient(135deg,rgba(255,107,0,0.16),rgba(255,158,0,0.05))] px-3.5 py-2 text-xs transition-all hover:border-[var(--zf-orange-hi)] hover:shadow-[0_0_24px_rgba(255,107,0,0.22)]"
@@ -278,6 +278,15 @@ export function HeroSection() {
                     <span className="font-normal text-[var(--zf-text-3)] line-through">฿1,490</span>
                   </span>
                   <span className="font-semibold text-[var(--zf-orange-hi)]">ประหยัด ฿491 →</span>
+                </a>
+
+                <a
+                  href="#promo-zfa100"
+                  className="inline-flex items-center gap-1.5 rounded-2xl border border-emerald-400/35 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-300 transition-all hover:border-emerald-300/60 hover:bg-emerald-500/15"
+                >
+                  <span>โค้ดลูกค้าใหม่</span>
+                  <code className="font-mono text-white">ZFA100</code>
+                  <span>ลดเพิ่ม ฿100 →</span>
                 </a>
               </div>
 
