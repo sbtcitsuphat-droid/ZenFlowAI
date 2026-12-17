@@ -21,6 +21,8 @@ interface KeyStatusResult {
 
 type PortalTab = "status" | "recover";
 
+const EMAIL_PATTERN = /^[^<>\s@]+@[^<>\s@]+\.[^<>\s@]+$/;
+
 function formatThaiDateTime(iso: string | null): string {
   if (!iso) return "-";
   const ms = Date.parse(iso);
@@ -105,8 +107,8 @@ export function KeyPortal() {
 
   async function handleResend(e: FormEvent) {
     e.preventDefault();
-    const trimmed = email.trim();
-    if (!trimmed || !trimmed.includes("@")) {
+    const trimmed = email.trim().toLowerCase();
+    if (!trimmed || trimmed.length > 160 || !EMAIL_PATTERN.test(trimmed)) {
       setResendError("กรุณากรอกอีเมลที่ใช้สั่งซื้อให้ถูกต้อง");
       return;
     }
