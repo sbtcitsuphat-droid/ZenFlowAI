@@ -9,11 +9,14 @@ import {
   AI_QUOTA_PDF_URL,
   APP_VERSION,
   assetUrl,
+  DETAILS_PRICING_PDF_URL,
   INSTALLER_VERSION,
   LINE_SUPPORT_URL,
   MANUAL_PDF_URL,
   safeHref,
+  SALES_SUMMARY_PDF_URL,
   SITE_URL,
+  SUPPORT_GUIDE_PDF_URL,
 } from "../zenflow/content";
 import {
   InlineRun,
@@ -24,9 +27,9 @@ import {
 } from "./manualData";
 
 export const metadata: Metadata = {
-  title: `คู่มือการใช้งาน ZenFlowAI ${APP_VERSION} · ติดตั้งจนโพสต์คลิปแรก (69 หน้า)`,
+  title: `คู่มือการใช้งาน ZenFlowAI ${APP_VERSION} · ติดตั้งจนโพสต์คลิปแรก (71 หน้า)`,
   description:
-    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${APP_VERSION} (69 หน้า · บทที่ 00–11 + สรุปของใหม่ v1.7.35–v1.7.99) ตั้งแต่ติดตั้ง ซื้อ/ต่ออายุคีย์ในโปรแกรม (เปิดชำระเงินใน Chrome) เช็กหรือกู้คีย์ที่ /key เมนูโพสต์คลิป/รูปที่มีแล้ว ชุด Prompt ใช้ซ้ำ โพสต์กลุ่ม Facebook ออกจากระบบแยกบัญชี Setup Wizard 4 ขั้น Ctrl+K ตั้งค่า AI 10 ค่าย ให้ AI ช่วยหาปุ่ม เลือก/จับคู่สินค้า TikTok Showcase อัตโนมัติ แยกการ์ด YouTube Shorts / IG Reels / Threads คลิปสั้น 10/15/20 วิ ลบรูปสินค้าทีละรูป ดึง Shopee 1,000 รายการ หน้ามือถือสลับหลายเครื่อง USB+Wi-Fi ดูจอสด ตารางโพสต์ รายงานยอดขาย แนบรูป/วิดีโอส่งข้อมูลทีมงาน 1 คลิก ดูสถานะเคสที่ส่งไว้ (แก้แล้วในเวอร์ชันไหน) แยกเวลาโพสต์กับเวลาเริ่มทำคลิป หน้าสรุปผลโพสต์รายวัน/รายสัปดาห์ โพสต์ให้เองเมื่อปิดคอมจนเลยเวลาโพสต์ และ FAQ`,
+    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${APP_VERSION} (71 หน้า · บทที่ 00–11 + สรุปของใหม่ v1.7.35–v1.7.107 + Android v0.9.6) ตั้งแต่ติดตั้ง ซื้อ/ต่ออายุคีย์ในโปรแกรม Meta AI 10/15/20/30 วิ ปิดเสียงพูดใช้ BGM ปรับแต่งพรีเซนเตอร์ครบชุด + เจนรูป 1 คลิก เชื่อมมือถือ Wi-Fi อัตโนมัติหลังเสียบ USB รายงานยอดขายตารางคำสั่งซื้อ Shopee & ยอดวิว Facebook จริง โพสต์กลุ่ม Facebook ไม่จำกัด เมนูโพสต์คลิป/รูปที่มีแล้ว Setup Wizard Ctrl+K และส่งข้อมูลทีมงาน 1 คลิก`,
   alternates: { canonical: `${SITE_URL}/manual` },
 };
 
@@ -390,9 +393,7 @@ export default function ManualPage() {
             <h1 className="mt-2 text-3xl font-extrabold sm:text-5xl">คู่มือการใช้งาน ZenFlowAI</h1>
             <p className="mt-4 text-sm leading-relaxed text-[var(--zf-text-2)] sm:text-base">
               ตั้งแต่ติดตั้งจนโพสต์คลิปแรก อธิบายตามเมนูทีละขั้น สำหรับ Windows 10 / 11 (ฉบับสมบูรณ์{" "}
-              {APP_VERSION} · 69 หน้า) ครอบคลุมซื้อ/ต่ออายุคีย์ในโปรแกรม, เมนูโพสต์คลิป/รูปที่มีแล้ว, ชุด Prompt, โพสต์กลุ่ม Facebook, Setup Wizard 4 ขั้น,
-              AI ช่วยหาปุ่ม, คลิปสั้น 10/15/20 วิ, TikTok Showcase, แยกการ์ด YT/IG/Threads, หน้ามือถือ USB/Wi-Fi & ดูจอสด, ตารางโพสต์รายวัน,
-              รายงานยอดขาย, สรุปผลโพสต์รายวัน/รายสัปดาห์, โพสต์ให้เองเมื่อปิดคอมจนเลยเวลาโพสต์, ส่งข้อมูลพร้อมแนบรูป/วิดีโอให้ทีมงานใน 1 คลิก และดูสถานะเคสที่ส่งไว้
+              {APP_VERSION} · 71 หน้า) ครอบคลุมวิดีโอ Meta AI 10/15/20/30 วิ, ปิดเสียงพูด AI ใช้เพลง BGM, ปรับแต่งพรีเซนเตอร์ครบชุด, รายงานยอดขาย Shopee Web &amp; ยอดวิว Facebook จริง, เชื่อมมือถือ Wi-Fi อัตโนมัติ 1 คลิก (Android v0.9.6), ซื้อ/ต่ออายุคีย์ในโปรแกรม, โพสต์กลุ่ม Facebook, ชุด Prompt, ตารางโพสต์รายวัน และส่งข้อมูลทีมงาน 1 คลิก
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
@@ -406,7 +407,7 @@ export default function ManualPage() {
                 download
                 className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold zf-ghost-btn"
               >
-                ดาวน์โหลดคู่มือ PDF (69 หน้า · {APP_VERSION})
+                ดาวน์โหลดคู่มือ PDF (71 หน้า · {APP_VERSION})
               </a>
               <a
                 href={assetUrl(AI_QUOTA_PDF_URL)}
@@ -414,6 +415,27 @@ export default function ManualPage() {
                 className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold zf-ghost-btn"
               >
                 สรุปโควตา AI &amp; คลิป/วัน (PDF)
+              </a>
+              <a
+                href={assetUrl(DETAILS_PRICING_PDF_URL)}
+                download
+                className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold zf-ghost-btn"
+              >
+                รายละเอียด &amp; ราคา (PDF)
+              </a>
+              <a
+                href={assetUrl(SALES_SUMMARY_PDF_URL)}
+                download
+                className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold zf-ghost-btn"
+              >
+                สรุปความสามารถ (PDF)
+              </a>
+              <a
+                href={assetUrl(SUPPORT_GUIDE_PDF_URL)}
+                download
+                className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold zf-ghost-btn"
+              >
+                วิธีส่งเคส Error (PDF)
               </a>
               <Link
                 href="/#download"
@@ -457,7 +479,7 @@ export default function ManualPage() {
               className="rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-surface)] p-4"
             >
               <p className="mb-2 text-xs font-bold text-[var(--zf-text-3)]">
-                สารบัญ (69 หน้า · {APP_VERSION})
+                สารบัญ (71 หน้า · {APP_VERSION})
               </p>
               <ol className="space-y-1">
                 {MANUAL_CHAPTERS.map((c) => (

@@ -1,5 +1,5 @@
-export const APP_VERSION = "v1.7.103";
-export const INSTALLER_VERSION = "v1.7.103";
+export const APP_VERSION = "v1.7.107";
+export const INSTALLER_VERSION = "v1.7.107";
 
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
 export const SITE_URL = (
@@ -17,10 +17,13 @@ export function assetUrl(rawPath: string): string {
 }
 
 export const DOWNLOAD_URL =
-  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.103.exe";
+  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.107.exe";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
-export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.7.99_TH.pdf";
+export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.7.107_TH.pdf";
+export const DETAILS_PRICING_PDF_URL = "/ZenFlowAI_Details_Pricing_v1.7.107_TH.pdf";
+export const SALES_SUMMARY_PDF_URL = "/ZenFlowAI_Sales_Summary_v1.7.107_TH.pdf";
+export const SUPPORT_GUIDE_PDF_URL = "/ZenFlowAI_Error_Support_Guide_v1.7.107_TH.pdf";
 
 export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
 
@@ -317,9 +320,9 @@ export const HERO_METRICS: StatMetric[] = [
     detail: "สลับคีย์และค่ายสำรองให้อัตโนมัติ",
   },
   {
-    value: "10–20 วิ",
+    value: "10–30 วิ",
     label: "คลิป Reels แนวตั้ง",
-    detail: "Google Flow 10/15 วิ · Meta AI 10/15/20 วิ",
+    detail: "Google Flow 10/15 วิ · Meta AI 10/15/20/30 วิ",
   },
   {
     value: "2",
@@ -339,7 +342,7 @@ export const JOB_MODES: JobModeSpec[] = [
     title: "วิดีโอ Reels (9:16)",
     badge: "ยอดนิยม",
     description:
-      "สร้างคลิปสั้นแนวตั้ง 10 / 15 วิ (Google Flow) หรือเลือก 10 / 15 / 20 วิ (Meta AI) พร้อมเสียงพากย์ไทยที่ปรับคำเข้ากับประเภทสินค้าและรูปปกคลิป",
+      "สร้างคลิปสั้นแนวตั้ง 10 / 15 วิ (Google Flow) หรือเลือก 10 / 15 / 20 / 30 วิ (Meta AI) พร้อมเสียงพากย์ไทยหรือปิดเสียงพูดใช้เพลง BGM ล้วน และรูปปกคลิป",
     bullets: [
       "เลือกสร้างด้วย Google Flow หรือ Meta AI (สลับบัญชีสำรองทันทีเมื่อเครดิตไม่พอ)",
       "เลือกสไตล์บทพูดของตัวเองหรือโหมด “สินค้าล้วน (ไม่ใช้พรีเซนเตอร์)” ได้ครบ",
@@ -363,7 +366,7 @@ export const JOB_MODES: JobModeSpec[] = [
     title: "วิดีโอ + รูปโฆษณา",
     badge: "ครบในงานเดียว",
     description:
-      "สร้างทั้งคลิป Reels 10–20 วิ รูปปก และรูปโฆษณาจากสินค้าเดียวในครั้งเดียว ทั้ง Shopee และ TikTok Shop",
+      "สร้างทั้งคลิป Reels 10–30 วิ รูปปก และรูปโฆษณาจากสินค้าเดียวในครั้งเดียว ทั้ง Shopee และ TikTok Shop",
     bullets: [
       "เลือกสินค้าได้ทั้งจาก Shopee Affiliate และ TikTok Shop โชว์เคส",
       "เปิดโหมดตรวจคลิปเทียบรูปสินค้าจริงก่อนโพสต์ และตั้งตารางโพสต์รายวันได้",
@@ -414,17 +417,17 @@ export const FEATURE_SPECS: FeatureSpec[] = [
   },
   {
     id: "video-multipool",
-    badge: "10–20 วิ · สินค้าล้วน · สลับสำรองอัตโนมัติ",
-    title: "สร้างคลิป 10–20 วิ เลือกได้ทีละงาน พร้อมเสียงพากย์เป็นธรรมชาติ",
+    badge: "10–30 วิ · BGM ล้วน · สลับสำรองอัตโนมัติ",
+    title: "สร้างคลิป 10–30 วิ เลือกได้ทีละงาน พร้อมเสียงพากย์หรือเพลง BGM",
     description:
-      "เลือกความยาวคลิปได้ทั้ง Google Flow (10/15 วิ) และ Meta AI (10/15/20 วิ) พร้อมจำค่าล่าสุด จัดการรูปสินค้าลบทีละรูป (+ เพิ่มรูป) ได้สะดวก สินค้าข้อมูลน้อยใช้ข้อมูลจากฉลาก โหมดสินค้าล้วนไร้คน/มือชี้ ChatGPT/Gemini กดส่งซ้ำอัตโนมัติเมื่อปุ่มค้าง แยกแจ้งเตือนบัญชี Meta AI ยังไม่มีสิทธิ์วิดีโอออกจากโควตาเต็มพร้อมสลับบัญชี/Flow สำรองเมื่อสร้างไม่สำเร็จซ้ำ และข้ามคีย์ติดโควตา",
+      "เลือกความยาวคลิปได้ทั้ง Google Flow (10/15 วิ) และ Meta AI (10/15/20/30 วิ) และปิดเสียงพูด AI ใช้เพลง BGM ล้วนได้ พร้อมจำค่าล่าสุด ปรับแต่งพรีเซนเตอร์ครบชุด + เจนรูป 1 คลิก จัดการรูปสินค้าลบทีละรูป (+ เพิ่มรูป) โหมดสินค้าล้วนไร้คน/มือชี้ ChatGPT/Gemini กดส่งซ้ำอัตโนมัติเมื่อปุ่มค้าง แยกแจ้งเตือนบัญชี Meta AI และสลับบัญชี/Flow สำรองอัตโนมัติ",
   },
   {
     id: "multi-platform-ai-label",
     badge: "ตารางโพสต์รายวัน · ป้าย AI ครบ",
     title: "ทยอยโพสต์ตามตารางเวลา พร้อมตรวจคลิปเทียบสินค้าจริง",
     description:
-      "ตั้งตารางโพสต์รายวันแยกตามช่องทาง Facebook Reels ยืนยันขึ้นเพจจริงก่อนนับ หน้ามือถือโฉมใหม่หมุนสลับส่งงานหลายเครื่องอัตโนมัติ พร้อมดูจอมือถือ/เว็บสดลื่นไหลไม่หายตอนสลับแท็บ ปุ่มโพสต์ Shopee Video บนการ์ดคิวงาน และเมนู «โพสต์คลิป/รูปที่มีแล้ว» ส่งคลิปที่ทำไว้เองเข้าคิวโพสต์ได้ทันที",
+      "ตั้งตารางโพสต์รายวันแยกตามช่องทาง Facebook Reels ยืนยันขึ้นเพจจริงก่อนนับ หน้ามือถือโฉมใหม่เสียบ USB เปิด Wi-Fi อัตโนมัติ ช่วยกันโพสต์พร้อมกันหลายเครื่อง ดูจอมือถือ/เว็บสดลื่นไหล มีแอปมือถือ ZenFlowAI v0.9.6 ปุ่มโพสต์ Shopee Video บนการ์ดคิวงาน และเมนู «โพสต์คลิป/รูปที่มีแล้ว» ส่งคลิปที่ทำไว้เองเข้าคิวโพสต์ได้ทันที",
   },
   {
     id: "self-heal-queue",
@@ -584,7 +587,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     summary:
       "เลือกสร้างคลิป 10–20 วินาที รูปโฆษณา 9:16 หรือทำทั้งคู่พร้อมกัน พร้อมเลือกว่าจะตรวจดูตัวอย่างเทียบสินค้าจริงก่อนโพสต์หรือให้โพสต์อัตโนมัติทันที",
     checklist: [
-      "วิดีโอ Reels: Google Flow 10 / 15 วินาที หรือเลือก Meta AI 10 / 15 / 20 วินาที พร้อมเสียงพากย์ไทยตามประเภทสินค้าและรูปปก",
+      "วิดีโอ Reels: Google Flow 10 / 15 วินาที หรือเลือก Meta AI 10 / 15 / 20 / 30 วินาที พร้อมเสียงพากย์ไทยหรือเพลง BGM ล้วน และรูปปก",
       "รูปโฆษณา: โปสเตอร์แนวตั้ง 9:16 พร้อมป้ายจุดขายภาษาไทย",
       "ใช้คลิป / รูปของฉัน: อัปโหลดสื่อที่ถ่ายไว้เอง เตือนเมื่อยังไม่มีลิงก์ Shopee และซ่อนช่องพรีเซนเตอร์ที่ไม่ได้ใช้",
     ],
@@ -629,14 +632,14 @@ export const GUIDE_STEPS: GuideStep[] = [
 
 export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
   {
-    id: "live-demo-v1.7.99",
-    tabLabel: "ทดสอบโพสต์จริงตั้งแต่ต้น (05:45 · v1.7.99)",
+    id: "live-demo-v1.7.107",
+    tabLabel: "ทดสอบโพสต์จริงตั้งแต่ต้น (05:49 · v1.7.107)",
     title: "ทดสอบสร้างงานใหม่ & โพสต์จริง Facebook Reels + Shopee Video",
     subtitle:
-      "งานจริงบน v1.7.99 ตั้งแต่กดสร้างงานใหม่ วางลิงก์ Shopee เลือก Google Flow 10 วิ ดูหน้าจอ AI ทำงานสด ได้ปกจาก ChatGPT แล้วโพสต์จริงขึ้นเพจ Facebook Reels พร้อมแท็กสินค้า และส่งเข้ามือถือ Samsung SM A207F โพสต์ Shopee Video ติดตะกร้า + ป้ายกำกับ AI อัตโนมัติ ทั้งงานใช้เวลา 7 นาที 39 วินาที",
-    videoSrc: `${R2_PUBLIC_URL}/showcase/live-demo-v1.7.99.mp4`,
-    posterSrc: "/showcase/live-demo-v1.7.99-poster.jpg",
-    durationLabel: "05:45 นาที · 18 ขั้นตอน",
+      "สาธิตจริง (หน้าจอสร้างงาน v1.7.107) ตั้งแต่กดสร้างงานใหม่ วางลิงก์ Shopee เลือก Google Flow ดูหน้าจอ AI ทำงานสด ได้ปกจาก ChatGPT แล้วโพสต์จริงขึ้นเพจ Facebook Reels พร้อมแท็กสินค้า และส่งเข้ามือถือ Samsung SM A207F โพสต์ Shopee Video ติดตะกร้า + ป้ายกำกับ AI อัตโนมัติ",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/live-demo-v1.7.107.mp4`,
+    posterSrc: "/showcase/live-demo-v1.7.107-poster.jpg",
+    durationLabel: "05:49 นาที · 18 ขั้นตอน",
     resolutionLabel: "Full HD 1080p",
     chapters: [
       {
@@ -667,40 +670,40 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
         id: "demo-4",
         number: "04",
         title: "ขั้น 3: เลือกพรีเซนเตอร์",
-        timeLabel: "01:02",
-        startSec: 62.74,
+        timeLabel: "01:00",
+        startSec: 60.91,
         summary: "เลือกนางแบบสาวผมยาวถือสินค้าในคลิป",
       },
       {
         id: "demo-5",
         number: "05",
         title: "ขั้น 4: เปิด Facebook Page + Shopee Video",
-        timeLabel: "01:16",
-        startSec: 76.42,
+        timeLabel: "01:14",
+        startSec: 74.59,
         summary: "เลือกเพจ Facebook และโพสต์ Shopee Video ผ่านมือถือ Android",
       },
       {
         id: "demo-6",
         number: "06",
         title: "ขั้น 5: ตั้งเวลาได้ ตรวจสรุป & ส่งเข้าคิว",
-        timeLabel: "01:36",
-        startSec: 96.13,
+        timeLabel: "01:34",
+        startSec: 94.30,
         summary: "ปล่อยเวลาว่างให้ทำทันที ตรวจข้อมูลแล้วกดสร้างงานและส่งเข้าคิว",
       },
       {
         id: "demo-7",
         number: "07",
         title: "ขั้น Prompt: คัดรูปสินค้า & AI เขียนบท",
-        timeLabel: "02:09",
-        startSec: 129.87,
+        timeLabel: "02:10",
+        startSec: 130.50,
         summary: "ตัดรูปแบนเนอร์ออก ให้ AI เขียน Prompt และแคปชั่นไทย ไม่ถึงนาที",
       },
       {
         id: "demo-8",
         number: "08",
         title: "ดูหน้าจอสด Google Flow",
-        timeLabel: "02:33",
-        startSec: 153.00,
+        timeLabel: "02:32",
+        startSec: 152.94,
         summary: "ระบบแนบรูปพรีเซนเตอร์และสินค้า ส่ง Prompt และกดอนุมัติเครดิตในแชต Flow เอง",
       },
       {
@@ -708,55 +711,55 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
         number: "09",
         title: "ได้คลิป 10 วิ & ปกจาก ChatGPT",
         timeLabel: "02:53",
-        startSec: 173.08,
+        startSec: 173.67,
         summary: "Flow สร้างคลิปเสร็จในราว 2 นาทีครึ่ง รวมไฟล์ และให้ ChatGPT ทำปก 9:16",
       },
       {
         id: "demo-10",
         number: "10",
         title: "Facebook Reels โพสต์สำเร็จ",
-        timeLabel: "03:12",
-        startSec: 192.12,
+        timeLabel: "03:13",
+        startSec: 193.61,
         summary: "อัปโหลดคลิป ใส่ปก แคปชั่น ป้าย AI ได้ลิงก์โพสต์จริงกลับมาในการ์ดงาน",
       },
       {
         id: "demo-11",
         number: "11",
         title: "ตรวจ Reel จริงบน Facebook",
-        timeLabel: "03:34",
-        startSec: 214.55,
+        timeLabel: "03:36",
+        startSec: 216.04,
         summary: "Reel ขึ้นในชื่อเพจ มีแท็กสินค้า ป้ายเนื้อหาที่สร้างโดย AI และขึ้นอันแรกในแท็บ Reels",
       },
       {
         id: "demo-12",
         number: "12",
         title: "Shopee (จอคู่): ส่งเข้ามือถือ & เปิดแอป",
-        timeLabel: "03:49",
-        startSec: 229.82,
+        timeLabel: "03:51",
+        startSec: 231.31,
         summary: "ส่งคลิปเข้าเครื่อง Samsung SM A207F เปิดแอป Shopee ไป Live & Video และคลังภาพ",
       },
       {
         id: "demo-13",
         number: "13",
         title: "Shopee: เลือกคลิป & โหลดเข้าแอป",
-        timeLabel: "04:09",
-        startSec: 249.19,
+        timeLabel: "04:11",
+        startSec: 251.58,
         summary: "เลือกคลิปล่าสุดจากคลังภาพ กดถัดไป แล้วรอโหลดเข้าหน้าเพิ่มแคปชั่น",
       },
       {
         id: "demo-14",
         number: "14",
         title: "Shopee: พิมพ์แคปชั่นไทย & แฮชแท็ก",
-        timeLabel: "04:20",
-        startSec: 260.72,
+        timeLabel: "04:21",
+        startSec: 261.44,
         summary: "พิมพ์ชื่อสินค้า จุดเด่น ลิงก์ และแฮชแท็กให้พอดีกับที่แอปรับได้",
       },
       {
         id: "demo-15",
         number: "15",
         title: "Shopee: วางลิงก์ผูกตะกร้าสินค้า",
-        timeLabel: "04:32",
-        startSec: 272.66,
+        timeLabel: "04:33",
+        startSec: 273.38,
         summary: "แท็บ Affiliate → กรอกลิงก์สินค้า เจอสินค้าค่าคอมสูงสุด 15% แล้วกดเพิ่ม",
       },
       {
@@ -764,35 +767,35 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
         number: "16",
         title: "Shopee: เปิดป้าย AI & กดโพสต์",
         timeLabel: "04:52",
-        startSec: 292.09,
+        startSec: 292.82,
         summary: "เปิดสวิตช์ครีเอเตอร์เพิ่มป้ายกำกับ AI กดโพสต์ แล้วแอปอัปโหลดคลิป",
       },
       {
         id: "demo-17",
         number: "17",
         title: "ตรวจโปรไฟล์ Shopee Video",
-        timeLabel: "05:07",
-        startSec: 307.23,
+        timeLabel: "05:09",
+        startSec: 309.23,
         summary: "คลิปใหม่ขึ้นอันแรกพร้อมตะกร้า และการ์ดงานขึ้นป้าย Shopee Video โพสต์แล้ว",
       },
       {
         id: "demo-18",
         number: "18",
         title: "สรุป: โพสต์จริงครบ 2 ช่องทางใน 7 นาทีครึ่ง",
-        timeLabel: "05:21",
-        startSec: 321.10,
+        timeLabel: "05:24",
+        startSec: 324.44,
         summary: "ลิงก์เดียว ได้คลิป 10 วิ ปก ChatGPT โพสต์ Facebook Reels และ Shopee Video",
       },
     ],
   },
   {
-    id: "schedule-demo-v1.7.99",
-    tabLabel: "ตั้งเวลาโพสต์ล่วงหน้า (03:43 · v1.7.99)",
+    id: "schedule-demo-v1.7.107",
+    tabLabel: "ตั้งเวลาโพสต์ล่วงหน้า (03:43 · v1.7.107)",
     title: "สาธิตตั้งเวลาโพสต์ล่วงหน้า: ทำคลิปก่อน แล้วโพสต์เองตรงเวลา",
     subtitle:
-      "งานจริงบน v1.7.99 สร้างงานตอน 08:03 ใส่เวลาโพสต์ 08:30 ในขั้นที่ 5 คลิป Google Flow 10 วิเสร็จตั้งแต่ 08:06 แล้วรออยู่ในคิว จนถึง 08:30 ระบบโพสต์ลงเพจ Facebook Reels เองโดยไม่ต้องกดอะไร พร้อมแนะนำปุ่มโพสต์ทันที การเลื่อนเวลา การตั้งเวลาหลายงานพร้อมกัน ตารางโพสต์รายวัน และกรณีปิดคอมจนเลยเวลาโพสต์",
-    videoSrc: `${R2_PUBLIC_URL}/showcase/schedule-demo-v1.7.99.mp4`,
-    posterSrc: "/showcase/schedule-demo-v1.7.99-poster.jpg",
+      "สาธิตจริง (หน้าจอ v1.7.107) สร้างงานตอน 08:03 ใส่เวลาโพสต์ 08:30 ในขั้นที่ 5 คลิป Google Flow เสร็จตั้งแต่ 08:06 แล้วรออยู่ในคิว จนถึง 08:30 ระบบโพสต์ลงเพจ Facebook Reels เองโดยไม่ต้องกดอะไร พร้อมแนะนำปุ่มโพสต์ทันที การเลื่อนเวลา การตั้งเวลาหลายงานพร้อมกัน ตารางโพสต์รายวัน และกรณีปิดคอมจนเลยเวลาโพสต์",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/schedule-demo-v1.7.107.mp4`,
+    posterSrc: "/showcase/schedule-demo-v1.7.107-poster.jpg",
     durationLabel: "03:43 นาที · 5 ตอน",
     resolutionLabel: "Full HD 1080p",
     chapters: [
@@ -839,20 +842,20 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     ],
   },
   {
-    id: "full-manual-v1.7.99",
-    tabLabel: "คู่มือสอนครบทุกเมนู 9 บท (12:55 · v1.7.99)",
-    title: "วิดีโอสอนการใช้งาน ZenFlowAI v1.7.99 ครบทุกขั้นตอน",
+    id: "full-manual-v1.7.107",
+    tabLabel: "คู่มือสอนครบทุกเมนู 9 บท (13:25 · v1.7.107)",
+    title: "วิดีโอสอนการใช้งาน ZenFlowAI v1.7.107 ครบทุกขั้นตอน",
     subtitle:
-      "อธิบายครบทุกเมนู v1.7.99: ตั้งเวลาโพสต์แยกจากเวลาเริ่มทำคลิป โพสต์ให้เองเมื่อเปิดเครื่องหลังเลยเวลา หน้าสรุปผลโพสต์รายวัน/รายสัปดาห์ แถบเมนูจัดหมวดใหม่ เมนูโพสต์คลิป/รูปที่มีแล้ว ชุด Prompt ในคลังตั้งต้น ตัวช่วยสร้างงาน 5 ขั้นลำดับใหม่ เปิด/ซื้อ/ต่ออายุ/เช็กคีย์ เชื่อมบัญชี AI 10/15/20 วิ เลือกสินค้า TikTok Showcase & จับคู่อัตโนมัติ ค้นหา Shopee 1,000 รายการ แยกการ์ด YouTube Shorts / IG Reels / Threads หน้ามือถือสลับหลายเครื่อง USB+Wi-Fi ดูจอสด และแนบรูป/วิดีโอส่งข้อมูลทีมงาน 1 คลิก",
-    videoSrc: `${R2_PUBLIC_URL}/showcase/tutorial-v1.7.99.mp4`,
-    posterSrc: "/showcase/tutorial-v1.7.99-poster.jpg",
-    durationLabel: "12:55 นาที · 9 บท",
+      "อธิบายครบทุกเมนู v1.7.107: Meta AI 10/15/20/30 วิ, ปิดเสียงพูด AI ใช้เพลง BGM ล้วน, รายงานยอดขายตารางคำสั่งซื้อ Shopee & ยอดวิว Facebook จริง, เชื่อมมือถือ Wi-Fi อัตโนมัติหลังเสียบสาย USB และช่วยกันโพสต์พร้อมกันหลายเครื่อง (พร้อมแอปมือถือ v0.9.6), ตารางโพสต์, โพสต์งานที่เลยเวลา, หน้าสรุปผลโพสต์, เมนูโพสต์คลิป/รูปที่มีแล้ว, ชุด Prompt, TikTok Showcase, ค้นหา Shopee 1,000 รายการ และส่งข้อมูลทีมงาน 1 คลิก",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/tutorial-v1.7.107.mp4`,
+    posterSrc: "/showcase/tutorial-v1.7.107-poster.jpg",
+    durationLabel: "13:25 นาที · 9 บท",
     resolutionLabel: "Full HD 1080p",
     chapters: [
       {
         id: "ch-1",
         number: "01",
-        title: "รู้จัก ZenFlowAI v1.7.99",
+        title: "รู้จัก ZenFlowAI v1.7.107",
         timeLabel: "00:00",
         startSec: 0.00,
         summary: "เมนูซ้ายจัดหมวดใหม่ตามขั้นตอนงานจริง เมนูโพสต์คลิป/รูปที่มีแล้ว และ Ctrl+K",
@@ -861,64 +864,64 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
         id: "ch-2",
         number: "02",
         title: "License และตัวช่วยตั้งค่าเริ่มต้น",
-        timeLabel: "00:59",
-        startSec: 59.97,
+        timeLabel: "01:03",
+        startSec: 62.78,
         summary: "ทดลอง 3 วัน คีย์ PRO ซื้อ/ต่ออายุในโปรแกรม เช็ก/กู้คีย์ และตัวช่วยตั้งค่า",
       },
       {
         id: "ch-3",
         number: "03",
         title: "เชื่อมต่อบัญชี AI และช่องทางโพสต์",
-        timeLabel: "01:54",
-        startSec: 114.54,
+        timeLabel: "01:57",
+        startSec: 117.35,
         summary: "Flow/Meta AI 10/15/20 วิ, สลับเมื่อ Meta AI จำกัดวิดีโอ, มือถือหลายเครื่อง & ดูจอสด",
       },
       {
         id: "ch-4",
         number: "04",
         title: "สร้างงานทีละชิ้น (5 ขั้นตอน)",
-        timeLabel: "03:37",
-        startSec: 217.99,
+        timeLabel: "03:54",
+        startSec: 233.61,
         summary: "ขั้นสินค้า › ผลลัพธ์ › เนื้อหา › ช่องทาง › ตรวจ, ชุด Prompt, TikTok Showcase และตั้งเวลาโพสต์ / เวลาเริ่มทำคลิป",
       },
       {
         id: "ch-5",
         number: "05",
         title: "คลังสินค้าและสร้างงานแบบชุด (Batch)",
-        timeLabel: "06:27",
-        startSec: 387.16,
+        timeLabel: "06:50",
+        startSec: 410.32,
         summary: "ดึงสินค้า Shopee 1,000 รายการ เรียง 5 แบบ ตั้งความยาวคลิปและเวลาโพสต์",
       },
       {
         id: "ch-6",
         number: "06",
         title: "คิวงาน ตรวจคลิป คลังสื่อ และโพสต์คลิปที่มีแล้ว",
-        timeLabel: "07:18",
-        startSec: 438.82,
+        timeLabel: "07:47",
+        startSec: 467.19,
         summary: "ปุ่มโพสต์ Shopee Video, กล่องหมายเหตุสีส้ม, คลังสื่อ + ตัดต่อ และโพสต์คลิป/รูปที่มีแล้ว 3 ขั้นตอน",
       },
       {
         id: "ch-7",
         number: "07",
         title: "ช่องทางโพสต์ ตารางโพสต์ และเมื่อปิดคอม",
-        timeLabel: "09:22",
-        startSec: 562.60,
+        timeLabel: "09:51",
+        startSec: 590.96,
         summary: "FB, TikTok, Shopee และแยกการ์ด YouTube Shorts, IG Reels, Threads พร้อมตารางเวลา และโพสต์ให้เองเมื่อเปิดเครื่องหลังเลยเวลาโพสต์",
       },
       {
         id: "ch-8",
         number: "08",
         title: "รายงานยอดขาย สรุปผลโพสต์ และอัปเดต",
-        timeLabel: "10:45",
-        startSec: 645.04,
+        timeLabel: "11:13",
+        startSec: 673.41,
         summary: "เช็กค่าคอมมิชชัน หน้าสรุปผลโพสต์รายวัน/รายสัปดาห์ ตั้งค่าแจ้งเตือน Telegram/Discord และอัปเดตโปรแกรม",
       },
       {
         id: "ch-9",
         number: "09",
         title: "ตรวจเครื่องและส่งไฟล์ให้ทีมงานเมื่อติดปัญหา",
-        timeLabel: "11:54",
-        startSec: 714.25,
+        timeLabel: "12:24",
+        startSec: 743.79,
         summary: "ปุ่มตรวจระบบ ช่องอาการ แนบรูป/วิดีโอ 5 ไฟล์ และส่งข้อมูลทีมงานใน 1 คลิก",
       },
     ],
@@ -944,13 +947,13 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     id: "video-and-ai-label",
     question: "คลิปทำได้ยาวกี่วินาที และมีโหมดตรวจคลิปหรือสินค้าล้วนไหม?",
     answer:
-      "Google Flow เลือกได้ 10 วิ (รองรับโมเดล Omni 1.1) และ 15 วิ ส่วน Meta AI เลือกได้ทั้ง 10 วิ (คลิปเดียวไม่ต้องต่อ), 15 วิ (10+5 วิต่อเนียน) และ 20 วิแบบรายชิ้น เสียงพากย์ปรับคำเข้ากับหมวดสินค้าไม่ซ้ำประโยคเดิม มีโหมดสินค้าล้วน 100% ลบรูปสินค้าทีละรูป/เพิ่มรูปได้ หาก Meta AI ยังไม่มีสิทธิ์สร้างวิดีโอระบบจะแจ้งตรงๆ (ไม่ขึ้นโควตาเต็ม) และสลับบัญชี/ไป Google Flow ให้อัตโนมัติ พร้อมสวิตช์ตรวจคลิปเทียบสินค้าจริงและติดป้าย AI ให้ครบ",
+      "Google Flow เลือกได้ 10 วิ (รองรับโมเดล Omni 1.1) และ 15 วิ ส่วน Meta AI เลือกได้ทั้ง 10 วิ (คลิปเดียวไม่ต้องต่อ), 15 วิ (10+5 วิ), 20 วิ และ 30 วิ (3×10 วิ) หรือเลือกปิดเสียงพูด AI ใช้เพลง BGM ล้วนได้ พร้อมโหมดสินค้าล้วน ปรับแต่งพรีเซนเตอร์ครบชุด สลับบัญชี/ไป Google Flow อัตโนมัติ และตรวจคลิปเทียบสินค้าจริง",
   },
   {
     id: "channels-and-mobile",
     question: "โพสต์ลงช่องทางไหนได้บ้าง ตั้งตารางรายวันและดูยอดขายได้ไหม?",
     answer:
-      "โพสต์ได้ครบ Facebook Page/Profile (ตรวจคลิปขึ้นเพจจริงก่อนนับกันโพสต์ซ้ำ), TikTok Studio (ตั้งเห็นเฉพาะฉันเทสต์ก่อน + ปักตะกร้า), IG Reels, YouTube Shorts, Threads และ Shopee Video ผ่านหน้ามือถือโฉมใหม่ที่หมุนสลับส่งงานเข้า Android หลายเครื่องพร้อมดูจอสดได้ทันที พร้อมตารางโพสต์รายวันและรายงานยอดขายในหน้าเดียว",
+      "โพสต์ได้ครบ Facebook Page/Profile/Groups (ตรวจคลิปขึ้นเพจจริงก่อนนับ), TikTok Studio (ตั้งเห็นเฉพาะฉันเทสต์ก่อน + ปักตะกร้า), IG Reels, YouTube Shorts, Threads และ Shopee Video เสียบ USB เปิด Wi-Fi อัตโนมัติ ช่วยกันโพสต์พร้อมกันหลายเครื่อง ดูจอสด (พร้อมแอปมือถือ v0.9.6) และรายงานยอดขาย Shopee Web + ยอดวิว Facebook ในหน้าเดียว",
   },
   {
     id: "license-update",
@@ -1121,7 +1124,7 @@ export const AI_ACCOUNT_STRATEGIES: AiStrategyCard[] = [
     accent: "green",
     points: [
       "เชื่อมต่อบัญชี Google Flow ฟรี 5–10 บัญชี (ได้ 50 เครดิต/วัน/บัญชี → 1 คลิป 10 วิ 720p/บัญชี/วัน)",
-      "เสริมด้วย Meta AI ฟรี 2–4 บัญชี สำหรับคลิป 10/15/20 วิ เพื่อหมุนสลับเวลา Flow เครดิตหมด",
+      "เสริมด้วย Meta AI ฟรี 2–4 บัญชี สำหรับคลิป 10/15/20/30 วิ เพื่อหมุนสลับเวลา Flow เครดิตหมด",
       "ใส่ Gemini API Key ฟรี 2–3 คีย์ สำหรับคิดบทและทำรูปโฆษณา/ปกคลิปโดยไม่ต้องจ่ายรายเดือน",
     ],
   },
