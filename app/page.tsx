@@ -99,11 +99,14 @@ export default function ZenFlowHomePage() {
         <SampleGallery />
 
         {/* Features Section */}
-        <section id="features" className="scroll-mt-24 border-y border-[var(--zf-line)] bg-[var(--zf-surface)]/45">
+        <section id="features" className="scroll-mt-24 border-y border-white/[0.06] bg-[#0a0c11]/70">
           <div className="mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
             <div className="mx-auto mb-12 max-w-2xl text-center">
               <Reveal index={0}>
-                <h2 className="text-3xl font-bold tracking-tight text-[var(--zf-text)] sm:text-4xl">
+                <span className="zf-section-pill mb-3">
+                  Production Features · ครบจบในโปรแกรมเดียว
+                </span>
+                <h2 className="zf-headline-gradient text-3xl font-extrabold tracking-tight sm:text-4xl">
                   ความสามารถครบวงจรของ ZenFlowAI
                 </h2>
               </Reveal>
@@ -117,11 +120,16 @@ export default function ZenFlowHomePage() {
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {FEATURE_SPECS.map((feature, idx) => (
                 <Reveal key={feature.id} index={idx % 3} staggerMs={120} className="h-full">
-                  <article className="zf-rim-card h-full rounded-2xl p-6">
-                    <span className="inline-block rounded-md border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--zf-orange-hi)]">
-                      {feature.badge}
-                    </span>
-                    <h3 className="mt-4 text-lg font-bold leading-snug text-[var(--zf-text)]">
+                  <article className="zf-rim-card group flex h-full flex-col rounded-2xl p-6">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-block rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-1 text-xs font-bold text-[var(--zf-orange-hi)]">
+                        {feature.badge}
+                      </span>
+                      <span className="font-mono text-[11px] font-semibold text-[var(--zf-text-3)] group-hover:text-[var(--zf-orange-hi)]">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-lg font-bold leading-snug text-white">
                       {feature.title}
                     </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-[var(--zf-text-2)]">
@@ -138,7 +146,10 @@ export default function ZenFlowHomePage() {
         <section id="platforms" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <Reveal index={0}>
-              <h2 className="text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
+              <span className="zf-section-pill mb-3">
+                Multi-Platform Publishing · รองรับ 6 ช่องทางหลัก
+              </span>
+              <h2 className="zf-headline-gradient text-3xl font-extrabold tracking-tight sm:text-4xl">
                 โพสต์ได้ที่ไหนบ้าง
               </h2>
             </Reveal>
@@ -151,33 +162,38 @@ export default function ZenFlowHomePage() {
 
           <RevealGroup staggerMs={120}>
             <RevealItem index={0}>
-              <div className="overflow-x-auto rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-surface)]">
-                <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+              <div className="zf-rim-card overflow-x-auto rounded-2xl">
+                <table className="w-full min-w-[700px] border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-[var(--zf-line)] text-xs text-[var(--zf-text-3)]">
-                      <th className="px-6 py-4 font-medium">แพลตฟอร์ม</th>
-                      <th className="px-6 py-4 font-medium">วิธีโพสต์</th>
-                      <th className="px-6 py-4 font-medium">ปักลิงก์ / ผูกสินค้า</th>
-                      <th className="px-6 py-4 font-medium">ระบบควบคุม &amp; กันสแปม</th>
+                    <tr className="border-b border-white/[0.08] bg-white/[0.03] text-[11px] font-bold uppercase tracking-wider text-[var(--zf-text-3)]">
+                      <th className="px-6 py-4">แพลตฟอร์ม</th>
+                      <th className="px-6 py-4">วิธีโพสต์</th>
+                      <th className="px-6 py-4">ปักลิงก์ / ผูกสินค้า</th>
+                      <th className="px-6 py-4">ระบบควบคุม &amp; กันสแปม</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--zf-line)]">
+                  <tbody className="divide-y divide-white/[0.06]">
                     {PLATFORM_SPECS.map((platform, idx) => (
                       <tr
                         key={platform.id}
                         style={{ "--i": idx + 1 } as CSSProperties}
-                        className="zf-reveal-row hover:bg-[var(--zf-surface-2)]/60"
+                        className="zf-reveal-row transition-colors hover:bg-white/[0.03]"
                       >
-                        <td className="px-6 py-4 font-bold text-[var(--zf-text)] whitespace-nowrap">
+                        <td className="px-6 py-4 font-bold text-white whitespace-nowrap">
                           {platform.name}
                         </td>
-                        <td className="px-6 py-4 font-semibold text-[var(--zf-ok)]">
-                          {platform.publishMethod}
+                        <td className="px-6 py-4">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                            {platform.publishMethod}
+                          </span>
                         </td>
-                        <td className="px-6 py-4 font-semibold text-[var(--zf-ok)]">
-                          {platform.productLink}
+                        <td className="px-6 py-4">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-500/[0.07] px-2.5 py-0.5 text-xs font-semibold text-emerald-200">
+                            {platform.productLink}
+                          </span>
                         </td>
-                        <td className="px-6 py-4 font-medium text-[var(--zf-silver)]">
+                        <td className="px-6 py-4 text-xs font-medium leading-relaxed text-[var(--zf-silver)]">
                           {platform.safetyControl}
                         </td>
                       </tr>
@@ -189,12 +205,12 @@ export default function ZenFlowHomePage() {
           </RevealGroup>
 
           <Reveal index={0}>
-            <div className="mt-5 space-y-2 text-xs leading-relaxed text-[var(--zf-text-3)]">
-              <p>
+            <div className="mt-5 grid gap-3 text-xs leading-relaxed text-[var(--zf-text-2)] sm:grid-cols-2">
+              <p className="rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3">
                 Facebook Page โพสต์ได้ทั้งคลิป Reels และรูปภาพ พร้อมติดป้าย “สร้างโดย AI” โดยไม่แก้ไขรูปต้นฉบับ
                 และวางลิงก์ขายสินค้าในคอมเมนต์แรกให้อัตโนมัติครบทุกช่องทาง
               </p>
-              <p>
+              <p className="rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3">
                 Shopee Video ส่งเข้ามือถือ Android ได้ทั้งผ่านสาย USB และ Wi-Fi ส่วน TikTok Studio ตั้งค่าให้เห็นเฉพาะฉันไว้เช็กคลิปและตะกร้าก่อนปล่อยจริงได้
               </p>
             </div>
@@ -202,11 +218,14 @@ export default function ZenFlowHomePage() {
         </section>
 
         {/* Free Prompt Library 3x2 Grid */}
-        <section className="border-t border-[var(--zf-line)] bg-[var(--zf-bg)]">
+        <section className="border-t border-white/[0.06] bg-[var(--zf-bg)]">
           <div className="mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
             <div className="mx-auto mb-12 max-w-2xl text-center">
               <Reveal index={0}>
-                <h2 className="text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
+                <span className="zf-section-pill mb-3">
+                  Free Creator Library · ใช้งานฟรีทุกคน
+                </span>
+                <h2 className="zf-headline-gradient text-3xl font-extrabold tracking-tight sm:text-4xl">
                   คลังพรอมต์ป้ายยา ฟรี 50 แบบ
                 </h2>
               </Reveal>
@@ -287,7 +306,10 @@ export default function ZenFlowHomePage() {
         <section id="requirements" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 pt-16 sm:px-6 md:pt-24">
           <div className="mb-10 max-w-2xl">
             <Reveal index={0}>
-              <h2 className="text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
+              <span className="zf-section-pill mb-3">
+                System Specifications
+              </span>
+              <h2 className="zf-headline-gradient text-3xl font-extrabold tracking-tight sm:text-4xl">
                 เครื่องที่ใช้ได้
               </h2>
             </Reveal>
@@ -298,7 +320,7 @@ export default function ZenFlowHomePage() {
                   href={DOWNLOAD_URL}
                   download
                   rel="noopener noreferrer"
-                  className="text-[var(--zf-text)] underline underline-offset-4 hover:text-[var(--zf-orange-hi)]"
+                  className="text-white underline underline-offset-4 hover:text-[var(--zf-orange-hi)]"
                 >
                   ดาวน์โหลด ZenFlowAI
                 </a>{" "}
@@ -311,10 +333,15 @@ export default function ZenFlowHomePage() {
             {SYSTEM_REQUIREMENTS.map((group, idx) => (
               <Reveal key={group.platform} index={idx} staggerMs={130} className="h-full">
                 <article className="zf-rim-card h-full rounded-2xl p-6 sm:p-7">
-                  <h3 className="text-lg font-bold text-[var(--zf-text)]">{group.platform}</h3>
-                  <dl className="mt-5 space-y-3.5 text-sm">
+                  <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-4">
+                    <h3 className="text-lg font-bold text-white">{group.platform}</h3>
+                    <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--zf-orange-hi)]">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <dl className="mt-2 divide-y divide-white/[0.06] text-sm">
                     {group.specs.map((row) => (
-                      <div key={row.label} className="grid grid-cols-12 gap-3">
+                      <div key={row.label} className="grid grid-cols-12 gap-3 py-3">
                         <dt className="col-span-4 text-[var(--zf-text-3)]">{row.label}</dt>
                         <dd className="col-span-8 font-medium text-[var(--zf-text)]">{row.value}</dd>
                       </div>
@@ -333,8 +360,12 @@ export default function ZenFlowHomePage() {
         {/* Download & TEPYLIX Trust Section */}
         <section id="download" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 pb-20 sm:px-6">
           <RevealGroup staggerMs={105}>
-            <div className="relative overflow-hidden rounded-3xl border border-[var(--zf-orange-line)] bg-gradient-to-br from-[var(--zf-surface-2)] via-[var(--zf-surface)] to-[var(--zf-bg)] p-8 sm:p-12">
-              <div className="mx-auto max-w-2xl text-center">
+            <div className="relative overflow-hidden rounded-3xl border border-[var(--zf-orange-line)] bg-[linear-gradient(150deg,rgba(28,31,44,0.92)_0%,rgba(14,15,22,0.96)_55%,rgba(10,9,13,0.98)_100%)] p-8 shadow-[inset_0_1px_0_rgba(255,215,165,0.2),0_28px_72px_-20px_rgba(255,107,0,0.28)] sm:p-12">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-28 left-1/2 h-64 w-2/3 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,107,0,0.22)_0%,transparent_70%)] blur-3xl"
+              />
+              <div className="relative mx-auto max-w-2xl text-center">
                 <RevealItem index={0}>
                   <div className="mb-5 flex flex-col items-center gap-3">
                     <div className="zf-float-slow h-16 w-16 overflow-hidden rounded-2xl border border-[var(--zf-orange-line)] shadow-[0_0_24px_rgba(255,107,0,0.3)]">
@@ -443,8 +474,12 @@ export default function ZenFlowHomePage() {
       </main>
 
       {/* TEPYLIX Parent Brand Footer */}
-      <footer className="border-t border-[var(--zf-line)] bg-[var(--zf-surface)]/55">
-        <div className="mx-auto max-w-[1160px] px-5 py-12 sm:px-6 md:py-14">
+      <footer className="relative border-t border-white/[0.07] bg-[#090b10]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--zf-orange-line)] to-transparent"
+        />
+        <div className="mx-auto max-w-[1160px] px-5 py-12 sm:px-6 md:py-16">
           <div className="grid gap-10 md:grid-cols-12">
             {/* Brand Column */}
             <div className="md:col-span-5">

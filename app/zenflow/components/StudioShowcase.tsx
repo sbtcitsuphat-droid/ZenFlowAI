@@ -198,16 +198,16 @@ export function StudioShowcase() {
       {/* Section Header (centered editorial layout matching MeowFair, no orphan wrap or mono Thai) */}
       <div className="mx-auto mb-6 max-w-3xl text-center lg:mb-2">
         <Reveal index={0}>
-          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--zf-orange-hi)]">
+          <span className="zf-section-pill">
             <span>โหมดการทำงาน</span>
-            <span className="opacity-50">·</span>
+            <span className="opacity-45">·</span>
             <span>เลื่อนลงเพื่อดูทีละโหมด</span>
           </span>
         </Reveal>
         <Reveal index={1}>
-          <h2 className="mt-3.5 text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
-            รูปแบบงานที่รองรับ{" "}
-            <span className="inline-block whitespace-nowrap rounded-xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 text-[var(--zf-orange-hi)]">
+          <h2 className="mt-3.5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <span className="zf-headline-gradient">รูปแบบงานที่รองรับ</span>{" "}
+            <span className="inline-block whitespace-nowrap rounded-xl border border-[var(--zf-orange-line)] bg-[linear-gradient(135deg,rgba(255,107,0,0.18),rgba(255,166,43,0.06))] px-3 py-0.5 text-[var(--zf-orange-hi)] shadow-[inset_0_1px_0_rgba(255,210,150,0.16)]">
               ครบทุกโหมด
             </span>
           </h2>
@@ -286,12 +286,12 @@ export function StudioShowcase() {
 
             {/* Right Column: Tilted Studio UI Mockup with Blur Cross-Fade & Floating Toast */}
             <div className="relative lg:col-span-6">
-              <div className="zf-rim-card relative overflow-hidden rounded-3xl p-5 transition-transform duration-700 [transition-timing-function:var(--ease-enter)] lg:-rotate-[1.2deg] lg:hover:rotate-0">
-                <div className="flex items-center justify-between gap-3 border-b border-[var(--zf-line)] pb-3.5">
+              <div className="zf-rim-card relative overflow-hidden rounded-3xl p-5 sm:p-6 transition-transform duration-700 [transition-timing-function:var(--ease-enter)] lg:-rotate-[1.2deg] lg:hover:rotate-0">
+                <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
                   <div className="flex items-center gap-1.5">
                     <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
                     <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--zf-orange)]/75" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--zf-orange)] shadow-[0_0_8px_rgba(255,107,0,0.7)]" />
                     <span className="ml-2 font-mono text-xs text-[var(--zf-text-2)]">
                       {visualMeta.fileLabel}
                     </span>
@@ -303,7 +303,7 @@ export function StudioShowcase() {
 
                 <div
                   key={`preview-${currentMode.id}`}
-                  className="zf-blur-swap mt-5 flex flex-col items-center rounded-2xl border border-[var(--zf-orange-line)]/50 bg-[var(--zf-bg)] p-5 text-center"
+                  className="zf-blur-swap mt-5 flex flex-col items-center rounded-2xl border border-[var(--zf-orange-line)]/45 bg-[linear-gradient(160deg,#090a0f_0%,#11131b_100%)] p-5 text-center shadow-inner"
                 >
                   <div className="flex w-full flex-col items-center gap-4 sm:flex-row sm:text-left">
                     <a

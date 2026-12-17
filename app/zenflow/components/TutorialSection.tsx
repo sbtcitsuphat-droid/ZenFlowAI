@@ -105,10 +105,10 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
         <div className="max-w-2xl">
           <Reveal index={0}>
             <div className="inline-flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-1 text-xs font-semibold text-[var(--zf-orange-hi)]">
+              <span className="zf-section-pill">
                 ▶ วิดีโอสอนใช้งานจริง
               </span>
-              <span className="rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface-2)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--zf-text-2)]">
+              <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-[11px] font-semibold text-[var(--zf-silver)]">
                 {activeVideo.durationLabel} · {activeVideo.resolutionLabel}
               </span>
             </div>
@@ -117,8 +117,8 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
             <h2
               className={
                 compact
-                  ? "mt-3 text-2xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-3xl"
-                  : "mt-3 text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl"
+                  ? "zf-headline-gradient mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl"
+                  : "zf-headline-gradient mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl"
               }
             >
               {activeVideo.title}
@@ -164,8 +164,8 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
                 onClick={() => handleSelectVideo(idx)}
                 className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
                   selected
-                    ? "border-[var(--zf-orange)] bg-[var(--zf-orange-soft)] text-[var(--zf-text)] shadow-[0_0_20px_rgba(255,107,0,0.18)]"
-                    : "border-[var(--zf-line)] bg-[var(--zf-surface-2)]/70 text-[var(--zf-text-2)] hover:border-[var(--zf-line-strong)] hover:text-[var(--zf-text)]"
+                    ? "border-[var(--zf-orange-line)] bg-[linear-gradient(135deg,rgba(255,107,0,0.2),rgba(255,166,43,0.08))] text-white shadow-[inset_0_1px_0_rgba(255,220,170,0.18),0_0_22px_rgba(255,107,0,0.22)]"
+                    : "border-white/10 bg-[#12141c]/85 text-[var(--zf-text-2)] hover:border-white/20 hover:text-white"
                 }`}
               >
                 <span

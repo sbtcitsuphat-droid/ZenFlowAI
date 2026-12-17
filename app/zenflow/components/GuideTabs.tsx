@@ -90,12 +90,12 @@ export function GuideTabs() {
     <section id="guide" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
       <div className="mb-12 max-w-2xl">
         <Reveal index={0}>
-          <span className="text-xs font-semibold tracking-wider text-[var(--zf-orange-hi)]">
+          <span className="zf-section-pill">
             วิธีใช้งานทีละขั้น · 5 ขั้นตอน
           </span>
         </Reveal>
         <Reveal index={1}>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--zf-text)] sm:text-4xl">
+          <h2 className="zf-headline-gradient mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
             สร้างงานใน 5 ขั้นตอน ตั้งแต่เลือกสินค้าจนโพสต์
           </h2>
         </Reveal>

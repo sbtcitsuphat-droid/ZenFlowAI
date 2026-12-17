@@ -98,13 +98,13 @@ export function Navbar() {
       className={`zf-nav-header sticky top-0 z-50 ${
         scrolled
           ? "px-4 pt-3 sm:px-6"
-          : "border-b border-[var(--zf-line)] bg-[var(--zf-bg)]/85 backdrop-blur-md"
+          : "border-b border-white/[0.06] bg-[#060609]/80 backdrop-blur-xl"
       }`}
     >
       <div
         className={`zf-nav-inner mx-auto flex items-center justify-between gap-2 lg:gap-3 ${
           scrolled
-            ? "h-14 max-w-[1220px] rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface)]/92 px-3 pl-4 backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.65),0_0_24px_rgba(255,107,0,0.12)]"
+            ? "h-14 max-w-[1220px] rounded-full border border-white/15 bg-[#10121a]/88 px-3 pl-4 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_16px_42px_rgba(0,0,0,0.7),0_0_26px_rgba(255,107,0,0.12)]"
             : "h-16 max-w-[1220px] px-5 sm:px-6"
         }`}
       >
@@ -144,10 +144,10 @@ export function Navbar() {
               <Link
                 key={navItem.href}
                 href={navItem.href}
-                className={`whitespace-nowrap rounded-full px-2 py-1.5 text-xs font-medium xl:px-2.5 xl:text-[13px] ${
+                className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-medium xl:px-3 xl:text-[13px] ${
                   isActive
-                    ? "bg-white/10 text-[var(--zf-text)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
-                    : "text-[var(--zf-text-2)] hover:bg-white/[0.06] hover:text-[var(--zf-text)]"
+                    ? "bg-gradient-to-b from-white/14 to-white/[0.06] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_0_14px_rgba(255,107,0,0.12)]"
+                    : "text-[var(--zf-text-2)] hover:bg-white/[0.05] hover:text-white"
                 }`}
               >
                 {navItem.label}

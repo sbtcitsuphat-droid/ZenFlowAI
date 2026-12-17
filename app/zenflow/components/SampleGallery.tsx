@@ -69,12 +69,12 @@ export function SampleGallery() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <Reveal index={0}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--zf-orange-hi)]">
+              <span className="zf-section-pill">
                 ตัวอย่างผลงานจริงจากโปรแกรม
               </span>
             </Reveal>
             <Reveal index={1}>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
+              <h2 className="zf-headline-gradient mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
                 คลิป Reels และรูปโฆษณา 9:16 ที่ระบบสร้างให้จริง
               </h2>
             </Reveal>
@@ -86,7 +86,7 @@ export function SampleGallery() {
           </div>
 
           {/* Filter Tabs */}
-          <div className="inline-flex shrink-0 flex-wrap gap-1.5 rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-surface)] p-1.5">
+          <div className="inline-flex shrink-0 flex-wrap gap-1.5 rounded-2xl border border-white/10 bg-[#101219]/90 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md">
             {(
               [
                 ["all", `ทั้งหมด (${SAMPLE_REELS.length + SAMPLE_POSTERS.length})`],
@@ -100,10 +100,10 @@ export function SampleGallery() {
                   key={key}
                   type="button"
                   onClick={() => setTab(key)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
                     active
-                      ? "bg-[var(--zf-orange)] text-[#09090b]"
-                      : "text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
+                      ? "bg-gradient-to-r from-[#ff6b00] to-[#ff9e2c] text-[#09090b] shadow-[0_4px_14px_rgba(255,107,0,0.38)]"
+                      : "text-[var(--zf-text-2)] hover:bg-white/[0.05] hover:text-white"
                   }`}
                 >
                   {label}

@@ -134,12 +134,12 @@ export function PricingSection() {
       <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
         <div className="max-w-2xl">
           <Reveal index={0}>
-            <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-1 text-xs font-semibold text-[var(--zf-orange-hi)]">
+            <span className="zf-section-pill">
               ทดลองใช้ฟรี 3 วัน · ครบทุกฟีเจอร์ ไม่ต้องจ่ายก่อน
             </span>
           </Reveal>
           <Reveal index={1}>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[var(--zf-text)] sm:text-4xl">
+            <h2 className="zf-headline-gradient mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
               แพ็กเกจราคา ZenFlowAI
             </h2>
           </Reveal>
@@ -171,7 +171,7 @@ export function PricingSection() {
       </div>
 
       <Reveal index={2}>
-        <div className="mb-8 flex flex-col justify-between gap-4 rounded-2xl border border-[#ff8c2b]/35 bg-[linear-gradient(120deg,rgba(255,107,0,0.16)_0%,rgba(255,158,0,0.06)_55%,rgba(20,22,29,0.92)_100%)] px-5 py-4 shadow-[0_0_32px_rgba(255,107,0,0.12)] sm:flex-row sm:items-center">
+        <div className="mb-6 flex flex-col justify-between gap-4 rounded-2xl border border-[#ff9838]/35 bg-[linear-gradient(120deg,rgba(255,107,0,0.16)_0%,rgba(255,158,0,0.06)_55%,rgba(16,18,26,0.92)_100%)] px-5 py-4 shadow-[inset_0_1px_0_rgba(255,210,150,0.16),0_12px_36px_-14px_rgba(255,107,0,0.22)] backdrop-blur-md sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[var(--zf-orange)] to-[var(--zf-orange-hi)] px-3 py-1 text-xs font-black text-[#09090b] shadow-sm">
               ⚡ โปรส่งท้ายปี · ลด 33%
@@ -193,40 +193,44 @@ export function PricingSection() {
       <Reveal index={2}>
         <section
           id="promo-zfa100"
-          className="mx-auto mb-8 max-w-[920px] rounded-[16px] border border-[rgba(249,115,22,0.45)] bg-[linear-gradient(135deg,#181412_0%,#141418_65%,#1f1510_100%)] px-6 py-[22px] text-[#f4f4f5] shadow-[0_0_32px_rgba(249,115,22,0.12)]"
+          className="relative mb-7 overflow-hidden rounded-2xl border border-[rgba(249,115,22,0.45)] bg-[linear-gradient(135deg,#181412_0%,#13141c_60%,#211610_100%)] px-6 py-5 text-[#f4f4f5] shadow-[inset_0_1px_0_rgba(255,210,160,0.16),0_14px_40px_-16px_rgba(249,115,22,0.25)] backdrop-blur-md"
         >
-          <div className="flex flex-wrap items-center justify-between gap-[18px]">
+          <div className="flex flex-wrap items-center justify-between gap-5">
             <div className="flex-[1_1_360px]">
-              <span className="inline-block rounded-full bg-[#f97316] px-3 py-1 text-xs font-bold text-[#09090b]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#ff6b00] to-[#ffa62b] px-3 py-1 text-xs font-extrabold text-[#09090b] shadow-sm">
                 โปรโมชั่นลูกค้าใหม่ PC
               </span>
-              <h3 className="mt-2.5 mb-1.5 text-[21px] font-bold leading-[1.35] text-[#f4f4f5]">
+              <h3 className="mt-2.5 mb-1.5 text-[21px] font-bold leading-[1.35] text-white">
                 ลดเพิ่ม ฿100 ทันที เมื่อเลือกแพ็ก 3 เดือน หรือ ตลอดชีพ
               </h3>
-              <p className="m-0 text-sm leading-[1.6] text-[#a1a1aa]">
-                • <strong className="text-[#f4f4f5]">PC 3 เดือน</strong>:{" "}
-                <del>฿390</del> → <strong className="text-[#4ade80]">฿290</strong> (คุ้มเท่าราคา 1 เดือน!)
+              <p className="m-0 text-sm leading-[1.65] text-[#a6b0bf]">
+                • <strong className="text-white">PC 3 เดือน</strong>:{" "}
+                <del className="text-[#6c7587]">฿390</del> →{" "}
+                <strong className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[#4ade80]">฿290</strong>{" "}
+                (คุ้มเท่าราคา 1 เดือน!)
                 <br />
-                • <strong className="text-[#f4f4f5]">PC ตลอดชีพ</strong>:{" "}
-                <del>฿999</del> → <strong className="text-[#4ade80]">฿899</strong> (จ่ายครั้งเดียว ไม่มีรายเดือน)
+                • <strong className="text-white">PC ตลอดชีพ</strong>:{" "}
+                <del className="text-[#6c7587]">฿999</del> →{" "}
+                <strong className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[#4ade80]">฿899</strong>{" "}
+                (จ่ายครั้งเดียว ไม่มีรายเดือน)
               </p>
             </div>
 
-            <div className="w-full min-w-[260px] flex-[0_0_auto] rounded-[12px] border border-dashed border-[#f97316] bg-[#0d0d0f] px-4 py-3.5 text-center sm:w-auto">
+            <div className="w-full min-w-[270px] flex-[0_0_auto] rounded-xl border border-dashed border-[#f97316]/75 bg-[#090a0e]/90 px-4 py-3.5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:w-auto">
               <div className="mb-1.5 text-xs text-[#a1a1aa]">
                 กดปุ่มซื้อด้านล่างเพื่อใช้โค้ดอัตโนมัติ
               </div>
-              <div className="mb-2.5 flex items-center justify-center gap-2">
+              <div className="mb-3 flex items-center justify-center gap-2">
                 <code
                   id="zfa100-code"
-                  className="font-mono text-[20px] font-bold tracking-[1.5px] text-[#fb923c]"
+                  className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[20px] font-bold tracking-[1.5px] text-[#ffb44c]"
                 >
                   {PROMO_ZFA100_CODE}
                 </code>
                 <button
                   type="button"
                   onClick={handleCopyPromo}
-                  className="cursor-pointer rounded-[8px] border border-[#3f3f46] bg-[#27272a] px-3 py-1.5 text-xs font-medium text-[#fafafa] transition-colors hover:border-[#f97316]"
+                  className="cursor-pointer rounded-lg border border-white/15 bg-white/[0.07] px-3 py-1.5 text-xs font-semibold text-[#fafafa] transition-colors hover:border-[#f97316] hover:bg-white/[0.12]"
                 >
                   {promoCopied ? "คัดลอกแล้ว ✓" : "คัดลอก"}
                 </button>
@@ -235,14 +239,14 @@ export function PricingSection() {
                 <a
                   href={`${SHOP_URL}/buy?plan=3m&promo=${PROMO_ZFA100_CODE}`}
                   rel="noopener noreferrer"
-                  className="flex-1 rounded-[8px] bg-[#f97316] px-3 py-[9px] text-[13px] font-bold text-[#09090b] no-underline transition-all hover:brightness-110"
+                  className="flex-1 rounded-lg px-3 py-2 text-[13px] font-bold no-underline zf-glow-btn"
                 >
                   ซื้อ 3 เดือน (฿290)
                 </a>
                 <a
                   href={`${SHOP_URL}/buy?plan=life&promo=${PROMO_ZFA100_CODE}`}
                   rel="noopener noreferrer"
-                  className="flex-1 rounded-[8px] border border-[#3f3f46] bg-[#1a1a1f] px-3 py-[9px] text-[13px] font-bold text-[#fafafa] no-underline transition-colors hover:border-[#f97316]"
+                  className="flex-1 rounded-lg px-3 py-2 text-[13px] font-bold no-underline zf-ghost-btn"
                 >
                   ตลอดชีพ (฿899)
                 </a>
@@ -253,19 +257,19 @@ export function PricingSection() {
       </Reveal>
 
       <Reveal index={2}>
-        <div className="mb-6 rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] p-4 sm:p-5">
+        <div className="mb-8 rounded-2xl border border-white/10 bg-[#101219]/90 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md sm:p-5">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-            <div className="inline-flex w-fit rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] p-1">
+            <div className="inline-flex w-fit rounded-xl border border-white/10 bg-[#07080c] p-1">
               <button
                 type="button"
                 onClick={() => {
                   setPurchaseMode("new");
                   setRenewError(null);
                 }}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all ${
                   purchaseMode === "new"
-                    ? "bg-[var(--zf-orange)] text-[#09090b]"
-                    : "text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
+                    ? "bg-gradient-to-r from-[#ff6b00] to-[#ff9e2c] text-[#09090b] shadow-[0_2px_10px_rgba(255,107,0,0.35)]"
+                    : "text-[var(--zf-text-2)] hover:text-white"
                 }`}
               >
                 ซื้อคีย์ใหม่ (เครื่องใหม่)
@@ -273,10 +277,10 @@ export function PricingSection() {
               <button
                 type="button"
                 onClick={() => setPurchaseMode("renew")}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all ${
                   purchaseMode === "renew"
-                    ? "bg-[var(--zf-orange)] text-[#09090b]"
-                    : "text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
+                    ? "bg-gradient-to-r from-[#ff6b00] to-[#ff9e2c] text-[#09090b] shadow-[0_2px_10px_rgba(255,107,0,0.35)]"
+                    : "text-[var(--zf-text-2)] hover:text-white"
                 }`}
               >
                 ต่ออายุ / อัปเกรดคีย์เดิม

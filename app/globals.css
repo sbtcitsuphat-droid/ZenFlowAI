@@ -7,23 +7,24 @@
 }
 
 :root {
-  /* Core Palette (ZenFlow Dark Studio + Orange) */
-  --zf-bg: #09090b;
-  --zf-surface: #121318;
-  --zf-surface-2: #1a1c24;
-  --zf-surface-3: #242731;
-  --zf-line: rgba(255, 255, 255, 0.08);
+  /* Core Palette (ZenFlow Obsidian Studio + Champagne Amber) */
+  --zf-bg: #060609;
+  --zf-surface: #0e1016;
+  --zf-surface-2: #161923;
+  --zf-surface-3: #202432;
+  --zf-line: rgba(255, 255, 255, 0.075);
   --zf-line-strong: rgba(255, 255, 255, 0.16);
-  --zf-text: #f4f6f9;
-  --zf-text-2: #9aa3b2;
-  --zf-text-3: #646d7d;
-  --zf-silver: #e2e8f0;
+  --zf-specular: rgba(255, 255, 255, 0.085);
+  --zf-text: #f5f7fa;
+  --zf-text-2: #a0a9b8;
+  --zf-text-3: #6c7587;
+  --zf-silver: #e5eaf2;
   --zf-orange: #ff6b00;
-  --zf-orange-hi: #ff9e00;
+  --zf-orange-hi: #ffa62b;
   --zf-orange-lo: #d95200;
   --zf-orange-soft: rgba(255, 107, 0, 0.12);
-  --zf-orange-line: rgba(255, 130, 20, 0.42);
-  --zf-ok: #22c55e;
+  --zf-orange-line: rgba(255, 145, 45, 0.42);
+  --zf-ok: #34d399;
 
   /* Parent Brand Tokens (TEPYLIX Navy / Electric Blue / Cyan) */
   --tpx-navy: #0b1e45;
@@ -66,6 +67,9 @@ body {
   overflow-x: clip;
   scroll-behavior: auto;
   background-color: var(--zf-bg);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -8%, rgba(255, 107, 0, 0.09), transparent 65%),
+    radial-gradient(ellipse 55% 35% at 85% 22%, rgba(28, 224, 255, 0.035), transparent 60%);
   color: var(--zf-text);
   font-family: var(--zf-font-sans);
   -webkit-font-smoothing: antialiased;
@@ -99,58 +103,72 @@ select {
 }
 
 /* ============================================================
-   Cards & Buttons — Tactile 0.7s Card Elevation vs Crisp 0.2s CTA
+   Cards & Buttons — Obsidian Glass + Specular Edge Highlight
    ============================================================ */
 .zf-rim-card {
-  background: linear-gradient(145deg, var(--zf-surface-2) 0%, var(--zf-surface) 100%);
+  position: relative;
+  background: linear-gradient(155deg, rgba(26, 29, 40, 0.88) 0%, rgba(13, 15, 21, 0.94) 100%);
   border: 1px solid var(--zf-line);
+  box-shadow:
+    inset 0 1px 0 var(--zf-specular),
+    0 12px 32px -18px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(12px);
   transition:
-    scale var(--dur-morph) var(--ease-enter),
-    transform var(--dur-morph) var(--ease-enter),
-    border-color var(--dur-morph) var(--ease-enter),
-    box-shadow var(--dur-morph) var(--ease-enter);
+    transform var(--dur-medium) var(--ease-enter),
+    border-color var(--dur-medium) var(--ease-enter),
+    box-shadow var(--dur-medium) var(--ease-enter),
+    background var(--dur-medium) var(--ease-enter);
 }
 
 .zf-rim-card:hover {
-  scale: 1.018;
+  transform: translateY(-3px);
   border-color: var(--zf-orange-line);
-  box-shadow: 0 20px 44px -16px rgba(255, 107, 0, 0.26), 0 8px 20px -10px rgba(0, 0, 0, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 190, 120, 0.2),
+    0 24px 48px -18px rgba(255, 107, 0, 0.24),
+    0 10px 24px -12px rgba(0, 0, 0, 0.75);
 }
 
 .zf-conic-card {
   position: relative;
   background:
-    linear-gradient(180deg, var(--zf-surface-2) 0%, var(--zf-surface) 100%) padding-box,
+    linear-gradient(180deg, rgba(28, 30, 42, 0.96) 0%, rgba(12, 14, 20, 0.98) 100%) padding-box,
     conic-gradient(
       from var(--zf-angle),
-      rgba(255, 107, 0, 0.15) 0deg,
-      var(--zf-orange) 70deg,
-      var(--zf-orange-hi) 120deg,
-      rgba(226, 232, 240, 0.45) 180deg,
-      rgba(255, 107, 0, 0.12) 260deg,
-      rgba(255, 107, 0, 0.15) 360deg
+      rgba(255, 107, 0, 0.14) 0deg,
+      var(--zf-orange) 65deg,
+      #ffd089 115deg,
+      rgba(226, 232, 240, 0.48) 175deg,
+      rgba(28, 224, 255, 0.2) 225deg,
+      rgba(255, 107, 0, 0.1) 280deg,
+      rgba(255, 107, 0, 0.14) 360deg
     ) border-box;
-  border: 2px solid transparent;
-  animation: zf-conic-spin 5.5s linear infinite;
-  box-shadow: 0 20px 52px -18px rgba(255, 107, 0, 0.36);
+  border: 1.5px solid transparent;
+  animation: zf-conic-spin 6s linear infinite;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 170, 0.16),
+    0 24px 56px -18px rgba(255, 107, 0, 0.36);
   transition:
-    scale var(--dur-morph) var(--ease-enter),
-    transform var(--dur-morph) var(--ease-enter),
-    box-shadow var(--dur-morph) var(--ease-enter);
+    transform var(--dur-medium) var(--ease-enter),
+    box-shadow var(--dur-medium) var(--ease-enter);
 }
 
 .zf-conic-card:hover {
-  scale: 1.02;
-  box-shadow: 0 26px 60px -16px rgba(255, 107, 0, 0.46);
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 170, 0.26),
+    0 28px 66px -16px rgba(255, 107, 0, 0.48);
 }
 
 .zf-glow-btn {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--zf-orange) 0%, var(--zf-orange-hi) 100%);
+  background: linear-gradient(135deg, #ff6b00 0%, #ff8f1a 55%, #ffb648 100%);
   color: #09090b;
-  font-weight: 700;
-  box-shadow: 0 8px 24px -6px rgba(255, 107, 0, 0.48);
+  font-weight: 800;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 10px 26px -6px rgba(255, 107, 0, 0.52);
   transition:
     transform var(--dur-micro) var(--ease-enter),
     box-shadow var(--dur-medium) var(--ease-enter),
@@ -166,7 +184,7 @@ select {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.48) 50%,
     transparent 100%
   );
   transform: translateX(-140%) skewX(-18deg);
@@ -176,8 +194,10 @@ select {
 
 .zf-glow-btn:hover {
   transform: translateY(-1.5px);
-  filter: brightness(1.07);
-  box-shadow: 0 14px 32px -6px rgba(255, 140, 0, 0.62);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 16px 34px -6px rgba(255, 140, 0, 0.66);
 }
 
 .zf-glow-btn:active {
@@ -185,8 +205,10 @@ select {
 }
 
 .zf-ghost-btn {
-  background: var(--zf-surface-2);
+  background: linear-gradient(180deg, rgba(30, 34, 46, 0.85) 0%, rgba(19, 21, 29, 0.92) 100%);
   border: 1px solid var(--zf-line-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
   color: var(--zf-text);
   transition:
     border-color var(--dur-micro) var(--ease-enter),
@@ -196,9 +218,34 @@ select {
 }
 
 .zf-ghost-btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-1.5px);
   border-color: var(--zf-orange-line);
-  background: var(--zf-surface-3);
+  background: linear-gradient(180deg, rgba(40, 44, 58, 0.95) 0%, rgba(24, 27, 37, 0.98) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 190, 120, 0.16),
+    0 10px 22px -10px rgba(0, 0, 0, 0.7);
+}
+
+.zf-section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 145, 45, 0.34);
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.16) 0%, rgba(255, 166, 43, 0.06) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 210, 150, 0.16);
+  padding: 0.32rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffb44c;
+  letter-spacing: 0.01em;
+}
+
+.zf-headline-gradient {
+  background: linear-gradient(135deg, #ffffff 15%, #e2e8f0 65%, #ffd599 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .zf-ghost-btn:active {

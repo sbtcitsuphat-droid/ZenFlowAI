@@ -30,12 +30,14 @@ export function AiQuotaSection() {
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
           <Reveal index={0}>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-1 text-xs font-bold text-[var(--zf-orange-hi)]">
-              <span>ข้อมูลจากหน้าเว็บทางการ · อัปเดต 13 ธ.ค. 2569</span>
-            </div>
+            <span className="zf-section-pill">
+              <span>ข้อมูลจากหน้าเว็บทางการ</span>
+              <span className="opacity-45">·</span>
+              <span>อัปเดต 13 ธ.ค. 2569</span>
+            </span>
           </Reveal>
           <Reveal index={1}>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
+            <h2 className="zf-headline-gradient mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
               โควตาเครดิต AI และประมาณการคลิปต่อวัน
             </h2>
           </Reveal>
@@ -78,10 +80,10 @@ export function AiQuotaSection() {
         {AI_ROLE_SPECS.map((role, idx) => (
           <Reveal key={role.id} index={idx} staggerMs={90} className="h-full">
             <article
-              className={`h-full rounded-2xl border p-5 transition-colors ${
+              className={`zf-rim-card h-full rounded-2xl p-5 ${
                 role.highlight
-                  ? "border-[var(--zf-orange-line)] bg-gradient-to-b from-[var(--zf-orange-soft)]/50 to-[var(--zf-surface)]"
-                  : "border-[var(--zf-line)] bg-[var(--zf-surface)]"
+                  ? "!border-[var(--zf-orange-line)] !bg-[linear-gradient(160deg,rgba(255,107,0,0.14)_0%,rgba(16,18,26,0.94)_100%)]"
+                  : ""
               }`}
             >
               <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--zf-orange-hi)]">
@@ -100,9 +102,9 @@ export function AiQuotaSection() {
       </div>
 
       {/* Interactive Tabs */}
-      <div className="mt-8 rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-surface)] p-5 sm:p-6">
+      <div className="zf-rim-card mt-8 rounded-2xl p-5 sm:p-6">
         <div
-          className="flex flex-wrap gap-2 border-b border-[var(--zf-line)] pb-4"
+          className="flex flex-wrap gap-2 border-b border-white/[0.08] pb-4"
           role="tablist"
           aria-label="รายละเอียดโควตา AI"
         >
@@ -117,8 +119,8 @@ export function AiQuotaSection() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`rounded-xl px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
                   active
-                    ? "bg-[var(--zf-orange)] text-[#09090b] shadow-[0_0_18px_rgba(255,107,0,0.3)]"
-                    : "border border-[var(--zf-line)] bg-[var(--zf-bg)]/70 text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
+                    ? "bg-gradient-to-r from-[#ff6b00] to-[#ff9e2c] text-[#09090b] shadow-[0_4px_16px_rgba(255,107,0,0.35)]"
+                    : "border border-white/10 bg-[#08090e]/80 text-[var(--zf-text-2)] hover:border-white/20 hover:text-white"
                 }`}
               >
                 {tab.label}

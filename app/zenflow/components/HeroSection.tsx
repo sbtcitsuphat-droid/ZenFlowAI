@@ -159,11 +159,15 @@ export function HeroSection() {
       {/* Ambient studio backdrop */}
       <div
         aria-hidden="true"
-        className="zf-grid-floor pointer-events-none absolute inset-x-0 top-0 h-[540px] opacity-60"
+        className="zf-grid-floor pointer-events-none absolute inset-x-0 top-0 h-[560px] opacity-55"
       />
       <div
         aria-hidden="true"
-        className="zf-ambient-glow pointer-events-none absolute inset-x-0 -top-36 mx-auto h-[460px] max-w-4xl rounded-full bg-[radial-gradient(circle,rgba(255,107,0,0.22)_0%,rgba(255,107,0,0)_70%)] blur-2xl"
+        className="zf-ambient-glow pointer-events-none absolute inset-x-0 -top-40 mx-auto h-[500px] max-w-5xl rounded-full bg-[radial-gradient(circle,rgba(255,107,0,0.2)_0%,rgba(255,166,43,0.06)_42%,transparent_72%)] blur-2xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[8%] top-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(28,224,255,0.07)_0%,transparent_70%)] blur-3xl"
       />
 
       {/* Hero Stage: 2-Column Editorial Copy + Live 9:16 Reels & Poster Showcase */}
@@ -207,16 +211,16 @@ export function HeroSection() {
 
               <h1
                 style={{ "--i": 2 } as CSSProperties}
-                className="zf-hero-step mt-5 text-3xl font-extrabold leading-[1.22] tracking-tight text-[var(--zf-text)] sm:text-5xl lg:text-[48px]"
+                className="zf-hero-step mt-5 text-3xl font-extrabold leading-[1.22] tracking-tight text-white sm:text-5xl lg:text-[48px]"
               >
-                สร้าง{" "}
-                <span className="inline-flex items-center rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-0.5 align-baseline">
-                  <span className="bg-gradient-to-r from-[var(--zf-orange)] to-[var(--zf-orange-hi)] bg-clip-text text-transparent">
+                <span className="zf-headline-gradient">สร้าง</span>{" "}
+                <span className="inline-flex items-center rounded-2xl border border-[var(--zf-orange-line)] bg-[linear-gradient(135deg,rgba(255,107,0,0.18),rgba(255,166,43,0.06))] px-3 py-0.5 align-baseline shadow-[inset_0_1px_0_rgba(255,210,150,0.18),0_8px_24px_-12px_rgba(255,107,0,0.45)]">
+                  <span className="bg-gradient-to-r from-[#ff8a1f] via-[#ffb44c] to-[#ffe0a8] bg-clip-text text-transparent">
                     {typedText || "\u00A0"}
                   </span>
                   <span aria-hidden="true" className="zf-caret" />
                 </span>
-                <span className="mt-2 block">และโพสต์ขาย Affiliate อัตโนมัติ</span>
+                <span className="zf-headline-gradient mt-2 block">และโพสต์ขาย Affiliate อัตโนมัติ</span>
               </h1>
 
               <p
@@ -342,8 +346,8 @@ export function HeroSection() {
                 </a>
 
                 {/* Centerpiece Live 9:16 Reels Video Phone Frame */}
-                <div className="zf-conic-card relative z-10 w-[238px] shrink-0 overflow-hidden rounded-[26px] p-1.5 shadow-[0_28px_64px_rgba(0,0,0,0.85)] sm:w-[264px]">
-                  <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[20px] bg-black">
+                <div className="zf-conic-card relative z-10 w-[238px] shrink-0 overflow-hidden rounded-[28px] p-1.5 shadow-[0_32px_72px_rgba(0,0,0,0.9),0_0_40px_rgba(255,107,0,0.18)] sm:w-[264px]">
+                  <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[22px] bg-black ring-1 ring-white/10">
                     <video
                       ref={videoRef}
                       key={activeReel.id}
@@ -455,11 +459,15 @@ export function HeroSection() {
             const parsed = parseMetricValue(metric.value);
             return (
               <RevealItem key={metric.label} index={idx} className="h-full">
-                <div className="zf-rim-card h-full rounded-2xl p-5">
-                  <p className="font-mono text-2xl font-extrabold text-[var(--zf-orange-hi)]">
+                <div className="zf-rim-card group relative h-full overflow-hidden rounded-2xl p-5">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--zf-orange-hi)]/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  />
+                  <p className="bg-gradient-to-r from-[#ff9838] via-[#ffc266] to-[#fff1d6] bg-clip-text font-mono text-2xl font-extrabold text-transparent sm:text-[26px]">
                     <CountUp target={parsed.num} suffix={parsed.suffix} durationMs={850 + idx * 90} />
                   </p>
-                  <p className="mt-1.5 text-sm font-semibold text-[var(--zf-text)]">
+                  <p className="mt-1.5 text-sm font-bold text-[var(--zf-text)]">
                     {metric.label}
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-[var(--zf-text-2)]">
