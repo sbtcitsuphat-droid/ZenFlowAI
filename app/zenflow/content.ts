@@ -1,5 +1,5 @@
-export const APP_VERSION = "v1.7.107";
-export const INSTALLER_VERSION = "v1.7.107";
+export const APP_VERSION = "v1.7.119";
+export const INSTALLER_VERSION = "v1.7.119";
 
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
 export const SITE_URL = (
@@ -17,7 +17,7 @@ export function assetUrl(rawPath: string): string {
 }
 
 export const DOWNLOAD_URL =
-  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.107.exe";
+  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.119.exe";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
 export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.7.107_TH.pdf";
