@@ -1,61 +1,84 @@
 "use client";
 
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function normalizePath(pathname: string): string {
+  return pathname.replace(/\/+$/, "") || "/";
+}
+
+function scrollToHash(hash: string): boolean {
+  if (!hash || hash === "#" || hash.length > 128) return false;
+  let targetId = "";
+  try {
+    targetId = decodeURIComponent(hash.slice(1)).trim();
+  } catch {
+    return false;
+  }
+  if (!targetId) return false;
+  const targetEl = document.getElementById(targetId);
+  if (!targetEl) return false;
+
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      targetEl.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        block: "start",
+      });
+    });
+  });
+  return true;
+}
 
 export function HashScroll() {
+  const pathname = usePathname();
+  const initialMountRef = useRef(true);
+
   useEffect(() => {
-    // Always start at the very top on reload (prevent browser scroll restoration & stale #hash jump)
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
 
-    const navEntry = performance.getEntriesByType("navigation")[0] as
-      | PerformanceNavigationTiming
-      | undefined;
-    const isReload = navEntry?.type === "reload";
+    let timerId: number | null = null;
+    if (initialMountRef.current) {
+      initialMountRef.current = false;
+      const navEntry = performance.getEntriesByType("navigation")[0] as
+        | PerformanceNavigationTiming
+        | undefined;
+      const isReload = navEntry?.type === "reload";
 
-    if (isReload || !window.location.hash) {
-      if (isReload && window.location.hash) {
-        window.history.replaceState(
-          null,
-          "",
-          window.location.pathname + window.location.search
-        );
-      }
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-      const raf = window.requestAnimationFrame(() => {
+      if (isReload) {
+        if (window.location.hash) {
+          window.history.replaceState(
+            null,
+            "",
+            window.location.pathname + window.location.search
+          );
+        }
         window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-      });
-      // Clean up if unmounted quickly
-      window.setTimeout(() => window.cancelAnimationFrame(raf), 200);
-    }
-
-    const prefersReduced = () =>
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    function scrollToHash(hash: string) {
-      if (!hash || hash === "#" || hash.length > 128) return false;
-      let targetId = "";
-      try {
-        targetId = decodeURIComponent(hash.slice(1)).trim();
-      } catch {
-        return false;
+      } else if (window.location.hash) {
+        timerId = window.setTimeout(() => {
+          scrollToHash(window.location.hash);
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
       }
-      if (!targetId) return false;
-      const targetEl = document.getElementById(targetId);
-      if (!targetEl) return false;
-
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => {
-          targetEl.scrollIntoView({
-            behavior: prefersReduced() ? "auto" : "smooth",
-            block: "start",
-          });
-        });
-      });
-      return true;
+    } else if (window.location.hash) {
+      timerId = window.setTimeout(() => {
+        scrollToHash(window.location.hash);
+      }, 60);
     }
 
+    return () => {
+      if (timerId !== null) window.clearTimeout(timerId);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
     function handleClick(event: MouseEvent) {
       if (
         event.defaultPrevented ||
@@ -82,25 +105,35 @@ export function HashScroll() {
       }
 
       if (url.origin !== window.location.origin) return;
-      if (url.pathname !== window.location.pathname) return;
+      if (normalizePath(url.pathname) !== normalizePath(window.location.pathname)) return;
       if (!url.hash) return;
 
       if (scrollToHash(url.hash)) {
         event.preventDefault();
         if (window.location.hash !== url.hash) {
-          window.history.pushState(null, "", url.hash);
+          window.history.pushState(null, "", window.location.pathname + window.location.search + url.hash);
         }
       }
     }
+
+    const handleHashChange = () => {
+      if (window.location.hash) {
+        scrollToHash(window.location.hash);
+      }
+    };
 
     const handleBeforeUnload = () => {
       window.scrollTo(0, 0);
     };
 
-    document.addEventListener("click", handleClick);
+    // Capture phase runs before Next.js <Link> intercepts the click, so repeat clicks
+    // on the same #hash (e.g. clicking "ราคา" while already on /#pricing) always scroll.
+    document.addEventListener("click", handleClick, true);
+    window.addEventListener("hashchange", handleHashChange);
     window.addEventListener("beforeunload", handleBeforeUnload);
     return () => {
-      document.removeEventListener("click", handleClick);
+      document.removeEventListener("click", handleClick, true);
+      window.removeEventListener("hashchange", handleHashChange);
       window.removeEventListener("beforeunload", handleBeforeUnload);
     };
   }, []);
