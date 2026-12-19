@@ -72,6 +72,7 @@ async function checkOfflineBuild() {
     "zenflow-logo.jpg",
     "zenflow-wordmark.png",
     "tepylix-logo.png",
+    path.join("showcase", "promo-zfa100.jpg"),
   ];
   for (const rel of requiredOutFiles) {
     assertExists(path.join(OUT_DIR, rel), `out/${rel}`);
@@ -226,6 +227,7 @@ async function checkLiveEndpoints(meta) {
     "/sitemap.xml",
     "/og-image.png",
     "/zenflow-logo.jpg",
+    "/showcase/promo-zfa100.jpg",
     "/manual/overview.jpg",
     "/.well-known/security.txt",
     "/ZenFlowAI_User_Manual_TH.pdf",

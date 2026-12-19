@@ -261,10 +261,50 @@ export function HeroSection() {
                 สำหรับ Windows 10 / 11 · ติดตั้งง่ายใน 5 นาที · อัปเดตเวอร์ชันใหม่ฟรีอัตโนมัติ
               </p>
 
-              <div style={{ "--i": 5 } as CSSProperties} className="zf-hero-step mt-4 flex justify-center lg:justify-start">
+              <div style={{ "--i": 5 } as CSSProperties} className="zf-hero-step mt-5 flex flex-col gap-2.5 lg:items-start">
+                <a
+                  href="#promo-zfa100"
+                  className="zf-conic-card group relative flex w-full max-w-[490px] items-center gap-3.5 rounded-2xl p-3 text-left shadow-[0_14px_38px_-12px_rgba(255,107,0,0.42)] transition-transform duration-300 hover:-translate-y-0.5"
+                >
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[var(--zf-orange-line)] bg-black shadow-md sm:h-[72px] sm:w-[72px]">
+                    <Image
+                      src={assetUrl("/showcase/promo-zfa100.jpg")}
+                      alt="โปรลูกค้าใหม่ PC โค้ด ZFA100 ลดทันที ฿100"
+                      width={144}
+                      height={144}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#ff6b00] to-[#ffa62b] px-2.5 py-0.5 text-[10px] font-black text-[#09090b] shadow-sm">
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#09090b]" />
+                        โปรลูกค้าใหม่ PC · โค้ด ZFA100
+                      </span>
+                      <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                        ลดเพิ่ม ฿100 ทันที
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs font-bold leading-snug text-white sm:text-sm">
+                      3 เดือน{" "}
+                      <span className="text-[var(--zf-text-3)] line-through">฿390</span>{" "}
+                      <span className="text-[#4ade80]">฿290</span>{" "}
+                      <span className="mx-1 text-white/30">·</span>{" "}
+                      ตลอดชีพ{" "}
+                      <span className="text-[var(--zf-text-3)] line-through">฿999</span>{" "}
+                      <span className="text-[var(--zf-orange-hi)]">฿899</span>
+                    </p>
+                    <p className="mt-0.5 text-[11px] font-medium text-[var(--zf-text-2)]">
+                      ใช้โค้ด <code className="rounded bg-white/10 px-1 font-mono font-bold text-[#ffb44c]">ZFA100</code>{" "}
+                      <span className="font-bold text-[var(--zf-orange-hi)] group-hover:underline">
+                        กดดูรายละเอียด &amp; ซื้อทันที →
+                      </span>
+                    </p>
+                  </div>
+                </a>
                 <a
                   href="#pricing"
-                  className="group inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-[var(--zf-orange-line)] bg-[linear-gradient(135deg,rgba(255,107,0,0.16),rgba(255,158,0,0.05))] px-3.5 py-2 text-xs transition-all hover:border-[var(--zf-orange-hi)] hover:shadow-[0_0_24px_rgba(255,107,0,0.22)]"
+                  className="group inline-flex w-fit flex-wrap items-center justify-center gap-2 rounded-2xl border border-[var(--zf-orange-line)] bg-[linear-gradient(135deg,rgba(255,107,0,0.16),rgba(255,158,0,0.05))] px-3.5 py-2 text-xs transition-all hover:border-[var(--zf-orange-hi)] hover:shadow-[0_0_24px_rgba(255,107,0,0.22)]"
                 >
                   <span className="rounded-full bg-gradient-to-r from-[var(--zf-orange)] to-[var(--zf-orange-hi)] px-2 py-0.5 text-[10px] font-black text-[#09090b]">
                     โปรขายขาดตอนนี้

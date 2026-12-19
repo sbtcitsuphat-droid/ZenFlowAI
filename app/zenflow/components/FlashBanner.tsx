@@ -80,26 +80,28 @@ export function FlashBanner() {
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ffb347]/50 to-transparent"
       />
 
-      <div className="relative mx-auto flex max-w-[1160px] flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs sm:text-sm">
-        {/* Year-end badge */}
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff9e2c]/40 bg-[#ff6b00]/15 px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide text-[#ffb347] shadow-[0_0_16px_rgba(255,107,0,0.18)]">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#ff7b00] shadow-[0_0_8px_#ff7b00]" />
-          โปรส่งท้ายปี · ลด 33%
+      <div className="relative mx-auto flex max-w-[1180px] flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs sm:text-sm">
+        {/* New customer ZFA100 highlight badge */}
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff9e2c]/55 bg-gradient-to-r from-[#ff6b00]/25 to-[#ffb347]/15 px-3 py-0.5 text-[11px] font-extrabold tracking-wide text-[#ffd089] shadow-[0_0_18px_rgba(255,107,0,0.28)]">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#4ade80] shadow-[0_0_8px_#4ade80]" />
+          โปรลูกค้าใหม่ PC · โค้ด <code className="font-mono font-black text-white">ZFA100</code>
         </span>
 
         {/* Core offer */}
         <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-          <span className="font-medium text-[var(--zf-silver)]">ขายขาดตลอดชีพ</span>
+          <span className="font-semibold text-white">ลดเพิ่ม ฿100</span>
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-300">
+            <span>3 เดือน</span>
+            <strong className="text-white">฿290</strong>
+          </span>
           <span className="inline-flex items-baseline gap-1.5">
+            <span className="text-xs font-medium text-[var(--zf-silver)]">ตลอดชีพ</span>
             <strong className="bg-gradient-to-r from-[#fff3dc] via-[#ffd089] to-[#ff8c1a] bg-clip-text text-base font-black tracking-tight text-transparent sm:text-lg">
-              ฿999
+              ฿899
             </strong>
             <span className="text-xs font-medium text-[#8a8a96] line-through">฿1,490</span>
           </span>
-          <span className="hidden rounded-md border border-[#ff7a1a]/30 bg-[#ff6b00]/10 px-2 py-0.5 text-[11px] font-bold text-[#ffad52] md:inline-block">
-            ประหยัด ฿491
-          </span>
-          <span className="hidden text-xs font-semibold text-[#d4b08c] sm:inline">
+          <span className="hidden text-xs font-semibold text-[#d4b08c] md:inline">
             · {PROMO_END_LABEL}
           </span>
         </div>
@@ -127,10 +129,10 @@ export function FlashBanner() {
 
         {/* CTA */}
         <Link
-          href="/#pricing"
-          className="group inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#ff6b00] to-[#ff9e1b] px-3.5 py-1 text-xs font-extrabold text-[#09090b] shadow-[0_0_18px_rgba(255,107,0,0.4)] transition-all hover:scale-[1.03] hover:brightness-110"
+          href="/#promo-zfa100"
+          className="group inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#ff6b00] to-[#ff9e1b] px-3.5 py-1 text-xs font-extrabold text-[#09090b] shadow-[0_0_20px_rgba(255,107,0,0.48)] transition-all hover:scale-[1.03] hover:brightness-110"
         >
-          <span>รับโปร ฿999</span>
+          <span>รับโปร ZFA100</span>
           <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
             →
           </span>
