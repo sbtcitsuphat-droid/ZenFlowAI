@@ -1,5 +1,5 @@
-export const APP_VERSION = "v1.7.120";
-export const INSTALLER_VERSION = "v1.7.120";
+export const APP_VERSION = "v1.7.121";
+export const INSTALLER_VERSION = "v1.7.121";
 
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
 export const SITE_URL = (
@@ -17,7 +17,7 @@ export function assetUrl(rawPath: string): string {
 }
 
 export const DOWNLOAD_URL =
-  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.120.exe";
+  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.121.exe";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
 export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.7.107_TH.pdf";
@@ -636,7 +636,7 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     tabLabel: "ทดสอบโพสต์จริงตั้งแต่ต้น (05:49 · v1.7.107)",
     title: "ทดสอบสร้างงานใหม่ & โพสต์จริง Facebook Reels + Shopee Video",
     subtitle:
-      "สาธิตจริง (หน้าจอสร้างงาน v1.7.107 · โปรแกรมปัจจุบัน v1.7.120) ตั้งแต่กดสร้างงานใหม่ วางลิงก์ Shopee เลือก Google Flow ดูหน้าจอ AI ทำงานสด ได้ปกจาก ChatGPT แล้วโพสต์จริงขึ้นเพจ Facebook Reels พร้อมแท็กสินค้า และส่งเข้ามือถือ Samsung SM A207F โพสต์ Shopee Video ติดตะกร้า + ป้ายกำกับ AI อัตโนมัติ (ใน v1.7.120 เพิ่มผู้ช่วย AI Command Agent กด Ctrl+J, Auto-save ร่าง และปรับการโพสต์ Shopee/TikTok/Meta AI ให้เสถียรขึ้น)",
+      "สาธิตจริง (หน้าจอสร้างงาน v1.7.107 · โปรแกรมปัจจุบัน v1.7.121) ตั้งแต่กดสร้างงานใหม่ วางลิงก์ Shopee เลือก Google Flow ดูหน้าจอ AI ทำงานสด ได้ปกจาก ChatGPT แล้วโพสต์จริงขึ้นเพจ Facebook Reels พร้อมแท็กสินค้า และส่งเข้ามือถือ Samsung SM A207F โพสต์ Shopee Video ติดตะกร้า + ป้ายกำกับ AI อัตโนมัติ (ใน v1.7.121 เพิ่มผู้ช่วย AI Command Agent กด Ctrl+J, Auto-save ร่าง, แก้การจับรูป ChatGPT/Gemini/Meta Vibes และปรับการโพสต์ Shopee/TikTok/กลุ่ม Facebook ให้เสถียรขึ้น)",
     videoSrc: `${R2_PUBLIC_URL}/showcase/live-demo-v1.7.107.mp4`,
     posterSrc: "/showcase/live-demo-v1.7.107-poster.jpg",
     durationLabel: "05:49 นาที · 18 ขั้นตอน",
@@ -793,7 +793,7 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     tabLabel: "ตั้งเวลาโพสต์ล่วงหน้า (03:43 · v1.7.107)",
     title: "สาธิตตั้งเวลาโพสต์ล่วงหน้า: ทำคลิปก่อน แล้วโพสต์เองตรงเวลา",
     subtitle:
-      "สาธิตจริง (หน้าจอ v1.7.107 · โปรแกรมปัจจุบัน v1.7.120) สร้างงานตอน 08:03 ใส่เวลาโพสต์ 08:30 ในขั้นที่ 5 คลิป Google Flow เสร็จตั้งแต่ 08:06 แล้วรออยู่ในคิว จนถึง 08:30 ระบบโพสต์ลงเพจ Facebook Reels เองโดยไม่ต้องกดอะไร พร้อมแนะนำปุ่มโพสต์ทันที การเลื่อนเวลา การตั้งเวลาหลายงานพร้อมกัน ตารางโพสต์รายวัน และกรณีปิดคอมจนเลยเวลาโพสต์ (รองรับ Auto-save ร่างในขั้นสร้างงานและการอัปเดตเวอร์ชันใหม่อัตโนมัติใน v1.7.120)",
+      "สาธิตจริง (หน้าจอ v1.7.107 · โปรแกรมปัจจุบัน v1.7.121) สร้างงานตอน 08:03 ใส่เวลาโพสต์ 08:30 ในขั้นที่ 5 คลิป Google Flow เสร็จตั้งแต่ 08:06 แล้วรออยู่ในคิว จนถึง 08:30 ระบบโพสต์ลงเพจ Facebook Reels เองโดยไม่ต้องกดอะไร พร้อมแนะนำปุ่มโพสต์ทันที การเลื่อนเวลา การตั้งเวลาหลายงานพร้อมกัน ตารางโพสต์รายวัน และกรณีปิดคอมจนเลยเวลาโพสต์ (รองรับ Auto-save ร่างในขั้นสร้างงานและการอัปเดตเวอร์ชันใหม่อัตโนมัติใน v1.7.121)",
     videoSrc: `${R2_PUBLIC_URL}/showcase/schedule-demo-v1.7.107.mp4`,
     posterSrc: "/showcase/schedule-demo-v1.7.107-poster.jpg",
     durationLabel: "03:43 นาที · 5 ตอน",
@@ -844,9 +844,9 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
   {
     id: "full-manual-v1.7.107",
     tabLabel: "คู่มือสอนครบทุกเมนู 9 บท (13:25 · v1.7.107)",
-    title: "วิดีโอสอนการใช้งาน ZenFlowAI (บันทึกจาก v1.7.107 · ปัจจุบัน v1.7.120)",
+    title: "วิดีโอสอนการใช้งาน ZenFlowAI (บันทึกจาก v1.7.107 · ปัจจุบัน v1.7.121)",
     subtitle:
-      "อธิบายครบทุกเมนูหลักจาก v1.7.107: Meta AI 10/15/20/30 วิ, ปิดเสียงพูด AI ใช้เพลง BGM ล้วน, รายงานยอดขายตารางคำสั่งซื้อ Shopee & ยอดวิว Facebook จริง, เชื่อมมือถือ Wi-Fi อัตโนมัติหลังเสียบสาย USB และช่วยกันโพสต์พร้อมกันหลายเครื่อง (พร้อมแอปมือถือ v0.9.6), ตารางโพสต์, โพสต์งานที่เลยเวลา, หน้าสรุปผลโพสต์, เมนูโพสต์คลิป/รูปที่มีแล้ว, ชุด Prompt, TikTok Showcase, ค้นหา Shopee 1,000 รายการ และส่งข้อมูลทีมงาน 1 คลิก — ปัจจุบันโปรแกรม v1.7.120 เพิ่มผู้ช่วย AI Command Agent (Ctrl+J), Auto-save ร่าง, ระบบดาวน์โหลดอัปเดตแบบโหลดต่อได้พร้อมตรวจ SHA-256 และแก้ความเสถียร Meta AI / TikTok Studio / Shopee Android ครบชุด",
+      "อธิบายครบทุกเมนูหลักจาก v1.7.107: Meta AI 10/15/20/30 วิ, ปิดเสียงพูด AI ใช้เพลง BGM ล้วน, รายงานยอดขายตารางคำสั่งซื้อ Shopee & ยอดวิว Facebook จริง, เชื่อมมือถือ Wi-Fi อัตโนมัติหลังเสียบสาย USB และช่วยกันโพสต์พร้อมกันหลายเครื่อง (พร้อมแอปมือถือ v0.9.6), ตารางโพสต์, โพสต์งานที่เลยเวลา, หน้าสรุปผลโพสต์, เมนูโพสต์คลิป/รูปที่มีแล้ว, ชุด Prompt, TikTok Showcase, ค้นหา Shopee 1,000 รายการ และส่งข้อมูลทีมงาน 1 คลิก — ปัจจุบันโปรแกรม v1.7.121 เพิ่มผู้ช่วย AI Command Agent (Ctrl+J), Auto-save ร่าง, ระบบดาวน์โหลดอัปเดตแบบโหลดต่อได้พร้อมตรวจ SHA-256 และแก้ความเสถียร ChatGPT / Gemini / Meta Vibes / TikTok Studio / Shopee Android / กลุ่ม Facebook ครบชุด",
     videoSrc: `${R2_PUBLIC_URL}/showcase/tutorial-v1.7.107.mp4`,
     posterSrc: "/showcase/tutorial-v1.7.107-poster.jpg",
     durationLabel: "13:25 นาที · 9 บท",
