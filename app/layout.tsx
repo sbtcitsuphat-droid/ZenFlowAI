@@ -29,6 +29,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_URL}/`,
   },
+  referrer: "strict-origin-when-cross-origin",
   openGraph: {
     type: "website",
     locale: "th_TH",
