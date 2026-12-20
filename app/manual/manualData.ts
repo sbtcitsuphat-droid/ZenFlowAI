@@ -519,15 +519,25 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
   {
     "id": "whats-new",
     "no": "✦",
-    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.127)",
+    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.129)",
     "summary": "",
     "blocks": [
       {
         "kind": "news",
         "cards": [
           {
-            "title": "ใหม่ล่าสุดใน v1.7.110 – v1.7.127",
+            "title": "ใหม่ล่าสุดใน v1.7.110 – v1.7.129",
             "items": [
+              [
+                { "t": "bold", "v": "จำความยาวคลิป Flow/Meta ในร่างอัตโนมัติ & สรุปงานสด:" },
+                { "t": "text", "v": " บันทึกค่าความยาวคลิป Google Flow / Meta AI และโมเดลวิดีโอในร่างอัตโนมัติไม่หายหลังรีโหลด, แสดงความยาวคลิปและโมเดลในกล่อง «สรุปงานนี้» ทันที (เช่น วิดีโอ Reels · Flow 10 วิ), และตั้งสีพื้นหลัง popup ตัวเลือก dropdown เป็นสีเข้มทึบอ่านชัดทุกธีม Windows " },
+                { "t": "ver", "v": "1.7.129" }
+              ],
+              [
+                { "t": "bold", "v": "ปรับโฉมหน้าสร้างงาน Step 2 และการ์ดคลิปล่าสุด 9:16 เต็มใบ:" },
+                { "t": "text", "v": " จัดกลุ่มตัวเลือกสร้างงาน 2×2 ตามโหมดพร้อมซ่อนฟิลด์ที่ไม่ได้ใช้, แยกการ์ดปิดสเปก/แผ่นอ้างอิงหลายมุมและเสียง BGM ชัดเจน, ปรับแถบพรีเซ็ตเป็นปุ่ม JSON และช่องอัปโหลดสไตล์ dropzone พร้อมปรับปกคลิปล่าสุดหน้าแรกเป็น 9:16 เต็มใบไม่ตัดพาดหัว/สินค้า " },
+                { "t": "ver", "v": "1.7.128" }
+              ],
               [
                 { "t": "bold", "v": "Top 5 ฟีเจอร์ใหม่ และแก้ช่องโหว่ Audit ทั้งระบบ:" },
                 { "t": "text", "v": " เพิ่มนำเข้าสินค้า Shopee แบบวางยกหน้า (TSV/Ctrl+A/C) พร้อมเรียง Hot Score, ลบซ้ำ, Undo 5 ขั้น, Bulk Links, แยก PostQueueWorker ออกจาก Gen Worker, สำรอง/กู้คืนฐานข้อมูล SQLite ออนไลน์ก่อนอัปเดตพร้อม Rollback, ขยาย Thai TextNorm อ่านไม้ยมกและเบอร์โทรใน Meta Vibes, กู้คืนกล่องตรวจแคปชัน/อนุมัติ/Batch Dialog ใน index.html, เพิ่ม profile_dir_lock() กัน 2 worker ชน Chrome โปรไฟล์เดียวกัน และแก้ tone_style ให้คงค่าเริ่มต้นเมื่อส่งค่าว่าง " },
@@ -2532,7 +2542,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "ZenFlowAI_Trial_3Days_v1.7.127.exe"
+                  "v": "ZenFlowAI_Trial_3Days_v1.7.129.exe"
                 }
               ]
             },
@@ -2552,7 +2562,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "Setup_Shopee_Affiliate_Automation_v1.7.127.exe"
+                  "v": "Setup_Shopee_Affiliate_Automation_v1.7.129.exe"
                 }
               ]
             },
