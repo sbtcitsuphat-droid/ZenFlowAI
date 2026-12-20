@@ -519,15 +519,25 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
   {
     "id": "whats-new",
     "no": "✦",
-    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.124)",
+    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.126)",
     "summary": "",
     "blocks": [
       {
         "kind": "news",
         "cards": [
           {
-            "title": "ใหม่ล่าสุดใน v1.7.110 – v1.7.124",
+            "title": "ใหม่ล่าสุดใน v1.7.110 – v1.7.126",
             "items": [
+              [
+                { "t": "bold", "v": "Hotfix กล่องตั้งค่าช่องทางโพสต์หน้า Batch และหน้าต่างอัปเดต:" },
+                { "t": "text", "v": " rebuild สมบูรณ์กู้คืน #batch-distribution-dialog และ #system-update-dialog ใน templates/index.html ให้ครบถ้วน " },
+                { "t": "ver", "v": "1.7.126" }
+              ],
+              [
+                { "t": "bold", "v": "อัปเกรด AI Agent v2, คีย์ลัด Ctrl+., ตัวเลือก TikTok Privacy และระบบจัดการคีย์:" },
+                { "t": "text", "v": " เพิ่มเครื่องมือตรวจคำเคลม/นโยบายโฆษณา, สุ่ม Hook/สคริปต์ไม่ซ้ำ, เช็กความพร้อมจอมือถือสด, วิเคราะห์งานพังจาก log ล่าสุดพร้อมซ่อนคีย์/โทเคนและตรวจแผ่นอ้างอิงสินค้าไม่ตรงรูป, คำสั่งยืนยัน 1 คลิกสลับ Engine/วาดแผ่นอ้างอิงใหม่พร้อม publish-lock guards, ช่องเลือกความเป็นส่วนตัว TikTok เฉพาะงานในหน้าสร้างงาน, แก้การบันทึก skip_product_reference และเปลี่ยนคีย์ลัดเปิดผู้ช่วย AI จาก Ctrl+J เป็น Ctrl+. (รองรับแป้นไทยไม่ชน Downloads) " },
+                { "t": "ver", "v": "1.7.125" }
+              ],
               [
                 { "t": "bold", "v": "ล็อกความแม่นยำรูปโฆษณา 9:16 และจับคำปฏิเสธภาษาไทย Meta Vibes:" },
                 { "t": "text", "v": " เพิ่มกฎล็อกตัวสะกดแบรนด์ สีบรรจุภัณฑ์ และห้ามแต่งป้ายส่วนลด/โปรโมชันในพรอมต์ภาพโฆษณา 9:16 และปรับปรุงตัวตรวจจับคำปฏิเสธภาพบุคคลภาษาไทยของ Meta Vibes ให้แม่นยำขึ้นโดยลดโอกาส false positive " },
@@ -2517,7 +2527,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "ZenFlowAI_Trial_3Days_v1.7.124.exe"
+                  "v": "ZenFlowAI_Trial_3Days_v1.7.126.exe"
                 }
               ]
             },
@@ -2537,7 +2547,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "Setup_Shopee_Affiliate_Automation_v1.7.124.exe"
+                  "v": "Setup_Shopee_Affiliate_Automation_v1.7.126.exe"
                 }
               ]
             },
