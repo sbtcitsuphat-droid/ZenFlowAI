@@ -519,15 +519,20 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
   {
     "id": "whats-new",
     "no": "✦",
-    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.126)",
+    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.127)",
     "summary": "",
     "blocks": [
       {
         "kind": "news",
         "cards": [
           {
-            "title": "ใหม่ล่าสุดใน v1.7.110 – v1.7.126",
+            "title": "ใหม่ล่าสุดใน v1.7.110 – v1.7.127",
             "items": [
+              [
+                { "t": "bold", "v": "Top 5 ฟีเจอร์ใหม่ และแก้ช่องโหว่ Audit ทั้งระบบ:" },
+                { "t": "text", "v": " เพิ่มนำเข้าสินค้า Shopee แบบวางยกหน้า (TSV/Ctrl+A/C) พร้อมเรียง Hot Score, ลบซ้ำ, Undo 5 ขั้น, Bulk Links, แยก PostQueueWorker ออกจาก Gen Worker, สำรอง/กู้คืนฐานข้อมูล SQLite ออนไลน์ก่อนอัปเดตพร้อม Rollback, ขยาย Thai TextNorm อ่านไม้ยมกและเบอร์โทรใน Meta Vibes, กู้คืนกล่องตรวจแคปชัน/อนุมัติ/Batch Dialog ใน index.html, เพิ่ม profile_dir_lock() กัน 2 worker ชน Chrome โปรไฟล์เดียวกัน และแก้ tone_style ให้คงค่าเริ่มต้นเมื่อส่งค่าว่าง " },
+                { "t": "ver", "v": "1.7.127" }
+              ],
               [
                 { "t": "bold", "v": "Hotfix กล่องตั้งค่าช่องทางโพสต์หน้า Batch และหน้าต่างอัปเดต:" },
                 { "t": "text", "v": " rebuild สมบูรณ์กู้คืน #batch-distribution-dialog และ #system-update-dialog ใน templates/index.html ให้ครบถ้วน " },
@@ -2527,7 +2532,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "ZenFlowAI_Trial_3Days_v1.7.126.exe"
+                  "v": "ZenFlowAI_Trial_3Days_v1.7.127.exe"
                 }
               ]
             },
@@ -2547,7 +2552,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "Setup_Shopee_Affiliate_Automation_v1.7.126.exe"
+                  "v": "Setup_Shopee_Affiliate_Automation_v1.7.127.exe"
                 }
               ]
             },
