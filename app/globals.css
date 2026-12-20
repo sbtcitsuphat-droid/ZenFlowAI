@@ -600,6 +600,94 @@ select {
 }
 
 /* ============================================================
+   Flagship Luxury Promo Pop-up (Celestial Glass Compact)
+   ============================================================ */
+@keyframes zf-modal-reveal {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+.zf-flagship-modal {
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(255, 198, 120, 0.13), transparent 52%),
+    radial-gradient(80% 70% at 100% 100%, rgba(255, 107, 0, 0.09), transparent 55%),
+    linear-gradient(168deg, rgba(20, 18, 19, 0.97) 0%, rgba(10, 10, 13, 0.99) 100%) padding-box,
+    conic-gradient(
+      from var(--zf-angle),
+      rgba(255, 224, 166, 0.72),
+      rgba(255, 119, 0, 0.38),
+      rgba(255, 255, 255, 0.1),
+      rgba(246, 211, 139, 0.55),
+      rgba(255, 224, 166, 0.72)
+    ) border-box;
+  border: 1.25px solid transparent;
+  box-shadow:
+    0 40px 110px -15px rgba(0, 0, 0, 0.92),
+    0 0 80px -20px rgba(255, 122, 26, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  animation:
+    zf-conic-spin 14s linear infinite,
+    zf-modal-reveal 0.46s var(--ease-enter) forwards;
+}
+
+.zf-noise-layer {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 16px 16px;
+  opacity: 0.35;
+}
+
+.zf-champagne-text {
+  background: linear-gradient(115deg, #fffaf0 0%, #f6d58e 36%, #ffb35c 70%, #ffe6b3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.zf-luxury-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #fde3ab 0%, #f5b95b 45%, #ff7b1c 100%);
+  color: #09090b;
+  box-shadow:
+    0 14px 36px -8px rgba(255, 119, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition:
+    transform var(--dur-micro) var(--ease-enter),
+    filter var(--dur-micro) var(--ease-enter),
+    box-shadow var(--dur-medium) var(--ease-enter);
+}
+
+.zf-luxury-cta:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 20px 44px -8px rgba(255, 132, 26, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.zf-luxury-cta:active {
+  transform: scale(0.985);
+}
+
+.zf-luxury-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  animation: zf-sheen 4.2s var(--ease-enter) infinite;
+  pointer-events: none;
+}
+
+/* ============================================================
    Reduced Motion Accessibility
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
@@ -620,10 +708,12 @@ select {
   .zf-blur-swap,
   .zf-clip-reveal,
   .zf-progress-fill,
-  .zf-toast-pop {
+  .zf-toast-pop,
+  .zf-flagship-modal {
     animation: none;
   }
-  .zf-glow-btn::after {
+  .zf-glow-btn::after,
+  .zf-luxury-cta::after {
     animation: none;
     display: none;
   }

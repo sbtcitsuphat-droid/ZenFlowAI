@@ -9,6 +9,7 @@ import { GuideTabs } from "./zenflow/components/GuideTabs";
 import { HeroSection } from "./zenflow/components/HeroSection";
 import { Navbar } from "./zenflow/components/Navbar";
 import { PricingSection } from "./zenflow/components/PricingSection";
+import { PromoPopup } from "./zenflow/components/PromoPopup";
 import { Reveal, RevealGroup, RevealItem } from "./zenflow/components/Reveal";
 import { SampleGallery } from "./zenflow/components/SampleGallery";
 import { StudioShowcase } from "./zenflow/components/StudioShowcase";
@@ -89,6 +90,7 @@ export default function ZenFlowHomePage() {
     <div id="top" className="min-h-screen bg-[var(--zf-bg)] text-[var(--zf-text)]">
       <FlashBanner />
       <Navbar />
+      <PromoPopup />
 
       <main>
         <HeroSection />
