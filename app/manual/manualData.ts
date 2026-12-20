@@ -519,15 +519,20 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
   {
     "id": "whats-new",
     "no": "✦",
-    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.123)",
+    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.124)",
     "summary": "",
     "blocks": [
       {
         "kind": "news",
         "cards": [
           {
-            "title": "ใหม่ล่าสุดใน v1.7.110 – v1.7.123",
+            "title": "ใหม่ล่าสุดใน v1.7.110 – v1.7.124",
             "items": [
+              [
+                { "t": "bold", "v": "ล็อกความแม่นยำรูปโฆษณา 9:16 และจับคำปฏิเสธภาษาไทย Meta Vibes:" },
+                { "t": "text", "v": " เพิ่มกฎล็อกตัวสะกดแบรนด์ สีบรรจุภัณฑ์ และห้ามแต่งป้ายส่วนลด/โปรโมชันในพรอมต์ภาพโฆษณา 9:16 และปรับปรุงตัวตรวจจับคำปฏิเสธภาพบุคคลภาษาไทยของ Meta Vibes ให้แม่นยำขึ้นโดยลดโอกาส false positive " },
+                { "t": "ver", "v": "1.7.124" }
+              ],
               [
                 { "t": "bold", "v": "เพิ่ม 5 ระบบใหม่, ตัวเลือกปิดคำสั่งอัตโนมัติ และปรับปรุงการสร้างคลิป/ตรวจรูป:" },
                 { "t": "text", "v": " เพิ่มพจนานุกรมออกเสียงไทย, Claim & Policy Safety Gate, ตัวตรวจยืนยัน Reels ผ่าน WebSocket CDP, ฝังซับไทยพร้อม vector callout, และคลังหมุนเวียน Script Variety Bank + เช็กพร้อมหน้าจอมือถือสด; ดักเคสรูปแบนเนอร์เดี่ยวพร้อมกู้คืนรูปจาก Shopee และรีเฟรชแคช product_references เมื่อเปลี่ยนรูป; ล็อกห่อทิชชู่เปียกฝาเปิดแนวนอนฝาเดียวด้านบน; บาลานซ์บทพูด SCENE 2-3 พร้อมแปลงเลข-ลักษณนามไทยให้ Google Flow และลด CTA ซ้ำ; เพิ่มตัวเลือก \"ไม่กำหนด / ปิด\" ในหน้าสร้างงาน (โทนการนำเสนอ, การจับสินค้า, ข้ามแผ่นอ้างอิงหลายมุมต่อชิ้นงาน) สำหรับผู้ใช้สาย Prompt ตัวเอง; ดักข้อความปฏิเสธชุดพรีเซนเตอร์ภาษาอังกฤษของ Meta AI ทันทีไม่ต้องรอ 300 วิ และแก้ path readiness ของ android_screen " },
@@ -2512,7 +2517,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "ZenFlowAI_Trial_3Days_v1.7.123.exe"
+                  "v": "ZenFlowAI_Trial_3Days_v1.7.124.exe"
                 }
               ]
             },
@@ -2532,7 +2537,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "Setup_Shopee_Affiliate_Automation_v1.7.123.exe"
+                  "v": "Setup_Shopee_Affiliate_Automation_v1.7.124.exe"
                 }
               ]
             },
