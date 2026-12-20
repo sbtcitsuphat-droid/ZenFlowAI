@@ -519,15 +519,20 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
   {
     "id": "whats-new",
     "no": "✦",
-    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.121)",
+    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.122)",
     "summary": "",
     "blocks": [
       {
         "kind": "news",
         "cards": [
           {
-            "title": "ใหม่ล่าสุดใน v1.7.110 – v1.7.121",
+            "title": "ใหม่ล่าสุดใน v1.7.110 – v1.7.122",
             "items": [
+              [
+                { "t": "bold", "v": "แก้สลับเพจ Facebook ภาษาอังกฤษ, Shopee Android 17 และเสียง/ซับ Meta Vibes:" },
+                { "t": "text", "v": " รองรับ Facebook ภาษาอังกฤษที่เปลี่ยนชื่อเมนู (Account Controls and Settings / Creator Dashboard / Manage Page) ไม่แจ้งเตือนผิดว่าไม่มีสิทธิ์เมื่ออยู่ในเพจแล้ว, ตรวจสอบช่องวางลิงก์สินค้า Shopee บน Android 17 หลังพิมพ์พร้อม fallback พิมพ์ URL อัตโนมัติ, แปลงตัวเลขและหน่วยอังกฤษเป็นคำอ่านภาษาไทยก่อนส่งเข้า Meta Vibes (เช่น 600 ml → หกร้อย มิลลิลิตร), เพิ่มข้อห้ามเสียงหัวเราะท้ายคลิปและห้ามซับไตเติลไทยฝังบนจอทั้งโหมด full/concise " },
+                { "t": "ver", "v": "1.7.122" }
+              ],
               [
                 { "t": "bold", "v": "ปรับปรุง ChatGPT / Gemini / Meta Vibes & โพสต์กลุ่ม Facebook:" },
                 { "t": "text", "v": " แก้การจับรูปที่สร้างเสร็จแล้วบนหน้าเว็บ ChatGPT (แยกชั้น DOM รูปที่ AI สร้างออกจากรูปแนบ, เลื่อนหน้าลงโหลดรูปอัตโนมัติ, กดข้ามหน้าเทียบ A/B และเก็บข้อมูลวินิจฉัยเมื่อ timeout), ตรวจจับข้อความครบจำนวนครั้งการเรียกเครื่องมือสร้างรูปของ Gemini ภาษาไทย, ส่งต่อ prompt แบบย่อข้ามช่วงคลิปของ Meta Vibes, ป้องกันโพสต์กลุ่ม Facebook เมื่อยังไม่มีรูปโฆษณา และเสริมความปลอดภัยของ AI Command Agent " },
@@ -2502,7 +2507,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "ZenFlowAI_Trial_3Days_v1.7.121.exe"
+                  "v": "ZenFlowAI_Trial_3Days_v1.7.122.exe"
                 }
               ]
             },
@@ -2522,7 +2527,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "Setup_Shopee_Affiliate_Automation_v1.7.121.exe"
+                  "v": "Setup_Shopee_Affiliate_Automation_v1.7.122.exe"
                 }
               ]
             },
