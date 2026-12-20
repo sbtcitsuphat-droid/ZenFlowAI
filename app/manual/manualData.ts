@@ -519,15 +519,20 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
   {
     "id": "whats-new",
     "no": "✦",
-    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.135)",
+    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.136)",
     "summary": "",
     "blocks": [
       {
         "kind": "news",
         "cards": [
           {
-            "title": "ใหม่ล่าสุดใน v1.7.110 – v1.7.135",
+            "title": "ใหม่ล่าสุดใน v1.7.110 – v1.7.136",
             "items": [
+              [
+                { "t": "bold", "v": "แก้ไขครบ Full System Audit, ปิด Settings Flow รุ่นใหม่/เก่า & กันภาพโฆษณาเก่าค้างแคช:" },
+                { "t": "text", "v": " ปิดหน้าต่างตั้งค่า Google Flow ให้รองรับครบทั้งแบบ floating modal รุ่นใหม่และ legacy inline panel, แทนค่าสีใน workspace.css ด้วยตัวแปรธีมมาตรฐานทั้งหมด, เพิ่ม HTTP Security Headers (Referrer-Policy, Permissions-Policy) และ Cache-Control: no-store บน API บัญชี Flow/สำรองข้อมูล รวมถึง Cache-Control: no-cache บน /api/ad-images/* กันภาพโฆษณาเก่าค้างแคช " },
+                { "t": "ver", "v": "1.7.136" }
+              ],
               [
                 { "t": "bold", "v": "ปิดหน้าต่าง Settings Google Flow อัตโนมัติ, รองรับสินค้า TikTok Shop รูปเดียว & ป๊อปอัป Continue:" },
                 { "t": "text", "v": " แก้หน้าต่าง Settings (Video defaults) ของ Google Flow ค้างบังจอจนอัปโหลดรูปไม่ผ่าน, ให้สินค้า TikTok Shop ที่มีรูปปกใบเดียวพร้อมป้ายขนาด/โปรโมชัน (เช่น 9×20×6 cm / 15ห่อจัมโบ้) ผ่านการกรองและไปต่อได้ไม่โดนตัดจบ และปิดป๊อปอัปแนะนำ (Continue) บน TikTok Shop Live Manager อัตโนมัติโดยไม่แตะกล่องยืนยันลบโพสต์ " },

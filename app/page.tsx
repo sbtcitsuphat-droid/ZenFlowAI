@@ -484,9 +484,9 @@ export default function ZenFlowHomePage() {
               </h3>
               <ul className="mt-4 space-y-2 text-sm text-[var(--zf-text-2)]">
                 <li>• ผู้ช่วย AI ภาษาไทย v2 (`Ctrl+.`) ตรวจคำเคลมและปัญหา</li>
-                <li>• วางสินค้า Shopee ยกหน้า TSV + เรียง Hot Score / Dedupe</li>
-                <li>• แยกคิวโพสต์อิสระ + Auto-save ร่างงานอัตโนมัติ</li>
-                <li>• โพสต์อัตโนมัติ 8 ช่องทาง + สำรอง SQLite พร้อม Rollback</li>
+                <li>• เลือกโมเดล Flow (Omni 1.2 / Veo 3.1) + พรีวิว BGM 5 จุด</li>
+                <li>• วาง Shopee ยกหน้า TSV + แยกคิวโพสต์อิสระ</li>
+                <li>• แคปชั่นล็อกชื่อสินค้า + สำรอง SQLite พร้อม Rollback</li>
               </ul>
             </div>
 
