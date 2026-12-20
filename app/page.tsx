@@ -483,10 +483,10 @@ export default function ZenFlowHomePage() {
                 ฟีเจอร์เด่น {INSTALLER_VERSION}
               </h3>
               <ul className="mt-4 space-y-2 text-sm text-[var(--zf-text-2)]">
-                <li>• ผู้ช่วย AI ภาษาไทย (`Ctrl+J`) สั่งงานและตรวจปัญหา</li>
-                <li>• Auto-save ร่างงานอัตโนมัติ เปลี่ยนหน้าไม่หาย</li>
-                <li>• ตอบคอมเมนต์ขอพิกัด Facebook Reels อัตโนมัติ</li>
-                <li>• โพสต์อัตโนมัติ 8 ช่องทาง + ตารางเวลารายวัน</li>
+                <li>• ผู้ช่วย AI ภาษาไทย v2 (`Ctrl+.`) ตรวจคำเคลมและปัญหา</li>
+                <li>• วางสินค้า Shopee ยกหน้า TSV + เรียง Hot Score / Dedupe</li>
+                <li>• แยกคิวโพสต์อิสระ + Auto-save ร่างงานอัตโนมัติ</li>
+                <li>• โพสต์อัตโนมัติ 8 ช่องทาง + สำรอง SQLite พร้อม Rollback</li>
               </ul>
             </div>
 

@@ -60,8 +60,8 @@ const QUICKSTART_STEPS: {
   {
     step: "ก้าวที่ 4",
     chapterId: "help",
-    title: "ติดปัญหา? กด Ctrl+J / ตรวจเครื่อง",
-    desc: "ถามผู้ช่วย AI ภาษาไทย สั่งสแกนเครื่อง 6 จุด หรือส่งเคสทีมงาน 1 คลิก",
+    title: "ติดปัญหา? กด Ctrl+. / ตรวจเครื่อง",
+    desc: "ถามผู้ช่วย AI ภาษาไทย v2 (รองรับแป้นไทย) สั่งสแกนเครื่อง 6 จุด หรือส่งเคสทีมงาน 1 คลิก",
     badge: "บทที่ 10",
   },
 ];
@@ -370,7 +370,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder='ค้นหาในคู่มือ เช่น "Ctrl+J", "Shopee", "ต่ออายุ", "คอมเมนต์", "Wi-Fi"... (กด /)'
+              placeholder='ค้นหาในคู่มือ เช่น "Ctrl+.", "Shopee", "ต่ออายุ", "คอมเมนต์", "Wi-Fi"... (กด /)'
               className="h-11 w-full rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] pl-10 pr-20 text-sm text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)] focus:border-[var(--zf-orange)] focus:outline-none"
             />
             {searchQuery ? (
@@ -559,7 +559,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
                 ไม่พบหัวข้อที่ตรงกับ &ldquo;{searchQuery.trim()}&rdquo;
               </p>
               <p className="mt-1.5 text-sm text-[var(--zf-text-2)]">
-                ลองเปลี่ยนคำค้นหา (เช่น Shopee, Gemini, Ctrl+J, Wi-Fi, ต่ออายุ) หรือล้างตัวกรอง
+                ลองเปลี่ยนคำค้นหา (เช่น Shopee, Gemini, Ctrl+., Wi-Fi, ต่ออายุ) หรือล้างตัวกรอง
               </p>
               <button
                 type="button"

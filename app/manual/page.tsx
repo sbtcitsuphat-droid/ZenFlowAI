@@ -34,7 +34,7 @@ import {
 export const metadata: Metadata = {
   title: `คู่มือการใช้งาน ZenFlowAI ${APP_VERSION} · ติดตั้งจนโพสต์คลิปแรก (70 หน้า)`,
   description:
-    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${APP_VERSION} (70 หน้า · บทที่ 00–11 + สรุปของใหม่ v1.7.35–v1.7.122 + Android v0.9.6) ตั้งแต่ติดตั้ง ซื้อ/ต่ออายุคีย์ในโปรแกรม ผู้ช่วย AI Command Agent (Ctrl+J) Auto-save ร่าง Meta AI 10/15/20/30 วิ ปิดเสียงพูดใช้ BGM ปรับแต่งพรีเซนเตอร์ครบชุด + เจนรูป 1 คลิก เชื่อมมือถือ Wi-Fi อัตโนมัติหลังเสียบ USB รายงานยอดขายตารางคำสั่งซื้อ Shopee & ยอดวิว Facebook จริง โพสต์กลุ่ม Facebook ไม่จำกัด เมนูโพสต์คลิป/รูปที่มีแล้ว Setup Wizard Ctrl+K และส่งข้อมูลทีมงาน 1 คลิก`,
+    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${APP_VERSION} (70 หน้า · บทที่ 00–11 + สรุปของใหม่ v1.7.35–v1.7.127 + Android v0.9.6) ตั้งแต่ติดตั้ง ซื้อ/ต่ออายุคีย์ในโปรแกรม ผู้ช่วย AI Command Agent (Ctrl+.) ตรวจคำเคลม วางสินค้า Shopee ยกหน้า TSV แยกคิวโพสต์อิสระ Auto-save ร่าง Meta AI 10/15/20/30 วิ ปิดเสียงพูดใช้ BGM ปรับแต่งพรีเซนเตอร์ครบชุด เชื่อมมือถือ Wi-Fi รายงานยอดขาย Shopee & ยอดวิว Facebook จริง โพสต์กลุ่ม Facebook ไม่จำกัด สำรองฐานข้อมูล SQLite พร้อม Rollback และส่งข้อมูลทีมงาน 1 คลิก`,
   alternates: { canonical: `${SITE_URL}/manual` },
 };
 
@@ -560,7 +560,7 @@ export default function ManualPage() {
               <strong className="font-semibold text-[var(--zf-text)]">วิดีโอสอนสั้น 4 นาที</strong>{" "}
               เลือกอ่านคู่มือทีละบทแบบไม่ลายตา หรือค้นหาหัวข้อที่ต้องการ (เช่น{" "}
               <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-[var(--zf-silver)]">
-                Ctrl+J
+                Ctrl+.
               </code>{" "}
               <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-[var(--zf-silver)]">
                 Shopee
