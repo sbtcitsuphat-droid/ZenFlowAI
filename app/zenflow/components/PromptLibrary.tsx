@@ -6,7 +6,6 @@ import {
   PROMPT_ITEMS,
   PromptCategoryId,
 } from "../prompts";
-import { TepylixBadge } from "./TepylixBadge";
 
 interface ProductVars {
   product: string;
@@ -170,10 +169,9 @@ export function PromptLibrary() {
       <div className="text-center">
         <span
           style={{ "--i": 0 } as CSSProperties}
-          className="zf-hero-step tpx-pill-chip inline-flex flex-wrap items-center justify-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold"
+          className="zf-hero-step zf-pill-chip inline-flex flex-wrap items-center justify-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold"
         >
-          <span>เครื่องมือฟรีจาก ZenFlowAI ในเครือ</span>
-          <TepylixBadge size="xs" />
+          <span className="font-bold text-[var(--zf-silver)]">เครื่องมือฟรีจาก ZenFlowAI</span>
           <span className="hidden opacity-45 sm:inline">·</span>
           <span className="text-[var(--zf-orange-hi)]">ใช้ได้ทันทีบนมือถือและคอม</span>
         </span>

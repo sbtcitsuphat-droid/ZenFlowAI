@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FlashBanner } from "../zenflow/components/FlashBanner";
 import { Navbar } from "../zenflow/components/Navbar";
-import { TepylixBadge } from "../zenflow/components/TepylixBadge";
 import { LINE_SUPPORT_URL, SITE_URL } from "../zenflow/content";
 
 export const metadata: Metadata = {
-  title: "ข้อกำหนดการใช้งาน · ZenFlowAI by TEPYLIX",
+  title: "ข้อกำหนดการใช้งาน · ZenFlowAI",
   description:
     "ข้อกำหนดและเงื่อนไขการใช้งานซอฟต์แวร์ ZenFlowAI สิทธิ์ License Key 1 เครื่อง การย้ายเครื่อง การทดลองใช้ 3 วัน และการชำระเงิน",
   alternates: { canonical: `${SITE_URL}/terms` },
@@ -27,7 +26,7 @@ export default function TermsPage() {
             ข้อกำหนดการใช้งาน
           </h1>
           <p className="mt-2 text-sm text-[var(--zf-text-2)]">
-            ซอฟต์แวร์ ZenFlowAI โดย SUPHAT MESOMBUT (TEPYLIX)
+            ซอฟต์แวร์ ZenFlowAI พัฒนาและถือสิทธิ์แต่เพียงผู้เดียวโดย SUPHAT MESOMBUT (ในนาม ZenFlowAI)
           </p>
         </div>
 
@@ -72,7 +71,7 @@ export default function TermsPage() {
             <p className="mt-2">
               ZenFlowAI เป็นเครื่องมือช่วยทำงานอัตโนมัติบนเครื่องของผู้ใช้ และไม่ได้เป็นซอฟต์แวร์อย่างเป็นทางการของ
               Shopee, Meta, Google, TikTok หรือแพลตฟอร์ม AI ภายนอก ผู้ใช้งานมีหน้าที่ปฏิบัติตามกฎชุมชน ข้อกำหนดการใช้งาน และโควตาของแต่ละแพลตฟอร์มด้วยตนเอง
-              ห้ามนำซอฟต์แวร์ไปดัดแปลง ถอดรหัส หรือแชร์คีย์เพื่อจำหน่ายต่อโดยไม่ได้รับอนุญาต
+              ห้ามนำซอฟต์แวร์ ซอร์สโค้ด โลโก้ คู่มือ หรือเนื้อหาของ ZenFlowAI ไปดัดแปลง ถอดรหัส ทำซ้ำ แจกจ่าย หรือแชร์คีย์เพื่อจำหน่ายต่อโดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร ทั้งหมดเป็นลิขสิทธิ์ของ ZenFlowAI แต่เพียงผู้เดียว
             </p>
           </section>
 
@@ -106,11 +105,13 @@ export default function TermsPage() {
 
       <footer className="border-t border-[var(--zf-line)] bg-[var(--zf-surface)]/50 py-8">
         <div className="mx-auto flex max-w-[880px] flex-col items-center justify-between gap-4 px-5 text-xs text-[var(--zf-text-3)] sm:flex-row sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <TepylixBadge size="xs" />
-            <span>· ผลิตภัณฑ์ในเครือ TEPYLIX (ZenFlowAI)</span>
+          <div className="flex items-center gap-2">
+            <span className="font-bold italic text-[var(--zf-silver)]">
+              ZenFlow<span className="text-[var(--zf-orange-hi)]">AI</span>
+            </span>
+            <span>· ข้อกำหนดการใช้งาน</span>
           </div>
-          <p>© {new Date().getFullYear()} TEPYLIX. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} ZenFlowAI. All rights reserved.</p>
         </div>
       </footer>
     </div>

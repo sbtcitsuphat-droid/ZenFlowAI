@@ -23,9 +23,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
-  title: "ZenFlowAI by TEPYLIX — ทำคอนเทนต์ Affiliate และโพสต์ให้อัตโนมัติ",
+  title: "ZenFlowAI — ทำคอนเทนต์ Affiliate และโพสต์ให้อัตโนมัติ",
   description:
-    "ZenFlowAI โดย TEPYLIX ช่วยเลือกสินค้า Shopee & TikTok Shop ให้ AI เขียนบท สร้างคลิป 10–20 วินาที หรือรูปโฆษณา พร้อมตารางโพสต์รายวัน รายงานยอดขาย และป้าย AI ลง Facebook, TikTok, Instagram, YouTube Shorts, Threads และ Shopee Video ทดลองใช้ฟรี 3 วัน",
+    "ZenFlowAI ช่วยเลือกสินค้า Shopee & TikTok Shop ให้ AI เขียนบท สร้างคลิป 10–30 วินาที หรือรูปโฆษณา พร้อมตารางโพสต์รายวัน ตอบคอมเมนต์ AI และรายงานยอดขาย ลง Facebook, TikTok, Instagram, YouTube Shorts, Threads และ Shopee Video ทดลองใช้ฟรี 3 วัน",
   alternates: {
     canonical: `${SITE_URL}/`,
   },
@@ -34,24 +34,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "th_TH",
     url: `${SITE_URL}/`,
-    siteName: "ZenFlowAI by TEPYLIX",
-    title: "ZenFlowAI by TEPYLIX — ทำคอนเทนต์ Affiliate และโพสต์ให้อัตโนมัติ",
+    siteName: "ZenFlowAI",
+    title: "ZenFlowAI — ทำคอนเทนต์ Affiliate และโพสต์ให้อัตโนมัติ",
     description:
-      "ดึงสินค้า Shopee & TikTok Shop ให้ AI เขียนบท สร้างคลิป Reels 10–20 วิ และรูปโฆษณา 9:16 พร้อมตารางโพสต์รายวัน 6 แพลตฟอร์ม ทดลองใช้ฟรี 3 วันบน Windows 10/11",
+      "ดึงสินค้า Shopee & TikTok Shop ให้ AI เขียนบท สร้างคลิป Reels 10–30 วิ และรูปโฆษณา 9:16 พร้อมตารางโพสต์รายวัน 8 ช่องทาง ทดลองใช้ฟรี 3 วันบน Windows 10/11",
     images: [
       {
         url: `${SITE_URL}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "ZenFlowAI by TEPYLIX — Affiliate Content & Auto-Publishing Studio",
+        alt: "ZenFlowAI — Affiliate Content & Auto-Publishing Studio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ZenFlowAI by TEPYLIX — ทำคอนเทนต์ Affiliate และโพสต์ให้อัตโนมัติ",
+    title: "ZenFlowAI — ทำคอนเทนต์ Affiliate และโพสต์ให้อัตโนมัติ",
     description:
-      "สร้างคลิป Reels 10–20 วิ รูปโฆษณา 9:16 และโพสต์ Affiliate 6 ช่องทางอัตโนมัติ ทดลองใช้ฟรี 3 วัน",
+      "สร้างคลิป Reels 10–30 วิ รูปโฆษณา 9:16 และโพสต์ Affiliate 8 ช่องทางอัตโนมัติ ทดลองใช้ฟรี 3 วัน",
     images: [`${SITE_URL}/og-image.png`],
   },
   icons: {

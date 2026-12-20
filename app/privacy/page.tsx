@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FlashBanner } from "../zenflow/components/FlashBanner";
 import { Navbar } from "../zenflow/components/Navbar";
-import { TepylixBadge } from "../zenflow/components/TepylixBadge";
 import { LINE_SUPPORT_URL, SITE_URL } from "../zenflow/content";
 
 export const metadata: Metadata = {
-  title: "นโยบายความเป็นส่วนตัว · ZenFlowAI by TEPYLIX",
+  title: "นโยบายความเป็นส่วนตัว · ZenFlowAI",
   description:
-    "นโยบายความเป็นส่วนตัวของเว็บไซต์ ZenFlowAI และโปรแกรมเดสก์ท็อปโดย TEPYLIX การจัดเก็บข้อมูลบนเครื่องผู้ใช้ ระบบ License และการชำระเงินผ่าน Stripe",
+    "นโยบายความเป็นส่วนตัวของเว็บไซต์และโปรแกรมเดสก์ท็อป ZenFlowAI การจัดเก็บข้อมูลบนเครื่องผู้ใช้ ระบบ License และการชำระเงินผ่าน Stripe",
   alternates: { canonical: `${SITE_URL}/privacy` },
 };
 
@@ -27,7 +26,7 @@ export default function PrivacyPage() {
             นโยบายความเป็นส่วนตัว
           </h1>
           <p className="mt-2 text-sm text-[var(--zf-text-2)]">
-            ผลิตภัณฑ์ ZenFlowAI พัฒนาและดูแลโดย SUPHAT MESOMBUT (TEPYLIX)
+            ผลิตภัณฑ์และบริการทั้งหมดของ ZenFlowAI เป็นลิขสิทธิ์และดูแลโดย SUPHAT MESOMBUT (ในนาม ZenFlowAI) แต่เพียงผู้เดียว
           </p>
         </div>
 
@@ -39,7 +38,7 @@ export default function PrivacyPage() {
             <p className="mt-2">
               โปรแกรม ZenFlowAI บน Windows ทำงานแบบติดตั้งในเครื่องของผู้ใช้เป็นหลัก ข้อมูลบัญชีโซเชียล โปรไฟล์เบราว์เซอร์
               API Key ของผู้ให้บริการ AI ไฟล์วิดีโอ/รูปภาพ และรายการงานทั้งหมดจะถูกจัดเก็บในเครื่องของผู้ใช้เท่านั้น
-              ระบบของ TEPYLIX ไม่มีการดึงรหัสผ่านหรือ Token โซเชียลมีเดียของผู้ใช้มาเก็บไว้บนเซิร์ฟเวอร์กลาง
+              ระบบของ ZenFlowAI ไม่มีการดึงรหัสผ่านหรือ Token โซเชียลมีเดียของผู้ใช้มาเก็บไว้บนเซิร์ฟเวอร์กลาง
             </p>
           </section>
 
@@ -109,11 +108,13 @@ export default function PrivacyPage() {
 
       <footer className="border-t border-[var(--zf-line)] bg-[var(--zf-surface)]/50 py-8">
         <div className="mx-auto flex max-w-[880px] flex-col items-center justify-between gap-4 px-5 text-xs text-[var(--zf-text-3)] sm:flex-row sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <TepylixBadge size="xs" />
-            <span>· ผลิตภัณฑ์ในเครือ TEPYLIX (ZenFlowAI)</span>
+          <div className="flex items-center gap-2">
+            <span className="font-bold italic text-[var(--zf-silver)]">
+              ZenFlow<span className="text-[var(--zf-orange-hi)]">AI</span>
+            </span>
+            <span>· นโยบายความเป็นส่วนตัว</span>
           </div>
-          <p>© {new Date().getFullYear()} TEPYLIX. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} ZenFlowAI. All rights reserved.</p>
         </div>
       </footer>
     </div>

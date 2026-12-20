@@ -25,12 +25,7 @@
   --zf-orange-line: rgba(255, 130, 20, 0.42);
   --zf-ok: #22c55e;
 
-  /* Parent Brand Tokens (TEPYLIX Navy / Electric Blue / Cyan) */
-  --tpx-navy: #0b1e45;
-  --tpx-blue: #1b56e8;
-  --tpx-cyan: #1ce0ff;
-  --tpx-soft: rgba(27, 86, 232, 0.14);
-  --tpx-line: rgba(28, 224, 255, 0.34);
+  /* ZenFlowAI Official Accent Tokens */
 
   --zf-font-sans: var(--font-anuphan), var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --zf-font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -205,34 +200,10 @@ select {
   transform: translateY(0) scale(0.985);
 }
 
-/* TEPYLIX Parent Brand Light Badge (Original logo on crisp elevated white pill) */
-.tpx-light-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #ffffff;
-  border: 1px solid rgba(28, 224, 255, 0.45);
-  box-shadow:
-    0 4px 16px -4px rgba(28, 224, 255, 0.25),
-    0 2px 8px rgba(0, 0, 0, 0.45);
-  transition:
-    transform var(--dur-medium) var(--ease-enter),
-    box-shadow var(--dur-medium) var(--ease-enter),
-    border-color var(--dur-micro) var(--ease-enter);
-}
-
-.tpx-light-badge:hover {
-  transform: translateY(-1px);
-  border-color: rgba(28, 224, 255, 0.75);
-  box-shadow:
-    0 8px 22px -4px rgba(28, 224, 255, 0.42),
-    0 4px 12px rgba(0, 0, 0, 0.55);
-}
-
-.tpx-pill-chip {
-  background: linear-gradient(135deg, rgba(27, 86, 232, 0.16) 0%, rgba(28, 224, 255, 0.12) 100%);
-  border: 1px solid var(--tpx-line);
-  color: #b7f4ff;
+.zf-pill-chip {
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.14) 0%, rgba(255, 158, 0, 0.08) 100%);
+  border: 1px solid var(--zf-orange-line);
+  color: var(--zf-text);
 }
 
 /* Signature arrow nudge inside buttons/links */

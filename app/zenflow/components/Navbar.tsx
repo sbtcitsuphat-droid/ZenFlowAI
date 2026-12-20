@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { assetUrl } from "../content";
-import { TepylixBadge } from "./TepylixBadge";
 
 const NAV_ITEMS = [
   { href: "/#showcase", id: "showcase", label: "โหมดงาน" },
@@ -127,12 +126,6 @@ export function Navbar() {
             <span className="text-lg font-extrabold tracking-tight italic">
               <span className="text-[var(--zf-silver)]">ZenFlow</span>
               <span className="text-[var(--zf-orange-hi)]">AI</span>
-            </span>
-            <span className="hidden items-center gap-1.5 border-l border-[var(--zf-line-strong)] pl-2 xl:inline-flex">
-              <span className="text-[10px] font-medium uppercase tracking-wider text-[var(--zf-text-3)]">
-                by
-              </span>
-              <TepylixBadge size="xs" />
             </span>
           </div>
         </Link>

@@ -71,7 +71,6 @@ async function checkOfflineBuild() {
     "ZenFlowAI_Sales_Summary_v1.7.121_TH.pdf",
     "zenflow-logo.jpg",
     "zenflow-wordmark.png",
-    "tepylix-logo.png",
     path.join("showcase", "promo-zfa100.jpg"),
   ];
   for (const rel of requiredOutFiles) {
@@ -83,7 +82,7 @@ async function checkOfflineBuild() {
   const manualHtml = fs.readFileSync(path.join(OUT_DIR, "manual.html"), "utf8");
   const expectedNextPrefix = `${BASE_PATH}/_next/`;
   const expectedLogoPrefix = `${BASE_PATH}/zenflow-logo.jpg`;
-  const unprefixedRe = BASE_PATH ? /(src|poster)="\/(showcase|manual|zenflow-|tepylix-|og-image)/ : null;
+  const unprefixedRe = BASE_PATH ? /(src|poster)="\/(showcase|manual|zenflow-|og-image)/ : null;
   if (
     indexHtml.includes(expectedNextPrefix) &&
     indexHtml.includes(expectedLogoPrefix) &&

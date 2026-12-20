@@ -12,7 +12,6 @@ import { PricingSection } from "./zenflow/components/PricingSection";
 import { Reveal, RevealGroup, RevealItem } from "./zenflow/components/Reveal";
 import { SampleGallery } from "./zenflow/components/SampleGallery";
 import { StudioShowcase } from "./zenflow/components/StudioShowcase";
-import { TepylixBadge } from "./zenflow/components/TepylixBadge";
 import { TutorialSection } from "./zenflow/components/TutorialSection";
 import {
   assetUrl,
@@ -330,7 +329,7 @@ export default function ZenFlowHomePage() {
 
         <FaqAccordion />
 
-        {/* Download & TEPYLIX Trust Section */}
+        {/* Download & ZenFlowAI Trust Section */}
         <section id="download" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 pb-20 sm:px-6">
           <RevealGroup staggerMs={105}>
             <div className="relative overflow-hidden rounded-3xl border border-[var(--zf-orange-line)] bg-gradient-to-br from-[var(--zf-surface-2)] via-[var(--zf-surface)] to-[var(--zf-bg)] p-8 sm:p-12">
@@ -346,9 +345,10 @@ export default function ZenFlowHomePage() {
                         className="h-full w-full object-cover"
                       />
                     </div>
-                    <div className="tpx-pill-chip inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium">
-                      <span>พัฒนาและดูแลโดย</span>
-                      <TepylixBadge size="xs" />
+                    <div className="zf-pill-chip inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold">
+                      <span className="text-[var(--zf-silver)]">ZenFlowAI Official</span>
+                      <span className="opacity-45">·</span>
+                      <span className="text-[var(--zf-orange-hi)]">ลิขสิทธิ์แท้สำหรับ Windows 10/11</span>
                     </div>
                   </div>
                 </RevealItem>
@@ -423,15 +423,15 @@ export default function ZenFlowHomePage() {
                 <RevealItem index={4}>
                   <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-[var(--zf-line)] pt-5 text-xs text-[var(--zf-text-2)]">
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--tpx-cyan)]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--zf-orange-hi)]" />
                       อัปเดตเวอร์ชันใหม่ฟรีในโปรแกรม
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--tpx-cyan)]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--zf-orange-hi)]" />
                       ย้ายเครื่องเองได้ 2 ครั้ง / 30 วัน
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--tpx-cyan)]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--zf-orange-hi)]" />
                       มีทีมงานดูแลทาง LINE @845lmspf
                     </span>
                   </div>
@@ -442,46 +442,24 @@ export default function ZenFlowHomePage() {
         </section>
       </main>
 
-      {/* TEPYLIX Parent Brand Footer */}
+      {/* ZenFlowAI Brand Footer */}
       <footer className="border-t border-[var(--zf-line)] bg-[var(--zf-surface)]/55">
         <div className="mx-auto max-w-[1160px] px-5 py-12 sm:px-6 md:py-14">
           <div className="grid gap-10 md:grid-cols-12">
             {/* Brand Column */}
             <div className="md:col-span-5">
-              <div className="flex items-center gap-3">
-                <TepylixBadge size="md" />
-                <span className="rounded-full border border-[var(--tpx-line)] bg-[var(--tpx-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[#b7f4ff]">
-                  Software &amp; AI Studio
-                </span>
-              </div>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--zf-text-2)]">
-                TEPYLIX พัฒนาซอฟต์แวร์อัตโนมัติและเครื่องมือ AI ระดับโปรดักชัน
-                เพื่อลดงานซ้ำและยกระดับการทำงานให้ครีเอเตอร์และธุรกิจออนไลน์
-              </p>
-              <p className="mt-4 text-xs text-[var(--zf-text-3)]">
-                © {new Date().getFullYear()} TEPYLIX. All rights reserved.
-              </p>
-            </div>
-
-            {/* ZenFlowAI Flagship Column */}
-            <div className="md:col-span-4">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--zf-text-3)]">
-                ผลิตภัณฑ์ในเครือ TEPYLIX
-              </h3>
-              <div className="mt-3">
-                <Link href="/#top" className="inline-block">
-                  <Image
-                    src={assetUrl("/zenflow-wordmark.png")}
-                    alt="ZenFlowAI — Affiliate Studio by TEPYLIX"
-                    width={615}
-                    height={173}
-                    className="h-14 w-auto select-none object-contain"
-                  />
-                </Link>
-              </div>
+              <Link href="/#top" className="inline-block">
+                <Image
+                  src={assetUrl("/zenflow-wordmark.png")}
+                  alt="ZenFlowAI — Affiliate Content & Auto-Publishing Studio"
+                  width={615}
+                  height={173}
+                  className="h-14 w-auto select-none object-contain"
+                />
+              </Link>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--zf-text-2)]">
                 ซอฟต์แวร์ AI บน Windows สำหรับทำการตลาด Affiliate อัตโนมัติ ดึงสินค้า Shopee &amp; TikTok Shop
-                คิดบทพากย์ไทย สร้างคลิป Reels 10–20 วิ และรูปโฆษณา 9:16 พร้อมทยอยโพสต์ลง 6 ช่องทางและรายงานยอดขายในตัว
+                คิดบทพากย์ไทย สร้างคลิป Reels 10–30 วิ และรูปโฆษณา 9:16 พร้อมทยอยโพสต์ลง 8 ช่องทางและรายงานยอดขายในตัว
               </p>
               <div className="mt-3.5 flex flex-wrap items-center gap-3 text-xs">
                 <span className="rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 font-bold text-[var(--zf-orange-hi)]">
@@ -494,6 +472,22 @@ export default function ZenFlowHomePage() {
                   คลังพรอมต์ป้ายยา ฟรี 50 แบบ →
                 </Link>
               </div>
+              <p className="mt-4 text-xs text-[var(--zf-text-3)]">
+                © {new Date().getFullYear()} ZenFlowAI. All rights reserved.
+              </p>
+            </div>
+
+            {/* Highlights Column */}
+            <div className="md:col-span-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--zf-text-3)]">
+                ฟีเจอร์เด่น {INSTALLER_VERSION}
+              </h3>
+              <ul className="mt-4 space-y-2 text-sm text-[var(--zf-text-2)]">
+                <li>• ผู้ช่วย AI ภาษาไทย (`Ctrl+J`) สั่งงานและตรวจปัญหา</li>
+                <li>• Auto-save ร่างงานอัตโนมัติ เปลี่ยนหน้าไม่หาย</li>
+                <li>• ตอบคอมเมนต์ขอพิกัด Facebook Reels อัตโนมัติ</li>
+                <li>• โพสต์อัตโนมัติ 8 ช่องทาง + ตารางเวลารายวัน</li>
+              </ul>
             </div>
 
             {/* Quick Links */}
@@ -571,7 +565,7 @@ export default function ZenFlowHomePage() {
               <span className="font-bold italic text-[var(--zf-silver)]">
                 ZenFlow<span className="text-[var(--zf-orange-hi)]">AI</span>
               </span>
-              <span>by TEPYLIX · AI Affiliate Content &amp; Auto-Publishing Studio</span>
+              <span>· AI Affiliate Content &amp; Auto-Publishing Studio</span>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
               <Link href="/privacy" className="hover:text-[var(--zf-text)]">

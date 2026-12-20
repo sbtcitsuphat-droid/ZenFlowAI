@@ -3,13 +3,12 @@ import Link from "next/link";
 import { FlashBanner } from "../zenflow/components/FlashBanner";
 import { Navbar } from "../zenflow/components/Navbar";
 import { PromptLibrary } from "../zenflow/components/PromptLibrary";
-import { TepylixBadge } from "../zenflow/components/TepylixBadge";
 import { SITE_URL } from "../zenflow/content";
 
 export const metadata: Metadata = {
-  title: "คลังพรอมต์ป้ายยา ฟรี 50 แบบ · ZenFlowAI by TEPYLIX",
+  title: "คลังพรอมต์ป้ายยา ฟรี 50 แบบ · ZenFlowAI",
   description:
-    "ฮุกเปิดคลิป สคริปต์ 15 วิ แคปชัน รูปโฆษณา และพรอมต์คลิป AI ฟรี 50 แบบ จาก ZenFlowAI ในเครือ TEPYLIX ใส่ข้อมูลสินค้าครั้งเดียวระบบเติมให้ครบอัตโนมัติ",
+    "ฮุกเปิดคลิป สคริปต์ 15 วิ แคปชัน รูปโฆษณา และพรอมต์คลิป AI ฟรี 50 แบบ จาก ZenFlowAI ใส่ข้อมูลสินค้าครั้งเดียวระบบเติมให้ครบอัตโนมัติ",
   alternates: { canonical: `${SITE_URL}/free` },
 };
 
@@ -51,9 +50,11 @@ export default function FreePromptsPage() {
 
       <footer className="border-t border-[var(--zf-line)] bg-[var(--zf-surface)]/50 py-8">
         <div className="mx-auto flex max-w-[1040px] flex-col items-center justify-between gap-4 px-5 text-xs text-[var(--zf-text-3)] sm:flex-row sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <TepylixBadge size="xs" />
-            <span>· ผลิตภัณฑ์ในเครือ TEPYLIX (ZenFlowAI)</span>
+          <div className="flex items-center gap-2">
+            <span className="font-bold italic text-[var(--zf-silver)]">
+              ZenFlow<span className="text-[var(--zf-orange-hi)]">AI</span>
+            </span>
+            <span>· Affiliate Content &amp; Auto-Publishing Studio</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/privacy" className="hover:text-[var(--zf-text)]">
@@ -62,7 +63,7 @@ export default function FreePromptsPage() {
             <Link href="/terms" className="hover:text-[var(--zf-text)]">
               ข้อกำหนดการใช้งาน
             </Link>
-            <span>© {new Date().getFullYear()} TEPYLIX. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} ZenFlowAI. All rights reserved.</span>
           </div>
         </div>
       </footer>

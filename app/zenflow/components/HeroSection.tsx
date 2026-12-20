@@ -11,7 +11,6 @@ import {
 } from "../content";
 import { CountUp } from "./CountUp";
 import { RevealGroup, RevealItem } from "./Reveal";
-import { TepylixBadge } from "./TepylixBadge";
 
 const TYPEWRITER_PHRASES = [
   "คลิป Reels 9:16",
@@ -195,12 +194,11 @@ export function HeroSection() {
 
                   <div
                     style={{ "--i": 1 } as CSSProperties}
-                    className="zf-hero-step tpx-pill-chip inline-flex flex-wrap items-center justify-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold"
+                    className="zf-hero-step zf-pill-chip inline-flex flex-wrap items-center justify-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold"
                   >
-                    <span className="text-[var(--zf-text-2)]">ผลิตภัณฑ์ในเครือ</span>
-                    <TepylixBadge size="xs" />
-                    <span className="hidden opacity-45 sm:inline">·</span>
-                    <span className="text-[var(--zf-orange-hi)]">สตูดิโอทำคอนเทนต์อัตโนมัติ</span>
+                    <span className="font-bold text-[var(--zf-silver)]">ZenFlowAI Official</span>
+                    <span className="opacity-45">·</span>
+                    <span className="text-[var(--zf-orange-hi)]">สตูดิโอทำคอนเทนต์อัตโนมัติ Windows 10/11</span>
                   </div>
                 </div>
               </div>
@@ -443,7 +441,7 @@ export function HeroSection() {
                     className="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
                   />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-2.5">
-                    <span className="inline-block rounded-md border border-[var(--tpx-line)] bg-black/75 px-1.5 py-0.5 text-[10px] font-semibold text-[#b7f4ff]">
+                    <span className="inline-block rounded-md border border-[var(--zf-orange-line)] bg-black/75 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--zf-orange-hi)]">
                       โปสเตอร์ AI 9:16
                     </span>
                     <p className="mt-1 truncate text-[11px] font-semibold text-white">
