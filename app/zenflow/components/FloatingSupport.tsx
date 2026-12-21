@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { LINE_SUPPORT_URL } from "../content";
+import { FACEBOOK_PAGE_URL, LINE_SUPPORT_URL } from "../content";
 
 export function FloatingSupport() {
   const [open, setOpen] = useState(false);
@@ -61,6 +61,17 @@ export function FloatingSupport() {
               <span aria-hidden="true">→</span>
             </a>
 
+            <a
+              href={FACEBOOK_PAGE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between rounded-xl bg-[#1877f2] px-3.5 py-2.5 font-extrabold text-white shadow-sm hover:brightness-105"
+            >
+              <span>เพจ Facebook ทางการ</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
             <Link
               href="/key"
               onClick={() => setOpen(false)}
@@ -84,7 +95,7 @@ export function FloatingSupport() {
               onClick={() => setOpen(false)}
               className="flex items-center justify-between rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface-2)]/70 px-3.5 py-2 text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
             >
-              <span>คู่มือ 57 หน้า &amp; วิดีโอ 9 บท</span>
+              <span>คู่มือ 71 หน้า &amp; วิดีโอ 9 บท</span>
               <span aria-hidden="true">→</span>
             </Link>
           </div>

@@ -9,6 +9,7 @@ import {
   APP_VERSION,
   assetUrl,
   DETAILS_PRICING_PDF_URL,
+  FACEBOOK_PAGE_URL,
   INSTALLER_VERSION,
   LINE_SUPPORT_URL,
   MANUAL_PDF_URL,
@@ -605,6 +606,17 @@ export default function ManualPage() {
                 className="inline-flex items-center gap-1.5 font-semibold hover:text-[var(--zf-text)] hover:underline"
               >
                 <span>ติดปัญหา? ติดต่อทีมงาน LINE @845lmspf ↗</span>
+              </a>
+              <span aria-hidden="true" className="text-[var(--zf-text-3)]">
+                ·
+              </span>
+              <a
+                href={FACEBOOK_PAGE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold hover:text-[var(--zf-text)] hover:underline"
+              >
+                <span>เพจ Facebook ทางการ ↗</span>
               </a>
             </div>
           </div>

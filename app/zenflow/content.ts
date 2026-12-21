@@ -26,6 +26,7 @@ export const SALES_SUMMARY_PDF_URL = "/ZenFlowAI_Sales_Summary_v1.7.140_TH.pdf";
 export const SUPPORT_GUIDE_PDF_URL = "/ZenFlowAI_Error_Support_Guide_v1.7.140_TH.pdf";
 
 export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
+export const FACEBOOK_PAGE_URL = "https://www.facebook.com/ZenFlowAIByTEPYLIX";
 
 // Year-end Lifetime 999 THB promotion deadline (Asia/Bangkok UTC+7)
 export const PROMO_END_ISO = "2026-12-31T23:59:59+07:00";

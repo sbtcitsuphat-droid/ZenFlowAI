@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FlashBanner } from "../zenflow/components/FlashBanner";
 import { Navbar } from "../zenflow/components/Navbar";
-import { LINE_SUPPORT_URL, SITE_URL } from "../zenflow/content";
+import { FACEBOOK_PAGE_URL, LINE_SUPPORT_URL, SITE_URL } from "../zenflow/content";
 
 export const metadata: Metadata = {
   title: "นโยบายความเป็นส่วนตัว · ZenFlowAI",
@@ -89,6 +89,15 @@ export default function PrivacyPage() {
                 className="font-semibold text-[var(--zf-orange-hi)] underline"
               >
                 LINE Official @845lmspf
+              </a>
+              ,{" "}
+              <a
+                href={FACEBOOK_PAGE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[var(--zf-orange-hi)] underline"
+              >
+                เพจ Facebook ทางการ
               </a>{" "}
               หรืออีเมล{" "}
               <span className="font-mono text-[var(--zf-text)]">corporation.sbtc@gmail.com</span>

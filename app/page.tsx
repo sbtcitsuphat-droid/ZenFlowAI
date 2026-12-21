@@ -17,6 +17,7 @@ import { TutorialSection } from "./zenflow/components/TutorialSection";
 import {
   assetUrl,
   DOWNLOAD_URL,
+  FACEBOOK_PAGE_URL,
   FEATURE_SPECS,
   INSTALLER_VERSION,
   LINE_SUPPORT_URL,
@@ -434,7 +435,15 @@ export default function ZenFlowHomePage() {
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <span className="h-1.5 w-1.5 rounded-full bg-[var(--zf-orange-hi)]" />
-                      มีทีมงานดูแลทาง LINE @845lmspf
+                      มีทีมงานดูแลทาง LINE @845lmspf และ{" "}
+                      <a
+                        href={FACEBOOK_PAGE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-[var(--zf-orange-line)] underline-offset-2 hover:text-[var(--zf-text)]"
+                      >
+                        เพจ Facebook ทางการ
+                      </a>
                     </span>
                   </div>
                 </RevealItem>
@@ -473,6 +482,14 @@ export default function ZenFlowHomePage() {
                 >
                   คลังพรอมต์ป้ายยา ฟรี 50 แบบ →
                 </Link>
+                <a
+                  href={FACEBOOK_PAGE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[var(--zf-text-2)] transition-colors hover:text-[var(--zf-orange-hi)]"
+                >
+                  Facebook — ZenFlowAI by TEPYLIX ↗
+                </a>
               </div>
               <p className="mt-4 text-xs text-[var(--zf-text-3)]">
                 © {new Date().getFullYear()} ZenFlowAI. All rights reserved.
@@ -556,6 +573,16 @@ export default function ZenFlowHomePage() {
                     className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
                   >
                     LINE @845lmspf
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={FACEBOOK_PAGE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
+                  >
+                    เพจ Facebook ทางการ ↗
                   </a>
                 </li>
               </ul>
