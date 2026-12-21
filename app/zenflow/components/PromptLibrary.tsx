@@ -257,9 +257,11 @@ export function PromptLibrary() {
             return (
               <button
                 key={cat.id}
+                id={`prompt-tab-${cat.id}`}
                 type="button"
                 role="tab"
                 aria-selected={active}
+                aria-controls="prompt-library-panel"
                 onClick={() => setCategory(cat.id)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   active
@@ -275,6 +277,7 @@ export function PromptLibrary() {
 
         <input
           type="search"
+          aria-label="ค้นหาพรอมต์"
           maxLength={MAX_QUERY_LENGTH}
           value={query}
           onChange={(e) => setQuery(sanitizeUserInput(e.target.value, MAX_QUERY_LENGTH))}
@@ -284,7 +287,12 @@ export function PromptLibrary() {
       </div>
 
       {/* Prompt Cards */}
-      <div className="mt-6 space-y-3">
+      <div
+        id="prompt-library-panel"
+        role="tabpanel"
+        aria-labelledby={`prompt-tab-${category}`}
+        className="mt-6 space-y-3"
+      >
         {filteredPrompts.length === 0 ? (
           <div className="rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-surface)] p-10 text-center text-sm text-[var(--zf-text-2)]">
             ไม่พบพรอมต์ที่ตรงกับคำค้นหา

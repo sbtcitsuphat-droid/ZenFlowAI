@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { assetUrl, SAMPLE_POSTERS, SAMPLE_REELS, SamplePosterSpec } from "../content";
 import { Reveal } from "./Reveal";
+import { useModalFocusTrap } from "./useModalFocusTrap";
 
 type FilterTab = "all" | "reels" | "posters";
 
@@ -12,6 +13,9 @@ export function SampleGallery() {
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
+  const lightboxRef = useRef<HTMLDivElement>(null);
+
+  useModalFocusTrap(lightboxIndex !== null, lightboxRef);
 
   useEffect(() => {
     const onMediaAudio = (e: Event) => {
@@ -28,8 +32,6 @@ export function SampleGallery() {
 
   useEffect(() => {
     if (lightboxIndex === null) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setLightboxIndex(null);
@@ -42,10 +44,7 @@ export function SampleGallery() {
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [lightboxIndex]);
 
   function handlePlayReel(id: string) {
@@ -246,6 +245,8 @@ export function SampleGallery() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
         >
           <div
+            ref={lightboxRef}
+            tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
             className="relative flex max-h-[92vh] w-full max-w-md flex-col items-center rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] p-4 shadow-2xl"
           >

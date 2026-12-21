@@ -6,12 +6,14 @@ import { CSSProperties, useEffect, useRef, useState } from "react";
 import { assetUrl, LINE_SUPPORT_URL, PRICING_TIERS, PROMO_END_LABEL, SHOP_URL, buyUrl } from "../content";
 import { CountUp } from "./CountUp";
 import { Reveal, RevealGroup, RevealItem } from "./Reveal";
+import { useModalFocusTrap } from "./useModalFocusTrap";
 
 const RENEW_ERROR_TH: Record<string, string> = {
   INVALID_KEY: "ไม่พบ License Key นี้ในระบบ กรุณาตรวจสอบตัวอักษรอีกครั้ง",
   TRIAL_NOT_RENEWABLE: "คีย์ทดลองใช้ 3 วันต่ออายุไม่ได้ กรุณาเลือกโหมดซื้อคีย์ใหม่",
   ALREADY_PERMANENT: "คีย์นี้เป็นแพ็กเกจขายขาด (ตลอดชีพ) อยู่แล้ว ไม่ต้องต่ออายุเพิ่ม",
   REVOKED: "คีย์นี้ถูกระงับสิทธิ์ กรุณาติดต่อทีมงาน LINE @845lmspf",
+  WRONG_PRODUCT: "คีย์นี้เป็นของแอปมือถือ Android ไม่สามารถต่ออายุด้วยแพ็กเกจ PC ได้",
   RENEW_NOT_ALLOWED: "แพ็กเกจนี้ไม่สามารถใช้ต่ออายุคีย์เดิมได้",
   RATE_LIMITED: "ส่งคำขอบ่อยเกินไป กรุณารอสักครู่แล้วลองใหม่",
 };
@@ -26,12 +28,15 @@ const PROMO_ZFA100_CODE = "ZFA100";
 export function PricingSection() {
   const fanRef = useRef<HTMLDivElement>(null);
   const copyTimerRef = useRef<number | null>(null);
+  const promoLightboxRef = useRef<HTMLDivElement>(null);
   const [purchaseMode, setPurchaseMode] = useState<"new" | "renew">("new");
   const [renewKey, setRenewKey] = useState("");
   const [renewBusyPlan, setRenewBusyPlan] = useState<string | null>(null);
   const [renewError, setRenewError] = useState<string | null>(null);
   const [promoCopied, setPromoCopied] = useState(false);
   const [promoLightboxOpen, setPromoLightboxOpen] = useState(false);
+
+  useModalFocusTrap(promoLightboxOpen, promoLightboxRef);
 
   useEffect(() => {
     return () => {
@@ -43,16 +48,11 @@ export function PricingSection() {
 
   useEffect(() => {
     if (!promoLightboxOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setPromoLightboxOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [promoLightboxOpen]);
 
   function handleCopyPromo() {
@@ -559,6 +559,8 @@ export function PricingSection() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
         >
           <div
+            ref={promoLightboxRef}
+            tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
             className="relative flex max-h-[92vh] w-full max-w-xl flex-col items-center rounded-3xl border border-[var(--zf-orange-line)] bg-[var(--zf-surface)] p-4 shadow-2xl"
           >

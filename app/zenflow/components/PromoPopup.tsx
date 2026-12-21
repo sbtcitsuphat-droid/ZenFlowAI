@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { assetUrl, PROMO_END_ISO, PROMO_END_LABEL, SHOP_URL } from "../content";
+import { useModalFocusTrap } from "./useModalFocusTrap";
 
 const PROMO_CODE = "ZFA100";
 const DISMISS_STORAGE_KEY = "zenflow.promo_zfa100_dismissed_until";
@@ -85,6 +86,9 @@ export function PromoPopup() {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+
+  useModalFocusTrap(open, modalRef);
 
   useEffect(() => {
     if (countdown.expired) return;
@@ -108,8 +112,6 @@ export function PromoPopup() {
 
   useEffect(() => {
     if (!open) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         markDismissedForDay();
@@ -117,10 +119,7 @@ export function PromoPopup() {
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   useEffect(() => {
@@ -159,7 +158,7 @@ export function PromoPopup() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="เปิดหน้าต่างรับโปรโมชั่นลูกค้าใหม่ ZFA100"
-          className="fixed bottom-4 left-4 z-40 inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-surface)]/95 px-3.5 text-xs font-extrabold text-[#ffd089] shadow-[0_12px_32px_rgba(0,0,0,0.7),0_0_24px_rgba(255,107,0,0.28)] backdrop-blur-md transition-transform hover:scale-105 sm:bottom-6 sm:left-6 sm:px-4"
+          className="fixed bottom-[4.75rem] left-4 z-40 inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-surface)]/95 px-3.5 text-xs font-extrabold text-[#ffd089] shadow-[0_12px_32px_rgba(0,0,0,0.7),0_0_24px_rgba(255,107,0,0.28)] backdrop-blur-md transition-transform hover:scale-105 sm:bottom-6 sm:left-6 sm:px-4"
         >
           <span className="h-2 w-2 animate-pulse rounded-full bg-[#4ade80] shadow-[0_0_8px_#4ade80]" />
           <span className="hidden sm:inline">โปรลดเพิ่ม ฿100</span>
@@ -180,7 +179,11 @@ export function PromoPopup() {
           }}
           className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-lg sm:p-5"
         >
-          <div className="zf-conic-card zf-popup-enter zf-popup-modal relative my-auto w-full max-w-[660px] overflow-hidden rounded-3xl p-5 text-[#f4f4f5] shadow-[0_28px_80px_-14px_rgba(255,107,0,0.48)] sm:p-6">
+          <div
+            ref={modalRef}
+            tabIndex={-1}
+            className="zf-conic-card zf-popup-enter zf-popup-modal relative my-auto w-full max-w-[660px] overflow-hidden rounded-3xl p-5 text-[#f4f4f5] shadow-[0_28px_80px_-14px_rgba(255,107,0,0.48)] sm:p-6"
+          >
             {/* Ambient radial glow matching #promo-zfa100 */}
             <div
               aria-hidden="true"

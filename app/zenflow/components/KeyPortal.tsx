@@ -13,6 +13,7 @@ interface KeyStatusResult {
   first_activated_at: string | null;
   expires_at: string | null;
   device_bound: boolean;
+  product?: "desktop" | "mobile";
   can_renew: boolean;
   moves_used: number;
   move_limit: number;
@@ -35,10 +36,17 @@ function formatThaiDateTime(iso: string | null): string {
   });
 }
 
-function keyTypeLabel(keyType: KeyStatusResult["key_type"], durationDays: number | null): string {
-  if (keyType === "permanent") return "PRO ขายขาด (ตลอดชีพ)";
-  if (keyType === "trial") return `ทดลองใช้ฟรี ${durationDays ?? 3} วัน`;
-  return durationDays ? `PRO แบบกำหนดระยะเวลา (${durationDays} วัน)` : "PRO แบบกำหนดระยะเวลา";
+function keyTypeLabel(
+  keyType: KeyStatusResult["key_type"],
+  durationDays: number | null,
+  product?: KeyStatusResult["product"],
+): string {
+  const prefix = product === "mobile" ? "แอปมือถือ Android" : "PRO (PC Windows)";
+  if (keyType === "permanent") return `${prefix} ขายขาด (ตลอดชีพ)`;
+  if (keyType === "trial") {
+    return `${product === "mobile" ? "แอปมือถือ Android " : ""}ทดลองใช้ฟรี ${durationDays ?? 3} วัน`;
+  }
+  return durationDays ? `${prefix} แบบกำหนดระยะเวลา (${durationDays} วัน)` : `${prefix} แบบกำหนดระยะเวลา`;
 }
 
 function statusBadgeMeta(status: KeyStatusResult["status"]): { text: string; cls: string } {
@@ -165,9 +173,11 @@ export function KeyPortal() {
           className="inline-flex rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] p-1.5"
         >
           <button
+            id="key-tab-status"
             type="button"
             role="tab"
             aria-selected={tab === "status"}
+            aria-controls="key-panel-status"
             onClick={() => setTab("status")}
             className={`rounded-xl px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
               tab === "status"
@@ -178,9 +188,11 @@ export function KeyPortal() {
             เช็กสถานะคีย์
           </button>
           <button
+            id="key-tab-recover"
             type="button"
             role="tab"
             aria-selected={tab === "recover"}
+            aria-controls="key-panel-recover"
             onClick={() => setTab("recover")}
             className={`rounded-xl px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
               tab === "recover"
@@ -195,7 +207,12 @@ export function KeyPortal() {
 
       {/* Panel 1: Check Key Status */}
       {tab === "status" && (
-        <section className="zf-rim-card mt-6 rounded-3xl p-6 sm:p-8">
+        <section
+          id="key-panel-status"
+          role="tabpanel"
+          aria-labelledby="key-tab-status"
+          className="zf-rim-card mt-6 rounded-3xl p-6 sm:p-8"
+        >
           <h2 className="text-lg font-bold text-[var(--zf-text)]">กรอก License Key เพื่อตรวจสอบสิทธิ์</h2>
           <p className="mt-1 text-xs text-[var(--zf-text-2)]">
             ระบบแสดงเฉพาะสถานะสิทธิ์และโควตาย้ายเครื่อง โดยไม่เปิดเผยข้อมูลส่วนตัวหรือรหัสเครื่องของคุณ
@@ -204,6 +221,7 @@ export function KeyPortal() {
           <form onSubmit={handleCheckStatus} className="mt-5 flex flex-col gap-3 sm:flex-row">
             <input
               type="text"
+              aria-label="License Key สำหรับตรวจสอบสิทธิ์"
               maxLength={120}
               value={licenseKey}
               onChange={(e) => setLicenseKey(e.target.value)}
@@ -243,7 +261,7 @@ export function KeyPortal() {
                 <div className="rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface)] p-3.5">
                   <dt className="text-xs text-[var(--zf-text-3)]">ประเภทแพ็กเกจ</dt>
                   <dd className="mt-1 font-semibold text-[var(--zf-text)]">
-                    {keyTypeLabel(statusResult.key_type, statusResult.duration_days)}
+                    {keyTypeLabel(statusResult.key_type, statusResult.duration_days, statusResult.product)}
                   </dd>
                 </div>
                 <div className="rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface)] p-3.5">
@@ -285,15 +303,33 @@ export function KeyPortal() {
 
               {statusResult.can_renew && (
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-4 py-3">
-                  <span className="text-xs font-medium text-[var(--zf-text)]">
-                    ต้องการเพิ่มวันใช้งานหรืออัปเกรดเป็นขายขาด (฿999) โดยใช้คีย์เดิม?
-                  </span>
-                  <Link
-                    href="/#pricing"
-                    className="inline-flex h-9 items-center justify-center rounded-lg px-4 text-xs font-bold zf-glow-btn"
-                  >
-                    ต่ออายุ / อัปเกรดคีย์ →
-                  </Link>
+                  {statusResult.product === "mobile" ? (
+                    <>
+                      <span className="text-xs font-medium text-[var(--zf-text)]">
+                        คีย์แอปมือถือ Android ต้องต่ออายุผ่านแพ็กเกจ Mobile — ทัก LINE เพื่อขอรับลิงก์ต่ออายุสำหรับมือถือ
+                      </span>
+                      <a
+                        href={LINE_SUPPORT_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-9 items-center justify-center rounded-lg px-4 text-xs font-bold zf-glow-btn"
+                      >
+                        ติดต่อต่ออายุทาง LINE →
+                      </a>
+                    </>
+                  ) : (
+                    <>
+                      <span className="text-xs font-medium text-[var(--zf-text)]">
+                        ต้องการเพิ่มวันใช้งานหรืออัปเกรดเป็นขายขาด (฿999) โดยใช้คีย์เดิม?
+                      </span>
+                      <Link
+                        href="/#pricing"
+                        className="inline-flex h-9 items-center justify-center rounded-lg px-4 text-xs font-bold zf-glow-btn"
+                      >
+                        ต่ออายุ / อัปเกรดคีย์ →
+                      </Link>
+                    </>
+                  )}
                 </div>
               )}
             </div>
@@ -303,7 +339,12 @@ export function KeyPortal() {
 
       {/* Panel 2: Resend Key to Email */}
       {tab === "recover" && (
-        <section className="zf-rim-card mt-6 rounded-3xl p-6 sm:p-8">
+        <section
+          id="key-panel-recover"
+          role="tabpanel"
+          aria-labelledby="key-tab-recover"
+          className="zf-rim-card mt-6 rounded-3xl p-6 sm:p-8"
+        >
           <h2 className="text-lg font-bold text-[var(--zf-text)]">ส่ง License Key ซ้ำเข้าอีเมลเดิม</h2>
           <p className="mt-1 text-xs leading-relaxed text-[var(--zf-text-2)]">
             กรอกอีเมลที่คุณกรอกไว้ตอนชำระเงินผ่าน Stripe หากมีคำสั่งซื้อที่ยังใช้งานได้ ระบบจะส่งรหัสคีย์ให้ทางอีเมลเดิมทันที (เพื่อความปลอดภัยจำกัดส่งซ้ำได้ 1 ครั้งทุก 10 นาที)
@@ -312,6 +353,7 @@ export function KeyPortal() {
           <form onSubmit={handleResend} className="mt-5 flex flex-col gap-3 sm:flex-row">
             <input
               type="email"
+              aria-label="อีเมลที่ใช้ซื้อเพื่อรับ License Key"
               maxLength={160}
               value={email}
               onChange={(e) => setEmail(e.target.value)}

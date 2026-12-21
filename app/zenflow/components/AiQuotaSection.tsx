@@ -111,9 +111,11 @@ export function AiQuotaSection() {
             return (
               <button
                 key={tab.id}
+                id={`quota-tab-${tab.id}`}
                 type="button"
                 role="tab"
                 aria-selected={active}
+                aria-controls={`quota-panel-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
                 className={`rounded-xl px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
                   active
@@ -128,7 +130,7 @@ export function AiQuotaSection() {
         </div>
 
         {activeTab === "daily" && (
-          <div className="mt-5">
+          <div id="quota-panel-daily" role="tabpanel" aria-labelledby="quota-tab-daily" className="mt-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--zf-text-3)]">
               <span>
                 สูตรจริงของ Google Flow (Omni 1.2 Flash):{" "}
@@ -192,7 +194,12 @@ export function AiQuotaSection() {
         )}
 
         {activeTab === "plans" && (
-          <div className="mt-5 overflow-x-auto rounded-xl border border-[var(--zf-line)]">
+          <div
+            id="quota-panel-plans"
+            role="tabpanel"
+            aria-labelledby="quota-tab-plans"
+            className="mt-5 overflow-x-auto rounded-xl border border-[var(--zf-line)]"
+          >
             <table className="w-full min-w-[740px] border-collapse text-left text-xs sm:text-sm">
               <thead className="bg-[var(--zf-surface-2)] text-[var(--zf-orange-hi)]">
                 <tr>
@@ -223,7 +230,12 @@ export function AiQuotaSection() {
         )}
 
         {activeTab === "strategy" && (
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
+          <div
+            id="quota-panel-strategy"
+            role="tabpanel"
+            aria-labelledby="quota-tab-strategy"
+            className="mt-5 grid gap-4 md:grid-cols-3"
+          >
             {AI_ACCOUNT_STRATEGIES.map((card) => (
               <article
                 key={card.id}
