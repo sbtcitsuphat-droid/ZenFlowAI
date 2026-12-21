@@ -519,14 +519,39 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
   {
     "id": "whats-new",
     "no": "✦",
-    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.136)",
+    "title": "มีอะไรใหม่ (v1.7.35 – v1.7.140)",
     "summary": "",
     "blocks": [
       {
         "kind": "news",
         "cards": [
           {
-            "title": "ใหม่ล่าสุดใน v1.7.110 – v1.7.136",
+            "title": "ใหม่ล่าสุดใน v1.7.137 – v1.7.140 (21 ธ.ค. 2569)",
+            "items": [
+              [
+                { "t": "bold", "v": "ZenFlow Creative Studio เต็มระบบ (รันบนเครื่อง 100% ไม่มีลายน้ำ):" },
+                { "t": "text", "v": " สตูดิโอตัดต่อ 6 ขั้นตอน + พรีวิว 9:16 สด (สคริปต์ 4 โหมด 18 แนว ไทย/อังกฤษ ใช้ข้อมูลสินค้าจริง, Voice Studio & โคลนเสียง + Waveform Voice Picker 5 ค่าย 12 เสียง Gemini พรีวิวเสียงแคช + ฟังตัวอย่าง BGM 12 เพลง, ซับไทย 10 ฟอนต์ & ลบซับเดิม Fast Delogo / OpenCV Inpaint, โลโก้/Outro, Preset 20 ชุด), ZenMix รีมิกซ์โฉมใหม่ (สลับมุม 2–6 วิ + สวิตช์เก็บเสียงเดิม) และส่งคลิปเข้าคิวโพสต์พร้อมลิงก์ Affiliate ใน 1 คลิก " },
+                { "t": "ver", "v": "1.7.140" }
+              ],
+              [
+                { "t": "bold", "v": "ระบบกฎแพลตฟอร์ม & Policy Check:" },
+                { "t": "text", "v": " ฝังกฎ Shopee / TikTok ลงทุก Prompt พร้อม Policy Check ตรวจและพักงานที่มีความเสี่ยงก่อนโพสต์ และรองรับการอัปเดตกฎออนไลน์แบบลงลายเซ็น " },
+                { "t": "ver", "v": "1.7.140" }
+              ],
+              [
+                { "t": "bold", "v": "Auto Prompt Sets, 10 Starter Looks & บทพูดธรรมชาติขึ้น:" },
+                { "t": "text", "v": " เลือกแนวและพรีเซนเตอร์ตามประเภทสินค้าอัตโนมัติ + 10 Starter Looks + ปุ่ม «เปลี่ยนแนว» + ปรับความยาวบทพูดพอดีคลิปเมื่อสลับ Engine, เกลาบทพูด Scene 2–3 และสินค้า 2 ภาษา พร้อม HARD AUDIO STOP ป้องกันพูดคำว่า \"สั่งซื้อ\" ซ้ำท้ายคลิป " },
+                { "t": "ver", "v": "1.7.140" }
+              ],
+              [
+                { "t": "bold", "v": "แก้บั๊กอัปเดต, มือถือ Android 17, Google Flow/Meta AI & ความปลอดภัยทั้งระบบ:" },
+                { "t": "text", "v": " แก้ปุ่ม «อัปเดตตอนนี้» ให้โหลดและเปิดตัวติดตั้งได้ทันที, ซ่อนคีย์บอร์ด Samsung & ยืนยันแคปชั่นอีโมจิบน Android 17 / One UI 9, ล็อกพรีเซนเตอร์ตรงตัวทั้ง Meta Vibes & ปก Reels, Google Flow คลิกเปิดการ์ดคลิปเสร็จ play_circle อัตโนมัติ + กระตุ้น Agent ค้าง + กันกดสร้างคอลเล็กชันเปล่า/โหลดรูปซ้ำ, Meta AI จับแบนเนอร์แดงไทยลองใหม่ทันที และชุดแก้ไข Master Audit ครบระบบ " },
+                { "t": "ver", "v": "1.7.137–1.7.140" }
+              ]
+            ]
+          },
+          {
+            "title": "อัปเดตก่อนหน้าใน v1.7.110 – v1.7.136",
             "items": [
               [
                 { "t": "bold", "v": "แก้ไขครบ Full System Audit, ปิด Settings Flow รุ่นใหม่/เก่า & กันภาพโฆษณาเก่าค้างแคช:" },
@@ -2562,7 +2587,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "ZenFlowAI_Trial_3Days_v1.7.139.exe"
+                  "v": "ZenFlowAI_Trial_3Days_v1.7.140.exe"
                 }
               ]
             },
@@ -2582,7 +2607,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "Setup_Shopee_Affiliate_Automation_v1.7.139.exe"
+                  "v": "Setup_Shopee_Affiliate_Automation_v1.7.140.exe"
                 }
               ]
             },

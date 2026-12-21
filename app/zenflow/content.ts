@@ -1,5 +1,5 @@
-export const APP_VERSION = "v1.7.136";
-export const INSTALLER_VERSION = "v1.7.139";
+export const APP_VERSION = "v1.7.140";
+export const INSTALLER_VERSION = "v1.7.140";
 
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
 export const SITE_URL = (
@@ -17,13 +17,13 @@ export function assetUrl(rawPath: string): string {
 }
 
 export const DOWNLOAD_URL =
-  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.139.exe";
+  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.140.exe";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
-export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.7.136_TH.pdf";
-export const DETAILS_PRICING_PDF_URL = "/ZenFlowAI_Details_Pricing_v1.7.136_TH.pdf";
-export const SALES_SUMMARY_PDF_URL = "/ZenFlowAI_Sales_Summary_v1.7.136_TH.pdf";
-export const SUPPORT_GUIDE_PDF_URL = "/ZenFlowAI_Error_Support_Guide_v1.7.136_TH.pdf";
+export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.7.140_TH.pdf";
+export const DETAILS_PRICING_PDF_URL = "/ZenFlowAI_Details_Pricing_v1.7.140_TH.pdf";
+export const SALES_SUMMARY_PDF_URL = "/ZenFlowAI_Sales_Summary_v1.7.140_TH.pdf";
+export const SUPPORT_GUIDE_PDF_URL = "/ZenFlowAI_Error_Support_Guide_v1.7.140_TH.pdf";
 
 export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
 
