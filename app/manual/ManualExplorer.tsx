@@ -303,7 +303,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
               ★ เส้นทางลัดสำหรับมือใหม่
             </span>
             <h2 id="manual-quickstart-heading" className="mt-1.5 text-lg font-extrabold text-[var(--zf-text)] sm:text-xl">
-              ไม่ต้องอ่านรวดเดียว 71 หน้า — เริ่มตาม 4 ก้าวนี้ได้เลย
+              ไม่ต้องอ่านรวดเดียว 72 หน้า — เริ่มตาม 4 ก้าวนี้ได้เลย
             </h2>
           </div>
           <span className="text-xs text-[var(--zf-text-3)]">คลิกการ์ดเพื่อเปิดบทที่ต้องการทันที</span>

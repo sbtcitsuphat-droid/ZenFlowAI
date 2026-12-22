@@ -1,4 +1,5 @@
 export const APP_VERSION = "v1.7.140";
+export const MANUAL_VERSION = "v1.7.145";
 export const INSTALLER_VERSION = "v1.7.145";
 
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");

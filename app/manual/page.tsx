@@ -6,7 +6,7 @@ import { Navbar } from "../zenflow/components/Navbar";
 import { TutorialSection } from "../zenflow/components/TutorialSection";
 import {
   AI_QUOTA_PDF_URL,
-  APP_VERSION,
+  MANUAL_VERSION,
   assetUrl,
   DETAILS_PRICING_PDF_URL,
   FACEBOOK_PAGE_URL,
@@ -33,9 +33,9 @@ import {
 } from "./manualData";
 
 export const metadata: Metadata = {
-  title: `คู่มือการใช้งาน ZenFlowAI ${APP_VERSION} · ติดตั้งจนโพสต์คลิปแรก (71 หน้า)`,
+  title: `คู่มือการใช้งาน ZenFlowAI ${MANUAL_VERSION} · ติดตั้งจนโพสต์คลิปแรก (72 หน้า)`,
   description:
-    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${APP_VERSION} (71 หน้า · บทที่ 00–11 + สรุปของใหม่ v1.7.35–v1.7.140 + Android v0.9.6) ตั้งแต่ติดตั้ง ซื้อ/ต่ออายุคีย์ในโปรแกรม Creative Studio 6 ขั้นตอน ZenMix รีมิกซ์ Policy Check ตรวจกฎแพลตฟอร์ม Auto Prompt Sets ผู้ช่วย AI Command Agent (Ctrl+.) ตรวจคำเคลม วางสินค้า Shopee ยกหน้า TSV แยกคิวโพสต์อิสระ Auto-save ร่าง เลือกโมเดล Google Flow พรีวิวเสียง BGM แคปชั่นล็อกชื่อสินค้าและแฮชแท็กหมวดหมู่ ปิด Settings Flow อัตโนมัติ Meta AI 10/15/20/30 วิ ปิดเสียงพูดใช้ BGM ปรับแต่งพรีเซนเตอร์ครบชุด เชื่อมมือถือ Wi-Fi รายงานยอดขาย Shopee & ยอดวิว Facebook จริง โพสต์กลุ่ม Facebook ไม่จำกัด สำรองฐานข้อมูล SQLite พร้อม Rollback และส่งข้อมูลทีมงาน 1 คลิก`,
+    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${MANUAL_VERSION} (72 หน้า · บทที่ 00–11 + สรุปของใหม่ v1.7.35–v1.7.145 + Android v0.9.6) ตั้งแต่ติดตั้ง ซื้อ/ต่ออายุคีย์ในโปรแกรม Creative Studio 6 ขั้นตอน ZenMix รีมิกซ์ Policy Check ตรวจกฎแพลตฟอร์ม Auto Prompt Sets ผู้ช่วย AI Command Agent (Ctrl+.) ตรวจคำเคลม วางสินค้า Shopee ยกหน้า TSV แยกคิวโพสต์อิสระ Auto-save ร่าง เลือกโมเดล Google Flow พรีวิวเสียง BGM แคปชั่นล็อกชื่อสินค้าและแฮชแท็กหมวดหมู่ ปิด Settings Flow อัตโนมัติ Meta AI 10/15/20/30 วิ ปิดเสียงพูดใช้ BGM ปรับแต่งพรีเซนเตอร์ครบชุด เชื่อมมือถือ Wi-Fi รายงานยอดขาย Shopee & ยอดวิว Facebook จริง โพสต์กลุ่ม Facebook ไม่จำกัด สำรองฐานข้อมูล SQLite พร้อม Rollback และส่งข้อมูลทีมงาน 1 คลิก`,
   alternates: { canonical: `${SITE_URL}/manual` },
 };
 
@@ -480,7 +480,7 @@ function resolveCategory(id: string): Exclude<ManualCategoryKey, "all"> {
 export default function ManualPage() {
   const pdfResources = [
     {
-      title: `คู่มือฉบับเต็ม (71 หน้า)`,
+      title: `คู่มือฉบับเต็ม (72 หน้า)`,
       desc: "อธิบายครบทุกเมนูตั้งแต่ติดตั้งจนโพสต์จริง",
       href: assetUrl(MANUAL_PDF_URL),
       badge: "PDF หลัก",
@@ -553,7 +553,7 @@ export default function ManualPage() {
         <header className="grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="text-xs font-bold uppercase tracking-widest text-[var(--zf-orange)]">
-              USER MANUAL · ฉบับภาษาไทย · {APP_VERSION} · ธันวาคม 2569
+              USER MANUAL · ฉบับภาษาไทย · {MANUAL_VERSION} · ธันวาคม 2569
             </p>
             <h1 className="mt-2 text-3xl font-extrabold sm:text-5xl">คู่มือการใช้งาน ZenFlowAI</h1>
             <p className="mt-4 text-sm leading-relaxed text-[var(--zf-text-2)] sm:text-base">
@@ -584,7 +584,7 @@ export default function ManualPage() {
                 download
                 className="inline-flex h-12 items-center justify-center rounded-xl px-5 text-sm font-semibold zf-ghost-btn"
               >
-                ⬇ ดาวน์โหลดคู่มือ PDF (71 หน้า · {APP_VERSION})
+                ⬇ ดาวน์โหลดคู่มือ PDF (72 หน้า · {MANUAL_VERSION})
               </a>
             </div>
 
@@ -642,7 +642,7 @@ export default function ManualPage() {
         >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 id="pdf-shelf-heading" className="text-xs font-bold uppercase tracking-wider text-[var(--zf-text-2)]">
-              คลังเอกสาร PDF ดาวน์โหลดฟรี ({APP_VERSION} · 5 ฉบับ)
+              คลังเอกสาร PDF ดาวน์โหลดฟรี (5 ฉบับ)
             </h2>
             <span className="text-[11px] text-[var(--zf-text-3)]">คลิกเพื่อดาวน์โหลดไฟล์ PDF เก็บไว้อ่านออฟไลน์</span>
           </div>
@@ -675,7 +675,7 @@ export default function ManualPage() {
           <TutorialSection compact />
         </div>
 
-        <ManualExplorer chapters={explorerChapters} appVersion={APP_VERSION} />
+        <ManualExplorer chapters={explorerChapters} appVersion={MANUAL_VERSION} />
       </main>
 
       <footer className="border-t border-[var(--zf-line)] bg-[var(--zf-surface)]/50 py-8">
@@ -684,7 +684,7 @@ export default function ManualPage() {
             <span className="font-bold italic text-[var(--zf-silver)]">
               ZenFlow<span className="text-[var(--zf-orange-hi)]">AI</span>
             </span>
-            <span>· คู่มือการใช้งาน ZenFlowAI {APP_VERSION}</span>
+            <span>· คู่มือการใช้งาน ZenFlowAI {MANUAL_VERSION}</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/privacy" className="hover:text-[var(--zf-text)]">
