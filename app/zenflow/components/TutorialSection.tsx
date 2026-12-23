@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { assetUrl, TUTORIAL_VIDEOS } from "../content";
-import { Reveal } from "./Reveal";
+import { Icon } from "./Icon";
 
 interface TutorialSectionProps {
   compact?: boolean;
@@ -93,98 +93,43 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
   const activeChapter = activeVideo.chapters[activeChapterIdx] ?? activeVideo.chapters[0];
 
   return (
-    <section
-      id={compact ? "video-tutorial" : "tutorial"}
-      className={
-        compact
-          ? "scroll-mt-28 rounded-3xl border border-[var(--zf-orange-line)] bg-[var(--zf-surface)] p-5 sm:p-7"
-          : "scroll-mt-24 mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24"
-      }
-    >
-      <div className={compact ? "mb-6" : "mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end"}>
-        <div className="max-w-2xl">
-          <Reveal index={0}>
-            <div className="inline-flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-1 text-xs font-semibold text-[var(--zf-orange-hi)]">
-                ▶ วิดีโอสอนใช้งานจริง
-              </span>
-              <span className="rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface-2)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--zf-text-2)]">
-                {activeVideo.durationLabel} · {activeVideo.resolutionLabel}
-              </span>
-            </div>
-          </Reveal>
-          <Reveal index={1}>
-            <h2
-              className={
-                compact
-                  ? "mt-3 text-2xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-3xl"
-                  : "mt-3 text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl"
-              }
-            >
-              {activeVideo.title}
-            </h2>
-          </Reveal>
-          <Reveal index={2}>
-            <p className="mt-2.5 text-sm leading-relaxed text-[var(--zf-text-2)] sm:text-base">
-              {activeVideo.subtitle}
-            </p>
-          </Reveal>
+    <section id={compact ? "video-tutorial" : "tutorial"} className={compact ? "scroll-mt-24" : "zf-section"}>
+      <div className={compact ? undefined : "zf-wrap"}>
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h2 className="zf-h2">วิดีโอสอนใช้งาน</h2>
+          <p className="zf-lead">มือใหม่เริ่มจากเรื่องแรก 4 นาที แล้วทำตามได้เลย</p>
         </div>
-
         {!compact && (
-          <Reveal index={2} className="shrink-0">
-            <Link
-              href="/manual"
-              className="group inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full px-5 text-sm font-semibold zf-ghost-btn"
-            >
-              <span>เปิดคู่มือพร้อมภาพประกอบ</span>
-              <span aria-hidden="true" className="zf-arrow-nudge">
-                →
-              </span>
-            </Link>
-          </Reveal>
+          <Link href="/manual" className="zf-link">
+            อ่านคู่มือพร้อมภาพประกอบ
+          </Link>
         )}
       </div>
 
-      {/* Video Track Switcher Tabs */}
-      {TUTORIAL_VIDEOS.length > 1 && (
-        <div
-          role="tablist"
-          aria-label="เลือกชุดวิดีโอสอนใช้งาน"
-          className="mb-6 flex flex-wrap gap-2.5"
-        >
-          {TUTORIAL_VIDEOS.map((vid, idx) => {
-            const selected = idx === activeVideoIdx;
-            return (
-              <button
-                key={vid.id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => handleSelectVideo(idx)}
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
-                  selected
-                    ? "border-[var(--zf-orange)] bg-[var(--zf-orange-soft)] text-[var(--zf-text)] shadow-[0_0_20px_rgba(255,107,0,0.18)]"
-                    : "border-[var(--zf-line)] bg-[var(--zf-surface-2)]/70 text-[var(--zf-text-2)] hover:border-[var(--zf-line-strong)] hover:text-[var(--zf-text)]"
-                }`}
-              >
-                <span
-                  className={`h-2 w-2 rounded-full ${
-                    selected ? "bg-[var(--zf-orange-hi)]" : "bg-[var(--zf-text-3)]"
-                  }`}
-                />
-                <span>{vid.tabLabel}</span>
-              </button>
-            );
-          })}
-        </div>
-      )}
+      <div role="group" aria-label="เลือกวิดีโอสอนใช้งาน" className="mt-6 mb-4 flex flex-wrap gap-2">
+        {TUTORIAL_VIDEOS.map((vid, idx) => (
+          <button
+            key={vid.id}
+            type="button"
+            aria-pressed={idx === activeVideoIdx}
+            onClick={() => handleSelectVideo(idx)}
+            className={`min-h-11 rounded-[10px] border px-4 py-2 text-left text-sm font-semibold ${
+              idx === activeVideoIdx
+                ? "border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] text-[var(--zf-orange-text)]"
+                : "border-[var(--zf-line)] text-[var(--zf-text-2)] hover:border-[var(--zf-line-strong)] hover:text-[var(--zf-text)]"
+            }`}
+          >
+            {vid.tabLabel}
+          </button>
+        ))}
+      </div>
 
-      <div className="grid items-start gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         {/* Left: 16:9 HD Player */}
-        <div className="lg:col-span-7 xl:col-span-8">
-          <div className="zf-conic-card overflow-hidden rounded-2xl p-1.5 shadow-[0_18px_50px_rgba(0,0,0,0.45)]">
-            <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
+        <div className="min-w-0 lg:col-span-7 xl:col-span-8">
+          <div>
+            <div className="zf-stage relative aspect-video w-full overflow-hidden rounded-2xl bg-black">
               <video
                 key={activeVideo.id}
                 ref={videoRef}
@@ -213,25 +158,21 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
                   type="button"
                   onClick={handleStartOrResume}
                   aria-label={`เล่น${activeVideo.title}`}
-                  className="group absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-t from-black/75 via-black/35 to-black/20 p-4 text-center transition-colors hover:bg-black/45"
+                  className="zf-stage group absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-t from-black/50 to-transparent p-4 text-center"
                 >
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[var(--zf-orange)] to-[var(--zf-orange-hi)] text-[#09090b] shadow-[0_0_32px_rgba(255,107,0,0.65)] transition-transform group-hover:scale-110 sm:h-20 sm:w-20">
-                    <svg className="ml-1 h-7 w-7 sm:h-8 sm:w-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M8 5.14v14l11-7-11-7z" />
-                    </svg>
+                  <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[var(--zf-orange)] text-[#17120d] group-hover:bg-[var(--zf-orange-hi)]">
+                    <Icon name="play" className="ml-1 h-10 w-10" />
                   </span>
-                  <div className="rounded-full border border-white/15 bg-black/70 px-4 py-1.5 backdrop-blur-md">
-                    <span className="text-xs font-bold text-white sm:text-sm">
-                      กดดูวิดีโอ ({activeVideo.durationLabel})
-                    </span>
-                  </div>
+                  <span className="rounded-[10px] bg-black/75 px-3 py-1.5 text-base font-semibold text-white">
+                    {activeVideo.durationLabel}
+                  </span>
                 </button>
               )}
             </div>
           </div>
 
           {/* Player Controls Bar: Active Chapter & Playback Speed */}
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface-2)]/70 px-4 py-2.5 text-xs">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
             <div className="flex min-w-0 items-center gap-2">
               <span
                 className={`h-2 w-2 shrink-0 rounded-full ${
@@ -241,22 +182,22 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
               <span className="truncate font-semibold text-[var(--zf-text)]">
                 บทที่ {activeChapter.number}: {activeChapter.title}
               </span>
-              <span className="shrink-0 font-mono text-[11px] text-[var(--zf-orange-hi)]">
+              <span className="shrink-0 text-xs text-[var(--zf-orange-text)]">
                 ({activeChapter.timeLabel})
               </span>
             </div>
 
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] text-[var(--zf-text-3)]">ความเร็ว:</span>
+              <span className="text-xs text-[var(--zf-text-3)]">ความเร็ว:</span>
               {SPEED_OPTIONS.map((rate) => (
                 <button
                   key={rate}
                   type="button"
                   onClick={() => handleSpeedChange(rate)}
-                  className={`rounded-lg px-2 py-1 font-mono text-[11px] font-bold transition-colors ${
+                  className={`min-h-11 min-w-12 rounded-[10px] px-3 text-sm font-semibold ${
                     playbackRate === rate
-                      ? "bg-[var(--zf-orange)] text-[#09090b]"
-                      : "bg-white/5 text-[var(--zf-text-2)] hover:bg-white/10 hover:text-[var(--zf-text)]"
+                      ? "bg-[var(--zf-orange-soft)] text-[var(--zf-orange-text)]"
+                      : "bg-[var(--zf-ink)]/5 text-[var(--zf-text-2)] hover:bg-[var(--zf-ink)]/10 hover:text-[var(--zf-text)]"
                   }`}
                 >
                   {rate}x
@@ -264,21 +205,27 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
               ))}
             </div>
           </div>
+
+          <h3 className="mt-3 text-lg font-semibold leading-snug">{activeVideo.title}</h3>
+          <details className="zf-fold">
+            <summary className="min-h-11! justify-start! text-sm text-[var(--zf-text-2)]!">
+              ในวิดีโอมีอะไรบ้าง
+              <Icon name="down" />
+            </summary>
+            <p className="max-w-[80ch] pb-2 text-base text-[var(--zf-text-2)]">{activeVideo.subtitle}</p>
+          </details>
         </div>
 
         {/* Right: Interactive Chapter Jump List */}
-        <div className="lg:col-span-5 xl:col-span-4">
+        <div className="min-w-0 lg:col-span-5 xl:col-span-4">
           <div className="rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-surface)] p-4">
             <div className="mb-3 flex items-center justify-between border-b border-[var(--zf-line)] pb-2.5">
               <h3 className="text-sm font-bold text-[var(--zf-text)]">
                 เลือกดูตามช่วง ({activeVideo.chapters.length} ช่วง)
               </h3>
-              <span className="text-[11px] font-medium text-[var(--zf-text-3)]">
-                คลิกเพื่อข้ามช่วงทันที
-              </span>
             </div>
 
-            <div className="max-h-[410px] space-y-1.5 overflow-y-auto pr-1">
+            <div className="max-h-[min(560px,60vh)] space-y-1.5 overflow-y-auto pr-1">
               {activeVideo.chapters.map((chapter, idx) => {
                 const isActive = idx === activeChapterIdx;
                 return (
@@ -288,23 +235,23 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
                     onClick={() => handleJumpToChapter(idx)}
                     className={`w-full rounded-xl border px-3 py-2.5 text-left transition-all ${
                       isActive
-                        ? "border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] shadow-[0_0_16px_rgba(255,107,0,0.12)]"
+                        ? "border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)]"
                         : "border-transparent bg-[var(--zf-surface-2)]/45 hover:border-[var(--zf-line-strong)] hover:bg-[var(--zf-surface-2)]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-2">
                         <span
-                          className={`inline-flex h-5 w-6 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold ${
+                          className={`inline-flex h-7 w-8 shrink-0 items-center justify-center rounded-md text-xs font-bold ${
                             isActive
-                              ? "bg-[var(--zf-orange)] text-[#09090b]"
-                              : "bg-white/5 text-[var(--zf-text-3)]"
+                              ? "bg-[var(--zf-orange)] text-[#17120d]"
+                              : "bg-[var(--zf-ink)]/5 text-[var(--zf-text-3)]"
                           }`}
                         >
                           {chapter.number}
                         </span>
                         <span
-                          className={`truncate text-xs font-bold sm:text-[13px] ${
+                          className={`text-sm font-semibold leading-snug ${
                             isActive ? "text-[var(--zf-text)]" : "text-[var(--zf-silver)]"
                           }`}
                         >
@@ -312,16 +259,16 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
                         </span>
                       </div>
                       <span
-                        className={`shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[11px] font-semibold ${
+                        className={`shrink-0 rounded-md px-1.5 py-0.5 text-xs font-semibold ${
                           isActive
-                            ? "bg-[#09090b]/50 text-[var(--zf-orange-hi)]"
+                            ? "text-[var(--zf-orange-text)]"
                             : "text-[var(--zf-text-3)]"
                         }`}
                       >
                         {chapter.timeLabel}
                       </span>
                     </div>
-                    <p className="mt-1 pl-8 text-[11px] leading-snug text-[var(--zf-text-3)]">
+                    <p className="mt-1 line-clamp-2 pl-10 text-sm leading-snug text-[var(--zf-text-3)]">
                       {chapter.summary}
                     </p>
                   </button>
@@ -330,6 +277,7 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

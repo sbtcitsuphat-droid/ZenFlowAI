@@ -4,40 +4,34 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { assetUrl } from "../content";
+import { assetUrl, LINE_SUPPORT_URL } from "../content";
+import { Icon } from "./Icon";
+import { SupportMenu } from "./SupportMenu";
+import { ThemeToggle } from "./ThemeToggle";
 
 const NAV_ITEMS = [
-  { href: "/#showcase", id: "showcase", label: "โหมดงาน" },
-  { href: "/#samples", id: "samples", label: "ตัวอย่างผลงาน" },
-  { href: "/#features", id: "features", label: "ฟีเจอร์" },
-  { href: "/#platforms", id: "platforms", label: "ช่องทางโพสต์" },
+  { href: "/#samples", id: "samples", label: "ผลงาน" },
+  { href: "/#features", id: "features", label: "ความสามารถ" },
   { href: "/#pricing", id: "pricing", label: "ราคา" },
-  { href: "/#guide", id: "guide", label: "5 ขั้นตอน" },
+  { href: "/#tutorial", id: "tutorial", label: "วิธีใช้" },
   { href: "/manual", id: "manual", label: "คู่มือ" },
-  { href: "/free", id: "free", label: "คลังพรอมต์ฟรี" },
-  { href: "/#faq", id: "faq", label: "FAQ" },
+  { href: "/free", id: "free", label: "พรอมต์ฟรี" },
 ];
 
-const SECTION_IDS = ["showcase", "samples", "features", "platforms", "pricing", "guide", "faq"];
+const MOBILE_EXTRA_ITEMS = [
+  { href: "/key", id: "key", label: "เช็กคีย์ / กู้คีย์" },
+  { href: "/#faq", id: "faq", label: "คำถามที่พบบ่อย" },
+];
+
+const SECTION_IDS = ["samples", "features", "pricing", "tutorial"];
 
 export function Navbar() {
   const pathname = usePathname() || "/";
-  const [scrolled, setScrolled] = useState(false);
-  const [scrollSectionId, setScrollSectionId] = useState<string>("");
+  const [scrollSectionId, setScrollSectionId] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const activeId = pathname.startsWith("/manual")
-    ? "manual"
-    : pathname.startsWith("/free")
-      ? "free"
-      : scrollSectionId;
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const page = pathname.split("/")[1] ?? "";
+  const activeId = page || scrollSectionId;
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -48,165 +42,121 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
+  // Marks the menu item of the section that crosses the upper part of the screen.
   useEffect(() => {
-    if (pathname.startsWith("/manual") || pathname.startsWith("/free")) {
-      return;
-    }
-
+    if (page) return;
     const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => el !== null
     );
-    if (elements.length === 0) return;
-
-    const visibleMap = new Map<string, number>();
-
+    const visible = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            visibleMap.set(entry.target.id, entry.intersectionRatio);
-          } else {
-            visibleMap.delete(entry.target.id);
-          }
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
         }
-
-        if (visibleMap.size === 0) {
-          if (window.scrollY < 260) setScrollSectionId("");
-          return;
-        }
-
-        let bestId = "";
-        let bestRatio = -1;
-        for (const [id, ratio] of visibleMap.entries()) {
-          if (ratio > bestRatio) {
-            bestRatio = ratio;
-            bestId = id;
-          }
-        }
-        if (bestId) setScrollSectionId(bestId);
+        setScrollSectionId(SECTION_IDS.find((id) => visible.has(id)) ?? "");
       },
-      { rootMargin: "-22% 0px -55% 0px", threshold: [0, 0.15, 0.35, 0.6] }
+      { rootMargin: "-30% 0px -65% 0px" }
     );
-
     for (const el of elements) observer.observe(el);
     return () => observer.disconnect();
-  }, [pathname]);
+  }, [page]);
 
   return (
-    <header
-      className={`zf-nav-header sticky top-0 z-50 ${
-        scrolled
-          ? "px-4 pt-3 sm:px-6"
-          : "border-b border-[var(--zf-line)] bg-[var(--zf-bg)]/85 backdrop-blur-md"
-      }`}
-    >
-      <div
-        className={`zf-nav-inner mx-auto flex items-center justify-between gap-2 lg:gap-3 ${
-          scrolled
-            ? "h-14 max-w-[1220px] rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface)]/92 px-3 pl-4 backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.65),0_0_24px_rgba(255,107,0,0.12)]"
-            : "h-16 max-w-[1220px] px-5 sm:px-6"
-        }`}
-      >
+    <header className="sticky top-0 z-50 border-b border-[var(--zf-line)] bg-[var(--zf-bg)]">
+      <div className="zf-wrap flex h-[68px] items-center justify-between gap-3">
         <Link
           href="/#top"
           onClick={() => setMobileOpen(false)}
-          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full focus-visible:outline-none"
+          className="flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap"
         >
-          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-[var(--zf-orange-line)] shadow-[0_0_16px_rgba(255,107,0,0.28)]">
-            <Image
-              src={assetUrl("/zenflow-logo.jpg")}
-              alt="ZenFlowAI Logo"
-              width={36}
-              height={36}
-              className="h-full w-full object-cover"
-              priority
-            />
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-lg font-extrabold tracking-tight italic">
-              <span className="text-[var(--zf-silver)]">ZenFlow</span>
-              <span className="text-[var(--zf-orange-hi)]">AI</span>
-            </span>
-          </div>
+          <Image
+            src={assetUrl("/zenflow-logo.jpg")}
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 rounded-[10px] object-cover"
+            priority
+          />
+          <span className="text-xl font-extrabold tracking-tight max-[359px]:hidden">
+            ZenFlow<span className="text-[var(--zf-orange-text)]">AI</span>
+          </span>
         </Link>
 
-        <nav className="hidden min-w-0 items-center gap-0.5 lg:flex xl:gap-1" aria-label="เมนูหลัก">
-          {NAV_ITEMS.map((navItem) => {
-            const isActive = activeId === navItem.id;
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="เมนูหลัก">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id;
             return (
               <Link
-                key={navItem.href}
-                href={navItem.href}
-                className={`whitespace-nowrap rounded-full px-2 py-1.5 text-xs font-medium xl:px-2.5 xl:text-[13px] ${
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "true" : undefined}
+                className={`inline-flex h-11 items-center whitespace-nowrap rounded-[10px] px-3.5 text-base font-medium ${
                   isActive
-                    ? "bg-white/10 text-[var(--zf-text)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
-                    : "text-[var(--zf-text-2)] hover:bg-white/[0.06] hover:text-[var(--zf-text)]"
+                    ? "bg-[var(--zf-orange-soft)] text-[var(--zf-orange-text)]"
+                    : "text-[var(--zf-text-2)] hover:bg-[var(--zf-surface-2)] hover:text-[var(--zf-text)]"
                 }`}
               >
-                {navItem.label}
+                {item.label}
               </Link>
             );
           })}
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
+          <SupportMenu placement="header" />
+          <ThemeToggle />
           <Link
             href="/#download"
             onClick={() => setMobileOpen(false)}
-            className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs sm:px-4 sm:text-[13px] zf-glow-btn"
+            className="zf-glow-btn inline-flex h-11 items-center whitespace-nowrap rounded-[10px] px-3.5 text-sm sm:px-5 sm:text-base"
           >
-            <span>ทดลองฟรี 3 วัน</span>
-            <span aria-hidden="true" className="zf-arrow-nudge text-xs">
-              →
-            </span>
+            ทดลองฟรี<span className="hidden sm:inline">&nbsp;3 วัน</span>
           </Link>
-
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
-            aria-label={mobileOpen ? "ปิดเมนูนำทาง" : "เปิดเมนูนำทาง"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface-2)] text-[var(--zf-text)] lg:hidden"
+            aria-label={mobileOpen ? "ปิดเมนู" : "เปิดเมนู"}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-[var(--zf-line-strong)] lg:hidden"
           >
-            {mobileOpen ? (
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
+            <Icon name={mobileOpen ? "close" : "menu"} />
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <nav
           id="mobile-nav"
           aria-label="เมนูมือถือ"
-          className="mx-auto mt-2 max-w-[1220px] rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)]/95 p-3 shadow-2xl backdrop-blur-xl lg:hidden"
+          className="absolute inset-x-0 top-full border-b border-[var(--zf-line)] bg-[var(--zf-bg)] shadow-xl lg:hidden"
         >
-          <div className="grid grid-cols-2 gap-1.5">
-            {NAV_ITEMS.map((navItem) => {
-              const isActive = activeId === navItem.id;
-              return (
-                <Link
-                  key={navItem.href}
-                  href={navItem.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`rounded-xl px-3 py-2 text-sm font-medium ${
-                    isActive
-                      ? "border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] text-[var(--zf-orange-hi)]"
-                      : "text-[var(--zf-text-2)] hover:bg-white/[0.06] hover:text-[var(--zf-text)]"
-                  }`}
-                >
-                  {navItem.label}
-                </Link>
-              );
-            })}
+          <div className="zf-wrap grid grid-cols-2 gap-2 py-4">
+            {[...NAV_ITEMS, ...MOBILE_EXTRA_ITEMS].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className={`flex min-h-12 items-center rounded-[10px] border px-3.5 text-base font-medium ${
+                  activeId === item.id
+                    ? "border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] text-[var(--zf-orange-text)]"
+                    : "border-[var(--zf-line)] text-[var(--zf-text)]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <a
+              href={LINE_SUPPORT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="zf-btn zf-ghost-btn col-span-2"
+            >
+              <Icon name="chat" />
+              ถามแอดมินทาง LINE
+            </a>
           </div>
         </nav>
       )}

@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Anuphan, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { FloatingSupport } from "./zenflow/components/FloatingSupport";
+import { SupportMenu } from "./zenflow/components/SupportMenu";
 import { HashScroll } from "./zenflow/components/HashScroll";
 import { SourceGuard } from "./zenflow/components/SourceGuard";
 import { assetUrl, SITE_URL } from "./zenflow/content";
+import { THEME_COLORS, THEME_INIT_SCRIPT } from "./zenflow/theme";
 
 const anuphan = Anuphan({
   variable: "--font-anuphan",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     siteName: "ZenFlowAI",
     title: "ZenFlowAI — ทำคอนเทนต์ Affiliate และโพสต์ให้อัตโนมัติ",
     description:
-      "ดึงสินค้า Shopee & TikTok Shop ให้ AI เขียนบท สร้างคลิป Reels 10–30 วิ และรูปโฆษณา 9:16 พร้อมตารางโพสต์รายวัน 8 ช่องทาง ทดลองใช้ฟรี 3 วันบน Windows 10/11",
+      "ดึงสินค้า Shopee & TikTok Shop ให้ AI เขียนบท สร้างคลิป Reels 10–30 วิ และรูปโฆษณา 9:16 พร้อมตารางโพสต์รายวัน 6 ช่องทาง ทดลองใช้ฟรี 3 วันบน Windows 10/11",
     images: [
       {
         url: `${SITE_URL}/og-image.png`,
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ZenFlowAI — ทำคอนเทนต์ Affiliate และโพสต์ให้อัตโนมัติ",
     description:
-      "สร้างคลิป Reels 10–30 วิ รูปโฆษณา 9:16 และโพสต์ Affiliate 8 ช่องทางอัตโนมัติ ทดลองใช้ฟรี 3 วัน",
+      "สร้างคลิป Reels 10–30 วิ รูปโฆษณา 9:16 และโพสต์ Affiliate 6 ช่องทางอัตโนมัติ ทดลองใช้ฟรี 3 วัน",
     images: [`${SITE_URL}/og-image.png`],
   },
   icons: {
@@ -60,6 +61,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = { themeColor: THEME_COLORS.dark };
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
@@ -67,6 +70,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       suppressHydrationWarning
       className={`${anuphan.variable} ${jakarta.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-[var(--zf-bg)] text-[var(--zf-text)]"
@@ -74,7 +80,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <HashScroll />
         <SourceGuard />
         {children}
-        <FloatingSupport />
+        <SupportMenu placement="floating" />
       </body>
     </html>
   );
