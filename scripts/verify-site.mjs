@@ -151,6 +151,7 @@ async function checkOfflineBuild() {
 
   return {
     downloadUrl: extractConst(contentTs, "DOWNLOAD_URL"),
+    androidDownloadUrl: extractConst(contentTs, "ANDROID_DOWNLOAD_URL"),
     shopUrl: extractConst(contentTs, "SHOP_URL"),
     lineUrl: extractConst(contentTs, "LINE_SUPPORT_URL"),
   };
@@ -197,6 +198,26 @@ async function checkLiveEndpoints(meta) {
     }
   } else {
     fail("DOWNLOAD_URL", "not found in content.ts");
+  }
+
+  if (meta.androidDownloadUrl) {
+    await checkRemoteUrl(meta.androidDownloadUrl, { expectedStatuses: [200] });
+    try {
+      const mobileManifestUrl = new URL("/mobile/manifest.json", meta.androidDownloadUrl).toString();
+      const res = await fetch(mobileManifestUrl, { signal: AbortSignal.timeout(15000) });
+      if (res.ok) {
+        const manifest = await res.json();
+        if (manifest?.apk_url && manifest.apk_url !== meta.androidDownloadUrl) {
+          fail("mobile/manifest.json sync", `website uses ${meta.androidDownloadUrl} but R2 manifest points to ${manifest.apk_url}`);
+        } else {
+          pass("mobile/manifest.json sync", `matches ANDROID_DOWNLOAD_URL (v${manifest?.version || "?"})`);
+        }
+      }
+    } catch (err) {
+      fail("mobile/manifest.json fetch", String(err));
+    }
+  } else {
+    fail("ANDROID_DOWNLOAD_URL", "not found in content.ts");
   }
 
   if (meta.shopUrl) {

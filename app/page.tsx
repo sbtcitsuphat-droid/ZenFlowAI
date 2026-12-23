@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CSSProperties } from "react";
 import { AiQuotaSection } from "./zenflow/components/AiQuotaSection";
+import { AndroidDownloadButton } from "./zenflow/components/AndroidDownloadButton";
 import { DownloadButton } from "./zenflow/components/DownloadButton";
 import { FaqAccordion } from "./zenflow/components/FaqAccordion";
 import { FlashBanner } from "./zenflow/components/FlashBanner";
@@ -15,6 +16,9 @@ import { SampleGallery } from "./zenflow/components/SampleGallery";
 import { StudioShowcase } from "./zenflow/components/StudioShowcase";
 import { TutorialSection } from "./zenflow/components/TutorialSection";
 import {
+  ANDROID_APK_SIZE,
+  ANDROID_SHA256,
+  ANDROID_VERSION,
   assetUrl,
   DOWNLOAD_URL,
   FACEBOOK_PAGE_URL,
@@ -449,6 +453,84 @@ export default function ZenFlowHomePage() {
                 </RevealItem>
               </div>
             </div>
+
+            {/* Android APK Download Card */}
+            <div
+              id="download-android"
+              className="scroll-mt-24 mt-6 relative overflow-hidden rounded-3xl border border-[var(--zf-line)] bg-gradient-to-br from-[var(--zf-surface)] via-[var(--zf-surface)] to-[var(--zf-bg)] p-7 sm:p-10"
+            >
+              <div className="mx-auto max-w-2xl text-center">
+                <div className="mb-4 flex justify-center">
+                  <div className="zf-pill-chip inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold">
+                    <span className="text-[var(--zf-silver)]">ZenFlowAI Mobile</span>
+                    <span className="opacity-45">·</span>
+                    <span className="text-[var(--zf-orange-hi)]">Android 8.0+ (APK)</span>
+                  </div>
+                </div>
+                <h3 className="text-2xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-3xl">
+                  แอปมือถือ ZenFlowAI สำหรับ Android
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--zf-text-2)] sm:text-base">
+                  ทำคลิป Reels (Google Flow / Meta AI 10–30 วิ), รูปโฆษณา 9:16, ตัดต่อใส่เพลง BGM และข้อความหัวข้อบนมือถือ
+                  พร้อมผูกสินค้า Shopee / TikTok Shop และรับสิทธิ์ทดลองใช้ฟรี 3 วันได้ทันทีในแอป
+                </p>
+
+                <div className="mt-6 flex flex-wrap items-start justify-center gap-3.5">
+                  <AndroidDownloadButton
+                    label={`ดาวน์โหลด Android APK (${ANDROID_VERSION})`}
+                    className="inline-flex h-12 items-center justify-center rounded-full px-7 text-sm font-bold zf-glow-btn"
+                  />
+                  <a
+                    href={LINE_SUPPORT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold zf-ghost-btn"
+                  >
+                    สอบถาม / ขอช่วยติดตั้งทาง LINE
+                  </a>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-[var(--zf-text-3)]">
+                  <span>
+                    เวอร์ชันล่าสุด:{" "}
+                    <strong className="font-mono text-[var(--zf-silver)]">{ANDROID_VERSION}</strong> ({ANDROID_APK_SIZE} · Android 8.0 ขึ้นไป)
+                  </span>
+                  <span>·</span>
+                  <span>อัปเดตในแอปอัตโนมัติฟรี</span>
+                </div>
+                <p className="mt-1.5 break-all font-mono text-[11px] text-[var(--zf-text-3)]/80">
+                  SHA-256: {ANDROID_SHA256}
+                </p>
+
+                {/* 4-Step Android APK & Play Protect Install Guide */}
+                <details className="mx-auto mt-5 max-w-xl rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-bg)]/80 px-4 py-3 text-left">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold text-[var(--zf-silver)]">
+                    <span>📱 วิธีติดตั้งไฟล์ APK บนมือถือ Android (รวมวิธีผ่านหน้า Play Protect)</span>
+                    <span className="text-[var(--zf-orange-hi)]">ดู 4 ขั้นตอน ▾</span>
+                  </summary>
+                  <ol className="mt-3 space-y-2.5 border-t border-[var(--zf-line)] pt-3 text-xs leading-relaxed text-[var(--zf-text-2)]">
+                    <li>
+                      <strong className="text-[var(--zf-text)]">1. ดาวน์โหลดไฟล์ APK:</strong> กดปุ่มด้านบนเพื่อโหลด{" "}
+                      <span className="font-mono text-[var(--zf-silver)]">ZenFlowAI-{ANDROID_VERSION.replace(/^v/, "")}.apk</span>{" "}
+                      แล้วแตะเปิดไฟล์จากแถบแจ้งเตือนหรือโฟลเดอร์ Downloads
+                    </li>
+                    <li>
+                      <strong className="text-[var(--zf-text)]">2. อนุญาตติดตั้งแอปจากเบราว์เซอร์:</strong>{" "}
+                      หากระบบถาม ให้กด <em>ตั้งค่า → อนุญาตจากแหล่งนี้ (Allow from this source)</em>
+                    </li>
+                    <li>
+                      <strong className="text-[var(--zf-text)]">3. หาก Play Protect บล็อกการติดตั้ง:</strong>{" "}
+                      เปิดแอป <em>Play Store → รูปโปรไฟล์มุมขวาบน → Play Protect → ไอคอนฟันเฟืองมุมขวาบน → ปิด “สแกนแอปด้วย Play Protect” ชั่วคราว</em>{" "}
+                      แล้วกลับมาแตะไฟล์ APK เพื่อติดตั้ง (ติดตั้งเสร็จแล้วเปิดกลับได้ตามปกติ)
+                    </li>
+                    <li>
+                      <strong className="text-[var(--zf-text)]">4. เปิดแอปและทดลองฟรี 3 วัน:</strong>{" "}
+                      เข้าแอป ZenFlowAI แล้วกดรับสิทธิ์ทดลองฟรี 3 วันได้ทันที (คีย์แอปมือถือแยกจากคีย์คอมพิวเตอร์ Windows)
+                    </li>
+                  </ol>
+                </details>
+              </div>
+            </div>
           </RevealGroup>
         </section>
       </main>
@@ -548,6 +630,11 @@ export default function ZenFlowHomePage() {
                 <li>
                   <a href="#ai-quota" className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]">
                     โควตา AI &amp; คลิป/วัน
+                  </a>
+                </li>
+                <li>
+                  <a href="#download-android" className="text-[var(--zf-text-2)] hover:text-[var(--zf-text)]">
+                    ดาวน์โหลด Android ({ANDROID_VERSION})
                   </a>
                 </li>
                 <li>

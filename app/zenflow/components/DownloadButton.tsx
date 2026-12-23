@@ -10,13 +10,17 @@ interface DownloadButtonProps {
 
 export function DownloadButton({ label, className = "" }: DownloadButtonProps) {
   const [notice, setNotice] = useState<string | null>(null);
+  const [isAndroid, setIsAndroid] = useState(false);
 
   function handleDownloadClick() {
-    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    const ua = navigator.userAgent;
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
     if (isMobile) {
-      setNotice("ไฟล์นี้ใช้สำหรับคอมพิวเตอร์ Windows 10/11 กรุณาเปิดลิงก์นี้บนคอมพิวเตอร์เพื่อติดตั้ง");
+      setIsAndroid(/Android/i.test(ua));
+      setNotice("ไฟล์ .exe นี้ใช้สำหรับคอมพิวเตอร์ Windows 10/11 กรุณาเปิดลิงก์นี้บนคอมพิวเตอร์เพื่อติดตั้ง");
       return;
     }
+    setIsAndroid(false);
     setNotice("กำลังเริ่มดาวน์โหลดไฟล์ติดตั้ง (.exe) หาก Windows แจ้งเตือน ให้กด More info → Run anyway");
   }
 
@@ -32,7 +36,20 @@ export function DownloadButton({ label, className = "" }: DownloadButtonProps) {
         {label}
       </a>
       {notice && (
-        <p className="max-w-md text-center text-xs text-[var(--zf-orange-hi)]">{notice}</p>
+        <p className="max-w-md text-center text-xs text-[var(--zf-orange-hi)]">
+          {notice}
+          {isAndroid && (
+            <>
+              {" "}
+              <a
+                href="#download-android"
+                className="font-bold underline underline-offset-2 hover:text-[var(--zf-text)]"
+              >
+                หรือดาวน์โหลดแอปมือถือ Android ที่นี่ ↓
+              </a>
+            </>
+          )}
+        </p>
       )}
     </div>
   );
