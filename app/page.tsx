@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CSSProperties } from "react";
 import { AiQuotaSection } from "./zenflow/components/AiQuotaSection";
 import { AndroidDownloadButton } from "./zenflow/components/AndroidDownloadButton";
+import { AndroidPlayProtectGuide } from "./zenflow/components/AndroidPlayProtectGuide";
 import { DownloadButton } from "./zenflow/components/DownloadButton";
 import { FaqAccordion } from "./zenflow/components/FaqAccordion";
 import { FlashBanner } from "./zenflow/components/FlashBanner";
@@ -502,33 +503,8 @@ export default function ZenFlowHomePage() {
                   SHA-256: {ANDROID_SHA256}
                 </p>
 
-                {/* 4-Step Android APK & Play Protect Install Guide */}
-                <details className="mx-auto mt-5 max-w-xl rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-bg)]/80 px-4 py-3 text-left">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold text-[var(--zf-silver)]">
-                    <span>📱 วิธีติดตั้งไฟล์ APK บนมือถือ Android (รวมวิธีผ่านหน้า Play Protect)</span>
-                    <span className="text-[var(--zf-orange-hi)]">ดู 4 ขั้นตอน ▾</span>
-                  </summary>
-                  <ol className="mt-3 space-y-2.5 border-t border-[var(--zf-line)] pt-3 text-xs leading-relaxed text-[var(--zf-text-2)]">
-                    <li>
-                      <strong className="text-[var(--zf-text)]">1. ดาวน์โหลดไฟล์ APK:</strong> กดปุ่มด้านบนเพื่อโหลด{" "}
-                      <span className="font-mono text-[var(--zf-silver)]">ZenFlowAI-{ANDROID_VERSION.replace(/^v/, "")}.apk</span>{" "}
-                      แล้วแตะเปิดไฟล์จากแถบแจ้งเตือนหรือโฟลเดอร์ Downloads
-                    </li>
-                    <li>
-                      <strong className="text-[var(--zf-text)]">2. อนุญาตติดตั้งแอปจากเบราว์เซอร์:</strong>{" "}
-                      หากระบบถาม ให้กด <em>ตั้งค่า → อนุญาตจากแหล่งนี้ (Allow from this source)</em>
-                    </li>
-                    <li>
-                      <strong className="text-[var(--zf-text)]">3. หาก Play Protect บล็อกการติดตั้ง:</strong>{" "}
-                      เปิดแอป <em>Play Store → รูปโปรไฟล์มุมขวาบน → Play Protect → ไอคอนฟันเฟืองมุมขวาบน → ปิด “สแกนแอปด้วย Play Protect” ชั่วคราว</em>{" "}
-                      แล้วกลับมาแตะไฟล์ APK เพื่อติดตั้ง (ติดตั้งเสร็จแล้วเปิดกลับได้ตามปกติ)
-                    </li>
-                    <li>
-                      <strong className="text-[var(--zf-text)]">4. เปิดแอปและทดลองฟรี 3 วัน:</strong>{" "}
-                      เข้าแอป ZenFlowAI แล้วกดรับสิทธิ์ทดลองฟรี 3 วันได้ทันที (คีย์แอปมือถือแยกจากคีย์คอมพิวเตอร์ Windows)
-                    </li>
-                  </ol>
-                </details>
+                {/* Visual Play Protect & 4-Step Android Install Guide */}
+                <AndroidPlayProtectGuide />
               </div>
             </div>
           </RevealGroup>

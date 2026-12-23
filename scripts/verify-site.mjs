@@ -72,6 +72,13 @@ async function checkOfflineBuild() {
     "zenflow-logo.jpg",
     "zenflow-wordmark.png",
     path.join("showcase", "promo-zfa100.jpg"),
+    path.join("mobile", "playprotect", "step1_profile.jpg"),
+    path.join("mobile", "playprotect", "step2_menu.jpg"),
+    path.join("mobile", "playprotect", "step3_gear.jpg"),
+    path.join("mobile", "playprotect", "step4_toggle_on.jpg"),
+    path.join("mobile", "playprotect", "step5_pause_confirm.jpg"),
+    path.join("mobile", "playprotect", "step6_paused_state.jpg"),
+    path.join("mobile", "playprotect", "step7_install_prompt.jpg"),
   ];
   for (const rel of requiredOutFiles) {
     assertExists(path.join(OUT_DIR, rel), `out/${rel}`);
