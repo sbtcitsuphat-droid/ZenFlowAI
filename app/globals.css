@@ -471,3 +471,9 @@ video {
 :root[data-theme="light"] .zf-theme-toggle .zf-icon-moon {
   display: block;
 }
+
+/* Program pictures follow the site theme. */
+:root[data-theme="light"] .zf-only-dark,
+:root:not([data-theme="light"]) .zf-only-light {
+  display: none;
+}

@@ -1,6 +1,6 @@
-export const APP_VERSION = "v1.7.140";
-export const MANUAL_VERSION = "v1.7.145";
-export const INSTALLER_VERSION = "v1.7.146";
+export const APP_VERSION = "v1.8.0";
+export const MANUAL_VERSION = "v1.8.0";
+export const INSTALLER_VERSION = "v1.8.0";
 export const ANDROID_VERSION = "v0.9.9";
 export const ANDROID_VERSION_CODE = 20;
 export const ANDROID_APK_SIZE = "11.9 MB";
@@ -23,15 +23,15 @@ export function assetUrl(rawPath: string): string {
 }
 
 export const DOWNLOAD_URL =
-  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.7.146.exe";
+  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.8.0.exe";
 export const ANDROID_DOWNLOAD_URL =
   "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/mobile/ZenFlowAI-0.9.9.apk";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
-export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.7.140_TH.pdf";
-export const DETAILS_PRICING_PDF_URL = "/ZenFlowAI_Details_Pricing_v1.7.140_TH.pdf";
-export const SALES_SUMMARY_PDF_URL = "/ZenFlowAI_Sales_Summary_v1.7.140_TH.pdf";
-export const SUPPORT_GUIDE_PDF_URL = "/ZenFlowAI_Error_Support_Guide_v1.7.140_TH.pdf";
+export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.8.0_TH.pdf";
+export const DETAILS_PRICING_PDF_URL = "/ZenFlowAI_Details_Pricing_v1.8.0_TH.pdf";
+export const SALES_SUMMARY_PDF_URL = "/ZenFlowAI_Sales_Summary_v1.8.0_TH.pdf";
+export const SUPPORT_GUIDE_PDF_URL = "/ZenFlowAI_Error_Support_Guide_v1.8.0_TH.pdf";
 
 export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
 export const FACEBOOK_PAGE_URL = "https://www.facebook.com/ZenFlowAIByTEPYLIX";
@@ -437,13 +437,13 @@ export const FEATURE_SPECS: FeatureSpec[] = [
     badge: "10 ค่าย AI · AI ช่วยหาปุ่ม",
     title: "คิดบทพากย์และแคปชันด้วย AI 10 ค่าย สลับคีย์อัตโนมัติ",
     description:
-      "แนะนำ Gemini เพราะมีโควตาฟรี ใส่คีย์ได้หลายบรรทัดเมื่อเต็มสลับให้เอง บันทึก «ชุด Prompt» ไว้ใช้ซ้ำหรือให้ AI ช่วยร่างจากไอเดียสั้นๆ มี AI ช่วยหาปุ่มเมื่อ Flow/Meta/ChatGPT เปลี่ยนหน้าตา และกด Ctrl + K ค้นหาเมนูหรือช่องตั้งค่าได้ทันที",
+      "แนะนำ Gemini เพราะมีโควตาฟรี ใส่คีย์ได้หลายบรรทัดเมื่อเต็มสลับให้เอง บันทึก «ชุดคำสั่ง» ไว้ใช้ซ้ำหรือให้ AI ช่วยร่างจากไอเดียสั้นๆ มี AI ช่วยหาปุ่มเมื่อ Flow/Meta/ChatGPT เปลี่ยนหน้าตา และกด Ctrl + K ค้นหาเมนูหรือช่องตั้งค่าได้ทันที",
   },
   {
     id: "video-multipool",
     shortTitle: "คลิป 10–30 วินาที",
     short:
-      "เลือกความยาวได้ทีละงาน จะมีเสียงพากย์ไทยหรือใช้เพลงอย่างเดียวก็ได้ และมีโหมดสินค้าล้วนที่ไม่ใช้พรีเซนเตอร์",
+      "เลือกความยาวได้ทีละงาน จะมีเสียงพากย์ไทยหรือใช้เพลงอย่างเดียวก็ได้ ฉากหลังจัดให้ตรงกับประเภทสินค้า และมีโหมดสินค้าล้วนที่ไม่ใช้พรีเซนเตอร์",
     badge: "10–30 วิ · BGM ล้วน · สลับสำรองอัตโนมัติ",
     title: "สร้างคลิป 10–30 วิ เลือกได้ทีละงาน พร้อมเสียงพากย์หรือเพลง BGM",
     description:
@@ -457,17 +457,17 @@ export const FEATURE_SPECS: FeatureSpec[] = [
     badge: "ตารางโพสต์รายวัน · ป้าย AI ครบ",
     title: "ทยอยโพสต์ตามตารางเวลา พร้อมตรวจคลิปเทียบสินค้าจริง",
     description:
-      "ตั้งตารางโพสต์รายวันแยกตามช่องทาง Facebook Reels ยืนยันขึ้นเพจจริงก่อนนับ หน้ามือถือโฉมใหม่เสียบ USB เปิด Wi-Fi อัตโนมัติ ช่วยกันโพสต์พร้อมกันหลายเครื่อง ดูจอมือถือ/เว็บสดลื่นไหล มีแอปมือถือ ZenFlowAI ปุ่มโพสต์ Shopee Video บนการ์ดคิวงาน และเมนู «โพสต์คลิป/รูปที่มีแล้ว» ส่งคลิปที่ทำไว้เองเข้าคิวโพสต์ได้ทันที",
+      "ตั้งตารางโพสต์รายวันแยกตามช่องทาง Facebook Reels ยืนยันขึ้นเพจจริงก่อนนับ หน้ามือถือโฉมใหม่เสียบ USB เปิด Wi-Fi อัตโนมัติ ช่วยกันโพสต์พร้อมกันหลายเครื่อง ดูจอมือถือ/เว็บสดลื่นไหล มีแอปมือถือ ZenFlowAI ปุ่มโพสต์ Shopee Video บนการ์ดคิวงาน และแท็บ «ใช้คลิปที่มีแล้ว» ส่งคลิปที่ทำไว้เองเข้าคิวโพสต์ได้ทันที",
   },
   {
     id: "self-heal-queue",
     shortTitle: "คิวงานทำต่อเองได้",
     short:
-      "ปิดโปรแกรมแล้วเปิดใหม่ งานเดินต่อโดยไม่โพสต์ซ้ำ พร้อมรายงานยอดดูและยอดขายแยกตามสินค้า",
+      "ปิดโปรแกรมแล้วเปิดใหม่ งานเดินต่อโดยไม่โพสต์ซ้ำ พร้อมรายงานยอดดู และบอกได้ว่าออเดอร์มาจากคลิปและเพจไหน",
     badge: "คิวอัตโนมัติ · รายงานยอดขาย",
-    title: "คิวงานดูแลตัวเอง พร้อมรายงานยอดขายแยกตามสินค้า",
+    title: "คิวงานดูแลตัวเอง พร้อมรายงานยอดขายแยกตามคลิปและเพจ",
     description:
-      "ปิดโปรแกรมเปิดใหม่กลับมาทำต่อไม่โพสต์ซ้ำ มีป้ายสถานะล็อกอิน Google Flow จริง กล่องหมายเหตุสีส้มบอกความคืบหน้าชัดเจนแยกจากสีแดง และหน้ารายงานยอดขายรวมยอดดูกับออเดอร์ Shopee Affiliate",
+      "ปิดโปรแกรมเปิดใหม่กลับมาทำต่อไม่โพสต์ซ้ำ มีป้ายสถานะล็อกอิน Google Flow จริง กล่องหมายเหตุสีส้มบอกความคืบหน้าชัดเจนแยกจากสีแดง และหน้ารายงานยอดขายรวมยอดดูกับออเดอร์ Shopee Affiliate ลิงก์ Shopee มี Sub ID ของแต่ละคลิปและเพจให้เอง (ยังไม่รวม Shopee Video และแอป Android)",
   },
   {
     id: "license-support",
@@ -682,123 +682,220 @@ export const MOBILE_PRICING_TIERS: PricingTier[] = [
 export const GUIDE_STEPS: GuideStep[] = [
   {
     id: "step-1",
-    tabLabel: "ขั้นที่ 1 · เลือกสินค้า",
+    tabLabel: "ขั้นที่ 1 · สินค้า",
     heading: "เลือกสินค้าจาก Shopee, TikTok Shop หรือกรอกข้อมูลเอง",
     summary:
-      "กดปุ่มส้ม + สร้างงานใหม่ แล้ววางลิงก์สินค้า Shopee เลือกจากหน้าสินค้าที่บันทึกไว้ ดึงจาก TikTok Shop โชว์เคส หรือกรอกเอง และทำเป็นชุดพร้อมกันได้สูงสุด 200 งาน",
+      "วางลิงก์ Shopee เลือกจากสินค้าที่บันทึกไว้ ดึงจาก TikTok Showcase หรือกรอกเอง ถ้ามีหลายชิ้น ทำพร้อมกันได้สูงสุด 200 งาน",
     checklist: [
-      "ค้นหาสินค้า Shopee กรองค่าคอมขั้นต่ำ ซ่อนสินค้าซ้ำ 7 วัน และเลือก 1 รายการใส่ลงฟอร์มงานเดี่ยวได้ทันที",
+      "ค้นหาสินค้า Shopee กรองค่าคอมขั้นต่ำ และซ่อนสินค้าที่ทำไปแล้วใน 7 วัน",
       "ดึงสินค้า TikTok Shop เพื่อปักตะกร้าให้อัตโนมัติตอนโพสต์ลง TikTok",
-      "ใส่ข้อมูลสินค้าเพิ่มเติมได้เพื่อให้ AI เขียนบทขายของตรงจุดมากขึ้น",
+      "ใส่ข้อมูลสินค้าเพิ่มได้ เพื่อให้ AI เขียนบทขายตรงจุดมากขึ้น",
     ],
   },
   {
     id: "step-2",
-    tabLabel: "ขั้นที่ 2 · เลือกผลลัพธ์",
-    heading: "เลือกว่าจะได้คลิป Reels, รูปโฆษณา หรือใช้คลิปของคุณเอง",
+    tabLabel: "ขั้นที่ 2 · คลิปและบทพูด",
+    heading: "เลือกว่าจะได้คลิป รูปโฆษณา หรือทั้งคู่ แล้วเลือกพรีเซนเตอร์และบทพูด",
     summary:
-      "เลือกสร้างคลิป 10–30 วินาที รูปโฆษณา 9:16 หรือทำทั้งคู่พร้อมกัน พร้อมเลือกว่าจะตรวจดูตัวอย่างเทียบสินค้าจริงก่อนโพสต์หรือให้โพสต์อัตโนมัติทันที",
+      "เลือกคลิป 10–30 วินาที รูปโฆษณา 9:16 หรือทั้งคู่ แล้วเลือกพรีเซนเตอร์กับสไตล์บทพูด มีค่าเริ่มต้นตั้งไว้ให้ กดถัดไปได้เลย",
     checklist: [
-      "วิดีโอ Reels: Google Flow 10 / 15 วินาที หรือเลือก Meta AI 10 / 15 / 20 / 30 วินาที พร้อมเสียงพากย์ไทยหรือเพลง BGM ล้วน และรูปปก",
-      "รูปโฆษณา: โปสเตอร์แนวตั้ง 9:16 พร้อมป้ายจุดขายภาษาไทย",
-      "ใช้คลิป / รูปของฉัน: อัปโหลดสื่อที่ถ่ายไว้เอง เตือนเมื่อยังไม่มีลิงก์ Shopee และซ่อนช่องพรีเซนเตอร์ที่ไม่ได้ใช้",
+      "Google Flow ทำคลิป 10 / 15 วินาที ส่วน Meta AI ทำได้ 10 / 15 / 20 / 30 วินาที พร้อมเสียงพากย์ไทย",
+      "มีคลิปหรือรูปที่ถ่ายเองอยู่แล้ว ใช้ไฟล์นั้นแทนการให้ AI สร้างได้",
+      "เลือกสินค้าล้วนได้ ถ้าไม่อยากให้มีคนในคลิป",
     ],
   },
   {
     id: "step-3",
-    tabLabel: "ขั้นที่ 3 · สไตล์ บทพูด & สินค้าล้วน",
-    heading: "เลือกพรีเซนเตอร์ สไตล์บทพูด หรือโหมดสินค้าล้วน (ข้ามได้)",
+    tabLabel: "ขั้นที่ 3 · โพสต์ที่ไหน เมื่อไร",
+    heading: "เลือกช่องทาง เวลาโพสต์ และป้าย AI แล้วกดสร้างงาน",
     summary:
-      "ดึงพรีเซนเตอร์ สไตล์วิดีโอ บทพูด และลายน้ำจาก “คลังตั้งต้น” อัตโนมัติ หรือกด “ไม่ใช้พรีเซนเตอร์ (สินค้าล้วน)” เพื่อโชว์สินค้า 100%",
+      "เปิดช่องทางที่ต้องการ เลือกโพสต์ทันทีหรือตั้งเวลา แล้วกดสร้างงาน ระบบจำช่องทางจากงานล่าสุดไว้ให้ และทำต่อจนโพสต์เสร็จ",
     checklist: [
-      "เลือกสไตล์บทพูดไทยที่สร้างไว้ในคลังตั้งต้น (สูงสุด 20 สไตล์) หรือเพิ่มพรีเซนเตอร์เอง",
-      "โหมด “ไม่ใช้พรีเซนเตอร์ (สินค้าล้วน)” ล็อกไม่ให้มีนางแบบปรากฏในคลิปทั้ง Flow และ Meta AI",
-      "รองรับ AI คิดบท 10 ค่าย แนะนำ Gemini เพราะมีโควตาฟรีและสลับคีย์ให้อัตโนมัติ",
-    ],
-  },
-  {
-    id: "step-4",
-    tabLabel: "ขั้นที่ 4 · ช่องทางและป้าย AI",
-    heading: "เลือกช่องทางที่ต้องการโพสต์ (ระบบจำค่าจากงานล่าสุดให้)",
-    summary:
-      "เปิดสวิตช์ช่องทางที่ต้องการโพสต์ทั้ง Facebook, TikTok, Instagram, YouTube Shorts, Threads และ Shopee Video ระบบจำช่องทางและเพจจากงานล่าสุดไว้ให้",
-    checklist: [
-      "Facebook โพสต์ได้ทั้งคลิปและรูปภาพ พร้อมติดป้าย “สร้างโดย AI” อัตโนมัติ",
-      "TikTok ตั้งค่าให้เห็นเฉพาะฉันไว้ตรวจงานและตะกร้าก่อนปล่อยสาธารณะได้",
-      "เลือกการติดป้าย AI แยกแต่ละงานได้ 3 แบบ (อัตโนมัติ / ติดป้าย / ไม่ติดป้าย)",
-    ],
-  },
-  {
-    id: "step-5",
-    tabLabel: "ขั้นที่ 5 · สร้างและติดตามคิว",
-    heading: "กดส่งเข้าคิว — ระบบสร้างและโพสต์ให้จนจบอัตโนมัติ",
-    summary:
-      "ตรวจสอบสรุปงานแล้วกด “สร้างงานและส่งเข้าคิว” จากนั้นดูความคืบหน้าสดในหน้าคิวงาน ปิดโปรแกรมแล้วเปิดใหม่ระบบก็กลับมาทำงานต่อให้เองโดยไม่โพสต์ซ้ำ",
-    checklist: [
-      "เปิดโหมดตรวจงานเพื่อเทียบวิดีโอกับรูปสินค้าจริง ตั้งจุดตัด IN/OUT และเลือกเฟรมปกได้",
-      "เปิด “ตารางโพสต์รายวัน” ให้คลิปทยอยลงตามรอบเวลา (ถ้าปิดคอมจะเลื่อนรอบให้อัตโนมัติ)",
-      "ดูรายงานยอดดู ออเดอร์ ค่าคอม Shopee และส่งสรุปรายวันเข้า Telegram / Discord ได้",
+      "โพสต์ได้ทั้ง Facebook, TikTok, Instagram, YouTube Shorts, Threads และ Shopee Video",
+      "ให้หยุดรอคุณตรวจคลิปกับแคปชันก่อนโพสต์ได้",
+      "ปิดโปรแกรมแล้วเปิดใหม่ ระบบทำงานต่อให้เองโดยไม่โพสต์ซ้ำ",
     ],
   },
 ];
 
+export type ProgramScreen = { id: string; tab: string; caption: string };
+
+/** Pictures: public/showcase/app/<id>-<dark|light>.webp, plus "-m" crops for phones. */
+export const PROGRAM_SCREENS: ProgramScreen[] = [
+  { id: "home", tab: "หน้าแรก", caption: "เห็นว่ากำลังทำคลิปไหน ถึงขั้นไหน และเหลืออีกกี่นาที" },
+  { id: "create-result", tab: "สร้างงาน", caption: "ทำตาม 3 ขั้น มีสรุปงานอยู่ข้าง ๆ พร้อมปุ่มสร้างงานเลย" },
+  { id: "queue-clip", tab: "คิวงาน", caption: "ดูคลิป แก้แคปชัน แล้วกดอนุมัติให้โพสต์ได้ในหน้าเดียว" },
+  { id: "calendar", tab: "ปฏิทินโพสต์", caption: "ดูทั้งสัปดาห์ว่าคลิปไหนโพสต์วันไหน และยังมีรอบไหนว่าง" },
+  { id: "creative-studio", tab: "Creative Studio", caption: "รวมคลิป ใส่เสียงพากย์ เพลง ซับไตเติล และโลโก้ พร้อมดูตัวอย่างไปด้วย" },
+  { id: "results", tab: "ผลลัพธ์", caption: "ดูยอดวิว คำสั่งซื้อ และค่าคอมมิชชันของแต่ละคลิป" },
+];
+
 export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
   {
-    id: "beginner-v1.7.140",
-    tabLabel: "สำหรับมือใหม่เริ่มใช้ (04:02 · v1.7.140)",
-    title: "คู่มือเริ่มต้นฉบับมือใหม่: เปิดโปรแกรมจนโพสต์คลิปแรกใน 5 บท",
+    id: "beginner-v1.8.0",
+    tabLabel: "มือใหม่เริ่มใช้ (02:43)",
+    title: "มือใหม่เริ่มใช้: เปิดโปรแกรมจนโพสต์คลิปแรก",
     subtitle:
-      "วิดีโอสอนสำหรับผู้ใช้งานใหม่โดยเฉพาะ (v1.7.140): สอนทีละขั้นแบบเข้าใจง่าย ตั้งแต่กดรับสิทธิ์ทดลองฟรี 3 วัน, เช็ก Setup Wizard ให้ขึ้นสีเขียว, ใส่ Gemini Key ฟรี, สร้างคลิปแรกแบบจับมือทำ (Auto Prompt Sets + เลือกโมเดล Google Flow + ฟังเพลง BGM + Creative Studio ครบจบในเครื่องไม่มีลายน้ำ), เช็กคิว & ตอบคอมเมนต์ AI ไปจนถึงกด Ctrl+. (รองรับแป้นไทยไม่ชน Downloads) เรียกผู้ช่วย AI v2 เมื่อติดปัญหา",
-    videoSrc: `${R2_PUBLIC_URL}/showcase/beginner-v1.7.140.mp4`,
-    posterSrc: "/showcase/beginner-v1.7.140-poster.jpg",
-    durationLabel: "04:02 นาที · 5 บท",
+      "ทำตามได้ทีละขั้น ตั้งแต่เปิดโปรแกรม เชื่อมบัญชี สร้างคลิปแรกใน 3 ขั้น ตรวจคลิปก่อนโพสต์ ไปจนถึงขอความช่วยเหลือเมื่อติดปัญหา",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/beginner-v1.8.0.mp4`,
+    posterSrc: "/showcase/beginner-v1.8.0-poster.jpg",
+    durationLabel: "02:43 นาที · 5 บท",
     resolutionLabel: "Full HD 1080p",
     chapters: [
       {
         id: "beg-1",
         number: "01",
-        title: "เปิดโปรแกรมครั้งแรก และรู้จักหน้าแรก (v1.7.140)",
+        title: "เปิดโปรแกรมครั้งแรก",
         timeLabel: "00:00",
-        startSec: 0.0,
-        summary: "รับสิทธิ์ทดลองฟรี 3 วัน หรือใส่ License Key พร้อมดู 3 ปุ่มหลัก และ ZenFlow Creative Studio ไม่มีลายน้ำ",
+        startSec: 0,
+        summary: "ใส่คีย์หรือใช้สิทธิ์ทดลอง 3 วัน แล้วรู้จักหน้าแรกและเมนู 3 กลุ่ม",
       },
       {
         id: "beg-2",
         number: "02",
-        title: "ตั้งค่าความพร้อม และเชื่อมบัญชีหลัก",
-        timeLabel: "01:00",
-        startSec: 60.1,
-        summary: "ทำตาม Setup Wizard ให้ขึ้นสีเขียว ใส่ Gemini Key ฟรี และเชื่อม Shopee / เพจ Facebook",
+        title: "เชื่อม AI และบัญชี",
+        timeLabel: "00:31",
+        startSec: 31.47,
+        summary: "ตรวจความพร้อม ใส่คีย์ Gemini ฟรี และเชื่อมบัญชีที่ใช้",
       },
       {
         id: "beg-3",
         number: "03",
-        title: "สร้างคลิปแรกแบบจับมือทำ (Flow Model + BGM)",
-        timeLabel: "01:41",
-        startSec: 100.86,
-        summary: "วางลิงก์ Shopee เลือกรูป ตั้งค่า Reels 9:16 + Flow (Omni 1.2 / Veo 3.1) ฟังตัวอย่าง BGM แล้วส่งคิว",
+        title: "สร้างคลิปแรกใน 3 ขั้น",
+        timeLabel: "01:04",
+        startSec: 64.4,
+        summary: "วางลิงก์ Shopee เลือกแบบคลิป เลือกช่องทาง แล้วส่งเข้าคิว",
       },
       {
         id: "beg-4",
         number: "04",
-        title: "ดูผลในคิวงาน และตอบคอมเมนต์ AI",
-        timeLabel: "02:34",
-        startSec: 153.75,
-        summary: "ดูสถานะคิวแบบสด ตรวจคลิปก่อนโพสต์ และสแกนตอบคอมเมนต์ขอพิกัด FB Reels อัตโนมัติ",
+        title: "ตรวจคลิปและโพสต์",
+        timeLabel: "01:56",
+        startSec: 116.33,
+        summary: "ดูคลิปขนาดใหญ่ แก้แคปชัน อนุมัติ และดูผลการโพสต์",
       },
       {
         id: "beg-5",
         number: "05",
-        title: "ตัวช่วยชีวิตมือใหม่ Ctrl+. และตรวจเครื่อง",
-        timeLabel: "03:15",
-        startSec: 194.9,
-        summary: "กด Ctrl+. (รองรับแป้นไทย) ถามผู้ช่วย AI v2 ตรวจคำเคลม/จอมือถือสด หรือกดตรวจเครื่อง 6 จุด",
+        title: "ติดปัญหาทำอย่างไร",
+        timeLabel: "02:22",
+        startSec: 142.9,
+        summary: "ตรวจเครื่อง 6 รายการ และส่งข้อมูลให้ทีมงาน",
+      },
+    ],
+  },
+  {
+    id: "full-manual-v1.8.0",
+    tabLabel: "สอนครบทุกเมนู 12 บท (06:30)",
+    title: "สอนครบทุกเมนูของ ZenFlowAI 1.8.0",
+    subtitle:
+      "พาดูทุกเมนูของหน้าจอใหม่ เลือกดูเฉพาะบทที่ต้องการได้ ตั้งแต่เชื่อมบัญชี หาสินค้า สร้างงาน คิวงาน Creative Studio ปฏิทินโพสต์ คอมเมนต์ ยอดขาย จนถึงการสำรองข้อมูล",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/tutorial-v1.8.0.mp4`,
+    posterSrc: "/showcase/tutorial-v1.8.0-poster.jpg",
+    durationLabel: "06:30 นาที · 12 บท",
+    resolutionLabel: "Full HD 1080p",
+    chapters: [
+      {
+        id: "ch-1",
+        number: "01",
+        title: "รู้จักหน้าจอ",
+        timeLabel: "00:00",
+        startSec: 0,
+        summary: "เมนู 3 กลุ่ม ดูการทำงานสด และค้นหาเมนูด้วย Ctrl + K",
+      },
+      {
+        id: "ch-2",
+        number: "02",
+        title: "License และหน้าตาโปรแกรม",
+        timeLabel: "00:38",
+        startSec: 38.37,
+        summary: "ดูอายุคีย์ ย้ายเครื่อง ธีมมืดหรือสว่าง และขนาดตัวอักษร",
+      },
+      {
+        id: "ch-3",
+        number: "03",
+        title: "เชื่อม AI และบัญชี",
+        timeLabel: "01:03",
+        startSec: 63.33,
+        summary: "เลือก AI หลัก ใส่คีย์ เชื่อมบัญชี และโควตาโพสต์ต่อวัน",
+      },
+      {
+        id: "ch-4",
+        number: "04",
+        title: "หาและจัดการสินค้า",
+        timeLabel: "01:45",
+        startSec: 105.47,
+        summary: "ค้นหาสินค้า ดูค่าคอม และสินค้าที่บันทึกไว้",
+      },
+      {
+        id: "ch-5",
+        number: "05",
+        title: "สร้างงาน 3 ขั้น",
+        timeLabel: "02:10",
+        startSec: 130.13,
+        summary: "สินค้า คลิปและบทพูด โพสต์ที่ไหน เมื่อไร",
+      },
+      {
+        id: "ch-6",
+        number: "06",
+        title: "หลายสินค้า และคลิปที่มีอยู่แล้ว",
+        timeLabel: "03:05",
+        startSec: 185.27,
+        summary: "สร้างงานทั้งชุด ตั้งระยะห่าง และใช้คลิปของคุณเอง",
+      },
+      {
+        id: "ch-7",
+        number: "07",
+        title: "คิวงานและคลังสื่อ",
+        timeLabel: "03:30",
+        startSec: 210.77,
+        summary: "ตรวจและอนุมัติคลิป แก้งานที่ติดปัญหา และค้นคลังสื่อ",
+      },
+      {
+        id: "ch-8",
+        number: "08",
+        title: "ตัดต่อเองใน Creative Studio",
+        timeLabel: "04:01",
+        startSec: 241.93,
+        summary: "รวมคลิป เสียงพากย์ เพลง และซับไตเติล",
+      },
+      {
+        id: "ch-9",
+        number: "09",
+        title: "ปฏิทิน ช่องทาง และคอมเมนต์",
+        timeLabel: "04:28",
+        startSec: 268.67,
+        summary: "ปฏิทิน รอบโพสต์ TikTok Studio มือถือ และตอบคอมเมนต์",
+      },
+      {
+        id: "ch-10",
+        number: "10",
+        title: "ดูยอดขายและผลการโพสต์",
+        timeLabel: "05:09",
+        startSec: 309.87,
+        summary: "ค่าคอมมิชชัน คำสั่งซื้อ ยอดดู และงานที่ล้มเหลว",
+      },
+      {
+        id: "ch-11",
+        number: "11",
+        title: "คลังตั้งต้นและค่าเริ่มต้น",
+        timeLabel: "05:36",
+        startSec: 336.37,
+        summary: "พรีเซนเตอร์ บทพูด ค่าเริ่มต้น สำรองข้อมูล และอัปเดต",
+      },
+      {
+        id: "ch-12",
+        number: "12",
+        title: "ติดปัญหาทำอย่างไร",
+        timeLabel: "06:04",
+        startSec: 364.83,
+        summary: "ตรวจเครื่อง ส่งข้อมูลให้ทีมงาน และดูเคสของฉัน",
       },
     ],
   },
   {
     id: "live-demo-v1.7.140",
-    tabLabel: "ทดสอบโพสต์จริงตั้งแต่ต้น (06:01 · v1.7.140)",
+    tabLabel: "โพสต์จริงให้ดู (06:01 · หน้าจอรุ่นก่อน)",
     title: "ทดสอบสร้างงานใหม่ & โพสต์จริง Facebook Reels + Shopee Video",
     subtitle:
       "สาธิตจริงฉบับอัปเดต v1.7.140 ตั้งแต่กดสร้างงานใหม่ วางลิงก์ Shopee (Auto Prompt Sets เลือกแนวอัตโนมัติ + ตรวจกฎแพลตฟอร์ม Policy Check ก่อนโพสต์) เลือก Google Flow (ดาวน์โหลดการ์ดคลิปเสร็จเร็วไม่ค้าง) ได้ปกจาก ChatGPT และแคปชันล็อกชื่อสินค้าจริง แล้วโพสต์จริงด้วยคิวโพสต์แยกอิสระ (PostQueueWorker) ขึ้นเพจ Facebook Reels และส่งเข้ามือถือ Samsung SM A207F โพสต์ Shopee Video พร้อมนำคลิปแต่งต่อใน Creative Studio / ZenMix ได้ใน 1 คลิก",
@@ -955,7 +1052,7 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
   },
   {
     id: "schedule-demo-v1.7.140",
-    tabLabel: "ตั้งเวลาโพสต์ล่วงหน้า (03:56 · v1.7.140)",
+    tabLabel: "ตั้งเวลาโพสต์ (03:56 · หน้าจอรุ่นก่อน)",
     title: "สาธิตตั้งเวลาโพสต์ล่วงหน้า: ทำคลิปก่อน แล้วโพสต์เองตรงเวลา",
     subtitle:
       "สาธิตจริงฉบับอัปเดต v1.7.140 สร้างงานตอน 08:03 (รองรับ Policy Check ตรวจและพักงานเสี่ยงก่อนโพสต์ + ส่งเข้าคิวจาก Creative Studio พร้อมลิงก์ Affiliate ใน 1 คลิก) ใส่เวลาโพสต์ 08:30 ในขั้นที่ 5 คลิป Google Flow เสร็จตั้งแต่ 08:06 แล้วรออยู่ในคิวโพสต์แยกอิสระจนถึง 08:30 ระบบโพสต์ลงเพจ Facebook Reels เอง พร้อมรองรับมือถือ Android 17 / One UI 9 เต็มรูปแบบ",
@@ -1003,91 +1100,6 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
         timeLabel: "03:09",
         startSec: 189.01,
         summary: "รอบเวลาประจำวัน และวิธีจัดการงานที่เลยเวลาโพสต์ตอนปิดเครื่อง",
-      },
-    ],
-  },
-  {
-    id: "full-manual-v1.7.140",
-    tabLabel: "คู่มือสอนครบทุกเมนู 9 บท (15:05 · v1.7.140)",
-    title: "วิดีโอสอนการใช้งาน ZenFlowAI ฉบับสมบูรณ์ (v1.7.140)",
-    subtitle:
-      "คู่มือ 9 บทฉบับอัปเดต v1.7.140: เปิดตัว ZenFlow Creative Studio เต็มระบบ (รันบนเครื่อง 100% ไม่มีลายน้ำ + สคริปต์ 18 แนว + Voice Studio 5 ค่าย + ซับไทย 10 ฟอนต์ + ZenMix รีมิกซ์), ระบบกฎแพลตฟอร์ม & Policy Check ก่อนโพสต์, Auto Prompt Sets & 10 Starter Looks, รองรับ Android 17 / One UI 9, อัปเดตโปรแกรมทันที, ผู้ช่วย AI v2 (Ctrl+.), คิวโพสต์แยกอิสระ, วาง Shopee ยกหน้า TSV และสำรอง SQLite พร้อม Rollback",
-    videoSrc: `${R2_PUBLIC_URL}/showcase/tutorial-v1.7.140.mp4`,
-    posterSrc: "/showcase/tutorial-v1.7.140-poster.jpg",
-    durationLabel: "15:05 นาที · 9 บท",
-    resolutionLabel: "Full HD 1080p",
-    chapters: [
-      {
-        id: "ch-1",
-        number: "01",
-        title: "รู้จัก ZenFlowAI v1.7.140 · Creative Studio & Policy Check",
-        timeLabel: "00:00",
-        startSec: 0.0,
-        summary: "หน้าแรก เมนูซ้าย Creative Studio รันบนเครื่องไม่มีลายน้ำ Policy Check และผู้ช่วย AI v2 (Ctrl+.)",
-      },
-      {
-        id: "ch-2",
-        number: "02",
-        title: "License และตัวช่วยตั้งค่าเริ่มต้น",
-        timeLabel: "01:41",
-        startSec: 101.44,
-        summary: "ทดลอง 3 วัน คีย์ PRO ซื้อ/ต่ออายุในโปรแกรม เช็ก/กู้คีย์ และตัวช่วยตั้งค่า",
-      },
-      {
-        id: "ch-3",
-        number: "03",
-        title: "เชื่อมต่อบัญชี AI และช่องทางโพสต์",
-        timeLabel: "02:36",
-        startSec: 156.01,
-        summary: "Flow/Meta AI 10/15/20 วิ, สลับเมื่อ Meta AI จำกัดวิดีโอ, มือถือ Android 17 & ดูจอสด",
-      },
-      {
-        id: "ch-4",
-        number: "04",
-        title: "สร้างงานทีละชิ้น (Auto Prompt Sets + Creative Studio & ZenMix)",
-        timeLabel: "04:32",
-        startSec: 272.27,
-        summary: "ขั้นสินค้า › Auto Prompt Sets & Starter Looks › ฝังกฎ Shopee/TikTok › ส่งคิว หรือแต่งต่อใน Creative Studio / ZenMix",
-      },
-      {
-        id: "ch-5",
-        number: "05",
-        title: "คลังสินค้า Shopee + Auto Prompt Sets & งานชุด",
-        timeLabel: "08:04",
-        startSec: 483.79,
-        summary: "ดึงสินค้า 1,000 รายการ วางยกหน้า TSV เรียง Hot Score ลบซ้ำ Dedupe Undo 5 ขั้น และตั้งเวลา Batch",
-      },
-      {
-        id: "ch-6",
-        number: "06",
-        title: "คิวงาน คลังสื่อ โพสต์คลิปที่มีแล้ว และตอบคอมเมนต์ AI",
-        timeLabel: "09:07",
-        startSec: 546.77,
-        summary: "คิวโพสต์แยกอิสระ ปุ่ม Shopee Video คลังสื่อ + ตัดต่อ โพสต์คลิป/รูปที่มีแล้ว และตอบคอมเมนต์ FB Reels อัตโนมัติ",
-      },
-      {
-        id: "ch-7",
-        number: "07",
-        title: "ช่องทางโพสต์ ตารางโพสต์ และเมื่อปิดคอม",
-        timeLabel: "11:28",
-        startSec: 688.37,
-        summary: "เปิดตารางเวลาประจำวัน (08:00/12:00/18:00/20:30) และเลือกวิธีโพสต์งานที่เลยเวลา",
-      },
-      {
-        id: "ch-8",
-        number: "08",
-        title: "รายงานยอดขาย สรุปผลโพสต์ อัปเดตทันที & กฎ Policy Check ออนไลน์",
-        timeLabel: "12:51",
-        startSec: 770.82,
-        summary: "เช็กค่าคอม สรุปผลโพสต์ แจ้งเตือน Telegram/Discord อัปเดตกฎ Policy Check ออนไลน์ และสำรอง SQLite พร้อม Rollback",
-      },
-      {
-        id: "ch-9",
-        number: "09",
-        title: "ตรวจเครื่องและส่งไฟล์ให้ทีมงานเมื่อติดปัญหา",
-        timeLabel: "14:04",
-        startSec: 843.63,
-        summary: "ปุ่มตรวจระบบ ช่องอาการ แนบรูป/วิดีโอ 5 ไฟล์ และส่งข้อมูลทีมงานใน 1 คลิก",
       },
     ],
   },

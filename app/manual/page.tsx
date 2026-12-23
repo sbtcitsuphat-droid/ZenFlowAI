@@ -32,9 +32,9 @@ import {
 } from "./manualData";
 
 export const metadata: Metadata = {
-  title: `คู่มือการใช้งาน ZenFlowAI ${MANUAL_VERSION} · ติดตั้งจนโพสต์คลิปแรก (72 หน้า)`,
+  title: `คู่มือการใช้งาน ZenFlowAI ${MANUAL_VERSION} · ติดตั้งจนโพสต์คลิปแรก (78 หน้า)`,
   description:
-    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${MANUAL_VERSION} (72 หน้า · บทที่ 00–11 + สรุปของใหม่ v1.7.35–v1.7.145 + Android v0.9.6) ตั้งแต่ติดตั้ง ซื้อ/ต่ออายุคีย์ในโปรแกรม Creative Studio 6 ขั้นตอน ZenMix รีมิกซ์ Policy Check ตรวจกฎแพลตฟอร์ม Auto Prompt Sets ผู้ช่วย AI Command Agent (Ctrl+.) ตรวจคำเคลม วางสินค้า Shopee ยกหน้า TSV แยกคิวโพสต์อิสระ Auto-save ร่าง เลือกโมเดล Google Flow พรีวิวเสียง BGM แคปชั่นล็อกชื่อสินค้าและแฮชแท็กหมวดหมู่ ปิด Settings Flow อัตโนมัติ Meta AI 10/15/20/30 วิ ปิดเสียงพูดใช้ BGM ปรับแต่งพรีเซนเตอร์ครบชุด เชื่อมมือถือ Wi-Fi รายงานยอดขาย Shopee & ยอดวิว Facebook จริง โพสต์กลุ่ม Facebook ไม่จำกัด สำรองฐานข้อมูล SQLite พร้อม Rollback และส่งข้อมูลทีมงาน 1 คลิก`,
+    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${MANUAL_VERSION} (78 หน้า บทที่ 00–12) หน้าจอใหม่ทั้งโปรแกรม ตั้งแต่ติดตั้ง ซื้อหรือต่ออายุคีย์ สร้างงานใน 3 ขั้น ดูการทำงานสด คิวงาน ปฏิทินโพสต์ Creative Studio โพสต์ Facebook, TikTok, Instagram, YouTube Shorts, Threads และ Shopee Video รายงานยอดขาย สำรองข้อมูล และวิธีแก้ปัญหาที่พบบ่อย`,
   alternates: { canonical: `${SITE_URL}/manual` },
 };
 
@@ -47,7 +47,7 @@ function renderRuns(runs: InlineRun[]) {
         return (
           <span
             key={idx}
-            className="mr-2 inline-block font-mono text-xs font-bold text-[var(--zf-orange-text)]"
+            className="mr-2 inline-block font-mono text-sm font-bold text-[var(--zf-orange-text)]"
           >
             {run.v}
           </span>
@@ -81,7 +81,7 @@ function renderRuns(runs: InlineRun[]) {
         return (
           <code
             key={idx}
-            className="rounded bg-[var(--zf-ink)]/10 px-1.5 py-0.5 font-mono text-xs text-[var(--zf-silver)]"
+            className="rounded bg-[var(--zf-ink)]/10 px-1.5 py-0.5 font-mono text-sm text-[var(--zf-silver)]"
           >
             {run.v}
           </code>
@@ -90,7 +90,7 @@ function renderRuns(runs: InlineRun[]) {
         return (
           <span
             key={idx}
-            className="ml-1.5 inline-block rounded bg-[var(--zf-orange-soft)] px-1.5 py-0.5 text-xs font-semibold text-[var(--zf-orange-text)] align-middle"
+            className="ml-1.5 inline-block rounded bg-[var(--zf-orange-soft)] px-1.5 py-0.5 text-sm font-semibold text-[var(--zf-orange-text)] align-middle"
           >
             {run.v}
           </span>
@@ -99,7 +99,7 @@ function renderRuns(runs: InlineRun[]) {
         return (
           <span
             key={idx}
-            className="ml-1.5 inline-block rounded border border-[var(--zf-line-strong)] bg-[var(--zf-ink)]/5 px-1.5 py-0.5 font-mono text-xs text-[var(--zf-text-3)] align-middle"
+            className="ml-1.5 inline-block rounded border border-[var(--zf-line-strong)] bg-[var(--zf-ink)]/5 px-1.5 py-0.5 font-mono text-sm text-[var(--zf-text-3)] align-middle"
           >
             {run.v}
           </span>
@@ -143,7 +143,7 @@ function FigureView({ img }: { img: ManualFigure }) {
         className="h-auto w-full rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] shadow-lg"
       />
       {img.caption && (
-        <figcaption className="mt-2 text-center text-xs text-[var(--zf-text-3)]">
+        <figcaption className="mt-2 text-center text-sm text-[var(--zf-text-3)]">
           {img.caption}
         </figcaption>
       )}
@@ -186,7 +186,7 @@ function renderBlock(block: ManualBlock, key: number) {
           <ol key={key} className="space-y-2.5 text-base leading-[1.75] text-[var(--zf-text-2)]">
             {block.items.map((item, idx) => (
               <li key={idx} className="flex items-start gap-3">
-                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] font-mono text-xs font-bold text-[var(--zf-orange-text)]">
+                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] font-mono text-sm font-bold text-[var(--zf-orange-text)]">
                   {idx + 1}
                 </span>
                 <span className="min-w-0 flex-1">{renderRuns(item)}</span>
@@ -217,7 +217,7 @@ function renderBlock(block: ManualBlock, key: number) {
           key={key}
           className="overflow-x-auto rounded-xl border border-[var(--zf-line)] bg-[var(--zf-bg)]/60"
         >
-          <table className="w-full min-w-[460px] border-collapse text-left text-xs sm:text-sm">
+          <table className="w-full min-w-[460px] border-collapse text-left text-sm">
             {block.headers.length > 0 && (
               <thead>
                 <tr className="border-b border-[var(--zf-line-strong)] bg-[var(--zf-surface-2)] text-[var(--zf-text)]">
@@ -280,22 +280,22 @@ function renderBlock(block: ManualBlock, key: number) {
               key={item.num}
               className="rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface-2)]/75 p-3.5"
             >
-              <span className="font-mono text-xs font-bold text-[var(--zf-orange-text)]">
+              <span className="font-mono text-sm font-bold text-[var(--zf-orange-text)]">
                 ขั้นที่ {item.num}
               </span>
               <p className="mt-1 text-sm font-bold text-[var(--zf-text)]">{item.title}</p>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--zf-text-2)]">{item.desc}</p>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--zf-text-2)]">{item.desc}</p>
             </div>
           ))}
         </div>
       );
     case "wizard":
       return (
-        <div key={key} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+        <div key={key} className="grid gap-2.5 sm:grid-cols-3">
           {block.items.map((item) => (
             <div
               key={item.num}
-              className="rounded-xl border border-[var(--zf-orange-line)]/50 bg-[var(--zf-surface-2)] px-3 py-2.5 text-xs"
+              className="rounded-xl border border-[var(--zf-orange-line)]/50 bg-[var(--zf-surface-2)] px-3 py-2.5 text-sm"
             >
               <span className="block font-mono text-sm font-extrabold text-[var(--zf-orange-text)]">
                 {item.num}
@@ -311,7 +311,7 @@ function renderBlock(block: ManualBlock, key: number) {
           {block.items.map((chip) => (
             <span
               key={chip}
-              className="rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface-2)] px-3 py-1 text-xs font-medium text-[var(--zf-silver)]"
+              className="rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface-2)] px-3 py-1 text-sm font-medium text-[var(--zf-silver)]"
             >
               {chip}
             </span>
@@ -341,7 +341,7 @@ function renderBlock(block: ManualBlock, key: number) {
               className="rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-surface-2)]/65 p-4"
             >
               <h4 className="mb-2 text-sm font-bold text-[var(--zf-text)]">{card.title}</h4>
-              <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[var(--zf-text-2)] marker:text-[var(--zf-orange-text)] sm:text-sm">
+              <ul className="list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-[var(--zf-text-2)] marker:text-[var(--zf-orange-text)]">
                 {card.items.map((it, j) => (
                   <li key={j}>{renderRuns(it)}</li>
                 ))}
@@ -480,7 +480,7 @@ function resolveCategory(id: string): Exclude<ManualCategoryKey, "all"> {
 export default function ManualPage() {
   const pdfResources = [
     {
-      title: `คู่มือฉบับเต็ม (72 หน้า)`,
+      title: `คู่มือฉบับเต็ม (78 หน้า)`,
       desc: "อธิบายครบทุกเมนูตั้งแต่ติดตั้งจนโพสต์จริง",
       href: assetUrl(MANUAL_PDF_URL),
     },
@@ -526,7 +526,7 @@ export default function ManualPage() {
             <div>
               <h2 className="text-xl font-bold leading-snug sm:text-2xl">{c.title}</h2>
               {c.summary && (
-                <p className="mt-1 text-xs text-[var(--zf-text-2)] sm:text-sm">{c.summary}</p>
+                <p className="mt-1 text-sm text-[var(--zf-text-2)]">{c.summary}</p>
               )}
             </div>
           </div>
@@ -549,7 +549,7 @@ export default function ManualPage() {
           <div>
             <h1 className="zf-h2 text-[clamp(2rem,1.5rem+2vw,3rem)]!">คู่มือ<span className="whitespace-nowrap">การใช้งาน</span> ZenFlowAI</h1>
             <p className="zf-lead">
-              มือใหม่เริ่มจากวิดีโอสอน 4 นาที แล้วเลือกอ่านทีละบท หรือค้นหาเรื่องที่ติดได้ในหน้านี้
+              มือใหม่เริ่มจากวิดีโอสอน 3 นาที แล้วเลือกอ่านทีละบท หรือค้นหาเรื่องที่ติดได้ในหน้านี้
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#manual-reader" className="zf-btn zf-glow-btn">

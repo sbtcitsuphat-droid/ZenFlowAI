@@ -98,7 +98,7 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <h2 className="zf-h2">วิดีโอสอนใช้งาน</h2>
-          <p className="zf-lead">มือใหม่เริ่มจากเรื่องแรก 4 นาที แล้วทำตามได้เลย</p>
+          <p className="zf-lead">มือใหม่เริ่มจากเรื่องแรก 3 นาที แล้วทำตามได้เลย</p>
         </div>
         {!compact && (
           <Link href="/manual" className="zf-link">

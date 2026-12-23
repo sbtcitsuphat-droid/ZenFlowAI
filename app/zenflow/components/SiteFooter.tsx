@@ -17,7 +17,7 @@ const GROUPS = [
     title: "วิธีใช้",
     links: [
       { href: "/#tutorial", label: "วิดีโอสอน" },
-      { href: "/#guide", label: "5 ขั้นตอนสร้างงาน" },
+      { href: "/#guide", label: "3 ขั้นตอนสร้างงาน" },
       { href: "/manual", label: "คู่มือ" },
       { href: "/free", label: "พรอมต์ฟรี 50 แบบ" },
       { href: "/#ai-quota", label: "โควตา AI ต่อวัน" },

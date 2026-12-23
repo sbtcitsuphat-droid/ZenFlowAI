@@ -11,7 +11,7 @@ export function GuideTabs() {
         <h2 className="zf-h2">สร้างงานใน {GUIDE_STEPS.length} ขั้นตอน</h2>
         <p className="zf-lead">กดปุ่มส้ม “+ สร้างงานใหม่” แล้วทำตามแถบขั้นตอนในโปรแกรม จนส่งงานเข้าคิว</p>
 
-        <ol className="mt-8 grid gap-x-6 xl:grid-cols-5">
+        <ol className="mt-8 grid gap-x-6 xl:grid-cols-3">
           {GUIDE_STEPS.map((step, idx) => (
             <li
               key={step.id}
