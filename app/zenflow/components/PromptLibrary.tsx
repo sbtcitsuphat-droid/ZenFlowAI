@@ -6,6 +6,7 @@ import {
   PROMPT_ITEMS,
   PromptCategoryId,
 } from "../prompts";
+import { Icon } from "./Icon";
 
 interface ProductVars {
   product: string;
@@ -139,7 +140,7 @@ export function PromptLibrary() {
     const finalText = resolvePromptText(template, vars);
     try {
       await navigator.clipboard.writeText(finalText);
-      showToast("คัดลอกพรอมต์แล้ว — นำไปวางใน ChatGPT หรือ Gemini ได้เลย");
+      showToast("คัดลอกพรอมต์แล้ว นำไปวางใน ChatGPT หรือ Gemini ได้เลย");
     } catch {
       showToast("ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาเลือกข้อความเพื่อคัดลอก");
     }
@@ -165,33 +166,9 @@ export function PromptLibrary() {
   }, [category, query, categoryLabels]);
 
   return (
-    <div className="mx-auto max-w-[1040px] px-5 py-12 sm:px-6 md:py-16">
-      <div className="text-center">
-        <span
-          style={{ "--i": 0 } as CSSProperties}
-          className="zf-hero-step zf-pill-chip inline-flex flex-wrap items-center justify-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold"
-        >
-          <span className="font-bold text-[var(--zf-silver)]">เครื่องมือฟรีจาก ZenFlowAI</span>
-          <span className="hidden opacity-45 sm:inline">·</span>
-          <span className="text-[var(--zf-orange-text)]">ใช้ได้ทันทีบนมือถือและคอม</span>
-        </span>
-        <h1
-          style={{ "--i": 1 } as CSSProperties}
-          className="zf-hero-step mt-4 text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-5xl"
-        >
-          คลังพรอมต์ป้ายยา{" "}
-          <span className="bg-gradient-to-r from-[var(--zf-orange-ink)] to-[var(--zf-orange-text)] bg-clip-text text-transparent">
-            ฟรี 50 แบบ
-          </span>
-        </h1>
-        <p
-          style={{ "--i": 2 } as CSSProperties}
-          className="zf-hero-step mx-auto mt-3 max-w-2xl text-sm text-[var(--zf-text-2)] sm:text-base"
-        >
-          ฮุกเปิดคลิป · สคริปต์ 15 วิ · แคปชัน · รูปโฆษณา · คลิป AI · คัดสินค้า
-          — ใส่ข้อมูลสินค้าครั้งเดียว ระบบเติมลงทุกพรอมต์ให้อัตโนมัติ
-        </p>
-      </div>
+    <div className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8 md:py-14">
+      <h1 className="zf-h2 text-[clamp(2rem,1.5rem+2vw,3rem)]!">พรอมต์ขายของ ฟรี 50 แบบ</h1>
+      <p className="zf-lead">ใส่ข้อมูลสินค้าครั้งเดียว ระบบเติมลงทุกพรอมต์ให้ แล้วก๊อปไปวางใน ChatGPT หรือ Gemini</p>
 
       {/* Product Auto-Fill Panel */}
       <section
@@ -199,51 +176,51 @@ export function PromptLibrary() {
         className="zf-hero-step zf-rim-card mt-8 rounded-2xl p-5 sm:p-6"
       >
         <h2 className="text-base font-bold text-[var(--zf-text)]">
-          1. ใส่ข้อมูลสินค้าของคุณ (ระบบจำไว้ให้และเติมลงทั้ง 50 พรอมต์อัตโนมัติ)
+          ข้อมูลสินค้าของคุณ
         </h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--zf-text-2)]">
-            <span>ชื่อสินค้า [สินค้า]</span>
+            <span>ชื่อสินค้า</span>
             <input
               type="text"
               maxLength={MAX_VAR_LENGTH}
               value={vars.product}
               onChange={(e) => updateField("product", e.target.value)}
               placeholder="เช่น กระบอกน้ำเก็บเย็น 900ml"
-              className="rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] px-3 py-2.5 text-sm text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
+              className="rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] h-12 px-3.5 text-base text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
             />
           </label>
           <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--zf-text-2)]">
-            <span>จุดเด่น [จุดเด่น]</span>
+            <span>จุดเด่น</span>
             <input
               type="text"
               maxLength={MAX_VAR_LENGTH}
               value={vars.feature}
               onChange={(e) => updateField("feature", e.target.value)}
               placeholder="เช่น เก็บความเย็น 24 ชม."
-              className="rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] px-3 py-2.5 text-sm text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
+              className="rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] h-12 px-3.5 text-base text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
             />
           </label>
           <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--zf-text-2)]">
-            <span>ราคา [ราคา]</span>
+            <span>ราคา</span>
             <input
               type="text"
               maxLength={MAX_VAR_LENGTH}
               value={vars.price}
               onChange={(e) => updateField("price", e.target.value)}
               placeholder="เช่น 299 บาท"
-              className="rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] px-3 py-2.5 text-sm text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
+              className="rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] h-12 px-3.5 text-base text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
             />
           </label>
           <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--zf-text-2)]">
-            <span>กลุ่มลูกค้า [กลุ่มลูกค้า]</span>
+            <span>กลุ่มลูกค้า</span>
             <input
               type="text"
               maxLength={MAX_VAR_LENGTH}
               value={vars.audience}
               onChange={(e) => updateField("audience", e.target.value)}
               placeholder="เช่น พนักงานออฟฟิศ"
-              className="rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] px-3 py-2.5 text-sm text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
+              className="rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] h-12 px-3.5 text-base text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
             />
           </label>
         </div>
@@ -263,10 +240,10 @@ export function PromptLibrary() {
                 aria-selected={active}
                 aria-controls="prompt-library-panel"
                 onClick={() => setCategory(cat.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                className={`min-h-11 rounded-[10px] border px-4 text-sm font-semibold ${
                   active
-                    ? "bg-[var(--zf-orange)] text-[#09090b]"
-                    : "border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
+                    ? "border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] text-[var(--zf-orange-text)]"
+                    : "border-[var(--zf-line-strong)] bg-[var(--zf-surface)] text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
                 }`}
               >
                 {cat.label}
@@ -282,7 +259,7 @@ export function PromptLibrary() {
           value={query}
           onChange={(e) => setQuery(sanitizeUserInput(e.target.value, MAX_QUERY_LENGTH))}
           placeholder="ค้นหาพรอมต์ เช่น ฮุก, 15 วิ, แคปชัน, Before/After..."
-          className="w-full rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] px-4 py-2.5 text-sm text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
+          className="w-full rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] h-12 px-4 text-base text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
         />
       </div>
 
@@ -291,10 +268,10 @@ export function PromptLibrary() {
         id="prompt-library-panel"
         role="tabpanel"
         aria-labelledby={`prompt-tab-${category}`}
-        className="mt-6 space-y-3"
+        className="mt-6 grid items-start gap-4 lg:grid-cols-2"
       >
         {filteredPrompts.length === 0 ? (
-          <div className="rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-surface)] p-10 text-center text-sm text-[var(--zf-text-2)]">
+          <div className="rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-surface)] p-10 text-center text-base lg:col-span-2 text-[var(--zf-text-2)]">
             ไม่พบพรอมต์ที่ตรงกับคำค้นหา
           </div>
         ) : (
@@ -302,15 +279,15 @@ export function PromptLibrary() {
             <article
               key={`${category}-${entry.id}`}
               style={{ "--i": Math.min(idx, 6) } as CSSProperties}
-              className="zf-pop-item zf-rim-card rounded-2xl p-5"
+              className="zf-rim-card rounded-2xl p-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="font-mono text-xs font-bold text-[var(--zf-orange-text)]">
+                  <span className="text-sm font-semibold text-[var(--zf-orange-text)]">
                     #{entry.id}
                   </span>
                   <h3 className="text-base font-bold text-[var(--zf-text)]">{entry.title}</h3>
-                  <span className="rounded-full bg-[var(--zf-surface-3)] px-2.5 py-0.5 text-[11px] text-[var(--zf-silver)]">
+                  <span className="rounded-full bg-[var(--zf-surface-3)] px-2.5 py-0.5 text-xs text-[var(--zf-silver)]">
                     {categoryLabels.get(entry.category)}
                   </span>
                 </div>
@@ -318,13 +295,14 @@ export function PromptLibrary() {
                 <button
                   type="button"
                   onClick={() => copyPrompt(entry.template)}
-                  className="inline-flex items-center rounded-lg px-3 py-1.5 text-xs zf-glow-btn"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-[10px] px-4 text-sm font-semibold zf-ghost-btn"
                 >
+                  <Icon name="copy" />
                   ก๊อปพรอมต์
                 </button>
               </div>
 
-              <pre className="mt-3 whitespace-pre-wrap break-words rounded-xl border border-[var(--zf-line)] bg-[var(--zf-bg)] p-3.5 font-sans text-sm leading-relaxed text-[var(--zf-text)]">
+              <pre className="mt-3 whitespace-pre-wrap break-words rounded-xl border border-[var(--zf-line)] bg-[var(--zf-bg)] p-3.5 font-sans text-base leading-relaxed text-[var(--zf-text)]">
                 {renderHighlightedTemplate(entry.template, vars)}
               </pre>
 
@@ -339,7 +317,7 @@ export function PromptLibrary() {
       {toastMessage && (
         <div
           role="status"
-          className="zf-toast-pop fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-surface-2)]/95 px-5 py-2.5 text-xs font-semibold text-[var(--zf-text)] shadow-xl backdrop-blur-md"
+          className="zf-toast-pop fixed bottom-5 left-1/2 z-50 -translate-x-1/2 w-max max-w-[92vw] rounded-xl border border-[var(--zf-orange-line)] bg-[var(--zf-surface-2)] px-5 py-3 text-sm font-semibold text-[var(--zf-text)] shadow-xl backdrop-blur-md"
         >
           {toastMessage}
         </div>

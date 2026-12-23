@@ -22,17 +22,17 @@ export function AndroidDownloadButton({
     }
     if (/Android/i.test(ua)) {
       setNotice(
-        "กำลังดาวน์โหลดแอป ZenFlowAI — โหลดเสร็จแล้วแตะเปิดไฟล์เพื่อติดตั้งได้เลย (หาก Play Protect เตือน ให้กดดูวิธีติดตั้งด้านล่าง)"
+        "กำลังดาวน์โหลดแอป ZenFlowAI โหลดเสร็จแล้วแตะเปิดไฟล์เพื่อติดตั้งได้เลย (หาก Play Protect เตือน ให้กดดูวิธีติดตั้งด้านล่าง)"
       );
       return;
     }
     setNotice(
-      "กำลังดาวน์โหลดไฟล์ติดตั้งสำหรับมือถือ Android — ส่งไฟล์เข้ามือถือหรือเปิดหน้านี้บนมือถือ Android เพื่อติดตั้งได้เลย"
+      "กำลังดาวน์โหลดไฟล์ติดตั้งสำหรับมือถือ Android ส่งไฟล์เข้ามือถือหรือเปิดหน้านี้บนมือถือ Android เพื่อติดตั้งได้เลย"
     );
   }
 
   return (
-    <div className="inline-flex flex-col items-center gap-2">
+    <div className="flex flex-col items-start gap-2">
       <a
         href={ANDROID_DOWNLOAD_URL}
         download
@@ -43,7 +43,7 @@ export function AndroidDownloadButton({
         {label}
       </a>
       {notice && (
-        <p className="max-w-md text-center text-xs text-[var(--zf-orange-text)]">
+        <p className="max-w-md text-sm text-[var(--zf-orange-text)]">
           {notice}
         </p>
       )}

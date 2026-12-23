@@ -32,7 +32,7 @@ export function ThemeToggle() {
       onClick={() => applyTheme(next)}
       aria-label={label}
       title={label}
-      className="zf-theme-toggle inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface-2)] text-[var(--zf-text)] hover:border-[var(--zf-orange-line)]"
+      className="zf-theme-toggle inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[var(--zf-line-strong)] text-[var(--zf-text)] hover:border-[var(--zf-orange-line)]"
     >
       <svg className="zf-icon-sun h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4" />

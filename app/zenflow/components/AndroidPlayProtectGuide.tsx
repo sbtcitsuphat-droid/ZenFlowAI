@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { assetUrl, LINE_SUPPORT_URL } from "../content";
+import { Icon } from "./Icon";
 
 interface GuideShot {
   step: string;
@@ -71,15 +72,13 @@ export function AndroidPlayProtectGuide() {
 
   return (
     <>
-      <details className="mx-auto mt-6 max-w-3xl rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-bg)]/85 px-4 py-3.5 text-left sm:px-6">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-semibold text-[var(--zf-silver)] sm:text-sm">
-          <span>
-            🛡️ วิธีติดตั้งแอป ZenFlowAI บนมือถือ เมื่อ Play Protect บล็อก (พร้อมภาพประกอบทีละขั้น)
-          </span>
-          <span className="shrink-0 text-[var(--zf-orange-text)]">ดูวิธีแก้ ▾</span>
+      <details className="zf-fold mt-5 border-t border-[var(--zf-line)]">
+        <summary>
+          วิธีติดตั้งเมื่อ Play Protect บล็อก (มีภาพทีละขั้น)
+          <Icon name="down" />
         </summary>
 
-        <div className="mt-4 space-y-5 border-t border-[var(--zf-line)] pt-4 text-xs leading-relaxed text-[var(--zf-text-2)] sm:text-sm">
+        <div className="space-y-5 pb-2 text-sm leading-relaxed text-[var(--zf-text-2)]">
           {/* Why Play Protect blocks */}
           <div className="rounded-xl border border-[var(--zf-orange-line)]/50 bg-[var(--zf-orange-soft)]/40 p-3.5 text-xs leading-relaxed text-[var(--zf-text)]">
             <p className="font-bold text-[var(--zf-orange-text)]">
@@ -126,7 +125,7 @@ export function AndroidPlayProtectGuide() {
               </li>
             </ol>
 
-            <p className="mt-3 text-[11px] text-[var(--zf-text-3)]">
+            <p className="mt-3 text-xs text-[var(--zf-text-3)]">
               ภาพตัวอย่างทีละขั้น (แตะที่ภาพเพื่อขยาย)
             </p>
             <div className="mt-2.5 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -147,10 +146,10 @@ export function AndroidPlayProtectGuide() {
                     />
                   </div>
                   <div className="p-2.5">
-                    <span className="inline-block rounded bg-[var(--zf-orange-soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--zf-orange-text)]">
+                    <span className="inline-block rounded bg-[var(--zf-orange-soft)] px-1.5 py-0.5 font-mono text-xs font-bold text-[var(--zf-orange-text)]">
                       ขั้น {shot.step}
                     </span>
-                    <p className="mt-1 text-[11px] leading-snug text-[var(--zf-text-2)]">
+                    <p className="mt-1 text-xs leading-snug text-[var(--zf-text-2)]">
                       {shot.caption}
                     </p>
                   </div>
@@ -180,7 +179,7 @@ export function AndroidPlayProtectGuide() {
                   <strong className="text-[var(--zf-orange-text)]">ติดตั้งต่อไป</strong>
                 </li>
               </ol>
-              <p className="mt-2 text-[11px] text-[var(--zf-text-3)]">
+              <p className="mt-2 text-xs text-[var(--zf-text-3)]">
                 ไอคอนในหน้าต่างติดตั้งต้องเป็นโลโก้ ZenFlowAI สีส้ม
               </p>
             </div>
@@ -199,7 +198,7 @@ export function AndroidPlayProtectGuide() {
                     className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="bg-[var(--zf-surface)] px-2 py-1.5 text-center text-[10px] font-semibold text-[var(--zf-orange-text)]">
+                <div className="bg-[var(--zf-surface)] px-2 py-1.5 text-center text-xs font-semibold text-[var(--zf-orange-text)]">
                   แตะเพื่อดูภาพขยาย
                 </div>
               </button>
@@ -207,7 +206,7 @@ export function AndroidPlayProtectGuide() {
           </div>
 
           {/* Step 3 & Step 4 */}
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4">
             <div className="rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface)]/50 p-4">
               <h4 className="font-bold text-[var(--zf-text)]">
                 ขั้นที่ 3: เปิดการสแกนกลับ (ถ้าไม่อยากรอถึงพรุ่งนี้)
@@ -216,7 +215,7 @@ export function AndroidPlayProtectGuide() {
                 <li>กลับไปที่ Play Store → รูปโปรไฟล์ → Play Protect → ฟันเฟือง</li>
                 <li>เปิดสวิตช์ “สแกนแอปด้วย Play Protect” กลับเหมือนเดิม</li>
               </ol>
-              <p className="mt-2 text-[11px] text-[var(--zf-text-3)]">
+              <p className="mt-2 text-xs text-[var(--zf-text-3)]">
                 ถ้าภายหลัง Play Protect แจ้งเตือนเรื่องแอป ZenFlowAI ให้เลือก <strong className="text-[var(--zf-text)]">เก็บแอปไว้</strong> (ไม่ต้องถอนการติดตั้ง)
               </p>
             </div>
@@ -250,9 +249,9 @@ export function AndroidPlayProtectGuide() {
               href={LINE_SUPPORT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-[var(--zf-orange-text)] underline underline-offset-2 hover:text-[var(--zf-text)]"
+              className="inline-flex min-h-11 items-center font-bold text-[var(--zf-orange-text)] underline underline-offset-2 hover:text-[var(--zf-text)]"
             >
-              ทักแอดมินทาง LINE ↗
+              ทักแอดมินทาง LINE
             </a>
           </div>
         </div>
@@ -278,9 +277,9 @@ export function AndroidPlayProtectGuide() {
               <button
                 type="button"
                 onClick={() => setZoomed(null)}
-                className="rounded-lg border border-[var(--zf-line)] px-2.5 py-1 text-xs font-semibold text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
+                className="min-h-11 rounded-[10px] border border-[var(--zf-line)] px-4 text-sm font-semibold text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
               >
-                ปิด ✕
+                ปิด
               </button>
             </div>
             <div className="overflow-y-auto bg-[var(--zf-sunk)]/50 p-2">

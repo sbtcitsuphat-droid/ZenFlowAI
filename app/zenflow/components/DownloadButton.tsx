@@ -21,11 +21,11 @@ export function DownloadButton({ label, className = "" }: DownloadButtonProps) {
       return;
     }
     setIsAndroid(false);
-    setNotice("กำลังเริ่มดาวน์โหลดไฟล์ติดตั้ง (.exe) หาก Windows แจ้งเตือน ให้กด More info → Run anyway");
+    setNotice("กำลังเริ่มดาวน์โหลดไฟล์ติดตั้ง (.exe) หาก Windows แจ้งเตือน ให้กด More info แล้วกด Run anyway");
   }
 
   return (
-    <div className="inline-flex flex-col items-center gap-2">
+    <div className="flex flex-col items-start gap-2">
       <a
         href={DOWNLOAD_URL}
         download
@@ -36,7 +36,7 @@ export function DownloadButton({ label, className = "" }: DownloadButtonProps) {
         {label}
       </a>
       {notice && (
-        <p className="max-w-md text-center text-xs text-[var(--zf-orange-text)]">
+        <p className="max-w-md text-sm text-[var(--zf-orange-text)]">
           {notice}
           {isAndroid && (
             <>
@@ -45,7 +45,7 @@ export function DownloadButton({ label, className = "" }: DownloadButtonProps) {
                 href="#download-android"
                 className="font-bold underline underline-offset-2 hover:text-[var(--zf-text)]"
               >
-                หรือดาวน์โหลดแอปมือถือ Android ที่นี่ ↓
+                หรือดาวน์โหลดแอปมือถือ Android ที่นี่
               </a>
             </>
           )}

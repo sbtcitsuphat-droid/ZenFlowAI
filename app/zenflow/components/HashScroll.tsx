@@ -22,6 +22,8 @@ function scrollToHash(hash: string): boolean {
   if (!targetId) return false;
   const targetEl = document.getElementById(targetId);
   if (!targetEl) return false;
+  // A link to folded content opens it first.
+  if (targetEl instanceof HTMLDetailsElement) targetEl.open = true;
 
   window.requestAnimationFrame(() => {
     window.requestAnimationFrame(() => {

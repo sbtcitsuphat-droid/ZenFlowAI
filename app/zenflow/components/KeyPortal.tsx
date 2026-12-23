@@ -152,57 +152,31 @@ export function KeyPortal() {
     : 0;
 
   return (
-    <div className="mx-auto max-w-[820px] px-5 py-12 sm:px-6 md:py-16">
-      <div className="text-center">
-        <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--zf-orange-text)]">
-          SELF-SERVICE PORTAL · จัดการ License ด้วยตัวเอง
-        </span>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
-          ตรวจสอบสถานะคีย์ &amp; กู้คืน License Key
-        </h1>
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--zf-text-2)] sm:text-base">
-          เช็กวันหมดอายุ การผูกเครื่อง สิทธิ์ย้ายเครื่องที่เหลือ หรือขอกู้คืนคีย์เข้าอีเมลเดิมได้ทันที
-        </p>
-      </div>
+    <div className="mx-auto max-w-[900px] px-5 py-10 sm:px-8 md:py-14">
+      <h1 className="zf-h2 text-[clamp(2rem,1.5rem+2vw,3rem)]!">เช็กคีย์และกู้คีย์</h1>
+      <p className="zf-lead">ดูวันหมดอายุและสิทธิ์ย้ายเครื่องที่เหลือ หรือให้ส่งคีย์เข้าอีเมลเดิมอีกครั้ง</p>
 
-      {/* Tabs */}
-      <div className="mt-8 flex justify-center">
-        <div
-          role="tablist"
-          aria-label="บริการจัดการคีย์"
-          className="inline-flex rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] p-1.5"
+      <div role="tablist" aria-label="บริการจัดการคีย์" className="zf-segment mt-7">
+        <button
+          id="key-tab-status"
+          type="button"
+          role="tab"
+          aria-selected={tab === "status"}
+          aria-controls="key-panel-status"
+          onClick={() => setTab("status")}
         >
-          <button
-            id="key-tab-status"
-            type="button"
-            role="tab"
-            aria-selected={tab === "status"}
-            aria-controls="key-panel-status"
-            onClick={() => setTab("status")}
-            className={`rounded-xl px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
-              tab === "status"
-                ? "bg-[var(--zf-orange)] text-[#09090b]"
-                : "text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
-            }`}
-          >
-            เช็กสถานะคีย์
-          </button>
-          <button
-            id="key-tab-recover"
-            type="button"
-            role="tab"
-            aria-selected={tab === "recover"}
-            aria-controls="key-panel-recover"
-            onClick={() => setTab("recover")}
-            className={`rounded-xl px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
-              tab === "recover"
-                ? "bg-[var(--zf-orange)] text-[#09090b]"
-                : "text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
-            }`}
-          >
-            ลืม / กู้คืนคีย์เข้าอีเมล
-          </button>
-        </div>
+          เช็กสถานะคีย์
+        </button>
+        <button
+          id="key-tab-recover"
+          type="button"
+          role="tab"
+          aria-selected={tab === "recover"}
+          aria-controls="key-panel-recover"
+          onClick={() => setTab("recover")}
+        >
+          ลืมคีย์ ส่งเข้าอีเมล
+        </button>
       </div>
 
       {/* Panel 1: Check Key Status */}
@@ -211,7 +185,7 @@ export function KeyPortal() {
           id="key-panel-status"
           role="tabpanel"
           aria-labelledby="key-tab-status"
-          className="zf-rim-card mt-6 rounded-3xl p-6 sm:p-8"
+          className="zf-rim-card mt-4 rounded-[20px] p-6 sm:p-8"
         >
           <h2 className="text-lg font-bold text-[var(--zf-text)]">กรอก License Key เพื่อตรวจสอบสิทธิ์</h2>
           <p className="mt-1 text-xs text-[var(--zf-text-2)]">
@@ -226,7 +200,7 @@ export function KeyPortal() {
               value={licenseKey}
               onChange={(e) => setLicenseKey(e.target.value)}
               placeholder="เช่น REELS-LIFE-XXXX-XXXX"
-              className="flex-1 rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] px-4 py-3 font-mono text-sm text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
+              className="flex-1 rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] px-4 sm:h-12 max-sm:min-h-12 font-mono text-base text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
             />
             <button
               type="submit"
@@ -238,7 +212,7 @@ export function KeyPortal() {
           </form>
 
           {statusError && (
-            <div className="mt-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-medium text-[var(--zf-rose-200)]">
+            <div role="alert" className="mt-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-medium text-[var(--zf-rose-200)]">
               {statusError}
             </div>
           )}
@@ -247,7 +221,7 @@ export function KeyPortal() {
             <div className="mt-6 rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] p-5">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--zf-line)] pb-4">
                 <div>
-                  <p className="text-[11px] uppercase tracking-wider text-[var(--zf-text-3)]">คีย์ที่ตรวจสอบ</p>
+                  <p className="text-xs text-[var(--zf-text-3)]">คีย์ที่ตรวจสอบ</p>
                   <p className="mt-0.5 font-mono text-base font-bold text-[var(--zf-orange-text)]">
                     {statusResult.masked_key}
                   </p>
@@ -280,7 +254,7 @@ export function KeyPortal() {
                     {statusResult.device_bound ? "ผูกใช้งานอยู่ 1 เครื่อง" : "ยังไม่ผูกเครื่อง (พร้อมเปิดใช้)"}
                   </dd>
                   {statusResult.activated && statusResult.first_activated_at && (
-                    <p className="mt-1 text-[11px] text-[var(--zf-text-3)]">
+                    <p className="mt-1 text-xs text-[var(--zf-text-3)]">
                       เปิดใช้ครั้งแรก: {formatThaiDateTime(statusResult.first_activated_at)}
                     </p>
                   )}
@@ -312,9 +286,9 @@ export function KeyPortal() {
                         href={LINE_SUPPORT_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-9 items-center justify-center rounded-lg px-4 text-xs font-bold zf-glow-btn"
+                        className="inline-flex min-h-11 items-center justify-center rounded-[10px] px-4 text-xs font-bold zf-glow-btn"
                       >
-                        ติดต่อต่ออายุทาง LINE →
+                        ติดต่อต่ออายุทาง LINE
                       </a>
                     </>
                   ) : (
@@ -324,9 +298,9 @@ export function KeyPortal() {
                       </span>
                       <Link
                         href="/#pricing"
-                        className="inline-flex h-9 items-center justify-center rounded-lg px-4 text-xs font-bold zf-glow-btn"
+                        className="inline-flex min-h-11 items-center justify-center rounded-[10px] px-4 text-xs font-bold zf-glow-btn"
                       >
-                        ต่ออายุ / อัปเกรดคีย์ →
+                        ต่ออายุ / อัปเกรดคีย์
                       </Link>
                     </>
                   )}
@@ -343,7 +317,7 @@ export function KeyPortal() {
           id="key-panel-recover"
           role="tabpanel"
           aria-labelledby="key-tab-recover"
-          className="zf-rim-card mt-6 rounded-3xl p-6 sm:p-8"
+          className="zf-rim-card mt-4 rounded-[20px] p-6 sm:p-8"
         >
           <h2 className="text-lg font-bold text-[var(--zf-text)]">ส่ง License Key ซ้ำเข้าอีเมลเดิม</h2>
           <p className="mt-1 text-xs leading-relaxed text-[var(--zf-text-2)]">
@@ -358,7 +332,7 @@ export function KeyPortal() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@example.com"
-              className="flex-1 rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] px-4 py-3 text-sm text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
+              className="flex-1 rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] px-4 sm:h-12 max-sm:min-h-12 text-base text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
             />
             <button
               type="submit"
@@ -370,7 +344,7 @@ export function KeyPortal() {
           </form>
 
           {resendError && (
-            <div className="mt-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-medium text-[var(--zf-rose-200)]">
+            <div role="alert" className="mt-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-medium text-[var(--zf-rose-200)]">
               {resendError}
             </div>
           )}

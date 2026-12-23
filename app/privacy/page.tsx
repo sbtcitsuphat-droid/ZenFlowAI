@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FlashBanner } from "../zenflow/components/FlashBanner";
 import { Navbar } from "../zenflow/components/Navbar";
+import { SiteFooter } from "../zenflow/components/SiteFooter";
 import { FACEBOOK_PAGE_URL, LINE_SUPPORT_URL, SITE_URL } from "../zenflow/content";
 
 export const metadata: Metadata = {
@@ -19,20 +20,18 @@ export default function PrivacyPage() {
 
       <main className="mx-auto w-full max-w-[880px] flex-1 px-5 py-12 sm:px-6 md:py-16">
         <div className="mb-8">
-          <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-1 text-xs font-semibold text-[var(--zf-orange-text)]">
-            PRIVACY POLICY · อัปเดตล่าสุด ธันวาคม 2569
-          </span>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
+          <h1 className="zf-h2">
             นโยบายความเป็นส่วนตัว
           </h1>
-          <p className="mt-2 text-sm text-[var(--zf-text-2)]">
+          <p className="mt-2 text-sm text-[var(--zf-text-3)]">อัปเดตล่าสุด ธันวาคม 2569</p>
+          <p className="mt-3 text-base text-[var(--zf-text-2)]">
             ผลิตภัณฑ์และบริการทั้งหมดของ ZenFlowAI เป็นลิขสิทธิ์และดูแลโดย SUPHAT MESOMBUT (ในนาม ZenFlowAI) แต่เพียงผู้เดียว
           </p>
         </div>
 
-        <div className="space-y-6 text-sm leading-relaxed text-[var(--zf-text-2)]">
-          <section className="zf-rim-card rounded-2xl p-6">
-            <h2 className="text-base font-bold text-[var(--zf-text)]">
+        <div className="space-y-8 text-base leading-relaxed text-[var(--zf-text-2)]">
+          <section className="border-t border-[var(--zf-line)] pt-6">
+            <h2 className="text-xl font-semibold leading-snug text-[var(--zf-text)]">
               1. ข้อมูลที่จัดเก็บบนเครื่องของผู้ใช้งาน (Local-First)
             </h2>
             <p className="mt-2">
@@ -42,8 +41,8 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section className="zf-rim-card rounded-2xl p-6">
-            <h2 className="text-base font-bold text-[var(--zf-text)]">
+          <section className="border-t border-[var(--zf-line)] pt-6">
+            <h2 className="text-xl font-semibold leading-snug text-[var(--zf-text)]">
               2. ข้อมูลสำหรับระบบ License และความปลอดภัย
             </h2>
             <p className="mt-2">
@@ -53,8 +52,8 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section className="zf-rim-card rounded-2xl p-6">
-            <h2 className="text-base font-bold text-[var(--zf-text)]">
+          <section className="border-t border-[var(--zf-line)] pt-6">
+            <h2 className="text-xl font-semibold leading-snug text-[var(--zf-text)]">
               3. ข้อมูลการชำระเงินผ่าน Stripe
             </h2>
             <p className="mt-2">
@@ -64,8 +63,8 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section className="zf-rim-card rounded-2xl p-6">
-            <h2 className="text-base font-bold text-[var(--zf-text)]">
+          <section className="border-t border-[var(--zf-line)] pt-6">
+            <h2 className="text-xl font-semibold leading-snug text-[var(--zf-text)]">
               4. การใช้งานเว็บไซต์และ Local Storage
             </h2>
             <p className="mt-2">
@@ -78,8 +77,8 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section className="zf-rim-card rounded-2xl p-6">
-            <h2 className="text-base font-bold text-[var(--zf-text)]">5. ช่องทางติดต่อและขอข้อมูล</h2>
+          <section className="border-t border-[var(--zf-line)] pt-6">
+            <h2 className="text-xl font-semibold leading-snug text-[var(--zf-text)]">5. ช่องทางติดต่อและขอข้อมูล</h2>
             <p className="mt-2">
               หากมีคำถามเกี่ยวกับข้อมูลส่วนตัว ใบเสร็จ หรือการลบข้อมูลคำสั่งซื้อ สามารถติดต่อทีมงานได้ทาง{" "}
               <a
@@ -106,26 +105,16 @@ export default function PrivacyPage() {
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/" className="inline-flex h-10 items-center justify-center rounded-xl px-5 text-xs font-bold zf-ghost-btn">
-            ← กลับหน้าแรก
+          <Link href="/" className="inline-flex min-h-11 items-center justify-center rounded-xl px-5 text-base font-semibold zf-ghost-btn">
+            กลับหน้าแรก
           </Link>
-          <Link href="/terms" className="inline-flex h-10 items-center justify-center rounded-xl px-5 text-xs font-bold zf-ghost-btn">
-            อ่านข้อกำหนดการใช้งาน →
+          <Link href="/terms" className="inline-flex min-h-11 items-center justify-center rounded-xl px-5 text-base font-semibold zf-ghost-btn">
+            อ่านข้อกำหนดการใช้งาน
           </Link>
         </div>
       </main>
 
-      <footer className="border-t border-[var(--zf-line)] bg-[var(--zf-surface)]/50 py-8">
-        <div className="mx-auto flex max-w-[880px] flex-col items-center justify-between gap-4 px-5 text-xs text-[var(--zf-text-3)] sm:flex-row sm:px-6">
-          <div className="flex items-center gap-2">
-            <span className="font-bold italic text-[var(--zf-silver)]">
-              ZenFlow<span className="text-[var(--zf-orange-text)]">AI</span>
-            </span>
-            <span>· นโยบายความเป็นส่วนตัว</span>
-          </div>
-          <p>© {new Date().getFullYear()} ZenFlowAI. All rights reserved.</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

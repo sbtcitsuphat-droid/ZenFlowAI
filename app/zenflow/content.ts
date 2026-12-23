@@ -82,6 +82,9 @@ export interface JobModeSpec {
 
 export interface FeatureSpec {
   id: string;
+  /** Card heading and one or two plain sentences; title and description hold the full detail. */
+  shortTitle: string;
+  short: string;
   badge: string;
   title: string;
   description: string;
@@ -89,6 +92,7 @@ export interface FeatureSpec {
 
 export interface PlatformSpec {
   id: string;
+  channel: "facebook" | "tiktok" | "instagram" | "youtube" | "threads" | "shopee";
   name: string;
   publishMethod: string;
   productLink: string;
@@ -412,6 +416,9 @@ export const AI_PROVIDERS: string[] = [
 export const FEATURE_SPECS: FeatureSpec[] = [
   {
     id: "market-batch",
+    shortTitle: "ดึงสินค้าทีละเยอะ",
+    short:
+      "ดึงสินค้า Shopee ได้ครั้งละ 1,000 รายการ ข้ามสินค้าที่ทำไปแล้วใน 7 วัน และสร้างงานพร้อมกันได้สูงสุด 200 งาน",
     badge: "Shopee & TikTok · สูงสุด 200 งาน",
     title: "ดึงสินค้า Shopee & TikTok และสร้างงานทีละหลายสิบชิ้น",
     description:
@@ -419,6 +426,9 @@ export const FEATURE_SPECS: FeatureSpec[] = [
   },
   {
     id: "ai-script-search",
+    shortTitle: "AI เขียนบทและแคปชัน",
+    short:
+      "ใช้ AI ได้ 10 ค่าย แนะนำ Gemini เพราะมีโควตาฟรี ใส่ได้หลายคีย์ เมื่อคีย์หนึ่งเต็มจะสลับให้เอง",
     badge: "10 ค่าย AI · AI ช่วยหาปุ่ม",
     title: "คิดบทพากย์และแคปชันด้วย AI 10 ค่าย สลับคีย์อัตโนมัติ",
     description:
@@ -426,6 +436,9 @@ export const FEATURE_SPECS: FeatureSpec[] = [
   },
   {
     id: "video-multipool",
+    shortTitle: "คลิป 10–30 วินาที",
+    short:
+      "เลือกความยาวได้ทีละงาน จะมีเสียงพากย์ไทยหรือใช้เพลงอย่างเดียวก็ได้ และมีโหมดสินค้าล้วนที่ไม่ใช้พรีเซนเตอร์",
     badge: "10–30 วิ · BGM ล้วน · สลับสำรองอัตโนมัติ",
     title: "สร้างคลิป 10–30 วิ เลือกได้ทีละงาน พร้อมเสียงพากย์หรือเพลง BGM",
     description:
@@ -433,13 +446,19 @@ export const FEATURE_SPECS: FeatureSpec[] = [
   },
   {
     id: "multi-platform-ai-label",
+    shortTitle: "โพสต์ตามตารางเวลา",
+    short:
+      "ตั้งเวลาโพสต์แยกแต่ละช่องทาง ตรวจคลิปเทียบกับสินค้าจริงก่อนโพสต์ และติดป้าย AI ให้",
     badge: "ตารางโพสต์รายวัน · ป้าย AI ครบ",
     title: "ทยอยโพสต์ตามตารางเวลา พร้อมตรวจคลิปเทียบสินค้าจริง",
     description:
-      "ตั้งตารางโพสต์รายวันแยกตามช่องทาง Facebook Reels ยืนยันขึ้นเพจจริงก่อนนับ หน้ามือถือโฉมใหม่เสียบ USB เปิด Wi-Fi อัตโนมัติ ช่วยกันโพสต์พร้อมกันหลายเครื่อง ดูจอมือถือ/เว็บสดลื่นไหล มีแอปมือถือ ZenFlowAI v0.9.6 ปุ่มโพสต์ Shopee Video บนการ์ดคิวงาน และเมนู «โพสต์คลิป/รูปที่มีแล้ว» ส่งคลิปที่ทำไว้เองเข้าคิวโพสต์ได้ทันที",
+      "ตั้งตารางโพสต์รายวันแยกตามช่องทาง Facebook Reels ยืนยันขึ้นเพจจริงก่อนนับ หน้ามือถือโฉมใหม่เสียบ USB เปิด Wi-Fi อัตโนมัติ ช่วยกันโพสต์พร้อมกันหลายเครื่อง ดูจอมือถือ/เว็บสดลื่นไหล มีแอปมือถือ ZenFlowAI ปุ่มโพสต์ Shopee Video บนการ์ดคิวงาน และเมนู «โพสต์คลิป/รูปที่มีแล้ว» ส่งคลิปที่ทำไว้เองเข้าคิวโพสต์ได้ทันที",
   },
   {
     id: "self-heal-queue",
+    shortTitle: "คิวงานทำต่อเองได้",
+    short:
+      "ปิดโปรแกรมแล้วเปิดใหม่ งานเดินต่อโดยไม่โพสต์ซ้ำ พร้อมรายงานยอดดูและยอดขายแยกตามสินค้า",
     badge: "คิวอัตโนมัติ · รายงานยอดขาย",
     title: "คิวงานดูแลตัวเอง พร้อมรายงานยอดขายแยกตามสินค้า",
     description:
@@ -447,6 +466,9 @@ export const FEATURE_SPECS: FeatureSpec[] = [
   },
   {
     id: "license-support",
+    shortTitle: "ช่วยเหลือใน 1 คลิก",
+    short:
+      "ซื้อ ต่ออายุ และย้ายเครื่องเองได้ ถ้าติดปัญหา กดส่งไฟล์ให้ทีมงานได้จากในโปรแกรม",
     badge: "ซื้อ/ต่ออายุในแอป · ช่วยเหลือ 1 คลิก",
     title: "Setup Wizard 4 ขั้น ซื้อ/ต่ออายุในโปรแกรม และส่งไฟล์ใน 1 คลิก",
     description:
@@ -457,6 +479,7 @@ export const FEATURE_SPECS: FeatureSpec[] = [
 export const PLATFORM_SPECS: PlatformSpec[] = [
   {
     id: "fb-page-video",
+    channel: "facebook",
     name: "Facebook Page / Profile (คลิป)",
     publishMethod: "โพสต์อัตโนมัติ + จำเพจล่าสุดให้",
     productLink: "ลิงก์ขายในคอมเมนต์แรก · ป้าย Made with AI",
@@ -464,6 +487,7 @@ export const PLATFORM_SPECS: PlatformSpec[] = [
   },
   {
     id: "fb-page-photo",
+    channel: "facebook",
     name: "Facebook Page (โพสต์รูป)",
     publishMethod: "โพสต์รูปอัตโนมัติพร้อมป้าย AI",
     productLink: "ลิงก์ขายในคอมเมนต์แรก · ป้าย สร้างโดย AI",
@@ -471,6 +495,7 @@ export const PLATFORM_SPECS: PlatformSpec[] = [
   },
   {
     id: "tiktok-studio",
+    channel: "tiktok",
     name: "TikTok Studio",
     publishMethod: "โพสต์ทันที หรือตั้งเวลาล่วงหน้า 20 นาที – 10 วัน",
     productLink: "ปักตะกร้า TikTok Shop อัตโนมัติ",
@@ -478,6 +503,7 @@ export const PLATFORM_SPECS: PlatformSpec[] = [
   },
   {
     id: "instagram-reels",
+    channel: "instagram",
     name: "Instagram Reels",
     publishMethod: "โพสต์อัตโนมัติ",
     productLink: "ลิงก์ขายในคอมเมนต์แรก · ป้าย AI-generated",
@@ -485,6 +511,7 @@ export const PLATFORM_SPECS: PlatformSpec[] = [
   },
   {
     id: "youtube-shorts",
+    channel: "youtube",
     name: "YouTube Shorts",
     publishMethod: "อัปโหลดคลิปอัตโนมัติ",
     productLink: "ลิงก์ขายในคำอธิบายคลิป · ป้ายเนื้อหาสังเคราะห์",
@@ -492,6 +519,7 @@ export const PLATFORM_SPECS: PlatformSpec[] = [
   },
   {
     id: "threads",
+    channel: "threads",
     name: "Threads",
     publishMethod: "โพสต์อัตโนมัติ",
     productLink: "ลิงก์ขายในคอมเมนต์แรก · ป้าย Made with AI",
@@ -499,6 +527,7 @@ export const PLATFORM_SPECS: PlatformSpec[] = [
   },
   {
     id: "shopee-video",
+    channel: "shopee",
     name: "Shopee Video (มือถือ Android)",
     publishMethod: "หมุนสลับแจกงานเข้ามือถือหลายเครื่องอัตโนมัติผ่าน USB / Wi-Fi / mDNS (รองรับ Dual Messenger)",
     productLink: "ผูกสินค้า Shopee Affiliate + ลิงก์ shp.ee + ตั้งป้าย AI และปิดใช้ซ้ำได้",
@@ -1084,7 +1113,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     id: "channels-and-mobile",
     question: "โพสต์ลงช่องทางไหนได้บ้าง ตั้งตารางรายวันและดูยอดขายได้ไหม?",
     answer:
-      "โพสต์ได้ครบ Facebook Page/Profile/Groups (ตรวจคลิปขึ้นเพจจริงก่อนนับ), TikTok Studio (ตั้งเห็นเฉพาะฉันเทสต์ก่อน + ปักตะกร้า), IG Reels, YouTube Shorts, Threads และ Shopee Video เสียบ USB เปิด Wi-Fi อัตโนมัติ ช่วยกันโพสต์พร้อมกันหลายเครื่อง ดูจอสด (พร้อมแอปมือถือ v0.9.6) และรายงานยอดขาย Shopee Web + ยอดวิว Facebook ในหน้าเดียว",
+      "โพสต์ได้ครบ Facebook Page/Profile/Groups (ตรวจคลิปขึ้นเพจจริงก่อนนับ), TikTok Studio (ตั้งเห็นเฉพาะฉันเทสต์ก่อน + ปักตะกร้า), IG Reels, YouTube Shorts, Threads และ Shopee Video เสียบ USB เปิด Wi-Fi อัตโนมัติ ช่วยกันโพสต์พร้อมกันหลายเครื่อง ดูจอสด (พร้อมแอปมือถือ) และรายงานยอดขาย Shopee Web + ยอดวิว Facebook ในหน้าเดียว",
   },
   {
     id: "license-update",
