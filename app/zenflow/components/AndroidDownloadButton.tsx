@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ANDROID_DOWNLOAD_URL, ANDROID_VERSION } from "../content";
+import { ANDROID_DOWNLOAD_URL } from "../content";
 
 interface AndroidDownloadButtonProps {
   label: string;
@@ -17,19 +17,17 @@ export function AndroidDownloadButton({
   function handleDownloadClick() {
     const ua = navigator.userAgent;
     if (/iPhone|iPad|iPod/i.test(ua)) {
-      setNotice(
-        "ไฟล์ .apk ใช้ได้เฉพาะมือถือ Android 8.0 ขึ้นไป (ไม่รองรับ iPhone/iPad)"
-      );
+      setNotice("แอปนี้รองรับเฉพาะมือถือ Android (ยังไม่รองรับ iPhone/iPad)");
       return;
     }
     if (/Android/i.test(ua)) {
       setNotice(
-        `กำลังดาวน์โหลด ZenFlowAI-${ANDROID_VERSION}.apk เมื่อโหลดเสร็จให้แตะเปิดไฟล์เพื่อติดตั้ง (หาก Play Protect เตือน ให้ดูวิธีติดตั้ง 4 ขั้นด้านล่าง)`
+        "กำลังดาวน์โหลดแอป ZenFlowAI — โหลดเสร็จแล้วแตะเปิดไฟล์เพื่อติดตั้งได้เลย (หาก Play Protect เตือน ให้กดดูวิธีติดตั้งด้านล่าง)"
       );
       return;
     }
     setNotice(
-      `กำลังดาวน์โหลด ZenFlowAI-${ANDROID_VERSION}.apk สำหรับมือถือ Android — โอนไฟล์เข้ามือถือหรือเปิดหน้านี้จากมือถือ Android เพื่อติดตั้งได้เลย`
+      "กำลังดาวน์โหลดไฟล์ติดตั้งสำหรับมือถือ Android — ส่งไฟล์เข้ามือถือหรือเปิดหน้านี้บนมือถือ Android เพื่อติดตั้งได้เลย"
     );
   }
 

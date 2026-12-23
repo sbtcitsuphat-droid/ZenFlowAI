@@ -18,7 +18,6 @@ import { StudioShowcase } from "./zenflow/components/StudioShowcase";
 import { TutorialSection } from "./zenflow/components/TutorialSection";
 import {
   ANDROID_APK_SIZE,
-  ANDROID_SHA256,
   ANDROID_VERSION,
   assetUrl,
   DOWNLOAD_URL,
@@ -465,7 +464,7 @@ export default function ZenFlowHomePage() {
                   <div className="zf-pill-chip inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold">
                     <span className="text-[var(--zf-silver)]">ZenFlowAI Mobile</span>
                     <span className="opacity-45">·</span>
-                    <span className="text-[var(--zf-orange-hi)]">Android 8.0+ (APK)</span>
+                    <span className="text-[var(--zf-orange-hi)]">สำหรับมือถือ Android</span>
                   </div>
                 </div>
                 <h3 className="text-2xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-3xl">
@@ -478,7 +477,7 @@ export default function ZenFlowHomePage() {
 
                 <div className="mt-6 flex flex-wrap items-start justify-center gap-3.5">
                   <AndroidDownloadButton
-                    label={`ดาวน์โหลด Android APK (${ANDROID_VERSION})`}
+                    label="ดาวน์โหลดแอป Android ฟรี (ทดลอง 3 วัน)"
                     className="inline-flex h-12 items-center justify-center rounded-full px-7 text-sm font-bold zf-glow-btn"
                   />
                   <a
@@ -497,11 +496,8 @@ export default function ZenFlowHomePage() {
                     <strong className="font-mono text-[var(--zf-silver)]">{ANDROID_VERSION}</strong> ({ANDROID_APK_SIZE} · Android 8.0 ขึ้นไป)
                   </span>
                   <span>·</span>
-                  <span>อัปเดตในแอปอัตโนมัติฟรี</span>
+                  <span>อัปเดตในแอปฟรี</span>
                 </div>
-                <p className="mt-1.5 break-all font-mono text-[11px] text-[var(--zf-text-3)]/80">
-                  SHA-256: {ANDROID_SHA256}
-                </p>
 
                 {/* Visual Play Protect & 4-Step Android Install Guide */}
                 <AndroidPlayProtectGuide />

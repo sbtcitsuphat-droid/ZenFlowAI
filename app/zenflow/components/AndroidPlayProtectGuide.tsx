@@ -52,9 +52,9 @@ const STEP1_SHOTS: GuideShot[] = [
 
 const STEP2_SHOT: GuideShot = {
   step: "2",
-  caption: "เปิดไฟล์ ZenFlowAI .apk แล้วแตะ “ติดตั้ง” (ไอคอนต้องเป็นโลโก้ ZenFlowAI สีส้ม)",
+  caption: "เปิดไฟล์ติดตั้ง ZenFlowAI แล้วแตะ “ติดตั้ง” (ไอคอนต้องเป็นโลโก้ ZenFlowAI สีส้ม)",
   src: "/mobile/playprotect/step7_install_prompt.jpg",
-  alt: "หน้าต่างติดตั้งไฟล์ ZenFlowAI APK แสดงโลโก้ ZenFlowAI สีส้ม",
+  alt: "หน้าต่างติดตั้งแอป ZenFlowAI แสดงโลโก้สีส้ม",
 };
 
 export function AndroidPlayProtectGuide() {
@@ -87,9 +87,9 @@ export function AndroidPlayProtectGuide() {
             </p>
             <p className="mt-1 text-[var(--zf-text-2)]">
               <strong className="text-[var(--zf-text)]">สาเหตุ:</strong> แอป ZenFlowAI ต้องขอสิทธิ์{" "}
-              <strong className="text-[var(--zf-text)]">“การช่วยเหลือพิเศษ” (Accessibility)</strong>{" "}
-              เพื่อกรอกโพสต์ให้อัตโนมัติ ระบบป้องกันของ Google จึงบล็อกการติดตั้งไฟล์ที่โหลดจากเว็บหรือ LINE ไว้ก่อน{" "}
-              <strong className="text-[var(--zf-text)]">แอปไม่ได้เป็นอันตราย</strong>
+              <strong className="text-[var(--zf-text)]">“การช่วยเหลือพิเศษ”</strong>{" "}
+              เพื่อช่วยกรอกโพสต์ให้อัตโนมัติ ระบบของ Google จึงบล็อกแอปที่โหลดนอก Play Store ไว้ก่อน{" "}
+              <strong className="text-[var(--zf-text)]">แอปปลอดภัย ไม่ได้เป็นอันตราย</strong>
             </p>
           </div>
 
@@ -103,8 +103,8 @@ export function AndroidPlayProtectGuide() {
                 ถ้าเห็นไอคอนเป็นหุ่น Android สีเขียวหรือสีฟ้า แปลว่าไม่ใช่ไฟล์ของเรา ให้ลบทิ้ง
               </li>
               <li>
-                ถ้าเคยติดตั้งไม่สำเร็จ ให้ลบไฟล์ <span className="font-mono text-[var(--zf-silver)]">.apk</span>{" "}
-                เก่าในโฟลเดอร์ <strong className="text-[var(--zf-text)]">ดาวน์โหลด</strong> ก่อน
+                ถ้าเคยติดตั้งไม่สำเร็จ ให้ลบไฟล์ติดตั้งเก่าในโฟลเดอร์{" "}
+                <strong className="text-[var(--zf-text)]">ดาวน์โหลด</strong> ก่อน
               </li>
             </ul>
           </div>
@@ -127,7 +127,7 @@ export function AndroidPlayProtectGuide() {
             </ol>
 
             <p className="mt-3 text-[11px] text-[var(--zf-text-3)]">
-              ภาพตัวอย่างทีละขั้น (จาก Samsung Galaxy A20s หน้าจอแต่ละรุ่นอาจต่างกันเล็กน้อย · แตะที่ภาพเพื่อขยาย)
+              ภาพตัวอย่างทีละขั้น (แตะที่ภาพเพื่อขยาย)
             </p>
             <div className="mt-2.5 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {STEP1_SHOTS.map((shot) => (
@@ -165,8 +165,7 @@ export function AndroidPlayProtectGuide() {
               <h4 className="font-bold text-[var(--zf-text)]">ขั้นที่ 2: ติดตั้งแอป</h4>
               <ol className="mt-2 list-decimal space-y-1.5 pl-5">
                 <li>
-                  เปิดไฟล์ <span className="font-mono text-[var(--zf-silver)]">ZenFlowAI .apk</span> ที่โหลดมา
-                  (จากแถบแจ้งเตือน หรือแอป ไฟล์ของฉัน / ดาวน์โหลด)
+                  เปิดไฟล์ติดตั้ง ZenFlowAI ที่โหลดมา (จากแถบแจ้งเตือน หรือแอป ไฟล์ของฉัน / ดาวน์โหลด)
                 </li>
                 <li>
                   ถ้ามือถือถามเรื่อง “ติดตั้งแอปที่ไม่รู้จัก” ให้แตะ{" "}
@@ -182,7 +181,7 @@ export function AndroidPlayProtectGuide() {
                 </li>
               </ol>
               <p className="mt-2 text-[11px] text-[var(--zf-text-3)]">
-                หมายเหตุ: ไอคอนในหน้าต่างติดตั้งต้องเป็นโลโก้ ZenFlowAI สีส้ม (ถ้าติดตั้งครั้งแรก ข้อความในหน้าต่างอาจต่างจากภาพตัวอย่างเล็กน้อย)
+                ไอคอนในหน้าต่างติดตั้งต้องเป็นโลโก้ ZenFlowAI สีส้ม
               </p>
             </div>
             <div className="mx-auto w-40 sm:col-span-4 sm:w-full sm:max-w-[170px]">
