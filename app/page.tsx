@@ -457,10 +457,19 @@ export default function ZenFlowHomePage() {
             {/* Android APK Download Card */}
             <div
               id="download-android"
-              className="scroll-mt-24 mt-6 relative overflow-hidden rounded-3xl border border-[var(--zf-line)] bg-gradient-to-br from-[var(--zf-surface)] via-[var(--zf-surface)] to-[var(--zf-bg)] p-7 sm:p-10"
+              className="scroll-mt-24 mt-6 relative overflow-hidden rounded-3xl border border-[var(--zf-orange-line)] bg-gradient-to-br from-[var(--zf-surface-2)] via-[var(--zf-surface)] to-[var(--zf-bg)] p-8 sm:p-12"
             >
               <div className="mx-auto max-w-2xl text-center">
-                <div className="mb-4 flex justify-center">
+                <div className="mb-5 flex flex-col items-center gap-3">
+                  <div className="zf-float-slow h-16 w-16 overflow-hidden rounded-2xl border border-[var(--zf-orange-line)] shadow-[0_0_24px_rgba(255,107,0,0.3)]">
+                    <Image
+                      src={assetUrl("/zenflow-logo.jpg")}
+                      alt="ZenFlowAI"
+                      width={64}
+                      height={64}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
                   <div className="zf-pill-chip inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold">
                     <span className="text-[var(--zf-silver)]">ZenFlowAI Mobile</span>
                     <span className="opacity-45">·</span>
