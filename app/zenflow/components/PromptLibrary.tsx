@@ -24,6 +24,7 @@ const STORAGE_KEYS: Record<keyof ProductVars, string> = {
 
 const MAX_VAR_LENGTH = 120;
 const MAX_QUERY_LENGTH = 80;
+const PAGE_SIZE = 10;
 
 function sanitizeUserInput(raw: unknown, maxLength: number): string {
   if (typeof raw !== "string") return "";
@@ -85,6 +86,7 @@ export function PromptLibrary() {
   });
   const [category, setCategory] = useState<PromptCategoryId>("all");
   const [query, setQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -239,7 +241,10 @@ export function PromptLibrary() {
                 role="tab"
                 aria-selected={active}
                 aria-controls="prompt-library-panel"
-                onClick={() => setCategory(cat.id)}
+                onClick={() => {
+                  setCategory(cat.id);
+                  setVisibleCount(PAGE_SIZE);
+                }}
                 className={`min-h-11 rounded-[10px] border px-4 text-sm font-semibold ${
                   active
                     ? "border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] text-[var(--zf-orange-text)]"
@@ -257,7 +262,10 @@ export function PromptLibrary() {
           aria-label="ค้นหาพรอมต์"
           maxLength={MAX_QUERY_LENGTH}
           value={query}
-          onChange={(e) => setQuery(sanitizeUserInput(e.target.value, MAX_QUERY_LENGTH))}
+          onChange={(e) => {
+            setQuery(sanitizeUserInput(e.target.value, MAX_QUERY_LENGTH));
+            setVisibleCount(PAGE_SIZE);
+          }}
           placeholder="ค้นหาพรอมต์ เช่น ฮุก, 15 วิ, แคปชัน, Before/After..."
           className="w-full rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] h-12 px-4 text-base text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
         />
@@ -275,7 +283,7 @@ export function PromptLibrary() {
             ไม่พบพรอมต์ที่ตรงกับคำค้นหา
           </div>
         ) : (
-          filteredPrompts.map((entry, idx) => (
+          filteredPrompts.slice(0, visibleCount).map((entry, idx) => (
             <article
               key={`${category}-${entry.id}`}
               style={{ "--i": Math.min(idx, 6) } as CSSProperties}
@@ -313,6 +321,18 @@ export function PromptLibrary() {
           ))
         )}
       </div>
+
+      {filteredPrompts.length > visibleCount && (
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+            className="zf-btn zf-ghost-btn w-full sm:w-auto"
+          >
+            ดูพรอมต์เพิ่ม (เหลือ {filteredPrompts.length - visibleCount} แบบ)
+          </button>
+        </div>
+      )}
 
       {toastMessage && (
         <div

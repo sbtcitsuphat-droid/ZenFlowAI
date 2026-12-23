@@ -294,7 +294,7 @@ export function KeyPortal() {
                   ) : (
                     <>
                       <span className="text-xs font-medium text-[var(--zf-text)]">
-                        ต้องการเพิ่มวันใช้งานหรืออัปเกรดเป็นขายขาด (฿999) โดยใช้คีย์เดิม?
+                        ต้องการเพิ่มวันใช้งานหรืออัปเกรดเป็นขายขาดโดยใช้คีย์เดิม?
                       </span>
                       <Link
                         href="/#pricing"

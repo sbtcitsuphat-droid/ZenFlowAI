@@ -11,7 +11,6 @@ import { HeroSection } from "./zenflow/components/HeroSection";
 import { Icon } from "./zenflow/components/Icon";
 import { Navbar } from "./zenflow/components/Navbar";
 import { PricingSection } from "./zenflow/components/PricingSection";
-import { Reveal } from "./zenflow/components/Reveal";
 import { SampleGallery } from "./zenflow/components/SampleGallery";
 import { SiteFooter } from "./zenflow/components/SiteFooter";
 import { StudioShowcase } from "./zenflow/components/StudioShowcase";
@@ -94,23 +93,21 @@ export default function ZenFlowHomePage() {
         <section id="features" className="zf-section zf-band">
           <div className="zf-wrap">
             <h2 className="zf-h2">ทำแทนคุณตั้งแต่เลือกสินค้าจนดูยอดขาย</h2>
-            <Reveal>
-              <ul className="mt-8 grid gap-x-12 md:grid-cols-2 xl:grid-cols-3">
-                {FEATURE_SPECS.map((feature) => (
-                  <li key={feature.id} className="border-t border-[var(--zf-line-strong)] py-6">
-                    <h3 className="text-xl font-semibold leading-snug">{feature.shortTitle}</h3>
-                    <p className="mt-2 text-base text-[var(--zf-text-2)]">{feature.short}</p>
-                    <details className="zf-fold mt-1">
-                      <summary className="min-h-11! justify-start! text-sm text-[var(--zf-orange-text)]!">
-                        ดูรายละเอียด
-                        <Icon name="down" />
-                      </summary>
-                      <p className="pb-2 text-sm leading-relaxed text-[var(--zf-text-2)]">{feature.description}</p>
-                    </details>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+            <ul className="mt-8 grid gap-x-12 md:grid-cols-2 xl:grid-cols-3">
+              {FEATURE_SPECS.map((feature) => (
+                <li key={feature.id} className="border-t border-[var(--zf-line-strong)] py-6">
+                  <h3 className="text-xl font-semibold leading-snug">{feature.shortTitle}</h3>
+                  <p className="mt-2 text-base text-[var(--zf-text-2)]">{feature.short}</p>
+                  <details className="zf-fold mt-1">
+                    <summary className="min-h-11! justify-start! text-sm text-[var(--zf-orange-text)]!">
+                      ดูรายละเอียด
+                      <Icon name="down" />
+                    </summary>
+                    <p className="pb-2 text-sm leading-relaxed text-[var(--zf-text-2)]">{feature.description}</p>
+                  </details>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -120,8 +117,35 @@ export default function ZenFlowHomePage() {
           <div className="zf-wrap">
             <h2 className="zf-h2">แต่ละช่องทางโพสต์อย่างไร</h2>
             <p className="zf-lead">ดูได้ว่าลิงก์ขายไปอยู่ตรงไหน และคุมการโพสต์อย่างไรบ้าง</p>
-            <div className="mt-8 rounded-[20px] border border-[var(--zf-line)] bg-[var(--zf-bg)]">
-              <table className="zf-table-cards w-full text-left text-base">
+            <div className="mt-6 divide-y divide-[var(--zf-line)] rounded-[20px] border border-[var(--zf-line)] bg-[var(--zf-bg)] px-4 md:hidden">
+              {PLATFORM_SPECS.map((platform) => (
+                <details key={platform.id} className="zf-fold">
+                  <summary>
+                    <span className="flex items-center gap-3">
+                      <ChannelIcon id={platform.channel} className="h-6 w-6" />
+                      {platform.name}
+                    </span>
+                    <Icon name="down" />
+                  </summary>
+                  <dl className="space-y-3 pb-4 text-base">
+                    <div>
+                      <dt className="text-sm text-[var(--zf-text-3)]">วิธีโพสต์</dt>
+                      <dd>{platform.publishMethod}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-sm text-[var(--zf-text-3)]">ลิงก์ขายและป้าย AI</dt>
+                      <dd>{platform.productLink}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-sm text-[var(--zf-text-3)]">การควบคุม</dt>
+                      <dd>{platform.safetyControl}</dd>
+                    </div>
+                  </dl>
+                </details>
+              ))}
+            </div>
+            <div className="mt-8 hidden rounded-[20px] border border-[var(--zf-line)] bg-[var(--zf-bg)] md:block">
+              <table className="w-full text-left text-base">
                 <thead className="text-sm text-[var(--zf-text-2)]">
                   <tr className="border-b border-[var(--zf-line)]">
                     <th className="w-[24%] px-6 py-4 font-medium">ช่องทาง</th>
@@ -139,13 +163,13 @@ export default function ZenFlowHomePage() {
                           {platform.name}
                         </span>
                       </td>
-                      <td data-label="วิธีโพสต์" className="px-6 py-4">
+                      <td className="px-6 py-4">
                         {platform.publishMethod}
                       </td>
-                      <td data-label="ลิงก์ขายและป้าย AI" className="px-6 py-4 text-[var(--zf-text-2)]">
+                      <td className="px-6 py-4 text-[var(--zf-text-2)]">
                         {platform.productLink}
                       </td>
-                      <td data-label="การควบคุม" className="px-6 py-4 text-[var(--zf-text-2)]">
+                      <td className="px-6 py-4 text-[var(--zf-text-2)]">
                         {platform.safetyControl}
                       </td>
                     </tr>
@@ -170,7 +194,7 @@ export default function ZenFlowHomePage() {
                 <Icon name="computer" className="h-9 w-9 text-[var(--zf-orange-text)]" />
                 <h3 className="mt-4 text-2xl font-bold leading-snug">โปรแกรม Windows</h3>
                 <p className="mt-2 text-base text-[var(--zf-text-2)]">
-                  ครบทุกอย่าง ตั้งแต่ดึงสินค้า ทำคลิป 10–20 วินาที ทำรูปโฆษณา ตั้งตารางโพสต์ จนถึงรายงานยอดขาย
+                  ครบทุกอย่าง ตั้งแต่ดึงสินค้า ทำคลิป 10–30 วินาที ทำรูปโฆษณา ตั้งตารางโพสต์ จนถึงรายงานยอดขาย
                 </p>
                 <div className="mt-6">
                   <DownloadButton label="ดาวน์โหลดสำหรับ Windows" className="zf-btn zf-glow-btn" />

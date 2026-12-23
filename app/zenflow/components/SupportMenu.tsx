@@ -6,11 +6,30 @@ import { useEffect, useRef, useState } from "react";
 import { FACEBOOK_PAGE_URL, LINE_SUPPORT_URL } from "../content";
 import { Icon } from "./Icon";
 
-export function FloatingSupport() {
+/**
+ * "header" sits in the top bar on wide screens. "floating" is for phones and tablets: it stays away while the
+ * visitor reads downwards and at the top of the page, so it never rests on a clip or a button.
+ */
+export function SupportMenu({ placement }: { placement: "header" | "floating" }) {
+  const inHeader = placement === "header";
   // The manual has its own chapter bar at the bottom on phones and tablets.
   const onManual = (usePathname() || "/").startsWith("/manual");
   const [open, setOpen] = useState(false);
+  const [scrolledBack, setScrolledBack] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (inHeader) return;
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 12) return;
+      setScrolledBack(y < lastY && y > 600);
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [inHeader]);
 
   useEffect(() => {
     if (!open) return;
@@ -31,12 +50,21 @@ export function FloatingSupport() {
   }, [open]);
 
   return (
-    <div ref={wrapRef} className={`fixed right-4 z-40 sm:right-6 ${onManual ? "bottom-24 lg:bottom-6" : "bottom-4 sm:bottom-6"}`}>
+    <div
+      ref={wrapRef}
+      className={
+        inHeader
+          ? "relative hidden lg:block"
+          : `fixed right-4 z-40 flex flex-col items-end sm:right-6 lg:hidden ${onManual ? "bottom-24" : "bottom-4 sm:bottom-6"} ${
+              open || scrolledBack ? "" : "invisible"
+            }`
+      }
+    >
       {open && (
         <div
           role="dialog"
           aria-label="เมนูลัดช่วยเหลือและสอบถาม"
-          className="mb-3 w-72 rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-surface)]/95 p-4 shadow-[0_18px_48px_rgba(0,0,0,calc(0.75*var(--zf-shade)))] backdrop-blur-xl"
+          className={`${inHeader ? "absolute right-0 top-full mt-2" : "mb-3"} w-72 rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-surface)] p-4 shadow-[0_18px_48px_rgba(0,0,0,calc(0.75*var(--zf-shade)))]`}
         >
           <div className="flex items-center justify-between border-b border-[var(--zf-line)] pb-2.5">
             <div>
@@ -87,7 +115,7 @@ export function FloatingSupport() {
               onClick={() => setOpen(false)}
               className="flex items-center justify-between rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface-2)]/70 min-h-11 px-3.5 py-2 text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
             >
-              <span>คู่มือ 71 หน้า &amp; วิดีโอ 9 บท</span>
+              <span>คู่มือ 72 หน้า &amp; วิดีโอ 9 บท</span>
             </Link>
           </div>
         </div>
@@ -98,10 +126,14 @@ export function FloatingSupport() {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label="ถามแอดมินหรือขอความช่วยเหลือ"
-        className="inline-flex h-12 min-w-12 items-center justify-center gap-2 rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] px-3 text-sm font-semibold text-[var(--zf-text)] shadow-lg hover:border-[var(--zf-orange-line)] sm:px-4"
+        className={`inline-flex items-center justify-center gap-2 border border-[var(--zf-line-strong)] text-[var(--zf-text)] hover:border-[var(--zf-orange-line)] ${
+          inHeader
+            ? "h-11 min-w-11 whitespace-nowrap rounded-[10px] px-3 text-base font-medium"
+            : "h-12 min-w-12 rounded-xl bg-[var(--zf-surface)] px-3 text-sm font-semibold shadow-lg sm:px-4"
+        }`}
       >
         <Icon name="chat" />
-        <span className="hidden sm:inline">ถามแอดมิน</span>
+        <span className={inHeader ? "hidden xl:inline" : "hidden sm:inline"}>ถามแอดมิน</span>
       </button>
     </div>
   );

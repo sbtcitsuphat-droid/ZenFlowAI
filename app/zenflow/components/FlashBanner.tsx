@@ -1,25 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
 import { PROMO_END_ISO, PROMO_END_LABEL } from "../content";
-
-const TARGET_MS = Date.parse(PROMO_END_ISO);
-const DAY_MS = 86_400_000;
-
-function subscribeMinute(onChange: () => void): () => void {
-  const timer = setInterval(onChange, 60_000);
-  return () => clearInterval(timer);
-}
-
-/** Days left, the last day counted as 1; 0 once the promotion has ended. */
-function readDaysLeft(): number {
-  return Math.max(0, Math.ceil((TARGET_MS - Date.now()) / DAY_MS));
-}
+import { usePromoDaysLeft } from "./usePromoDaysLeft";
 
 /** One slim line under the top edge. It goes away by itself when the promotion ends. */
 export function FlashBanner() {
-  const daysLeft = useSyncExternalStore<number | null>(subscribeMinute, readDaysLeft, () => null);
+  const daysLeft = usePromoDaysLeft(PROMO_END_ISO);
   if (daysLeft === 0) return null;
 
   return (

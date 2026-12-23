@@ -2,8 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { LINE_SUPPORT_URL, MOBILE_PRICING_TIERS, PRICING_TIERS, PROMO_END_LABEL, SHOP_URL, buyUrl } from "../content";
+import {
+  LIFETIME_PROMO_END_ISO,
+  LINE_SUPPORT_URL,
+  MOBILE_PRICING_TIERS,
+  PRICING_TIERS,
+  PROMO_END_ISO,
+  PROMO_END_LABEL,
+  SHOP_URL,
+  buyUrl,
+} from "../content";
 import { Icon } from "./Icon";
+import { usePromoDaysLeft } from "./usePromoDaysLeft";
 
 const RENEW_ERROR_TH: Record<string, string> = {
   INVALID_KEY: "ไม่พบ License Key นี้ในระบบ กรุณาตรวจสอบตัวอักษรอีกครั้ง",
@@ -28,6 +38,9 @@ export function PricingSection() {
   const [renewBusyPlan, setRenewBusyPlan] = useState<string | null>(null);
   const [renewError, setRenewError] = useState<string | null>(null);
   const [promoCopied, setPromoCopied] = useState(false);
+  const promoActive = usePromoDaysLeft(PROMO_END_ISO) !== 0;
+  const lifetimePromoActive = usePromoDaysLeft(LIFETIME_PROMO_END_ISO) !== 0;
+  const lifetimePrice = lifetimePromoActive ? "฿999" : "฿1,490";
 
   useEffect(() => {
     return () => {
@@ -148,7 +161,7 @@ export function PricingSection() {
               className="mt-3 block h-12 w-full max-w-xl rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] px-4 font-mono text-base text-[var(--zf-text)] placeholder:text-[var(--zf-text-3)]"
             />
             <p id="zf-renew-help" className="mt-2 text-sm text-[var(--zf-text-2)]">
-              วันใช้งานจะบวกเพิ่มในคีย์เดิม หรืออัปเกรดเป็นขายขาด ฿999 โดยไม่ต้องเปลี่ยนคีย์{" "}
+              วันใช้งานจะบวกเพิ่มในคีย์เดิม หรืออัปเกรดเป็นขายขาด {lifetimePrice} โดยไม่ต้องเปลี่ยนคีย์{" "}
               <Link href="/key" className="font-semibold text-[var(--zf-orange-text)] underline underline-offset-4">
                 ลืมคีย์ กู้คืนที่นี่
               </Link>
@@ -162,7 +175,7 @@ export function PricingSection() {
               </p>
             )}
           </div>
-        ) : (
+        ) : promoActive ? (
           <div
             id="promo-zfa100"
             className="mt-5 flex scroll-mt-24 flex-col gap-3 rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-5 py-4 md:flex-row md:items-center md:justify-between"
@@ -180,11 +193,12 @@ export function PricingSection() {
               <span aria-live="polite">{promoCopied ? "คัดลอกแล้ว" : `คัดลอก ${PROMO_ZFA100_CODE}`}</span>
             </button>
           </div>
-        )}
+        ) : null}
 
         <ul className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {activeTiers.map((tier) => {
-            const promoPrice = purchaseMode === "new" ? PROMO_PRICES[tier.buyPlan] : undefined;
+            const promoPrice = promoActive && purchaseMode === "new" ? PROMO_PRICES[tier.buyPlan] : undefined;
+            const priceText = (!lifetimePromoActive && tier.originalPriceText) || tier.priceText;
             const isLifetime = tier.buyPlan === "life" || tier.buyPlan === "mlife";
             const mainButton = `zf-btn w-full ${tier.featured ? "zf-glow-btn" : "zf-ghost-btn"}`;
 
@@ -207,8 +221,8 @@ export function PricingSection() {
                 </div>
 
                 <p className="mt-4 flex flex-wrap items-baseline gap-x-3">
-                  <span className="text-5xl font-bold leading-tight tabular-nums">{tier.priceText}</span>
-                  {tier.originalPriceText && (
+                  <span className="text-5xl font-bold leading-tight tabular-nums">{priceText}</span>
+                  {lifetimePromoActive && tier.originalPriceText && (
                     <span className="text-base text-[var(--zf-text-2)]">
                       ปกติ <s>{tier.originalPriceText}</s>
                     </span>
@@ -226,7 +240,7 @@ export function PricingSection() {
                       {renewBusyPlan === tier.buyPlan
                         ? "กำลังเปิดหน้าชำระเงิน..."
                         : isLifetime
-                          ? "อัปเกรดเป็นขายขาด ฿999"
+                          ? `อัปเกรดเป็นขายขาด ${lifetimePrice}`
                           : `ต่ออายุ ${tier.name}`}
                     </button>
                   ) : promoPrice ? (
@@ -239,18 +253,18 @@ export function PricingSection() {
                         ลูกค้าใหม่ ซื้อ {promoPrice}
                       </a>
                       <a href={buyUrl(tier.buyPlan)} rel="noopener noreferrer" className="zf-link justify-center text-sm">
-                        เคยซื้อแล้ว ซื้อราคา {tier.priceText}
+                        เคยซื้อแล้ว ซื้อราคา {priceText}
                       </a>
                     </>
                   ) : (
                     <a href={buyUrl(tier.buyPlan)} rel="noopener noreferrer" className={mainButton}>
-                      ซื้อ {tier.priceText}
+                      ซื้อ {priceText}
                     </a>
                   )}
                 </div>
 
                 <ul className="mt-4 space-y-2.5 border-t border-[var(--zf-line)] pt-5">
-                  {tier.highlights.map((bullet) => (
+                  {[...(lifetimePromoActive && tier.promoHighlight ? [tier.promoHighlight] : []), ...tier.highlights].map((bullet) => (
                     <li key={bullet} className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--zf-text-2)]">
                       <Icon name="check" className="mt-0.5 h-5 w-5 text-[var(--zf-ok-text)]" />
                       {bullet}

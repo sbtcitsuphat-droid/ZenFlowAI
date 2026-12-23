@@ -420,22 +420,6 @@ select {
 /* ============================================================
    Motion: one short fade when content first appears
    ============================================================ */
-.zf-reveal,
-.zf-reveal-item {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.4s var(--ease-enter),
-    transform 0.5s var(--ease-enter);
-  transition-delay: calc(var(--i, 0) * 60ms);
-}
-
-.zf-reveal.is-visible,
-.zf-reveal-group.is-visible .zf-reveal-item {
-  opacity: 1;
-  transform: none;
-}
-
 .zf-hero-step,
 .zf-swap,
 .zf-toast-pop {
@@ -450,26 +434,12 @@ select {
   }
 }
 
-@media (scripting: none) {
-  .zf-reveal,
-  .zf-reveal-item {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-
-  .zf-reveal,
-  .zf-reveal-item {
-    opacity: 1;
-    transform: none;
   }
 }
 

@@ -78,8 +78,8 @@ export function HeroSection() {
 
   return (
     <section>
-      <div className="zf-wrap grid items-center gap-10 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14 xl:gap-20">
-        <div>
+      <div className="zf-wrap grid gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[2.4fr_1fr] lg:gap-x-14 xl:gap-x-20">
+        <div className="lg:self-end">
           <h1
             style={step(0)}
             className="zf-hero-step text-[clamp(2.125rem,1.3rem+3.1vw,4rem)] font-bold leading-[1.28] text-[var(--zf-text)]"
@@ -99,7 +99,7 @@ export function HeroSection() {
           </p>
 
           <div style={step(2)} className="zf-hero-step mt-7 flex flex-col gap-3 sm:flex-row sm:items-start">
-            <DownloadButton label="ดาวน์โหลดทดลองฟรี 3 วัน" className="zf-btn zf-glow-btn w-full sm:w-auto" />
+            <DownloadButton label="ดาวน์โหลดทดลองฟรี 3 วัน" androidLabel="ดาวน์โหลดแอป Android" className="zf-btn zf-glow-btn w-full sm:w-auto" />
             <a href="#tutorial" className="zf-btn zf-ghost-btn">
               ดูวิดีโอสอนใช้งาน
             </a>
@@ -107,22 +107,10 @@ export function HeroSection() {
           <p style={step(2)} className="zf-hero-step mt-3 text-sm text-[var(--zf-text-3)]">
             สำหรับ Windows 10 / 11 ไม่ต้องผูกบัตร และมีแอป Android ให้ใช้ด้วย
           </p>
-
-          <div style={step(3)} className="zf-hero-step mt-8 border-t border-[var(--zf-line)] pt-5">
-            <p className="text-sm text-[var(--zf-text-3)]">โพสต์ได้ที่</p>
-            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-3 2xl:gap-x-7">
-              {POST_CHANNELS.map((id) => (
-                <li key={id} className="flex items-center gap-2 text-base font-medium text-[var(--zf-text)]">
-                  <ChannelIcon id={id} />
-                  {channelName(id)}
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
         {/* The clips are real output, so they get the room: one large player and the others beside it. */}
-        <figure className="mx-auto w-full max-w-[420px] lg:mx-0 lg:w-auto lg:max-w-none">
+        <figure className="mx-auto w-full max-w-[420px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:w-auto lg:max-w-none">
           <div className="flex flex-col gap-3 lg:flex-row">
           <div className="zf-stage relative aspect-[9/16] w-full overflow-hidden rounded-[20px] bg-black lg:h-[min(760px,calc(100dvh-206px))] lg:min-h-[520px] lg:w-auto">
             <video
@@ -185,6 +173,18 @@ export function HeroSection() {
             <span className="font-semibold text-[var(--zf-text)]">คลิปจริงจากโปรแกรม</span> {reel.title}
           </figcaption>
         </figure>
+
+        <div style={step(3)} className="zf-hero-step border-t lg:self-start border-[var(--zf-line)] pt-5">
+          <p className="text-sm text-[var(--zf-text-3)]">โพสต์ได้ที่</p>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-3 2xl:gap-x-7">
+            {POST_CHANNELS.map((id) => (
+              <li key={id} className="flex items-center gap-2 text-base font-medium text-[var(--zf-text)]">
+                <ChannelIcon id={id} />
+                {channelName(id)}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <div className="zf-band">

@@ -36,9 +36,11 @@ export const SUPPORT_GUIDE_PDF_URL = "/ZenFlowAI_Error_Support_Guide_v1.7.140_TH
 export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
 export const FACEBOOK_PAGE_URL = "https://www.facebook.com/ZenFlowAIByTEPYLIX";
 
-// Year-end Lifetime 999 THB promotion deadline (Asia/Bangkok UTC+7)
+// Last moment the ZFA100 code works (Asia/Bangkok UTC+7)
 export const PROMO_END_ISO = "2026-12-31T23:59:59+07:00";
 export const PROMO_END_LABEL = "ถึง 31 ธ.ค. 2569";
+// Lifetime costs 999 THB until this moment and 1,490 THB from 12 January 2027. The shop Worker must switch at the same time.
+export const LIFETIME_PROMO_END_ISO = "2027-01-11T23:59:59+07:00";
 
 // Online checkout (Stripe: card + PromptPay). The license Worker opens the payment page,
 // issues the key after payment and shows it on its own success page.
@@ -104,6 +106,7 @@ export interface PricingTier {
   name: string;
   subtitle: string;
   priceText: string;
+  /** The normal price. Crossed out until LIFETIME_PROMO_END_ISO, then it is the price. */
   originalPriceText?: string;
   promoBadge?: string;
   periodLabel: string;
@@ -111,6 +114,8 @@ export interface PricingTier {
   ctaLabel: string;
   /** Plan id the shop Worker sells: 1m, 3m, 6m or life. */
   buyPlan: string;
+  /** Shown only until LIFETIME_PROMO_END_ISO. */
+  promoHighlight?: string;
   highlights: string[];
 }
 
@@ -590,13 +595,13 @@ export const PRICING_TIERS: PricingTier[] = [
     subtitle: "จ่ายครั้งเดียวจบ ใช้ได้ตลอดชีพ พร้อมอัปเดตฟรีทุกเวอร์ชัน",
     priceText: "฿999",
     originalPriceText: "฿1,490",
-    promoBadge: "ลด 33% · ประหยัด ฿491 · ถึง 31 ธ.ค. 69",
+    promoBadge: "ลด 33% · ประหยัด ฿491 · ถึง 11 ม.ค. 70",
     periodLabel: "บาท ครั้งเดียว · ไม่มีรายเดือนอีกต่อไป · 1 คีย์ 1 เครื่อง",
     featured: true,
     ctaLabel: "รับโปร ฿999 ตอนนี้",
     buyPlan: "life",
+    promoHighlight: "โปร ฿999 จากปกติ ฿1,490 (ประหยัด ฿491 · ถึง 11 ม.ค. 2570)",
     highlights: [
-      "โปรส่งท้ายปี ฿999 จากปกติ ฿1,490 (ประหยัด ฿491 · ถึง 31 ธ.ค. 69)",
       "จ่ายครั้งเดียว ใช้ได้ตลอดไม่มีรายเดือน",
       "ได้อัปเดตฟรีทุกเวอร์ชันในอนาคต",
       "สรุปผลรายวันเข้า Telegram / Discord",
@@ -660,13 +665,13 @@ export const MOBILE_PRICING_TIERS: PricingTier[] = [
     subtitle: "จ่ายครั้งเดียวจบ ใช้บนมือถือ Android ได้ตลอดชีพ พร้อมอัปเดตฟรีทุกเวอร์ชัน",
     priceText: "฿999",
     originalPriceText: "฿1,490",
-    promoBadge: "ลด 33% · ประหยัด ฿491 · ถึง 31 ธ.ค. 69",
+    promoBadge: "ลด 33% · ประหยัด ฿491 · ถึง 11 ม.ค. 70",
     periodLabel: "บาท ครั้งเดียว · ไม่มีรายเดือนอีกต่อไป · 1 คีย์ 1 เครื่อง Android",
     featured: true,
     ctaLabel: "รับโปร ฿999 ตอนนี้",
     buyPlan: "mlife",
+    promoHighlight: "โปร ฿999 จากปกติ ฿1,490 (ประหยัด ฿491 · ถึง 11 ม.ค. 2570)",
     highlights: [
-      "โปรส่งท้ายปี ฿999 จากปกติ ฿1,490 (ประหยัด ฿491 · ถึง 31 ธ.ค. 69)",
       "จ่ายครั้งเดียว ใช้ได้ตลอดไม่มีรายเดือน",
       "ได้อัปเดตฟรีทุกเวอร์ชันในแอป Android",
       "คีย์มือถือแยกจากคีย์คอมพิวเตอร์ Windows",
@@ -692,7 +697,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     tabLabel: "ขั้นที่ 2 · เลือกผลลัพธ์",
     heading: "เลือกว่าจะได้คลิป Reels, รูปโฆษณา หรือใช้คลิปของคุณเอง",
     summary:
-      "เลือกสร้างคลิป 10–20 วินาที รูปโฆษณา 9:16 หรือทำทั้งคู่พร้อมกัน พร้อมเลือกว่าจะตรวจดูตัวอย่างเทียบสินค้าจริงก่อนโพสต์หรือให้โพสต์อัตโนมัติทันที",
+      "เลือกสร้างคลิป 10–30 วินาที รูปโฆษณา 9:16 หรือทำทั้งคู่พร้อมกัน พร้อมเลือกว่าจะตรวจดูตัวอย่างเทียบสินค้าจริงก่อนโพสต์หรือให้โพสต์อัตโนมัติทันที",
     checklist: [
       "วิดีโอ Reels: Google Flow 10 / 15 วินาที หรือเลือก Meta AI 10 / 15 / 20 / 30 วินาที พร้อมเสียงพากย์ไทยหรือเพลง BGM ล้วน และรูปปก",
       "รูปโฆษณา: โปสเตอร์แนวตั้ง 9:16 พร้อมป้ายจุดขายภาษาไทย",

@@ -4,8 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { assetUrl } from "../content";
+import { assetUrl, LINE_SUPPORT_URL } from "../content";
 import { Icon } from "./Icon";
+import { SupportMenu } from "./SupportMenu";
 import { ThemeToggle } from "./ThemeToggle";
 
 const NAV_ITEMS = [
@@ -104,6 +105,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
+          <SupportMenu placement="header" />
           <ThemeToggle />
           <Link
             href="/#download"
@@ -146,6 +148,15 @@ export function Navbar() {
                 {item.label}
               </Link>
             ))}
+            <a
+              href={LINE_SUPPORT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="zf-btn zf-ghost-btn col-span-2"
+            >
+              <Icon name="chat" />
+              ถามแอดมินทาง LINE
+            </a>
           </div>
         </nav>
       )}
