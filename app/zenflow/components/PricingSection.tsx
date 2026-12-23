@@ -228,7 +228,7 @@ export function PricingSection() {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#ff6b00] via-[#ff8c1a] to-[#ffb347] px-3.5 py-1 text-xs font-black text-[#09090b] shadow-[0_4px_18px_rgba(255,107,0,0.45)]">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-[#09090b]" />
-                  🔥 โปรโมชั่นลูกค้าใหม่ PC · โค้ด ZFA100
+                  🔥 โปรโมชั่นลูกค้าใหม่ PC &amp; Android · โค้ด ZFA100
                 </span>
                 <span className="rounded-full border border-emerald-400/45 bg-emerald-500/15 px-3 py-1 text-xs font-extrabold text-[#4ade80]">
                   ลดเพิ่มทันที ฿100
@@ -247,7 +247,7 @@ export function PricingSection() {
               <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 <div className="rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-white">แพ็ก PC 3 เดือน</span>
+                    <span className="text-xs font-bold text-white">แพ็ก 3 เดือน (PC / Android)</span>
                     <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold text-[#4ade80]">
                       ลด ฿100
                     </span>
@@ -261,7 +261,7 @@ export function PricingSection() {
 
                 <div className="rounded-xl border border-[var(--zf-orange-line)] bg-[linear-gradient(135deg,rgba(255,107,0,0.18),rgba(255,166,43,0.06))] px-3.5 py-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-white">แพ็ก PC ขายขาด (ตลอดชีพ)</span>
+                    <span className="text-xs font-bold text-white">แพ็กขายขาด ตลอดชีพ (PC / Android)</span>
                     <span className="rounded-full bg-[#ff6b00]/25 px-2 py-0.5 text-[10px] font-extrabold text-[#ffb347]">
                       ประหยัดรวม ฿591
                     </span>
@@ -276,7 +276,7 @@ export function PricingSection() {
               </div>
 
               <p className="mt-2.5 text-xs text-[#9ca3af]">
-                เงื่อนไข: ใช้ได้เฉพาะลูกค้าใหม่สำหรับแพ็ก 3 เดือน (ขั้นต่ำ ฿390) หรือ ตลอดชีพ · กดปุ่มซื้อทางขวา ระบบใส่โค้ดให้อัตโนมัติทันที
+                เงื่อนไข: ใช้ได้เฉพาะลูกค้าใหม่ทั้ง Windows PC และ Android สำหรับแพ็ก 3 เดือน (ขั้นต่ำ ฿390) หรือ ตลอดชีพ · กดปุ่มซื้อทางขวา ระบบใส่โค้ดให้อัตโนมัติทันที
               </p>
             </div>
 
@@ -301,18 +301,22 @@ export function PricingSection() {
               </div>
               <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
                 <a
-                  href={`${SHOP_URL}/buy?plan=life&promo=${PROMO_ZFA100_CODE}`}
+                  href={`${SHOP_URL}/buy?plan=${productTab === "mobile" ? "mlife" : "life"}&promo=${PROMO_ZFA100_CODE}`}
                   rel="noopener noreferrer"
                   className="inline-flex h-10 w-full items-center justify-center gap-1 rounded-xl px-3 text-[13px] font-extrabold no-underline zf-glow-btn"
                 >
-                  <span>ซื้อตลอดชีพเหลือ ฿899 (คุ้มสุด) →</span>
+                  <span>
+                    ซื้อตลอดชีพ {productTab === "mobile" ? "(Android)" : "(PC)"} เหลือ ฿899 →
+                  </span>
                 </a>
                 <a
-                  href={`${SHOP_URL}/buy?plan=3m&promo=${PROMO_ZFA100_CODE}`}
+                  href={`${SHOP_URL}/buy?plan=${productTab === "mobile" ? "m3m" : "3m"}&promo=${PROMO_ZFA100_CODE}`}
                   rel="noopener noreferrer"
                   className="inline-flex h-10 w-full items-center justify-center gap-1 rounded-xl px-3 text-[13px] font-bold no-underline zf-ghost-btn"
                 >
-                  <span>ซื้อ 3 เดือนเหลือ ฿290 →</span>
+                  <span>
+                    ซื้อ 3 เดือน {productTab === "mobile" ? "(Android)" : "(PC)"} เหลือ ฿290 →
+                  </span>
                 </a>
               </div>
             </div>
@@ -564,7 +568,10 @@ export function PricingSection() {
                       </button>
                     ) : (
                       <div className="mt-6 space-y-2">
-                        {(tier.buyPlan === "3m" || tier.buyPlan === "life") && (
+                        {(tier.buyPlan === "3m" ||
+                          tier.buyPlan === "life" ||
+                          tier.buyPlan === "m3m" ||
+                          tier.buyPlan === "mlife") && (
                           <a
                             href={`${SHOP_URL}/buy?plan=${tier.buyPlan}&promo=${PROMO_ZFA100_CODE}`}
                             rel="noopener noreferrer"
@@ -572,7 +579,7 @@ export function PricingSection() {
                           >
                             <span>🎁 ลูกค้าใหม่โค้ด ZFA100</span>
                             <span className="text-white">
-                              เหลือ {tier.buyPlan === "3m" ? "฿290" : "฿899"} →
+                              เหลือ {tier.buyPlan === "3m" || tier.buyPlan === "m3m" ? "฿290" : "฿899"} →
                             </span>
                           </a>
                         )}
@@ -615,7 +622,7 @@ export function PricingSection() {
           >
             <div className="mb-3 flex w-full items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-bold text-white">โปรเด็ดลูกค้าใหม่ PC · โค้ด {PROMO_ZFA100_CODE}</p>
+                <p className="text-sm font-bold text-white">โปรเด็ดลูกค้าใหม่ PC &amp; Android · โค้ด {PROMO_ZFA100_CODE}</p>
                 <p className="text-xs text-[var(--zf-text-3)]">ลดทันที ฿100 สำหรับแพ็ก 3 เดือน (฿290) หรือ ตลอดชีพ (฿899)</p>
               </div>
               <button
@@ -638,18 +645,18 @@ export function PricingSection() {
             </div>
             <div className="mt-4 flex w-full flex-wrap gap-2">
               <a
-                href={`${SHOP_URL}/buy?plan=3m&promo=${PROMO_ZFA100_CODE}`}
+                href={`${SHOP_URL}/buy?plan=${productTab === "mobile" ? "m3m" : "3m"}&promo=${PROMO_ZFA100_CODE}`}
                 rel="noopener noreferrer"
                 className="inline-flex flex-1 items-center justify-center rounded-xl px-4 py-2.5 text-xs font-bold zf-glow-btn"
               >
-                สมัครแพ็ก 3 เดือน (฿290) →
+                สมัครแพ็ก 3 เดือน{productTab === "mobile" ? " Android" : ""} (฿290) →
               </a>
               <a
-                href={`${SHOP_URL}/buy?plan=life&promo=${PROMO_ZFA100_CODE}`}
+                href={`${SHOP_URL}/buy?plan=${productTab === "mobile" ? "mlife" : "life"}&promo=${PROMO_ZFA100_CODE}`}
                 rel="noopener noreferrer"
                 className="inline-flex flex-1 items-center justify-center rounded-xl px-4 py-2.5 text-xs font-bold zf-ghost-btn"
               >
-                ตลอดชีพ (฿899) →
+                ตลอดชีพ{productTab === "mobile" ? " Android" : ""} (฿899) →
               </a>
             </div>
           </div>

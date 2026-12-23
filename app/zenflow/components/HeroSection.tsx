@@ -267,7 +267,7 @@ export function HeroSection() {
                   <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[var(--zf-orange-line)] bg-black shadow-md sm:h-[72px] sm:w-[72px]">
                     <Image
                       src={assetUrl("/showcase/promo-zfa100.jpg")}
-                      alt="โปรลูกค้าใหม่ PC โค้ด ZFA100 ลดทันที ฿100"
+                      alt="โปรลูกค้าใหม่ PC & Android โค้ด ZFA100 ลดทันที ฿100"
                       width={144}
                       height={144}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -277,7 +277,7 @@ export function HeroSection() {
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#ff6b00] to-[#ffa62b] px-2.5 py-0.5 text-[10px] font-black text-[#09090b] shadow-sm">
                         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#09090b]" />
-                        โปรลูกค้าใหม่ PC · โค้ด ZFA100
+                        โปรลูกค้าใหม่ PC &amp; Android · โค้ด ZFA100
                       </span>
                       <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
                         ลดเพิ่ม ฿100 ทันที

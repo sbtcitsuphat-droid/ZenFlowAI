@@ -85,6 +85,7 @@ export function PromoPopup() {
 
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [platform, setPlatform] = useState<"desktop" | "mobile">("desktop");
   const copyTimerRef = useRef<number | null>(null);
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -209,7 +210,7 @@ export function PromoPopup() {
               <div className="flex flex-wrap items-center gap-2 pr-9">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#ff6b00] via-[#ff8c1a] to-[#ffb347] px-3.5 py-1 text-xs font-black text-[#09090b] shadow-[0_4px_18px_rgba(255,107,0,0.45)]">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-[#09090b]" />
-                  🔥 โปรโมชั่นลูกค้าใหม่ PC · โค้ด {PROMO_CODE}
+                  🔥 โปรโมชั่นลูกค้าใหม่ PC &amp; Android · โค้ด {PROMO_CODE}
                 </span>
                 <span className="rounded-full border border-emerald-400/45 bg-emerald-500/15 px-3 py-1 text-xs font-extrabold text-[#4ade80]">
                   ลดเพิ่มทันที ฿100
@@ -252,7 +253,7 @@ export function PromoPopup() {
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     <div className="rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-2.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-white">แพ็ก PC 3 เดือน</span>
+                        <span className="text-xs font-bold text-white">แพ็ก 3 เดือน (PC / Android)</span>
                         <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold text-[#4ade80]">
                           ลด ฿100
                         </span>
@@ -266,7 +267,7 @@ export function PromoPopup() {
 
                     <div className="rounded-xl border border-[var(--zf-orange-line)] bg-[linear-gradient(135deg,rgba(255,107,0,0.18),rgba(255,166,43,0.06))] px-3.5 py-2.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-white">ขายขาด (ตลอดชีพ)</span>
+                        <span className="text-xs font-bold text-white">ขายขาด ตลอดชีพ (PC / Android)</span>
                         <span className="rounded-full bg-[#ff6b00]/25 px-2 py-0.5 text-[10px] font-extrabold text-[#ffb347]">
                           ประหยัด ฿591
                         </span>
@@ -282,7 +283,36 @@ export function PromoPopup() {
               </div>
 
               {/* Dashed Orange Coupon Action Box matching #promo-zfa100 */}
-              <div className="rounded-2xl border-2 border-dashed border-[#f97316]/85 bg-[#090a0e]/95 px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_rgba(0,0,0,0.5)]">
+              <div className="space-y-3 rounded-2xl border-2 border-dashed border-[#f97316]/85 bg-[#090a0e]/95 px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_rgba(0,0,0,0.5)]">
+                {/* Platform switcher so buyers never purchase the wrong platform */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-[#a1a1aa]">เลือกแพลตฟอร์มที่จะใช้งาน:</span>
+                  <div className="inline-flex rounded-xl border border-white/10 bg-white/[0.04] p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setPlatform("desktop")}
+                      className={`cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                        platform === "desktop"
+                          ? "bg-[#f97316] text-[#09090b]"
+                          : "text-[#cbd5e1] hover:text-white"
+                      }`}
+                    >
+                      💻 Windows PC
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPlatform("mobile")}
+                      className={`cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                        platform === "mobile"
+                          ? "bg-[#f97316] text-[#09090b]"
+                          : "text-[#cbd5e1] hover:text-white"
+                      }`}
+                    >
+                      📱 มือถือ Android
+                    </button>
+                  </div>
+                </div>
+
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center justify-center gap-2 sm:justify-start">
                     <code className="rounded-xl border border-[#ff8c2b]/45 bg-[#ff6b00]/10 px-3 py-1 font-mono text-xl font-black tracking-[2px] text-[#ffb44c] shadow-inner">
@@ -299,18 +329,22 @@ export function PromoPopup() {
 
                   <div className="grid grid-cols-1 gap-2 sm:flex sm:items-center">
                     <a
-                      href={`${SHOP_URL}/buy?plan=life&promo=${PROMO_CODE}`}
+                      href={`${SHOP_URL}/buy?plan=${platform === "mobile" ? "mlife" : "life"}&promo=${PROMO_CODE}`}
                       rel="noopener noreferrer"
                       className="inline-flex h-10 items-center justify-center gap-1 rounded-xl px-4 text-[13px] font-extrabold no-underline zf-glow-btn"
                     >
-                      <span>ซื้อตลอดชีพเหลือ ฿899 (คุ้มสุด) →</span>
+                      <span>
+                        ซื้อตลอดชีพ {platform === "mobile" ? "(Android)" : "(PC)"} เหลือ ฿899 →
+                      </span>
                     </a>
                     <a
-                      href={`${SHOP_URL}/buy?plan=3m&promo=${PROMO_CODE}`}
+                      href={`${SHOP_URL}/buy?plan=${platform === "mobile" ? "m3m" : "3m"}&promo=${PROMO_CODE}`}
                       rel="noopener noreferrer"
                       className="inline-flex h-10 items-center justify-center gap-1 rounded-xl px-3.5 text-[13px] font-bold no-underline zf-ghost-btn"
                     >
-                      <span>3 เดือน ฿290 →</span>
+                      <span>
+                        3 เดือน {platform === "mobile" ? "(Android)" : "(PC)"} ฿290 →
+                      </span>
                     </a>
                   </div>
                 </div>
@@ -318,7 +352,7 @@ export function PromoPopup() {
 
               {/* Footer Conditions + Dismiss */}
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9ca3af]">
-                <span>เงื่อนไข: ใช้ได้เฉพาะลูกค้าใหม่ PC · ชำระผ่าน PromptPay / บัตร รับคีย์ทันที</span>
+                <span>เงื่อนไข: ใช้ได้เฉพาะลูกค้าใหม่ PC &amp; Android · ชำระผ่าน PromptPay / บัตร รับคีย์ทันที</span>
                 <button
                   type="button"
                   onClick={handleDismiss}

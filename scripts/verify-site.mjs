@@ -235,6 +235,17 @@ async function checkLiveEndpoints(meta) {
         checkRedirectHost: "https://checkout.stripe.com/",
       });
     }
+    for (const plan of ["3m", "life", "m3m", "mlife"]) {
+      await checkRemoteUrl(`${meta.shopUrl}/buy?plan=${plan}&promo=ZFA100`, {
+        expectedStatuses: [302, 303],
+        followRedirects: false,
+        checkRedirectHost: "https://checkout.stripe.com/",
+      });
+    }
+    await checkRemoteUrl(`${meta.shopUrl}/buy?plan=m1m&promo=ZFA100`, {
+      expectedStatuses: [400],
+      followRedirects: false,
+    });
   } else {
     fail("SHOP_URL", "not found in content.ts");
   }

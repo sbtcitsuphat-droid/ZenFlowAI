@@ -84,7 +84,7 @@ export function FlashBanner() {
         {/* New customer ZFA100 highlight badge */}
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff9e2c]/55 bg-gradient-to-r from-[#ff6b00]/25 to-[#ffb347]/15 px-3 py-0.5 text-[11px] font-extrabold tracking-wide text-[#ffd089] shadow-[0_0_18px_rgba(255,107,0,0.28)]">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#4ade80] shadow-[0_0_8px_#4ade80]" />
-          โปรลูกค้าใหม่ PC · โค้ด <code className="font-mono font-black text-white">ZFA100</code>
+          โปรลูกค้าใหม่ PC &amp; Android · โค้ด <code className="font-mono font-black text-white">ZFA100</code>
         </span>
 
         {/* Core offer */}
