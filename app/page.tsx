@@ -11,6 +11,7 @@ import { HeroSection } from "./zenflow/components/HeroSection";
 import { Icon } from "./zenflow/components/Icon";
 import { Navbar } from "./zenflow/components/Navbar";
 import { PricingSection } from "./zenflow/components/PricingSection";
+import { ProgramScreens } from "./zenflow/components/ProgramScreens";
 import { SampleGallery } from "./zenflow/components/SampleGallery";
 import { SiteFooter } from "./zenflow/components/SiteFooter";
 import { StudioShowcase } from "./zenflow/components/StudioShowcase";
@@ -89,6 +90,7 @@ export default function ZenFlowHomePage() {
       <main>
         <HeroSection />
         <SampleGallery />
+        <ProgramScreens />
 
         <section id="features" className="zf-section zf-band">
           <div className="zf-wrap">
@@ -200,7 +202,7 @@ export default function ZenFlowHomePage() {
                   <DownloadButton label="ดาวน์โหลดสำหรับ Windows" className="zf-btn zf-glow-btn" />
                 </div>
                 <p className="mt-3 text-sm text-[var(--zf-text-2)]">
-                  รุ่น {INSTALLER_VERSION} ขนาด 182.6 MB สำหรับ Windows 10 / 11{" "}
+                  รุ่น {INSTALLER_VERSION} ขนาด 181 MB สำหรับ Windows 10 / 11{" "}
                   <Link href="/manual#whats-new" className="font-semibold text-[var(--zf-orange-text)] underline underline-offset-4">
                     ดูของใหม่
                   </Link>
