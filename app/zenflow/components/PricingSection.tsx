@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CSSProperties, useEffect, useRef, useState } from "react";
-import { assetUrl, LINE_SUPPORT_URL, PRICING_TIERS, PROMO_END_LABEL, SHOP_URL, buyUrl } from "../content";
+import { assetUrl, LINE_SUPPORT_URL, MOBILE_PRICING_TIERS, PRICING_TIERS, PROMO_END_LABEL, SHOP_URL, buyUrl } from "../content";
 import { CountUp } from "./CountUp";
 import { Reveal, RevealGroup, RevealItem } from "./Reveal";
 import { useModalFocusTrap } from "./useModalFocusTrap";
@@ -13,7 +13,7 @@ const RENEW_ERROR_TH: Record<string, string> = {
   TRIAL_NOT_RENEWABLE: "คีย์ทดลองใช้ 3 วันต่ออายุไม่ได้ กรุณาเลือกโหมดซื้อคีย์ใหม่",
   ALREADY_PERMANENT: "คีย์นี้เป็นแพ็กเกจขายขาด (ตลอดชีพ) อยู่แล้ว ไม่ต้องต่ออายุเพิ่ม",
   REVOKED: "คีย์นี้ถูกระงับสิทธิ์ กรุณาติดต่อทีมงาน LINE @845lmspf",
-  WRONG_PRODUCT: "คีย์นี้เป็นของแอปมือถือ Android ไม่สามารถต่ออายุด้วยแพ็กเกจ PC ได้",
+  WRONG_PRODUCT: "คีย์นี้ไม่ตรงกับอุปกรณ์ที่เลือก (คีย์คอมพิวเตอร์ Windows กับแอปมือถือ Android แยกกัน กรุณาสลับแท็บให้ตรงกับคีย์เดิม)",
   RENEW_NOT_ALLOWED: "แพ็กเกจนี้ไม่สามารถใช้ต่ออายุคีย์เดิมได้",
   RATE_LIMITED: "ส่งคำขอบ่อยเกินไป กรุณารอสักครู่แล้วลองใหม่",
 };
@@ -29,6 +29,7 @@ export function PricingSection() {
   const fanRef = useRef<HTMLDivElement>(null);
   const copyTimerRef = useRef<number | null>(null);
   const promoLightboxRef = useRef<HTMLDivElement>(null);
+  const [productTab, setProductTab] = useState<"desktop" | "mobile">("desktop");
   const [purchaseMode, setPurchaseMode] = useState<"new" | "renew">("new");
   const [renewKey, setRenewKey] = useState("");
   const [renewBusyPlan, setRenewBusyPlan] = useState<string | null>(null);
@@ -143,7 +144,8 @@ export function PricingSection() {
     };
   }, []);
 
-  const centerOffset = (PRICING_TIERS.length - 1) / 2;
+  const activeTiers = productTab === "mobile" ? MOBILE_PRICING_TIERS : PRICING_TIERS;
+  const centerOffset = (activeTiers.length - 1) / 2;
 
   return (
     <section id="pricing" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
@@ -340,6 +342,53 @@ export function PricingSection() {
 
       <Reveal index={2}>
         <div className="mb-6 rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] p-4 sm:p-5">
+          {/* Device Platform Switcher: Windows PC vs Android Mobile */}
+          <div className="mb-4 flex flex-col justify-between gap-3 border-b border-[var(--zf-line)] pb-4 sm:flex-row sm:items-center">
+            <div className="inline-flex w-fit rounded-xl border border-[var(--zf-orange-line)]/60 bg-[var(--zf-bg)] p-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setProductTab("desktop");
+                  setRenewError(null);
+                }}
+                className={`rounded-lg px-4 py-2 text-xs font-extrabold transition-colors sm:text-sm ${
+                  productTab === "desktop"
+                    ? "bg-[var(--zf-orange)] text-[#09090b] shadow-sm"
+                    : "text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
+                }`}
+              >
+                💻 คอมพิวเตอร์ Windows (PC)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setProductTab("mobile");
+                  setRenewError(null);
+                }}
+                className={`rounded-lg px-4 py-2 text-xs font-extrabold transition-colors sm:text-sm ${
+                  productTab === "mobile"
+                    ? "bg-[var(--zf-orange)] text-[#09090b] shadow-sm"
+                    : "text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
+                }`}
+              >
+                📱 แอปมือถือ Android
+              </button>
+            </div>
+
+            {productTab === "mobile" ? (
+              <a
+                href="#download-android"
+                className="text-xs font-semibold text-[var(--zf-orange-hi)] underline-offset-4 hover:underline"
+              >
+                ดาวน์โหลดแอป Android ทดลองฟรี 3 วัน ↓
+              </a>
+            ) : (
+              <span className="text-xs text-[var(--zf-text-3)]">
+                คีย์ Windows PC และคีย์แอปมือถือ Android แยกกัน
+              </span>
+            )}
+          </div>
+
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div className="inline-flex w-fit rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] p-1">
               <button
@@ -411,7 +460,7 @@ export function PricingSection() {
 
       <RevealGroup staggerMs={120}>
         <div ref={fanRef} className="zf-pricing-fan grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {PRICING_TIERS.map((tier, idx) => {
+          {activeTiers.map((tier, idx) => {
             const offset = idx - centerOffset;
             const numericPrice = parseBaht(tier.priceText);
 
@@ -505,7 +554,7 @@ export function PricingSection() {
                         <span>
                           {renewBusyPlan === tier.buyPlan
                             ? "กำลังเปิดหน้าชำระเงิน..."
-                            : tier.buyPlan === "life"
+                            : tier.buyPlan === "life" || tier.buyPlan === "mlife"
                               ? "อัปเกรดคีย์เดิมเป็นขายขาด ฿999"
                               : `ต่ออายุคีย์เดิม (${tier.name})`}
                         </span>

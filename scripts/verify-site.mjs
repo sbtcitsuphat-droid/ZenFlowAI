@@ -228,7 +228,7 @@ async function checkLiveEndpoints(meta) {
   }
 
   if (meta.shopUrl) {
-    for (const plan of ["1m", "3m", "6m", "life"]) {
+    for (const plan of ["1m", "3m", "6m", "life", "m1m", "m3m", "m6m", "mlife"]) {
       await checkRemoteUrl(`${meta.shopUrl}/buy?plan=${plan}`, {
         expectedStatuses: [302, 303],
         followRedirects: false,

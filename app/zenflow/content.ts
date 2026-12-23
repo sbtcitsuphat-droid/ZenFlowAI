@@ -44,7 +44,7 @@ export const PROMO_END_LABEL = "ถึง 31 ธ.ค. 2569";
 // issues the key after payment and shows it on its own success page.
 export const SHOP_URL = "https://reels-license-api.reelflow-studio.workers.dev";
 
-const ALLOWED_BUY_PLANS = new Set(["1m", "3m", "6m", "life"]);
+const ALLOWED_BUY_PLANS = new Set(["1m", "3m", "6m", "life", "m1m", "m3m", "m6m", "mlife"]);
 
 export function buyUrl(plan: string): string {
   const safePlan = ALLOWED_BUY_PLANS.has(plan) ? plan : "life";
@@ -572,6 +572,75 @@ export const PRICING_TIERS: PricingTier[] = [
       "ได้อัปเดตฟรีทุกเวอร์ชันในอนาคต",
       "สรุปผลรายวันเข้า Telegram / Discord",
       "ย้ายเครื่องด้วยตัวเองได้ 2 ครั้ง / 30 วัน",
+    ],
+  },
+];
+
+export const MOBILE_PRICING_TIERS: PricingTier[] = [
+  {
+    id: "mobile-monthly",
+    name: "1 เดือน (Android)",
+    subtitle: "เริ่มต้นใช้งานบนมือถือ Android จ่ายผ่าน QR พร้อมเพย์หรือบัตร รับคีย์ทันที",
+    priceText: "฿290",
+    periodLabel: "บาท / 30 วัน · 1 คีย์ 1 เครื่อง Android",
+    featured: false,
+    ctaLabel: "ซื้อคีย์มือถือ รับคีย์ทันที",
+    buyPlan: "m1m",
+    highlights: [
+      "สร้างคลิป Reels (Google Flow / Meta AI 10–30 วิ) และรูปโฆษณา 9:16 บนมือถือ",
+      "ตัดต่อใส่เพลง BGM ข้อความหัวข้อ และผูกสินค้า Shopee / TikTok Shop",
+      "อัปเดตเวอร์ชันใหม่ในแอปฟรี",
+      "คีย์มือถือแยกจากคีย์คอมพิวเตอร์ Windows",
+    ],
+  },
+  {
+    id: "mobile-quarterly",
+    name: "3 เดือน (Android)",
+    subtitle: "ประหยัดกว่า 480 บาทเมื่อเทียบกับแพ็กเกจ 1 เดือน",
+    priceText: "฿390",
+    periodLabel: "บาท / 90 วัน · 1 คีย์ 1 เครื่อง Android",
+    featured: false,
+    ctaLabel: "ซื้อคีย์มือถือ รับคีย์ทันที",
+    buyPlan: "m3m",
+    highlights: [
+      "ใช้ได้ครบทุกฟีเจอร์ในแอปมือถือ ZenFlowAI",
+      "ประหยัด 480 บาท เทียบแพ็กเกจ 1 เดือน",
+      "อัปเดตเวอร์ชันใหม่ในแอปฟรี",
+      "คีย์มือถือแยกจากคีย์คอมพิวเตอร์ Windows",
+    ],
+  },
+  {
+    id: "mobile-half-year",
+    name: "6 เดือน (Android)",
+    subtitle: "ประหยัดกว่า 850 บาทเมื่อเทียบกับแพ็กเกจ 1 เดือน",
+    priceText: "฿890",
+    periodLabel: "บาท / 180 วัน · 1 คีย์ 1 เครื่อง Android",
+    featured: false,
+    ctaLabel: "ซื้อคีย์มือถือ รับคีย์ทันที",
+    buyPlan: "m6m",
+    highlights: [
+      "ใช้ได้ครบทุกฟีเจอร์ในแอปมือถือ ZenFlowAI",
+      "ประหยัด 850 บาท เทียบแพ็กเกจ 1 เดือน",
+      "ได้อัปเดตฟรีตลอดอายุแพ็กเกจ",
+      "คีย์มือถือแยกจากคีย์คอมพิวเตอร์ Windows",
+    ],
+  },
+  {
+    id: "mobile-lifetime",
+    name: "ขายขาด (Android ตลอดชีพ)",
+    subtitle: "จ่ายครั้งเดียวจบ ใช้บนมือถือ Android ได้ตลอดชีพ พร้อมอัปเดตฟรีทุกเวอร์ชัน",
+    priceText: "฿999",
+    originalPriceText: "฿1,490",
+    promoBadge: "ลด 33% · ประหยัด ฿491 · ถึง 31 ธ.ค. 69",
+    periodLabel: "บาท ครั้งเดียว · ไม่มีรายเดือนอีกต่อไป · 1 คีย์ 1 เครื่อง Android",
+    featured: true,
+    ctaLabel: "รับโปร ฿999 ตอนนี้",
+    buyPlan: "mlife",
+    highlights: [
+      "โปรส่งท้ายปี ฿999 จากปกติ ฿1,490 (ประหยัด ฿491 · ถึง 31 ธ.ค. 69)",
+      "จ่ายครั้งเดียว ใช้ได้ตลอดไม่มีรายเดือน",
+      "ได้อัปเดตฟรีทุกเวอร์ชันในแอป Android",
+      "คีย์มือถือแยกจากคีย์คอมพิวเตอร์ Windows",
     ],
   },
 ];
