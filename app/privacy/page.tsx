@@ -19,7 +19,7 @@ export default function PrivacyPage() {
 
       <main className="mx-auto w-full max-w-[880px] flex-1 px-5 py-12 sm:px-6 md:py-16">
         <div className="mb-8">
-          <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-1 text-xs font-semibold text-[var(--zf-orange-hi)]">
+          <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-1 text-xs font-semibold text-[var(--zf-orange-text)]">
             PRIVACY POLICY · อัปเดตล่าสุด ธันวาคม 2569
           </span>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
@@ -71,10 +71,10 @@ export default function PrivacyPage() {
             <p className="mt-2">
               หน้าเว็บ ZenFlowAI เป็นเว็บสถิต (Static Website) ที่ไม่ใช้คุกกี้ติดตามโฆษณาข้ามเว็บไซต์
               เฉพาะหน้า{" "}
-              <Link href="/free" className="text-[var(--zf-orange-hi)] underline">
+              <Link href="/free" className="text-[var(--zf-orange-text)] underline">
                 คลังพรอมต์ฟรี
               </Link>{" "}
-              มีการใช้ <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">localStorage</code> บนเบราว์เซอร์ของคุณเองเพื่อจำชื่อสินค้าและรายละเอียดที่คุณกรอกไว้ชั่วคราวเท่านั้น
+              มีการใช้ <code className="rounded bg-[var(--zf-ink)]/10 px-1.5 py-0.5 text-xs">localStorage</code> บนเบราว์เซอร์ของคุณเองเพื่อจำชื่อสินค้าและรายละเอียดที่คุณกรอกไว้ชั่วคราวเท่านั้น
             </p>
           </section>
 
@@ -86,7 +86,7 @@ export default function PrivacyPage() {
                 href={LINE_SUPPORT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[var(--zf-orange-hi)] underline"
+                className="font-semibold text-[var(--zf-orange-text)] underline"
               >
                 LINE Official @845lmspf
               </a>
@@ -95,7 +95,7 @@ export default function PrivacyPage() {
                 href={FACEBOOK_PAGE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[var(--zf-orange-hi)] underline"
+                className="font-semibold text-[var(--zf-orange-text)] underline"
               >
                 เพจ Facebook ทางการ
               </a>{" "}
@@ -119,7 +119,7 @@ export default function PrivacyPage() {
         <div className="mx-auto flex max-w-[880px] flex-col items-center justify-between gap-4 px-5 text-xs text-[var(--zf-text-3)] sm:flex-row sm:px-6">
           <div className="flex items-center gap-2">
             <span className="font-bold italic text-[var(--zf-silver)]">
-              ZenFlow<span className="text-[var(--zf-orange-hi)]">AI</span>
+              ZenFlow<span className="text-[var(--zf-orange-text)]">AI</span>
             </span>
             <span>· นโยบายความเป็นส่วนตัว</span>
           </div>

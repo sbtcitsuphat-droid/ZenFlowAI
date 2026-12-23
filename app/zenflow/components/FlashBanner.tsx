@@ -68,7 +68,7 @@ export function FlashBanner() {
   }
 
   return (
-    <div className="relative z-40 overflow-hidden border-b border-[#ff8c2b]/30 bg-[linear-gradient(90deg,#0b0908_0%,#191009_30%,#241409_50%,#191009_70%,#0b0908_100%)] px-3 py-2 text-[var(--zf-text)] shadow-[0_8px_28px_rgba(0,0,0,0.45)] sm:px-4 sm:py-2.5">
+    <div className="zf-stage relative z-40 overflow-hidden border-b border-[#ff8c2b]/30 bg-[linear-gradient(90deg,#0b0908_0%,#191009_30%,#241409_50%,#191009_70%,#0b0908_100%)] px-3 py-2 text-[var(--zf-text)] shadow-[0_8px_28px_rgba(0,0,0,0.45)] sm:px-4 sm:py-2.5">
       {/* Subtle amber center glow */}
       <div
         aria-hidden="true"

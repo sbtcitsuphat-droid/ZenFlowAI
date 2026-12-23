@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Anuphan, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { FloatingSupport } from "./zenflow/components/FloatingSupport";
 import { HashScroll } from "./zenflow/components/HashScroll";
 import { SourceGuard } from "./zenflow/components/SourceGuard";
 import { assetUrl, SITE_URL } from "./zenflow/content";
+import { THEME_COLORS, THEME_INIT_SCRIPT } from "./zenflow/theme";
 
 const anuphan = Anuphan({
   variable: "--font-anuphan",
@@ -60,6 +61,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = { themeColor: THEME_COLORS.dark };
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
@@ -67,6 +70,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       suppressHydrationWarning
       className={`${anuphan.variable} ${jakarta.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-[var(--zf-bg)] text-[var(--zf-text)]"

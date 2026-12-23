@@ -48,7 +48,7 @@ function renderRuns(runs: InlineRun[]) {
         return (
           <span
             key={idx}
-            className="mr-2 inline-block font-mono text-xs font-bold text-[var(--zf-orange-hi)]"
+            className="mr-2 inline-block font-mono text-xs font-bold text-[var(--zf-orange-text)]"
           >
             {run.v}
           </span>
@@ -74,7 +74,7 @@ function renderRuns(runs: InlineRun[]) {
         );
       case "path":
         return (
-          <span key={idx} className="font-semibold text-[var(--zf-orange-hi)]">
+          <span key={idx} className="font-semibold text-[var(--zf-orange-text)]">
             {run.v}
           </span>
         );
@@ -82,7 +82,7 @@ function renderRuns(runs: InlineRun[]) {
         return (
           <code
             key={idx}
-            className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-[var(--zf-silver)]"
+            className="rounded bg-[var(--zf-ink)]/10 px-1.5 py-0.5 font-mono text-xs text-[var(--zf-silver)]"
           >
             {run.v}
           </code>
@@ -100,7 +100,7 @@ function renderRuns(runs: InlineRun[]) {
         return (
           <span
             key={idx}
-            className="ml-1.5 inline-block rounded border border-[var(--zf-line-strong)] bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-[var(--zf-text-3)] align-middle"
+            className="ml-1.5 inline-block rounded border border-[var(--zf-line-strong)] bg-[var(--zf-ink)]/5 px-1.5 py-0.5 font-mono text-[10px] text-[var(--zf-text-3)] align-middle"
           >
             {run.v}
           </span>
@@ -114,7 +114,7 @@ function renderRuns(runs: InlineRun[]) {
             href={cleanHref}
             target={isExternal ? "_blank" : undefined}
             rel={isExternal ? "noopener noreferrer" : undefined}
-            className="font-semibold text-[var(--zf-orange-hi)] underline underline-offset-4 hover:opacity-85"
+            className="font-semibold text-[var(--zf-orange-text)] underline underline-offset-4 hover:opacity-85"
           >
             {run.v}
           </a>
@@ -170,7 +170,7 @@ function renderBlock(block: ManualBlock, key: number) {
           className="mt-5 flex items-baseline gap-2 text-base font-bold text-[var(--zf-text)]"
         >
           {block.faq && (
-            <span className="font-mono text-sm font-extrabold text-[var(--zf-orange-hi)]">Q</span>
+            <span className="font-mono text-sm font-extrabold text-[var(--zf-orange-text)]">Q</span>
           )}
           <span>{renderRuns(block.runs)}</span>
         </h4>
@@ -187,7 +187,7 @@ function renderBlock(block: ManualBlock, key: number) {
           <ol key={key} className="space-y-2.5 text-sm leading-relaxed text-[var(--zf-text-2)]">
             {block.items.map((item, idx) => (
               <li key={idx} className="flex items-start gap-3">
-                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] font-mono text-xs font-bold text-[var(--zf-orange-hi)]">
+                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] font-mono text-xs font-bold text-[var(--zf-orange-text)]">
                   {idx + 1}
                 </span>
                 <span className="min-w-0 flex-1">{renderRuns(item)}</span>
@@ -199,7 +199,7 @@ function renderBlock(block: ManualBlock, key: number) {
       return (
         <ul
           key={key}
-          className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--zf-text-2)] marker:text-[var(--zf-orange)]"
+          className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--zf-text-2)] marker:text-[var(--zf-orange-ink)]"
         >
           {block.items.map((item, idx) => (
             <li key={idx}>{renderRuns(item)}</li>
@@ -232,7 +232,7 @@ function renderBlock(block: ManualBlock, key: number) {
             )}
             <tbody className="divide-y divide-[var(--zf-line)]">
               {block.rows.map((row, rIdx) => (
-                <tr key={rIdx} className="hover:bg-white/[0.02]">
+                <tr key={rIdx} className="hover:bg-[var(--zf-ink)]/[0.02]">
                   {row.map((cell, cIdx) => (
                     <td
                       key={cIdx}
@@ -280,7 +280,7 @@ function renderBlock(block: ManualBlock, key: number) {
               key={item.num}
               className="rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface-2)]/75 p-3.5"
             >
-              <span className="font-mono text-xs font-bold text-[var(--zf-orange-hi)]">
+              <span className="font-mono text-xs font-bold text-[var(--zf-orange-text)]">
                 ขั้นที่ {item.num}
               </span>
               <p className="mt-1 text-sm font-bold text-[var(--zf-text)]">{item.title}</p>
@@ -297,7 +297,7 @@ function renderBlock(block: ManualBlock, key: number) {
               key={item.num}
               className="rounded-xl border border-[var(--zf-orange-line)]/50 bg-[var(--zf-surface-2)] px-3 py-2.5 text-xs"
             >
-              <span className="block font-mono text-sm font-extrabold text-[var(--zf-orange-hi)]">
+              <span className="block font-mono text-sm font-extrabold text-[var(--zf-orange-text)]">
                 {item.num}
               </span>
               <span className="font-medium text-[var(--zf-text)]">{item.label}</span>
@@ -326,7 +326,7 @@ function renderBlock(block: ManualBlock, key: number) {
               key={idx}
               className="rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface-2)]/55 px-3.5 py-2 text-sm text-[var(--zf-text-2)]"
             >
-              <strong className="mr-2 text-[var(--zf-orange-hi)]">{item.title}</strong>
+              <strong className="mr-2 text-[var(--zf-orange-text)]">{item.title}</strong>
               {renderRuns(item.runs)}
             </div>
           ))}
@@ -341,7 +341,7 @@ function renderBlock(block: ManualBlock, key: number) {
               className="rounded-2xl border border-[var(--zf-line)] border-l-4 border-l-[var(--zf-orange)] bg-[var(--zf-surface-2)]/65 p-4"
             >
               <h4 className="mb-2 text-sm font-bold text-[var(--zf-text)]">{card.title}</h4>
-              <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[var(--zf-text-2)] marker:text-[var(--zf-orange)] sm:text-sm">
+              <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[var(--zf-text-2)] marker:text-[var(--zf-orange-ink)] sm:text-sm">
                 {card.items.map((it, j) => (
                   <li key={j}>{renderRuns(it)}</li>
                 ))}
@@ -371,7 +371,7 @@ function renderBlock(block: ManualBlock, key: number) {
       return (
         <div
           key={key}
-          className="rounded-2xl border border-[var(--zf-orange-line)] bg-[linear-gradient(135deg,rgba(255,107,0,0.14),rgba(20,22,29,0.9))] p-5"
+          className="rounded-2xl border border-[var(--zf-orange-line)] bg-[linear-gradient(135deg,rgba(255,107,0,0.14),var(--zf-fade-2))] p-5"
         >
           <h3 className="text-base font-bold text-[var(--zf-text)]">{block.title}</h3>
           <div className="mt-2 space-y-2 text-sm leading-relaxed text-[var(--zf-text-2)]">
@@ -525,7 +525,7 @@ export default function ManualPage() {
       node: (
         <section key={c.id} id={c.id} className="scroll-mt-24">
           <div className="flex items-start gap-4 rounded-2xl border border-[var(--zf-line)] border-l-4 border-l-[var(--zf-orange)] bg-[var(--zf-surface)] px-5 py-4">
-            <span className="font-mono text-2xl font-extrabold text-[var(--zf-orange)] sm:text-3xl">
+            <span className="font-mono text-2xl font-extrabold text-[var(--zf-orange-ink)] sm:text-3xl">
               {c.no}
             </span>
             <div>
@@ -552,7 +552,7 @@ export default function ManualPage() {
       <main className="mx-auto max-w-[1160px] px-5 pb-24 pt-24 sm:px-6 md:pt-28 lg:pb-20">
         <header className="grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="text-xs font-bold uppercase tracking-widest text-[var(--zf-orange)]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[var(--zf-orange-ink)]">
               USER MANUAL · ฉบับภาษาไทย · {MANUAL_VERSION} · ธันวาคม 2569
             </p>
             <h1 className="mt-2 text-3xl font-extrabold sm:text-5xl">คู่มือการใช้งาน ZenFlowAI</h1>
@@ -560,13 +560,13 @@ export default function ManualPage() {
               เข้าใจง่ายกว่าเดิมสำหรับมือใหม่และผู้ใช้ประจำ — เริ่มดู{" "}
               <strong className="font-semibold text-[var(--zf-text)]">วิดีโอสอนสั้น 4 นาที</strong>{" "}
               เลือกอ่านคู่มือทีละบทแบบไม่ลายตา หรือค้นหาหัวข้อที่ต้องการ (เช่น{" "}
-              <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-[var(--zf-silver)]">
+              <code className="rounded bg-[var(--zf-ink)]/10 px-1.5 py-0.5 font-mono text-xs text-[var(--zf-silver)]">
                 Ctrl+.
               </code>{" "}
-              <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-[var(--zf-silver)]">
+              <code className="rounded bg-[var(--zf-ink)]/10 px-1.5 py-0.5 font-mono text-xs text-[var(--zf-silver)]">
                 Shopee
               </code>{" "}
-              <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-[var(--zf-silver)]">
+              <code className="rounded bg-[var(--zf-ink)]/10 px-1.5 py-0.5 font-mono text-xs text-[var(--zf-silver)]">
                 Wi-Fi
               </code>
               ) ได้ทันทีบนหน้านี้
@@ -591,7 +591,7 @@ export default function ManualPage() {
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--zf-text-2)]">
               <Link
                 href="/#download"
-                className="inline-flex items-center gap-1.5 font-semibold text-[var(--zf-orange-hi)] hover:underline"
+                className="inline-flex items-center gap-1.5 font-semibold text-[var(--zf-orange-text)] hover:underline"
               >
                 <span>ดาวน์โหลดโปรแกรม ({INSTALLER_VERSION})</span>
                 <span aria-hidden="true">→</span>
@@ -655,15 +655,15 @@ export default function ManualPage() {
                 className="group flex flex-col justify-between rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface-2)]/65 p-3 transition-colors hover:border-[var(--zf-orange-line)] hover:bg-[var(--zf-surface-2)]"
               >
                 <div>
-                  <span className="inline-block rounded bg-[var(--zf-orange-soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--zf-orange-hi)]">
+                  <span className="inline-block rounded bg-[var(--zf-orange-soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--zf-orange-text)]">
                     {pdf.badge}
                   </span>
-                  <p className="mt-1.5 text-xs font-bold text-[var(--zf-text)] group-hover:text-[var(--zf-orange-hi)]">
+                  <p className="mt-1.5 text-xs font-bold text-[var(--zf-text)] group-hover:text-[var(--zf-orange-text)]">
                     {pdf.title}
                   </p>
                   <p className="mt-0.5 text-[11px] leading-snug text-[var(--zf-text-3)]">{pdf.desc}</p>
                 </div>
-                <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--zf-orange-hi)]">
+                <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--zf-orange-text)]">
                   ดาวน์โหลด PDF ↓
                 </span>
               </a>
@@ -682,7 +682,7 @@ export default function ManualPage() {
         <div className="mx-auto flex max-w-[1160px] flex-col items-center justify-between gap-4 px-5 text-xs text-[var(--zf-text-3)] sm:flex-row sm:px-6">
           <div className="flex items-center gap-2">
             <span className="font-bold italic text-[var(--zf-silver)]">
-              ZenFlow<span className="text-[var(--zf-orange-hi)]">AI</span>
+              ZenFlow<span className="text-[var(--zf-orange-text)]">AI</span>
             </span>
             <span>· คู่มือการใช้งาน ZenFlowAI {MANUAL_VERSION}</span>
           </div>

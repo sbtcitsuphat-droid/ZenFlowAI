@@ -36,7 +36,7 @@ export function DownloadButton({ label, className = "" }: DownloadButtonProps) {
         {label}
       </a>
       {notice && (
-        <p className="max-w-md text-center text-xs text-[var(--zf-orange-hi)]">
+        <p className="max-w-md text-center text-xs text-[var(--zf-orange-text)]">
           {notice}
           {isAndroid && (
             <>

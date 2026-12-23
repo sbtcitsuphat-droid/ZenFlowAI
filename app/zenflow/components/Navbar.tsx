@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { assetUrl } from "../content";
+import { ThemeToggle } from "./ThemeToggle";
 
 const NAV_ITEMS = [
   { href: "/#showcase", id: "showcase", label: "โหมดงาน" },
@@ -96,21 +97,21 @@ export function Navbar() {
     <header
       className={`zf-nav-header sticky top-0 z-50 ${
         scrolled
-          ? "px-4 pt-3 sm:px-6"
+          ? "px-2 pt-3 sm:px-6"
           : "border-b border-[var(--zf-line)] bg-[var(--zf-bg)]/85 backdrop-blur-md"
       }`}
     >
       <div
         className={`zf-nav-inner mx-auto flex items-center justify-between gap-2 lg:gap-3 ${
           scrolled
-            ? "h-14 max-w-[1220px] rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface)]/92 px-3 pl-4 backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.65),0_0_24px_rgba(255,107,0,0.12)]"
-            : "h-16 max-w-[1220px] px-5 sm:px-6"
+            ? "h-14 max-w-[1220px] rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface)]/92 px-2 pl-3 backdrop-blur-xl sm:px-3 sm:pl-4 shadow-[0_14px_38px_rgba(0,0,0,calc(0.65*var(--zf-shade))),0_0_24px_rgba(255,107,0,0.12)]"
+            : "h-16 max-w-[1220px] px-4 sm:px-6"
         }`}
       >
         <Link
           href="/#top"
           onClick={() => setMobileOpen(false)}
-          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full focus-visible:outline-none"
+          className="flex shrink-0 items-center gap-2 whitespace-nowrap sm:gap-2.5 rounded-full focus-visible:outline-none"
         >
           <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl border border-[var(--zf-orange-line)] shadow-[0_0_16px_rgba(255,107,0,0.28)]">
             <Image
@@ -123,9 +124,9 @@ export function Navbar() {
             />
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-lg font-extrabold tracking-tight italic">
+            <span className="text-lg font-extrabold tracking-tight italic max-[374px]:text-base">
               <span className="text-[var(--zf-silver)]">ZenFlow</span>
-              <span className="text-[var(--zf-orange-hi)]">AI</span>
+              <span className="text-[var(--zf-orange-text)]">AI</span>
             </span>
           </div>
         </Link>
@@ -139,8 +140,8 @@ export function Navbar() {
                 href={navItem.href}
                 className={`whitespace-nowrap rounded-full px-2 py-1.5 text-xs font-medium xl:px-2.5 xl:text-[13px] ${
                   isActive
-                    ? "bg-white/10 text-[var(--zf-text)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
-                    : "text-[var(--zf-text-2)] hover:bg-white/[0.06] hover:text-[var(--zf-text)]"
+                    ? "bg-[var(--zf-ink)]/10 text-[var(--zf-text)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    : "text-[var(--zf-text-2)] hover:bg-[var(--zf-ink)]/[0.06] hover:text-[var(--zf-text)]"
                 }`}
               >
                 {navItem.label}
@@ -149,14 +150,15 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <ThemeToggle />
           <Link
             href="/#download"
             onClick={() => setMobileOpen(false)}
-            className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs sm:px-4 sm:text-[13px] zf-glow-btn"
+            className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs sm:px-4 sm:text-[13px] zf-glow-btn"
           >
             <span>ทดลองฟรี 3 วัน</span>
-            <span aria-hidden="true" className="zf-arrow-nudge text-xs">
+            <span aria-hidden="true" className="zf-arrow-nudge text-xs max-sm:hidden!">
               →
             </span>
           </Link>
@@ -199,8 +201,8 @@ export function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className={`rounded-xl px-3 py-2 text-sm font-medium ${
                     isActive
-                      ? "border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] text-[var(--zf-orange-hi)]"
-                      : "text-[var(--zf-text-2)] hover:bg-white/[0.06] hover:text-[var(--zf-text)]"
+                      ? "border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] text-[var(--zf-orange-text)]"
+                      : "text-[var(--zf-text-2)] hover:bg-[var(--zf-ink)]/[0.06] hover:text-[var(--zf-text)]"
                   }`}
                 >
                   {navItem.label}

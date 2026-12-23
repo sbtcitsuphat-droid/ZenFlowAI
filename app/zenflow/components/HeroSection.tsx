@@ -198,7 +198,7 @@ export function HeroSection() {
                   >
                     <span className="font-bold text-[var(--zf-silver)]">ZenFlowAI Official</span>
                     <span className="opacity-45">·</span>
-                    <span className="text-[var(--zf-orange-hi)]">สตูดิโอทำคอนเทนต์อัตโนมัติ Windows 10/11</span>
+                    <span className="text-[var(--zf-orange-text)]">สตูดิโอทำคอนเทนต์อัตโนมัติ Windows 10/11</span>
                   </div>
                 </div>
               </div>
@@ -209,7 +209,7 @@ export function HeroSection() {
               >
                 สร้าง{" "}
                 <span className="inline-flex items-center rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-0.5 align-baseline">
-                  <span className="bg-gradient-to-r from-[var(--zf-orange)] to-[var(--zf-orange-hi)] bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[var(--zf-orange-ink)] to-[var(--zf-orange-text)] bg-clip-text text-transparent">
                     {typedText || "\u00A0"}
                   </span>
                   <span aria-hidden="true" className="zf-caret" />
@@ -246,7 +246,7 @@ export function HeroSection() {
                   className="group inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold sm:text-base zf-ghost-btn"
                 >
                   <span>ดูผลงานจริงทั้งหมด</span>
-                  <span aria-hidden="true" className="zf-arrow-nudge text-xs text-[var(--zf-orange-hi)]">
+                  <span aria-hidden="true" className="zf-arrow-nudge text-xs text-[var(--zf-orange-text)]">
                     ↓
                   </span>
                 </a>
@@ -264,7 +264,7 @@ export function HeroSection() {
                   href="#promo-zfa100"
                   className="zf-conic-card group relative flex w-full max-w-[490px] items-center gap-3.5 rounded-2xl p-3 text-left shadow-[0_14px_38px_-12px_rgba(255,107,0,0.42)] transition-transform duration-300 hover:-translate-y-0.5"
                 >
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[var(--zf-orange-line)] bg-black shadow-md sm:h-[72px] sm:w-[72px]">
+                  <div className="zf-stage relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[var(--zf-orange-line)] bg-black shadow-md sm:h-[72px] sm:w-[72px]">
                     <Image
                       src={assetUrl("/showcase/promo-zfa100.jpg")}
                       alt="โปรลูกค้าใหม่ PC & Android โค้ด ZFA100 ลดทันที ฿100"
@@ -279,22 +279,22 @@ export function HeroSection() {
                         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#09090b]" />
                         โปรลูกค้าใหม่ PC &amp; Android · โค้ด ZFA100
                       </span>
-                      <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                      <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-[var(--zf-emerald-300)]">
                         ลดเพิ่ม ฿100 ทันที
                       </span>
                     </div>
-                    <p className="mt-1.5 text-xs font-bold leading-snug text-white sm:text-sm">
+                    <p className="mt-1.5 text-xs font-bold leading-snug text-[var(--zf-strong)] sm:text-sm">
                       3 เดือน{" "}
                       <span className="text-[var(--zf-text-3)] line-through">฿390</span>{" "}
-                      <span className="text-[#4ade80]">฿290</span>{" "}
-                      <span className="mx-1 text-white/30">·</span>{" "}
+                      <span className="text-[var(--zf-ok-text)]">฿290</span>{" "}
+                      <span className="mx-1 text-[var(--zf-strong)]/30">·</span>{" "}
                       ตลอดชีพ{" "}
                       <span className="text-[var(--zf-text-3)] line-through">฿999</span>{" "}
-                      <span className="text-[var(--zf-orange-hi)]">฿899</span>
+                      <span className="text-[var(--zf-orange-text)]">฿899</span>
                     </p>
                     <p className="mt-0.5 text-[11px] font-medium text-[var(--zf-text-2)]">
-                      ใช้โค้ด <code className="rounded bg-white/10 px-1 font-mono font-bold text-[#ffb44c]">ZFA100</code>{" "}
-                      <span className="font-bold text-[var(--zf-orange-hi)] group-hover:underline">
+                      ใช้โค้ด <code className="rounded bg-[var(--zf-ink)]/10 px-1 font-mono font-bold text-[var(--zf-gold)]">ZFA100</code>{" "}
+                      <span className="font-bold text-[var(--zf-orange-text)] group-hover:underline">
                         กดดูรายละเอียด &amp; ซื้อทันที →
                       </span>
                     </p>
@@ -311,7 +311,7 @@ export function HeroSection() {
                     ฿999 <span className="font-normal text-[var(--zf-text-2)]">จากปกติ</span>{" "}
                     <span className="font-normal text-[var(--zf-text-3)] line-through">฿1,490</span>
                   </span>
-                  <span className="font-semibold text-[var(--zf-orange-hi)]">ประหยัด ฿491 →</span>
+                  <span className="font-semibold text-[var(--zf-orange-text)]">ประหยัด ฿491 →</span>
                 </a>
               </div>
 
@@ -340,7 +340,7 @@ export function HeroSection() {
                 </div>
                 <a
                   href="#samples"
-                  className="text-xs font-semibold text-[var(--zf-orange-hi)] hover:underline"
+                  className="text-xs font-semibold text-[var(--zf-orange-text)] hover:underline"
                 >
                   ดูครบทั้ง {SAMPLE_POSTERS.length} แบบ →
                 </a>
@@ -359,7 +359,7 @@ export function HeroSection() {
                 <a
                   href="#samples"
                   title={leftPoster.title}
-                  className="group relative -mr-10 hidden aspect-[9/16] w-[170px] -rotate-[9deg] translate-y-3 overflow-hidden rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] shadow-[0_24px_48px_rgba(0,0,0,0.75)] transition-all duration-500 [transition-timing-function:var(--ease-enter)] hover:z-20 hover:-translate-y-1 hover:-rotate-[4deg] hover:border-[var(--zf-orange-line)] sm:block xl:w-[186px]"
+                  className="zf-stage group relative -mr-10 hidden aspect-[9/16] w-[170px] -rotate-[9deg] translate-y-3 overflow-hidden rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] shadow-[0_24px_48px_rgba(0,0,0,calc(0.75*var(--zf-shade)))] transition-all duration-500 [transition-timing-function:var(--ease-enter)] hover:z-20 hover:-translate-y-1 hover:-rotate-[4deg] hover:border-[var(--zf-orange-line)] sm:block xl:w-[186px]"
                 >
                   <Image
                     src={assetUrl(leftPoster.imageSrc)}
@@ -369,19 +369,19 @@ export function HeroSection() {
                     priority
                     className="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-2.5">
-                    <span className="inline-block rounded-md border border-[var(--zf-orange-line)] bg-black/75 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--zf-orange-hi)]">
+                  <div className="zf-stage pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-2.5">
+                    <span className="zf-stage inline-block rounded-md border border-[var(--zf-orange-line)] bg-black/75 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--zf-orange-text)]">
                       รูปโฆษณา 9:16
                     </span>
-                    <p className="mt-1 truncate text-[11px] font-semibold text-white">
+                    <p className="mt-1 truncate text-[11px] font-semibold text-[var(--zf-strong)]">
                       {leftPoster.title}
                     </p>
                   </div>
                 </a>
 
                 {/* Centerpiece Live 9:16 Reels Video Phone Frame */}
-                <div className="zf-conic-card relative z-10 w-[238px] shrink-0 overflow-hidden rounded-[26px] p-1.5 shadow-[0_28px_64px_rgba(0,0,0,0.85)] sm:w-[264px]">
-                  <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[20px] bg-black">
+                <div className="zf-conic-card relative z-10 w-[238px] shrink-0 overflow-hidden rounded-[26px] p-1.5 shadow-[0_28px_64px_rgba(0,0,0,calc(0.85*var(--zf-shade)))] sm:w-[264px]">
+                  <div className="zf-stage relative aspect-[9/16] w-full overflow-hidden rounded-[20px] bg-black">
                     <video
                       ref={videoRef}
                       key={activeReel.id}
@@ -398,7 +398,7 @@ export function HeroSection() {
 
                     {/* Top Live Pill + Sound Toggle */}
                     <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/70 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
+                      <span className="zf-stage inline-flex items-center gap-1.5 rounded-full border border-[var(--zf-ink)]/15 bg-black/70 px-2.5 py-1 text-[10px] font-semibold text-[var(--zf-strong)] backdrop-blur-md">
                         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--zf-ok)]" />
                         <span>ผลงานจริง · 15 วิ</span>
                       </span>
@@ -407,21 +407,21 @@ export function HeroSection() {
                         type="button"
                         onClick={handleToggleSound}
                         aria-label={isMuted ? "เปิดเสียงคลิปตัวอย่าง" : "ปิดเสียงคลิปตัวอย่าง"}
-                        className="inline-flex items-center gap-1 rounded-full border border-[var(--zf-orange-line)] bg-black/75 px-2.5 py-1 text-[10px] font-bold text-[var(--zf-orange-hi)] backdrop-blur-md hover:bg-[var(--zf-orange)] hover:text-[#09090b]"
+                        className="zf-stage inline-flex items-center gap-1 rounded-full border border-[var(--zf-orange-line)] bg-black/75 px-2.5 py-1 text-[10px] font-bold text-[var(--zf-orange-text)] backdrop-blur-md hover:bg-[var(--zf-orange)] hover:text-[#09090b]"
                       >
                         <span>{isMuted ? "🔇 เปิดเสียง" : "🔊 เสียงเปิด"}</span>
                       </button>
                     </div>
 
                     {/* Bottom Info Overlay */}
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-3.5 pt-10">
+                    <div className="zf-stage pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-3.5 pt-10">
                       <span className="inline-block rounded-md border border-[var(--zf-orange-line)] bg-[var(--zf-orange)]/90 px-2 py-0.5 text-[10px] font-bold text-[#09090b]">
                         {activeReel.category}
                       </span>
-                      <p className="mt-1.5 text-xs font-bold leading-snug text-white sm:text-sm">
+                      <p className="mt-1.5 text-xs font-bold leading-snug text-[var(--zf-strong)] sm:text-sm">
                         {activeReel.title}
                       </p>
-                      <p className="mt-0.5 text-[10px] text-white/75">{activeReel.presenterLabel}</p>
+                      <p className="mt-0.5 text-[10px] text-[var(--zf-strong)]/75">{activeReel.presenterLabel}</p>
                     </div>
                   </div>
                 </div>
@@ -430,7 +430,7 @@ export function HeroSection() {
                 <a
                   href="#samples"
                   title={rightPoster.title}
-                  className="group relative -ml-10 hidden aspect-[9/16] w-[170px] rotate-[9deg] translate-y-3 overflow-hidden rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] shadow-[0_24px_48px_rgba(0,0,0,0.75)] transition-all duration-500 [transition-timing-function:var(--ease-enter)] hover:z-20 hover:-translate-y-1 hover:rotate-[4deg] hover:border-[var(--zf-orange-line)] sm:block xl:w-[186px]"
+                  className="zf-stage group relative -ml-10 hidden aspect-[9/16] w-[170px] rotate-[9deg] translate-y-3 overflow-hidden rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] shadow-[0_24px_48px_rgba(0,0,0,calc(0.75*var(--zf-shade)))] transition-all duration-500 [transition-timing-function:var(--ease-enter)] hover:z-20 hover:-translate-y-1 hover:rotate-[4deg] hover:border-[var(--zf-orange-line)] sm:block xl:w-[186px]"
                 >
                   <Image
                     src={assetUrl(rightPoster.imageSrc)}
@@ -440,11 +440,11 @@ export function HeroSection() {
                     priority
                     className="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-2.5">
-                    <span className="inline-block rounded-md border border-[var(--zf-orange-line)] bg-black/75 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--zf-orange-hi)]">
+                  <div className="zf-stage pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-2.5">
+                    <span className="zf-stage inline-block rounded-md border border-[var(--zf-orange-line)] bg-black/75 px-1.5 py-0.5 text-[10px] font-semibold text-[var(--zf-orange-text)]">
                       โปสเตอร์ AI 9:16
                     </span>
-                    <p className="mt-1 truncate text-[11px] font-semibold text-white">
+                    <p className="mt-1 truncate text-[11px] font-semibold text-[var(--zf-strong)]">
                       {rightPoster.title}
                     </p>
                   </div>
@@ -462,7 +462,7 @@ export function HeroSection() {
                       onClick={() => handleSelectReel(idx)}
                       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
                         selected
-                          ? "border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] text-[var(--zf-orange-hi)] shadow-[0_0_16px_rgba(255,107,0,0.2)]"
+                          ? "border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] text-[var(--zf-orange-text)] shadow-[0_0_16px_rgba(255,107,0,0.2)]"
                           : "border-[var(--zf-line)] bg-[var(--zf-surface)] text-[var(--zf-text-2)] hover:border-[var(--zf-line-strong)] hover:text-[var(--zf-text)]"
                       }`}
                     >
@@ -494,7 +494,7 @@ export function HeroSection() {
             return (
               <RevealItem key={metric.label} index={idx} className="h-full">
                 <div className="zf-rim-card h-full rounded-2xl p-5">
-                  <p className="font-mono text-2xl font-extrabold text-[var(--zf-orange-hi)]">
+                  <p className="font-mono text-2xl font-extrabold text-[var(--zf-orange-text)]">
                     <CountUp target={parsed.num} suffix={parsed.suffix} durationMs={850 + idx * 90} />
                   </p>
                   <p className="mt-1.5 text-sm font-semibold text-[var(--zf-text)]">

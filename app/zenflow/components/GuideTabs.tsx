@@ -90,7 +90,7 @@ export function GuideTabs() {
     <section id="guide" className="scroll-mt-24 mx-auto max-w-[1160px] px-5 py-16 sm:px-6 md:py-24">
       <div className="mb-12 max-w-2xl">
         <Reveal index={0}>
-          <span className="text-xs font-semibold tracking-wider text-[var(--zf-orange-hi)]">
+          <span className="text-xs font-semibold tracking-wider text-[var(--zf-orange-text)]">
             วิธีใช้งานทีละขั้น · 5 ขั้นตอน
           </span>
         </Reveal>
@@ -108,7 +108,7 @@ export function GuideTabs() {
           <div className="mt-4 flex flex-wrap items-center gap-4">
             <a
               href="#tutorial"
-              className="inline-flex text-sm font-semibold text-[var(--zf-orange-hi)] hover:underline"
+              className="inline-flex text-sm font-semibold text-[var(--zf-orange-text)] hover:underline"
             >
               ↑ ดูวิดีโอสอนใช้งาน 9 บท (10:31 นาที)
             </a>
@@ -169,7 +169,7 @@ export function GuideTabs() {
               >
                 <div className="lg:col-span-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--zf-orange-hi)]">
+                    <span className="rounded-md border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--zf-orange-text)]">
                       {STEP_TAGS[idx] ?? `step(0${idx + 1})`}
                     </span>
                     <span className="text-xs font-medium text-[var(--zf-text-3)]">

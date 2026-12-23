@@ -32,7 +32,7 @@ export function FloatingSupport() {
         <div
           role="dialog"
           aria-label="เมนูลัดช่วยเหลือและสอบถาม"
-          className="mb-3 w-72 rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-surface)]/95 p-4 shadow-[0_18px_48px_rgba(0,0,0,0.75)] backdrop-blur-xl"
+          className="mb-3 w-72 rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-surface)]/95 p-4 shadow-[0_18px_48px_rgba(0,0,0,calc(0.75*var(--zf-shade)))] backdrop-blur-xl"
         >
           <div className="flex items-center justify-between border-b border-[var(--zf-line)] pb-2.5">
             <div>
@@ -78,13 +78,13 @@ export function FloatingSupport() {
               className="flex items-center justify-between rounded-xl border border-[var(--zf-line-strong)] bg-[var(--zf-bg)] px-3.5 py-2.5 font-semibold text-[var(--zf-text)] hover:border-[var(--zf-orange-line)]"
             >
               <span>เช็กสถานะคีย์ / กู้คีย์หาย</span>
-              <span aria-hidden="true" className="text-[var(--zf-orange-hi)]">→</span>
+              <span aria-hidden="true" className="text-[var(--zf-orange-text)]">→</span>
             </Link>
 
             <Link
               href="/#pricing"
               onClick={() => setOpen(false)}
-              className="flex items-center justify-between rounded-xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3.5 py-2.5 font-semibold text-[var(--zf-orange-hi)] hover:bg-[var(--zf-orange)] hover:text-[#09090b]"
+              className="flex items-center justify-between rounded-xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3.5 py-2.5 font-semibold text-[var(--zf-orange-text)] hover:bg-[var(--zf-orange)] hover:text-[#09090b]"
             >
               <span>โปรขายขาด ฿999 (ลด 33%)</span>
               <span aria-hidden="true">→</span>
@@ -107,7 +107,7 @@ export function FloatingSupport() {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label="สอบถามหรือขอความช่วยเหลือ"
-        className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-surface)]/95 px-4 text-xs font-extrabold text-[var(--zf-text)] shadow-[0_10px_30px_rgba(0,0,0,0.65),0_0_20px_rgba(255,107,0,0.22)] backdrop-blur-md transition-transform hover:scale-105"
+        className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-surface)]/95 px-4 text-xs font-extrabold text-[var(--zf-text)] shadow-[0_10px_30px_rgba(0,0,0,calc(0.65*var(--zf-shade))),0_0_20px_rgba(255,107,0,0.22)] backdrop-blur-md transition-transform hover:scale-105"
       >
         <span className="h-2 w-2 rounded-full bg-[#06c755] shadow-[0_0_8px_#06c755]" />
         <span>ถามแอดมิน / เช็กคีย์</span>

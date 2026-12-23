@@ -296,10 +296,10 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
   return (
     <div className="mt-10 space-y-8">
       {/* 4-Step Beginner Quickstart Strip */}
-      <section aria-labelledby="manual-quickstart-heading" className="rounded-3xl border border-[var(--zf-orange-line)]/50 bg-[linear-gradient(135deg,rgba(255,107,0,0.09),rgba(18,19,24,0.96))] p-5 sm:p-6">
+      <section aria-labelledby="manual-quickstart-heading" className="rounded-3xl border border-[var(--zf-orange-line)]/50 bg-[linear-gradient(135deg,rgba(255,107,0,0.09),var(--zf-fade-1))] p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--zf-orange-hi)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--zf-orange-text)]">
               ★ เส้นทางลัดสำหรับมือใหม่
             </span>
             <h2 id="manual-quickstart-heading" className="mt-1.5 text-lg font-extrabold text-[var(--zf-text)] sm:text-xl">
@@ -325,19 +325,19 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-extrabold text-[var(--zf-orange-hi)]">
+                    <span className="font-mono text-xs font-extrabold text-[var(--zf-orange-text)]">
                       {item.step}
                     </span>
-                    <span className="rounded-md border border-[var(--zf-line-strong)] bg-white/5 px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--zf-text-3)]">
+                    <span className="rounded-md border border-[var(--zf-line-strong)] bg-[var(--zf-ink)]/5 px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--zf-text-3)]">
                       {item.badge}
                     </span>
                   </div>
-                  <h3 className="mt-2 text-sm font-bold text-[var(--zf-text)] group-hover:text-[var(--zf-orange-hi)]">
+                  <h3 className="mt-2 text-sm font-bold text-[var(--zf-text)] group-hover:text-[var(--zf-orange-text)]">
                     {item.title}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-[var(--zf-text-2)]">{item.desc}</p>
                 </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[var(--zf-orange-hi)]">
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[var(--zf-orange-text)]">
                   เปิดอ่านบทนี้ <span aria-hidden="true">→</span>
                 </span>
               </button>
@@ -350,7 +350,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
       <div
         ref={readerTopRef}
         id="manual-reader"
-        className="scroll-mt-24 rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)]/95 p-4 backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
+        className="scroll-mt-24 rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)]/95 p-4 backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,calc(0.35*var(--zf-shade)))]"
       >
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           {/* Search Input */}
@@ -434,7 +434,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
                   aria-pressed={selected}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-all ${
                     selected
-                      ? "border-[var(--zf-orange)] bg-[var(--zf-orange-soft)] text-[var(--zf-orange-hi)]"
+                      ? "border-[var(--zf-orange)] bg-[var(--zf-orange-soft)] text-[var(--zf-orange-text)]"
                       : "border-[var(--zf-line)] bg-[var(--zf-surface-2)]/60 text-[var(--zf-text-2)] hover:border-[var(--zf-line-strong)] hover:text-[var(--zf-text)]"
                   }`}
                 >
@@ -471,7 +471,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-extrabold text-[var(--zf-orange-hi)]">
+                    <span className="font-mono text-xs font-extrabold text-[var(--zf-orange-text)]">
                       {ch.no}
                     </span>
                     <span className="truncate text-xs font-bold text-[var(--zf-text)]">{ch.title}</span>
@@ -501,7 +501,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
                 สารบัญ ({chapters.length} บท · {appVersion})
               </p>
               {activeChapter && viewMode === "focus" && activeChapterIndex >= 0 && (
-                <span className="font-mono text-[11px] font-bold text-[var(--zf-orange-hi)]">
+                <span className="font-mono text-[11px] font-bold text-[var(--zf-orange-text)]">
                   {activeChapterIndex + 1}/{filteredChapters.length}
                 </span>
               )}
@@ -533,7 +533,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
                             >
                               <span
                                 className={`w-5 shrink-0 font-mono text-xs font-bold ${
-                                  isActive ? "text-[var(--zf-orange-hi)]" : "text-[var(--zf-orange)]"
+                                  isActive ? "text-[var(--zf-orange-text)]" : "text-[var(--zf-orange-ink)]"
                                 }`}
                               >
                                 {c.no}
@@ -603,7 +603,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
                       type="button"
                       disabled={!nextChapter}
                       onClick={() => nextChapter && handleSelectChapter(nextChapter.id, { resetFilterIfMissing: false })}
-                      className="rounded-lg border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-1.5 font-semibold text-[var(--zf-orange-hi)] disabled:cursor-not-allowed disabled:opacity-40 hover:bg-[var(--zf-orange)] hover:text-[#09090b]"
+                      className="rounded-lg border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-1.5 font-semibold text-[var(--zf-orange-text)] disabled:cursor-not-allowed disabled:opacity-40 hover:bg-[var(--zf-orange)] hover:text-[#09090b]"
                     >
                       บทถัดไป →
                     </button>
@@ -655,7 +655,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
                       onClick={() => handleSelectChapter(nextChapter.id, { resetFilterIfMissing: false })}
                       className="flex flex-col items-end rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)]/70 p-4 text-right transition-colors hover:bg-[var(--zf-orange-soft)]"
                     >
-                      <span className="text-xs font-semibold text-[var(--zf-orange-hi)]">บทถัดไป →</span>
+                      <span className="text-xs font-semibold text-[var(--zf-orange-text)]">บทถัดไป →</span>
                       <span className="mt-1 text-sm font-bold text-[var(--zf-text)]">
                         {nextChapter.no} · {nextChapter.title}
                       </span>
@@ -666,7 +666,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
                       onClick={() => setViewMode("all")}
                       className="flex flex-col items-end rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] p-4 text-right transition-colors hover:border-[var(--zf-orange-line)]"
                     >
-                      <span className="text-xs font-semibold text-[var(--zf-orange-hi)]">ครบทุกบทแล้ว ✓</span>
+                      <span className="text-xs font-semibold text-[var(--zf-orange-text)]">ครบทุกบทแล้ว ✓</span>
                       <span className="mt-1 text-sm font-bold text-[var(--zf-text)]">
                         สลับเป็นโหมดดูทั้งหมด 13 บท
                       </span>
@@ -682,7 +682,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
       {/* Mobile Floating Chapter Picker Bar */}
       {activeChapter && (
         <div className="fixed inset-x-3 bottom-3 z-40 lg:hidden">
-          <div className="mx-auto flex max-w-lg items-center justify-between gap-2 rounded-2xl border border-[var(--zf-orange-line)]/70 bg-[var(--zf-surface)]/95 p-2 shadow-[0_14px_34px_rgba(0,0,0,0.75)] backdrop-blur-xl">
+          <div className="mx-auto flex max-w-lg items-center justify-between gap-2 rounded-2xl border border-[var(--zf-orange-line)]/70 bg-[var(--zf-surface)]/95 p-2 shadow-[0_14px_34px_rgba(0,0,0,calc(0.75*var(--zf-shade)))] backdrop-blur-xl">
             <button
               type="button"
               disabled={!prevChapter}
@@ -706,7 +706,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
                   {activeChapter.title}
                 </span>
               </span>
-              <span className="shrink-0 text-[11px] font-semibold text-[var(--zf-orange-hi)]">
+              <span className="shrink-0 text-[11px] font-semibold text-[var(--zf-orange-text)]">
                 สารบัญ ▾
               </span>
             </button>
@@ -716,7 +716,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
               disabled={!nextChapter}
               aria-label="บทถัดไป"
               onClick={() => nextChapter && handleSelectChapter(nextChapter.id, { resetFilterIfMissing: false })}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] text-sm font-bold text-[var(--zf-orange-hi)] disabled:opacity-35"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] text-sm font-bold text-[var(--zf-orange-text)] disabled:opacity-35"
             >
               ›
             </button>
@@ -739,7 +739,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
           >
             <div className="mb-4 flex items-center justify-between border-b border-[var(--zf-line)] pb-3">
               <div>
-                <p className="text-xs font-bold text-[var(--zf-orange-hi)]">สารบัญคู่มือ ({appVersion})</p>
+                <p className="text-xs font-bold text-[var(--zf-orange-text)]">สารบัญคู่มือ ({appVersion})</p>
                 <p className="text-sm font-extrabold text-[var(--zf-text)]">เลือกบทที่ต้องการอ่าน</p>
               </div>
               <button
@@ -771,7 +771,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
                               : "border-[var(--zf-line)] bg-[var(--zf-surface-2)]/60 text-[var(--zf-text-2)]"
                           }`}
                         >
-                          <span className="w-6 shrink-0 font-mono text-xs font-extrabold text-[var(--zf-orange-hi)]">
+                          <span className="w-6 shrink-0 font-mono text-xs font-extrabold text-[var(--zf-orange-text)]">
                             {c.no}
                           </span>
                           <span className="min-w-0 flex-1 text-sm font-semibold">{c.title}</span>
@@ -809,7 +809,7 @@ export function ManualExplorer({ chapters, appVersion }: ManualExplorerProps) {
                 setLightboxImage(null);
                 lastTriggerRef.current?.focus();
               }}
-              className="self-end rounded-full border border-white/20 bg-[var(--zf-surface)] px-4 py-1.5 text-xs font-bold text-white hover:border-[var(--zf-orange)]"
+              className="self-end rounded-full border border-[var(--zf-ink)]/20 bg-[var(--zf-surface)] px-4 py-1.5 text-xs font-bold text-[var(--zf-strong)] hover:border-[var(--zf-orange)]"
             >
               ปิดภาพ ✕ (Esc)
             </button>

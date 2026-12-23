@@ -29,7 +29,7 @@ export default function NotFoundPage() {
             />
           </div>
 
-          <p className="font-mono text-5xl font-extrabold tracking-tight bg-gradient-to-r from-[var(--zf-orange)] to-[var(--zf-orange-hi)] bg-clip-text text-transparent sm:text-6xl">
+          <p className="font-mono text-5xl font-extrabold tracking-tight bg-gradient-to-r from-[var(--zf-orange-ink)] to-[var(--zf-orange-text)] bg-clip-text text-transparent sm:text-6xl">
             404
           </p>
           <h1 className="mt-3 text-2xl font-bold text-[var(--zf-text)] sm:text-3xl">

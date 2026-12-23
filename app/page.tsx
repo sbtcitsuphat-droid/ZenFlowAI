@@ -124,7 +124,7 @@ export default function ZenFlowHomePage() {
               {FEATURE_SPECS.map((feature, idx) => (
                 <Reveal key={feature.id} index={idx % 3} staggerMs={120} className="h-full">
                   <article className="zf-rim-card h-full rounded-2xl p-6">
-                    <span className="inline-block rounded-md border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--zf-orange-hi)]">
+                    <span className="inline-block rounded-md border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--zf-orange-text)]">
                       {feature.badge}
                     </span>
                     <h3 className="mt-4 text-lg font-bold leading-snug text-[var(--zf-text)]">
@@ -230,7 +230,7 @@ export default function ZenFlowHomePage() {
                     href={`/free?cat=${categoryCard.id}`}
                     className="zf-rim-card group flex h-full flex-col rounded-2xl p-6"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] text-[var(--zf-orange-hi)] transition-colors group-hover:bg-[var(--zf-orange)] group-hover:text-[#09090b]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] text-[var(--zf-orange-text)] transition-colors group-hover:bg-[var(--zf-orange)] group-hover:text-[#09090b]">
                       <svg
                         className="h-5 w-5"
                         fill="none"
@@ -250,7 +250,7 @@ export default function ZenFlowHomePage() {
                       <span>{categoryCard.title}</span>
                       <span
                         aria-hidden="true"
-                        className="zf-arrow-nudge text-sm text-[var(--zf-text-3)] group-hover:text-[var(--zf-orange-hi)]"
+                        className="zf-arrow-nudge text-sm text-[var(--zf-text-3)] group-hover:text-[var(--zf-orange-text)]"
                       >
                         →
                       </span>
@@ -304,7 +304,7 @@ export default function ZenFlowHomePage() {
                   href={DOWNLOAD_URL}
                   download
                   rel="noopener noreferrer"
-                  className="text-[var(--zf-text)] underline underline-offset-4 hover:text-[var(--zf-orange-hi)]"
+                  className="text-[var(--zf-text)] underline underline-offset-4 hover:text-[var(--zf-orange-text)]"
                 >
                   ดาวน์โหลด ZenFlowAI
                 </a>{" "}
@@ -355,7 +355,7 @@ export default function ZenFlowHomePage() {
                     <div className="zf-pill-chip inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold">
                       <span className="text-[var(--zf-silver)]">ZenFlowAI Official</span>
                       <span className="opacity-45">·</span>
-                      <span className="text-[var(--zf-orange-hi)]">ลิขสิทธิ์แท้สำหรับ Windows 10/11</span>
+                      <span className="text-[var(--zf-orange-text)]">ลิขสิทธิ์แท้สำหรับ Windows 10/11</span>
                     </div>
                   </div>
                 </RevealItem>
@@ -392,7 +392,7 @@ export default function ZenFlowHomePage() {
                       ไฟล์ติดตั้งล่าสุด:{" "}
                       <strong className="font-mono text-[var(--zf-silver)]">{INSTALLER_VERSION}</strong> (182.6 MB · Windows 10/11)
                     </span>
-                    <Link href="/manual#whats-new" className="font-semibold text-[var(--zf-orange-hi)] hover:underline">
+                    <Link href="/manual#whats-new" className="font-semibold text-[var(--zf-orange-text)] hover:underline">
                       ดูสรุปของใหม่ในโปรแกรม →
                     </Link>
                   </div>
@@ -401,23 +401,23 @@ export default function ZenFlowHomePage() {
                   <details className="mx-auto mt-5 max-w-xl rounded-2xl border border-[var(--zf-line)] bg-[var(--zf-bg)]/80 px-4 py-3 text-left">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold text-[var(--zf-silver)]">
                       <span>🛡️ หาก Windows ขึ้นหน้าจอสีฟ้า SmartScreen ให้กดตาม 2 ขั้นนี้</span>
-                      <span className="text-[var(--zf-orange-hi)]">ดูภาพวิธีแก้ ▾</span>
+                      <span className="text-[var(--zf-orange-text)]">ดูภาพวิธีแก้ ▾</span>
                     </summary>
                     <div className="mt-3 grid gap-3 border-t border-[var(--zf-line)] pt-3 sm:grid-cols-2">
-                      <div className="rounded-xl border border-[#2563eb]/40 bg-[#0b3b75] p-3 text-white">
-                        <p className="text-[11px] font-bold text-white/80">ขั้นที่ 1 · หน้าต่าง Windows protected your PC</p>
-                        <p className="mt-1 text-xs leading-snug text-white/90">
+                      <div className="zf-stage rounded-xl border border-[#2563eb]/40 bg-[#0b3b75] p-3 text-[var(--zf-strong)]">
+                        <p className="text-[11px] font-bold text-[var(--zf-strong)]/80">ขั้นที่ 1 · หน้าต่าง Windows protected your PC</p>
+                        <p className="mt-1 text-xs leading-snug text-[var(--zf-strong)]/90">
                           กดคำว่า{" "}
-                          <span className="rounded bg-white/15 px-1.5 py-0.5 font-semibold underline">
+                          <span className="rounded bg-[var(--zf-ink)]/15 px-1.5 py-0.5 font-semibold underline">
                             More info (ข้อมูลเพิ่มเติม)
                           </span>
                         </p>
                       </div>
-                      <div className="rounded-xl border border-[#2563eb]/40 bg-[#0b3b75] p-3 text-white">
-                        <p className="text-[11px] font-bold text-white/80">ขั้นที่ 2 · ปุ่มล่างขวาจะปรากฏขึ้น</p>
-                        <p className="mt-1 text-xs leading-snug text-white/90">
+                      <div className="zf-stage rounded-xl border border-[#2563eb]/40 bg-[#0b3b75] p-3 text-[var(--zf-strong)]">
+                        <p className="text-[11px] font-bold text-[var(--zf-strong)]/80">ขั้นที่ 2 · ปุ่มล่างขวาจะปรากฏขึ้น</p>
+                        <p className="mt-1 text-xs leading-snug text-[var(--zf-strong)]/90">
                           กดปุ่ม{" "}
-                          <span className="inline-block rounded border border-white/50 bg-white/20 px-2 py-0.5 font-bold">
+                          <span className="inline-block rounded border border-[var(--zf-ink)]/50 bg-[var(--zf-ink)]/20 px-2 py-0.5 font-bold">
                             Run anyway
                           </span>{" "}
                           เพื่อติดตั้งทันที
@@ -473,7 +473,7 @@ export default function ZenFlowHomePage() {
                   <div className="zf-pill-chip inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold">
                     <span className="text-[var(--zf-silver)]">ZenFlowAI Mobile</span>
                     <span className="opacity-45">·</span>
-                    <span className="text-[var(--zf-orange-hi)]">สำหรับมือถือ Android</span>
+                    <span className="text-[var(--zf-orange-text)]">สำหรับมือถือ Android</span>
                   </div>
                 </div>
                 <h3 className="text-2xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-3xl">
@@ -528,7 +528,7 @@ export default function ZenFlowHomePage() {
                   alt="ZenFlowAI — Affiliate Content & Auto-Publishing Studio"
                   width={615}
                   height={173}
-                  className="h-14 w-auto select-none object-contain"
+                  className="zf-wordmark h-14 w-auto select-none object-contain"
                 />
               </Link>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--zf-text-2)]">
@@ -536,12 +536,12 @@ export default function ZenFlowHomePage() {
                 คิดบทพากย์ไทย สร้างคลิป Reels 10–30 วิ และรูปโฆษณา 9:16 พร้อมทยอยโพสต์ลง 8 ช่องทางและรายงานยอดขายในตัว
               </p>
               <div className="mt-3.5 flex flex-wrap items-center gap-3 text-xs">
-                <span className="rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 font-bold text-[var(--zf-orange-hi)]">
+                <span className="rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 font-bold text-[var(--zf-orange-text)]">
                   {INSTALLER_VERSION} · Windows 10/11
                 </span>
                 <Link
                   href="/free"
-                  className="font-medium text-[var(--zf-text-2)] transition-colors hover:text-[var(--zf-orange-hi)]"
+                  className="font-medium text-[var(--zf-text-2)] transition-colors hover:text-[var(--zf-orange-text)]"
                 >
                   คลังพรอมต์ป้ายยา ฟรี 50 แบบ →
                 </Link>
@@ -549,7 +549,7 @@ export default function ZenFlowHomePage() {
                   href={FACEBOOK_PAGE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-[var(--zf-text-2)] transition-colors hover:text-[var(--zf-orange-hi)]"
+                  className="font-medium text-[var(--zf-text-2)] transition-colors hover:text-[var(--zf-orange-text)]"
                 >
                   Facebook — ZenFlowAI by TEPYLIX ↗
                 </a>
@@ -660,7 +660,7 @@ export default function ZenFlowHomePage() {
           <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[var(--zf-line)] pt-6 text-xs text-[var(--zf-text-3)] sm:flex-row">
             <div className="flex items-center gap-2">
               <span className="font-bold italic text-[var(--zf-silver)]">
-                ZenFlow<span className="text-[var(--zf-orange-hi)]">AI</span>
+                ZenFlow<span className="text-[var(--zf-orange-text)]">AI</span>
               </span>
               <span>· AI Affiliate Content &amp; Auto-Publishing Studio</span>
             </div>

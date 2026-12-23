@@ -52,7 +52,7 @@ export default function FreePromptsPage() {
         <div className="mx-auto flex max-w-[1040px] flex-col items-center justify-between gap-4 px-5 text-xs text-[var(--zf-text-3)] sm:flex-row sm:px-6">
           <div className="flex items-center gap-2">
             <span className="font-bold italic text-[var(--zf-silver)]">
-              ZenFlow<span className="text-[var(--zf-orange-hi)]">AI</span>
+              ZenFlow<span className="text-[var(--zf-orange-text)]">AI</span>
             </span>
             <span>· Affiliate Content &amp; Auto-Publishing Studio</span>
           </div>

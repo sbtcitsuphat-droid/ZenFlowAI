@@ -6,7 +6,9 @@
   inherits: false;
 }
 
-:root {
+/* Dark is the default. .zf-stage keeps the dark colours on pictures, videos and dark banners in the light theme. */
+:root,
+.zf-stage {
   /* Core Palette (ZenFlow Dark Studio + Orange) */
   --zf-bg: #09090b;
   --zf-surface: #121318;
@@ -24,6 +26,89 @@
   --zf-orange-soft: rgba(255, 107, 0, 0.12);
   --zf-orange-line: rgba(255, 130, 20, 0.42);
   --zf-ok: #22c55e;
+
+  /* Text and tints that change with the theme (orange and green stay the same as fills) */
+  --zf-strong: #ffffff;
+  --zf-ink: #ffffff;
+  --zf-sunk: #000000;
+  --zf-well: #090a0e;
+  --zf-orange-text: #ff9e00;
+  --zf-orange-ink: #ff6b00;
+  --zf-ok-text: #4ade80;
+  --zf-ok-text-2: #a7f3d0;
+  --zf-gold: #ffb44c;
+  --zf-gold-2: #ffb347;
+  --zf-gold-3: #ffd089;
+  --zf-gold-4: #fed7aa;
+  --zf-gold-5: #ffe0b8;
+  --zf-soft-1: #cbd5e1;
+  --zf-soft-2: #d4d4d8;
+  --zf-soft-3: #a1a1aa;
+  --zf-soft-4: #9ca3af;
+  --zf-soft-5: #8b94a5;
+  --zf-soft-6: #6c7587;
+  --zf-soft-7: #f4f4f5;
+  --zf-emerald-200: var(--color-emerald-200);
+  --zf-emerald-300: var(--color-emerald-300);
+  --zf-emerald-400: var(--color-emerald-400);
+  --zf-rose-200: var(--color-rose-200);
+  --zf-rose-300: var(--color-rose-300);
+  --zf-amber-300: var(--color-amber-300);
+  --zf-fade-1: rgba(18, 19, 24, 0.96);
+  --zf-fade-2: rgba(20, 22, 29, 0.9);
+  --zf-fade-3: rgba(16, 18, 26, 0.9);
+  --zf-shade: 1;
+  --zf-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --zf-bg: #f7f7f9;
+  --zf-surface: #ffffff;
+  --zf-surface-2: #f1f1f5;
+  --zf-surface-3: #e6e6ec;
+  --zf-line: rgba(24, 24, 32, 0.13);
+  --zf-line-strong: rgba(24, 24, 32, 0.28);
+  --zf-text: #1b1b21;
+  --zf-text-2: #50505c;
+  --zf-text-3: #5e5e6a;
+  --zf-silver: #2b2b34;
+  --zf-orange-soft: rgba(255, 107, 0, 0.11);
+  --zf-orange-line: rgba(200, 80, 5, 0.5);
+  --zf-ok: #15803d;
+  --zf-strong: #101014;
+  --zf-ink: #181820;
+  --zf-sunk: #d5d5de;
+  --zf-well: #f7f7f9;
+  --zf-orange-text: #a83f04;
+  --zf-orange-ink: #b84606;
+  --zf-ok-text: #126a34;
+  --zf-ok-text-2: #0b6650;
+  --zf-gold: #8f3604;
+  --zf-gold-2: #8f3604;
+  --zf-gold-3: #8f3604;
+  --zf-gold-4: #8f3604;
+  --zf-gold-5: #6b2a05;
+  --zf-soft-1: #3a3a45;
+  --zf-soft-2: #3a3a45;
+  --zf-soft-3: #50505c;
+  --zf-soft-4: #50505c;
+  --zf-soft-5: #5e5e6a;
+  --zf-soft-6: #5e5e6a;
+  --zf-soft-7: #1b1b21;
+  --zf-emerald-200: #126a34;
+  --zf-emerald-300: #126a34;
+  --zf-emerald-400: #126a34;
+  --zf-rose-200: #a11a1a;
+  --zf-rose-300: #a11a1a;
+  --zf-amber-300: #864607;
+  --zf-fade-1: rgba(255, 255, 255, 0.96);
+  --zf-fade-2: rgba(255, 255, 255, 0.9);
+  --zf-fade-3: rgba(255, 255, 255, 0.9);
+  --zf-shade: 0.22;
+  --zf-scheme: light;
+}
+
+:root {
 
   /* ZenFlowAI Official Accent Tokens */
 
@@ -64,7 +149,7 @@ body {
   color: var(--zf-text);
   font-family: var(--zf-font-sans);
   -webkit-font-smoothing: antialiased;
-  color-scheme: dark;
+  color-scheme: var(--zf-scheme);
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -89,7 +174,7 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid var(--zf-orange-hi);
+  outline: 2px solid var(--zf-orange-text);
   outline-offset: 2px;
 }
 
@@ -109,7 +194,7 @@ select {
 .zf-rim-card:hover {
   scale: 1.018;
   border-color: var(--zf-orange-line);
-  box-shadow: 0 20px 44px -16px rgba(255, 107, 0, 0.26), 0 8px 20px -10px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 20px 44px -16px rgba(255, 107, 0, 0.26), 0 8px 20px -10px rgba(0, 0, 0, calc(0.6 * var(--zf-shade)));
 }
 
 .zf-conic-card {
@@ -693,4 +778,30 @@ video {
   -webkit-user-drag: none;
   user-select: none;
   -webkit-touch-callout: none;
+}
+
+/* ============================================================
+   Light theme details
+   ============================================================ */
+@layer base {
+  :root[data-theme="light"] .zf-stage {
+    color: var(--zf-text);
+  }
+}
+
+/* The wordmark has white letters, so it sits on a dark chip. */
+:root[data-theme="light"] .zf-wordmark {
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: #141418;
+}
+
+/* The header switch shows the theme it changes to. */
+.zf-theme-toggle .zf-icon-moon,
+:root[data-theme="light"] .zf-theme-toggle .zf-icon-sun {
+  display: none;
+}
+
+:root[data-theme="light"] .zf-theme-toggle .zf-icon-moon {
+  display: block;
 }

@@ -105,7 +105,7 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
         <div className="max-w-2xl">
           <Reveal index={0}>
             <div className="inline-flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-1 text-xs font-semibold text-[var(--zf-orange-hi)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-1 text-xs font-semibold text-[var(--zf-orange-text)]">
                 ▶ วิดีโอสอนใช้งานจริง
               </span>
               <span className="rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface-2)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--zf-text-2)]">
@@ -183,8 +183,8 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
       <div className="grid items-start gap-6 lg:grid-cols-12">
         {/* Left: 16:9 HD Player */}
         <div className="lg:col-span-7 xl:col-span-8">
-          <div className="zf-conic-card overflow-hidden rounded-2xl p-1.5 shadow-[0_18px_50px_rgba(0,0,0,0.45)]">
-            <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
+          <div className="zf-conic-card overflow-hidden rounded-2xl p-1.5 shadow-[0_18px_50px_rgba(0,0,0,calc(0.45*var(--zf-shade)))]">
+            <div className="zf-stage relative aspect-video w-full overflow-hidden rounded-xl bg-black">
               <video
                 key={activeVideo.id}
                 ref={videoRef}
@@ -213,15 +213,15 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
                   type="button"
                   onClick={handleStartOrResume}
                   aria-label={`เล่น${activeVideo.title}`}
-                  className="group absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-t from-black/75 via-black/35 to-black/20 p-4 text-center transition-colors hover:bg-black/45"
+                  className="zf-stage group absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-t from-black/75 via-black/35 to-black/20 p-4 text-center transition-colors hover:bg-black/45"
                 >
                   <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[var(--zf-orange)] to-[var(--zf-orange-hi)] text-[#09090b] shadow-[0_0_32px_rgba(255,107,0,0.65)] transition-transform group-hover:scale-110 sm:h-20 sm:w-20">
                     <svg className="ml-1 h-7 w-7 sm:h-8 sm:w-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M8 5.14v14l11-7-11-7z" />
                     </svg>
                   </span>
-                  <div className="rounded-full border border-white/15 bg-black/70 px-4 py-1.5 backdrop-blur-md">
-                    <span className="text-xs font-bold text-white sm:text-sm">
+                  <div className="zf-stage rounded-full border border-[var(--zf-ink)]/15 bg-black/70 px-4 py-1.5 backdrop-blur-md">
+                    <span className="text-xs font-bold text-[var(--zf-strong)] sm:text-sm">
                       กดดูวิดีโอ ({activeVideo.durationLabel})
                     </span>
                   </div>
@@ -241,7 +241,7 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
               <span className="truncate font-semibold text-[var(--zf-text)]">
                 บทที่ {activeChapter.number}: {activeChapter.title}
               </span>
-              <span className="shrink-0 font-mono text-[11px] text-[var(--zf-orange-hi)]">
+              <span className="shrink-0 font-mono text-[11px] text-[var(--zf-orange-text)]">
                 ({activeChapter.timeLabel})
               </span>
             </div>
@@ -256,7 +256,7 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
                   className={`rounded-lg px-2 py-1 font-mono text-[11px] font-bold transition-colors ${
                     playbackRate === rate
                       ? "bg-[var(--zf-orange)] text-[#09090b]"
-                      : "bg-white/5 text-[var(--zf-text-2)] hover:bg-white/10 hover:text-[var(--zf-text)]"
+                      : "bg-[var(--zf-ink)]/5 text-[var(--zf-text-2)] hover:bg-[var(--zf-ink)]/10 hover:text-[var(--zf-text)]"
                   }`}
                 >
                   {rate}x
@@ -298,7 +298,7 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
                           className={`inline-flex h-5 w-6 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold ${
                             isActive
                               ? "bg-[var(--zf-orange)] text-[#09090b]"
-                              : "bg-white/5 text-[var(--zf-text-3)]"
+                              : "bg-[var(--zf-ink)]/5 text-[var(--zf-text-3)]"
                           }`}
                         >
                           {chapter.number}
@@ -314,7 +314,7 @@ export function TutorialSection({ compact = false }: TutorialSectionProps) {
                       <span
                         className={`shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[11px] font-semibold ${
                           isActive
-                            ? "bg-[#09090b]/50 text-[var(--zf-orange-hi)]"
+                            ? "bg-[var(--zf-bg)]/50 text-[var(--zf-orange-text)]"
                             : "text-[var(--zf-text-3)]"
                         }`}
                       >

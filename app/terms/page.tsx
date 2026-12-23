@@ -19,7 +19,7 @@ export default function TermsPage() {
 
       <main className="mx-auto w-full max-w-[880px] flex-1 px-5 py-12 sm:px-6 md:py-16">
         <div className="mb-8">
-          <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-1 text-xs font-semibold text-[var(--zf-orange-hi)]">
+          <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-1 text-xs font-semibold text-[var(--zf-orange-text)]">
             TERMS OF SERVICE · อัปเดตล่าสุด ธันวาคม 2569
           </span>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
@@ -83,7 +83,7 @@ export default function TermsPage() {
                 href={LINE_SUPPORT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[var(--zf-orange-hi)] underline"
+                className="font-semibold text-[var(--zf-orange-text)] underline"
               >
                 LINE Official @845lmspf
               </a>
@@ -92,7 +92,7 @@ export default function TermsPage() {
                 href={FACEBOOK_PAGE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[var(--zf-orange-hi)] underline"
+                className="font-semibold text-[var(--zf-orange-text)] underline"
               >
                 เพจ Facebook ทางการ
               </a>{" "}
@@ -116,7 +116,7 @@ export default function TermsPage() {
         <div className="mx-auto flex max-w-[880px] flex-col items-center justify-between gap-4 px-5 text-xs text-[var(--zf-text-3)] sm:flex-row sm:px-6">
           <div className="flex items-center gap-2">
             <span className="font-bold italic text-[var(--zf-silver)]">
-              ZenFlow<span className="text-[var(--zf-orange-hi)]">AI</span>
+              ZenFlow<span className="text-[var(--zf-orange-text)]">AI</span>
             </span>
             <span>· ข้อกำหนดการใช้งาน</span>
           </div>

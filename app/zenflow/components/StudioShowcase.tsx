@@ -198,7 +198,7 @@ export function StudioShowcase() {
       {/* Section Header (centered editorial layout matching MeowFair, no orphan wrap or mono Thai) */}
       <div className="mx-auto mb-6 max-w-3xl text-center lg:mb-2">
         <Reveal index={0}>
-          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--zf-orange-hi)]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--zf-orange-text)]">
             <span>โหมดการทำงาน</span>
             <span className="opacity-50">·</span>
             <span>เลื่อนลงเพื่อดูทีละโหมด</span>
@@ -207,7 +207,7 @@ export function StudioShowcase() {
         <Reveal index={1}>
           <h2 className="mt-3.5 text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
             รูปแบบงานที่รองรับ{" "}
-            <span className="inline-block whitespace-nowrap rounded-xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 text-[var(--zf-orange-hi)]">
+            <span className="inline-block whitespace-nowrap rounded-xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 text-[var(--zf-orange-text)]">
               ครบทุกโหมด
             </span>
           </h2>
@@ -230,10 +230,10 @@ export function StudioShowcase() {
             {/* Left Column: Counter, Animated Title, Description, Bullets */}
             <div key={`left-${currentMode.id}`} className="lg:col-span-6">
               <div className="zf-pop-item flex items-center gap-3" style={{ "--i": 0 } as CSSProperties}>
-                <span className="font-mono text-sm font-bold text-[var(--zf-orange-hi)]">
+                <span className="font-mono text-sm font-bold text-[var(--zf-orange-text)]">
                   {stepCounter}
                 </span>
-                <span className="rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--zf-orange-hi)]">
+                <span className="rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--zf-orange-text)]">
                   {currentMode.badge}
                 </span>
               </div>
@@ -289,14 +289,14 @@ export function StudioShowcase() {
               <div className="zf-rim-card relative overflow-hidden rounded-3xl p-5 transition-transform duration-700 [transition-timing-function:var(--ease-enter)] lg:-rotate-[1.2deg] lg:hover:rotate-0">
                 <div className="flex items-center justify-between gap-3 border-b border-[var(--zf-line)] pb-3.5">
                   <div className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--zf-ink)]/15" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--zf-ink)]/15" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[var(--zf-orange)]/75" />
                     <span className="ml-2 font-mono text-xs text-[var(--zf-text-2)]">
                       {visualMeta.fileLabel}
                     </span>
                   </div>
-                  <span className="rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--zf-orange-hi)]">
+                  <span className="rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--zf-orange-text)]">
                     แนวตั้ง 9:16
                   </span>
                 </div>
@@ -308,7 +308,7 @@ export function StudioShowcase() {
                   <div className="flex w-full flex-col items-center gap-4 sm:flex-row sm:text-left">
                     <a
                       href="#samples"
-                      className="group relative aspect-[9/16] w-36 shrink-0 overflow-hidden rounded-xl border border-[var(--zf-orange-line)] shadow-[0_0_28px_rgba(255,107,0,0.28)]"
+                      className="zf-stage group relative aspect-[9/16] w-36 shrink-0 overflow-hidden rounded-xl border border-[var(--zf-orange-line)] shadow-[0_0_28px_rgba(255,107,0,0.28)]"
                     >
                       <Image
                         src={assetUrl(visualMeta.previewImg)}
@@ -317,7 +317,7 @@ export function StudioShowcase() {
                         height={384}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <span className="absolute inset-x-1.5 bottom-1.5 rounded-full bg-black/75 px-2 py-0.5 text-center text-[10px] font-semibold text-[var(--zf-orange-hi)] backdrop-blur-sm">
+                      <span className="zf-stage absolute inset-x-1.5 bottom-1.5 rounded-full bg-black/75 px-2 py-0.5 text-center text-[10px] font-semibold text-[var(--zf-orange-text)] backdrop-blur-sm">
                         ดูตัวอย่างจริง ↓
                       </span>
                     </a>
@@ -355,7 +355,7 @@ export function StudioShowcase() {
               {/* Floating Status Toast Pill (MeowFair signature overlay) */}
               <div
                 key={`toast-${currentMode.id}`}
-                className="zf-pop-item mt-3 inline-flex items-center gap-2.5 rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface-2)]/95 px-4 py-2.5 shadow-[0_14px_32px_rgba(0,0,0,0.65)] backdrop-blur-md lg:absolute lg:-bottom-4 lg:-left-4 lg:mt-0"
+                className="zf-pop-item mt-3 inline-flex items-center gap-2.5 rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface-2)]/95 px-4 py-2.5 shadow-[0_14px_32px_rgba(0,0,0,calc(0.65*var(--zf-shade)))] backdrop-blur-md lg:absolute lg:-bottom-4 lg:-left-4 lg:mt-0"
               >
                 <span className="flex h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--zf-ok)] shadow-[0_0_10px_var(--zf-ok)]" />
                 <div>
@@ -384,7 +384,7 @@ export function StudioShowcase() {
                   {/* Top Scroll Progress Track */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-white/10"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-[var(--zf-ink)]/10"
                   >
                     <span
                       ref={(el) => {
@@ -395,7 +395,7 @@ export function StudioShowcase() {
                     />
                   </span>
 
-                  <span className="block font-mono text-[10px] text-[var(--zf-orange-hi)]">
+                  <span className="block font-mono text-[10px] text-[var(--zf-orange-text)]">
                     0{idx + 1} · {mode.badge}
                   </span>
                   <span className="mt-0.5 block truncate text-xs font-semibold sm:text-sm">
@@ -412,14 +412,14 @@ export function StudioShowcase() {
       <div className="mt-16 pt-4 md:mt-20">
         <div className="mx-auto mb-8 max-w-2xl text-center">
           <Reveal index={0}>
-            <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--zf-orange-hi)]">
+            <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--zf-orange-text)]">
               เครื่องมือเบื้องหลังทั้งหมด
             </span>
           </Reveal>
           <Reveal index={1}>
             <h3 className="mt-3.5 text-2xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-3xl">
               รองรับ 10 ค่าย AI และงานโพสต์ครบ{" "}
-              <span className="inline-block whitespace-nowrap rounded-xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 text-[var(--zf-orange-hi)]">
+              <span className="inline-block whitespace-nowrap rounded-xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 text-[var(--zf-orange-text)]">
                 จบในที่เดียว
               </span>
             </h3>
@@ -450,7 +450,7 @@ export function StudioShowcase() {
                 {[...STUDIO_ENGINES, ...STUDIO_ENGINES, ...STUDIO_ENGINES].map((engine, idx) => (
                   <span
                     key={`eng-${engine}-${idx}`}
-                    className="shrink-0 rounded-xl border border-[var(--zf-orange-line)]/45 bg-[var(--zf-orange-soft)] px-3.5 py-2 font-mono text-xs text-[var(--zf-orange-hi)]"
+                    className="shrink-0 rounded-xl border border-[var(--zf-orange-line)]/45 bg-[var(--zf-orange-soft)] px-3.5 py-2 font-mono text-xs text-[var(--zf-orange-text)]"
                   >
                     {engine}
                   </span>

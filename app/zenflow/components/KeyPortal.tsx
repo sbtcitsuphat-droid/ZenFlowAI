@@ -53,18 +53,18 @@ function statusBadgeMeta(status: KeyStatusResult["status"]): { text: string; cls
   if (status === "active") {
     return {
       text: "ใช้งานได้ปกติ",
-      cls: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300",
+      cls: "border-emerald-500/40 bg-emerald-500/15 text-[var(--zf-emerald-300)]",
     };
   }
   if (status === "expired") {
     return {
       text: "หมดอายุแล้ว",
-      cls: "border-amber-500/40 bg-amber-500/15 text-amber-300",
+      cls: "border-amber-500/40 bg-amber-500/15 text-[var(--zf-amber-300)]",
     };
   }
   return {
     text: "ถูกระงับสิทธิ์",
-    cls: "border-rose-500/40 bg-rose-500/15 text-rose-300",
+    cls: "border-rose-500/40 bg-rose-500/15 text-[var(--zf-rose-300)]",
   };
 }
 
@@ -154,7 +154,7 @@ export function KeyPortal() {
   return (
     <div className="mx-auto max-w-[820px] px-5 py-12 sm:px-6 md:py-16">
       <div className="text-center">
-        <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--zf-orange-hi)]">
+        <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--zf-orange-text)]">
           SELF-SERVICE PORTAL · จัดการ License ด้วยตัวเอง
         </span>
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-4xl">
@@ -238,7 +238,7 @@ export function KeyPortal() {
           </form>
 
           {statusError && (
-            <div className="mt-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-medium text-rose-200">
+            <div className="mt-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-medium text-[var(--zf-rose-200)]">
               {statusError}
             </div>
           )}
@@ -248,7 +248,7 @@ export function KeyPortal() {
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--zf-line)] pb-4">
                 <div>
                   <p className="text-[11px] uppercase tracking-wider text-[var(--zf-text-3)]">คีย์ที่ตรวจสอบ</p>
-                  <p className="mt-0.5 font-mono text-base font-bold text-[var(--zf-orange-hi)]">
+                  <p className="mt-0.5 font-mono text-base font-bold text-[var(--zf-orange-text)]">
                     {statusResult.masked_key}
                   </p>
                 </div>
@@ -370,12 +370,12 @@ export function KeyPortal() {
           </form>
 
           {resendError && (
-            <div className="mt-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-medium text-rose-200">
+            <div className="mt-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-medium text-[var(--zf-rose-200)]">
               {resendError}
             </div>
           )}
           {resendSuccess && (
-            <div className="mt-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs font-medium text-emerald-200">
+            <div className="mt-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs font-medium text-[var(--zf-emerald-200)]">
               {resendSuccess}
             </div>
           )}
@@ -386,7 +386,7 @@ export function KeyPortal() {
               href={LINE_SUPPORT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[var(--zf-orange-hi)] underline"
+              className="font-semibold text-[var(--zf-orange-text)] underline"
             >
               LINE Official @845lmspf
             </a>

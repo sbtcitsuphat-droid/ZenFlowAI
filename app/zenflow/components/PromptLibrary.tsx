@@ -65,7 +65,7 @@ function renderHighlightedTemplate(template: string, vars: ProductVars) {
         key={idx}
         className={`rounded px-1 py-0.5 font-semibold ${
           filled
-            ? "bg-[var(--zf-orange-soft)] text-[var(--zf-orange-hi)] border border-[var(--zf-orange-line)]"
+            ? "bg-[var(--zf-orange-soft)] text-[var(--zf-orange-text)] border border-[var(--zf-orange-line)]"
             : "bg-[var(--zf-surface-3)] text-[var(--zf-silver)]"
         }`}
       >
@@ -173,14 +173,14 @@ export function PromptLibrary() {
         >
           <span className="font-bold text-[var(--zf-silver)]">เครื่องมือฟรีจาก ZenFlowAI</span>
           <span className="hidden opacity-45 sm:inline">·</span>
-          <span className="text-[var(--zf-orange-hi)]">ใช้ได้ทันทีบนมือถือและคอม</span>
+          <span className="text-[var(--zf-orange-text)]">ใช้ได้ทันทีบนมือถือและคอม</span>
         </span>
         <h1
           style={{ "--i": 1 } as CSSProperties}
           className="zf-hero-step mt-4 text-3xl font-extrabold tracking-tight text-[var(--zf-text)] sm:text-5xl"
         >
           คลังพรอมต์ป้ายยา{" "}
-          <span className="bg-gradient-to-r from-[var(--zf-orange)] to-[var(--zf-orange-hi)] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[var(--zf-orange-ink)] to-[var(--zf-orange-text)] bg-clip-text text-transparent">
             ฟรี 50 แบบ
           </span>
         </h1>
@@ -306,7 +306,7 @@ export function PromptLibrary() {
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="font-mono text-xs font-bold text-[var(--zf-orange-hi)]">
+                  <span className="font-mono text-xs font-bold text-[var(--zf-orange-text)]">
                     #{entry.id}
                   </span>
                   <h3 className="text-base font-bold text-[var(--zf-text)]">{entry.title}</h3>

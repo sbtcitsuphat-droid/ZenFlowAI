@@ -76,13 +76,13 @@ export function AndroidPlayProtectGuide() {
           <span>
             🛡️ วิธีติดตั้งแอป ZenFlowAI บนมือถือ เมื่อ Play Protect บล็อก (พร้อมภาพประกอบทีละขั้น)
           </span>
-          <span className="shrink-0 text-[var(--zf-orange-hi)]">ดูวิธีแก้ ▾</span>
+          <span className="shrink-0 text-[var(--zf-orange-text)]">ดูวิธีแก้ ▾</span>
         </summary>
 
         <div className="mt-4 space-y-5 border-t border-[var(--zf-line)] pt-4 text-xs leading-relaxed text-[var(--zf-text-2)] sm:text-sm">
           {/* Why Play Protect blocks */}
           <div className="rounded-xl border border-[var(--zf-orange-line)]/50 bg-[var(--zf-orange-soft)]/40 p-3.5 text-xs leading-relaxed text-[var(--zf-text)]">
-            <p className="font-bold text-[var(--zf-orange-hi)]">
+            <p className="font-bold text-[var(--zf-orange-text)]">
               ถ้าติดตั้งแล้วขึ้น “แอปถูกบล็อกเพื่อปกป้องอุปกรณ์ของคุณ” ที่มีแค่ปุ่ม “รับทราบ”
             </p>
             <p className="mt-1 text-[var(--zf-text-2)]">
@@ -99,7 +99,7 @@ export function AndroidPlayProtectGuide() {
             <ul className="mt-1.5 list-disc space-y-1 pl-5">
               <li>
                 โหลดแอปจากลิงก์ทางการของ ZenFlowAI เท่านั้น แอปของจริงมีไอคอนโลโก้{" "}
-                <strong className="text-[var(--zf-orange-hi)]">ZenFlowAI สีส้ม</strong>{" "}
+                <strong className="text-[var(--zf-orange-text)]">ZenFlowAI สีส้ม</strong>{" "}
                 ถ้าเห็นไอคอนเป็นหุ่น Android สีเขียวหรือสีฟ้า แปลว่าไม่ใช่ไฟล์ของเรา ให้ลบทิ้ง
               </li>
               <li>
@@ -121,7 +121,7 @@ export function AndroidPlayProtectGuide() {
               <li>แตะ <strong className="text-[var(--zf-text)]">ฟันเฟือง (การตั้งค่า)</strong> มุมขวาบน</li>
               <li>
                 แตะสวิตช์ <strong className="text-[var(--zf-text)]">“สแกนแอปด้วย Play Protect”</strong> ที่เปิดอยู่
-                แล้วกด <strong className="text-[var(--zf-orange-hi)]">หยุดชั่วคราว</strong>{" "}
+                แล้วกด <strong className="text-[var(--zf-orange-text)]">หยุดชั่วคราว</strong>{" "}
                 (การสแกนจะเปิดกลับเองอัตโนมัติในวันพรุ่งนี้)
               </li>
             </ol>
@@ -137,7 +137,7 @@ export function AndroidPlayProtectGuide() {
                   onClick={() => setZoomed(shot)}
                   className="group flex flex-col overflow-hidden rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface)] text-left transition-colors hover:border-[var(--zf-orange-line)]"
                 >
-                  <div className="relative aspect-[9/16] w-full overflow-hidden bg-black/40">
+                  <div className="relative aspect-[9/16] w-full overflow-hidden bg-[var(--zf-sunk)]/40">
                     <Image
                       src={assetUrl(shot.src)}
                       alt={shot.alt}
@@ -147,7 +147,7 @@ export function AndroidPlayProtectGuide() {
                     />
                   </div>
                   <div className="p-2.5">
-                    <span className="inline-block rounded bg-[var(--zf-orange-soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--zf-orange-hi)]">
+                    <span className="inline-block rounded bg-[var(--zf-orange-soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--zf-orange-text)]">
                       ขั้น {shot.step}
                     </span>
                     <p className="mt-1 text-[11px] leading-snug text-[var(--zf-text-2)]">
@@ -177,7 +177,7 @@ export function AndroidPlayProtectGuide() {
                 </li>
                 <li>
                   ถ้าขึ้นหน้า “นักพัฒนาแอปที่ไม่ได้รับการยืนยัน” ให้กด{" "}
-                  <strong className="text-[var(--zf-orange-hi)]">ติดตั้งต่อไป</strong>
+                  <strong className="text-[var(--zf-orange-text)]">ติดตั้งต่อไป</strong>
                 </li>
               </ol>
               <p className="mt-2 text-[11px] text-[var(--zf-text-3)]">
@@ -188,7 +188,7 @@ export function AndroidPlayProtectGuide() {
               <button
                 type="button"
                 onClick={() => setZoomed(STEP2_SHOT)}
-                className="group block w-full overflow-hidden rounded-xl border border-[var(--zf-line)] bg-black/40 transition-colors hover:border-[var(--zf-orange-line)]"
+                className="group block w-full overflow-hidden rounded-xl border border-[var(--zf-line)] bg-[var(--zf-sunk)]/40 transition-colors hover:border-[var(--zf-orange-line)]"
               >
                 <div className="relative aspect-[9/16] w-full overflow-hidden">
                   <Image
@@ -199,7 +199,7 @@ export function AndroidPlayProtectGuide() {
                     className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="bg-[var(--zf-surface)] px-2 py-1.5 text-center text-[10px] font-semibold text-[var(--zf-orange-hi)]">
+                <div className="bg-[var(--zf-surface)] px-2 py-1.5 text-center text-[10px] font-semibold text-[var(--zf-orange-text)]">
                   แตะเพื่อดูภาพขยาย
                 </div>
               </button>
@@ -250,7 +250,7 @@ export function AndroidPlayProtectGuide() {
               href={LINE_SUPPORT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-[var(--zf-orange-hi)] underline underline-offset-2 hover:text-[var(--zf-text)]"
+              className="font-bold text-[var(--zf-orange-text)] underline underline-offset-2 hover:text-[var(--zf-text)]"
             >
               ทักแอดมินทาง LINE ↗
             </a>
@@ -272,7 +272,7 @@ export function AndroidPlayProtectGuide() {
             className="relative flex max-h-[92vh] max-w-sm flex-col overflow-hidden rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-surface)] shadow-2xl"
           >
             <div className="flex items-center justify-between gap-3 border-b border-[var(--zf-line)] px-4 py-2.5">
-              <span className="text-xs font-bold text-[var(--zf-orange-hi)]">
+              <span className="text-xs font-bold text-[var(--zf-orange-text)]">
                 ขั้น {zoomed.step}
               </span>
               <button
@@ -283,7 +283,7 @@ export function AndroidPlayProtectGuide() {
                 ปิด ✕
               </button>
             </div>
-            <div className="overflow-y-auto bg-black/50 p-2">
+            <div className="overflow-y-auto bg-[var(--zf-sunk)]/50 p-2">
               <Image
                 src={assetUrl(zoomed.src)}
                 alt={zoomed.alt}

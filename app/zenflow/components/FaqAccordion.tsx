@@ -25,7 +25,7 @@ export function FaqAccordion() {
                 <span>{faq.question}</span>
                 <span
                   aria-hidden="true"
-                  className="zf-faq-icon shrink-0 font-mono text-lg text-[var(--zf-orange-hi)] group-open:rotate-45"
+                  className="zf-faq-icon shrink-0 font-mono text-lg text-[var(--zf-orange-text)] group-open:rotate-45"
                 >
                   +
                 </span>

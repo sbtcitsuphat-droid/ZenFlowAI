@@ -30,7 +30,7 @@ export function AiQuotaSection() {
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
           <Reveal index={0}>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-1 text-xs font-bold text-[var(--zf-orange-hi)]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-1 text-xs font-bold text-[var(--zf-orange-text)]">
               <span>ข้อมูลจากหน้าเว็บทางการ · อัปเดต 13 ธ.ค. 2569</span>
             </div>
           </Reveal>
@@ -84,7 +84,7 @@ export function AiQuotaSection() {
                   : "border-[var(--zf-line)] bg-[var(--zf-surface)]"
               }`}
             >
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--zf-orange-hi)]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--zf-orange-text)]">
                 {role.tag}
               </p>
               <h3 className="mt-1 text-base font-extrabold text-[var(--zf-text)]">
@@ -135,7 +135,7 @@ export function AiQuotaSection() {
               <span>
                 สูตรจริงของ Google Flow (Omni 1.2 Flash):{" "}
                 <strong className="text-[var(--zf-text)]">10 วิ 720p = 30 เครดิต</strong> ·{" "}
-                <strong className="text-[var(--zf-orange-hi)]">15 วิ 720p = 60 เครดิต</strong> ·{" "}
+                <strong className="text-[var(--zf-orange-text)]">15 วิ 720p = 60 เครดิต</strong> ·{" "}
                 <strong className="text-[var(--zf-text)]">โหลด 720p ฟรี 0 เครดิต</strong>
               </span>
               <span className="font-mono">คำนวณต่อ 1 บัญชี (50/วัน ไม่ทบ + โควตาเดือน)</span>
@@ -143,7 +143,7 @@ export function AiQuotaSection() {
 
             <div className="overflow-x-auto rounded-xl border border-[var(--zf-line)]">
               <table className="w-full min-w-[740px] border-collapse text-left text-xs sm:text-sm">
-                <thead className="bg-[var(--zf-surface-2)] text-[var(--zf-orange-hi)]">
+                <thead className="bg-[var(--zf-surface-2)] text-[var(--zf-orange-text)]">
                   <tr>
                     <th className="px-4 py-3 font-bold">แพ็กเกจ Google Flow</th>
                     <th className="px-4 py-3 font-bold">ราคา/เดือน</th>
@@ -161,10 +161,10 @@ export function AiQuotaSection() {
                         {row.priceText}
                       </td>
                       <td className="px-4 py-3 text-xs">{row.poolText}</td>
-                      <td className="px-4 py-3 font-semibold text-[var(--zf-orange-hi)]">
+                      <td className="px-4 py-3 font-semibold text-[var(--zf-orange-text)]">
                         {row.clips15s720p}
                       </td>
-                      <td className="px-4 py-3 font-semibold text-emerald-400">
+                      <td className="px-4 py-3 font-semibold text-[var(--zf-emerald-400)]">
                         {row.clips10s720p}
                       </td>
                       <td className="px-4 py-3 text-xs">{row.clipsLowOrVeo}</td>
@@ -186,7 +186,7 @@ export function AiQuotaSection() {
                 <strong className="text-[var(--zf-text)]">ChatGPT &amp; Gemini Web:</strong>{" "}
                 ใน ZenFlowAI ใช้ <strong className="text-[var(--zf-text)]">ChatGPT</strong>{" "}
                 สร้างเฉพาะรูปโฆษณา 9:16 (1 ภาพ/งาน · งานคลิปไม่เสียโควตา ChatGPT) ส่วนคิดบทและปกใช้{" "}
-                <strong className="text-emerald-400">Gemini API ฟรีหลายคีย์</strong>{" "}
+                <strong className="text-[var(--zf-emerald-400)]">Gemini API ฟรีหลายคีย์</strong>{" "}
                 และสลับอัตโนมัติเมื่อเต็ม
               </div>
             </div>
@@ -201,7 +201,7 @@ export function AiQuotaSection() {
             className="mt-5 overflow-x-auto rounded-xl border border-[var(--zf-line)]"
           >
             <table className="w-full min-w-[740px] border-collapse text-left text-xs sm:text-sm">
-              <thead className="bg-[var(--zf-surface-2)] text-[var(--zf-orange-hi)]">
+              <thead className="bg-[var(--zf-surface-2)] text-[var(--zf-orange-text)]">
                 <tr>
                   <th className="px-4 py-3 font-bold">ผู้ให้บริการ AI</th>
                   <th className="px-4 py-3 font-bold">แพ็กเกจที่มี</th>
@@ -215,11 +215,11 @@ export function AiQuotaSection() {
                   <tr key={item.service} className="hover:bg-[var(--zf-bg)]/40">
                     <td className="px-4 py-3 font-bold text-[var(--zf-text)]">{item.service}</td>
                     <td className="px-4 py-3 text-xs">{item.tier}</td>
-                    <td className="px-4 py-3 font-mono text-xs text-[var(--zf-orange-hi)]">
+                    <td className="px-4 py-3 font-mono text-xs text-[var(--zf-orange-text)]">
                       {item.priceText}
                     </td>
                     <td className="px-4 py-3 text-xs leading-relaxed">{item.limitsText}</td>
-                    <td className="px-4 py-3 text-xs leading-relaxed text-emerald-300/90">
+                    <td className="px-4 py-3 text-xs leading-relaxed text-[var(--zf-emerald-300)]/90">
                       {item.zenflowNote}
                     </td>
                   </tr>
@@ -247,7 +247,7 @@ export function AiQuotaSection() {
                       : "border-[var(--zf-line)] bg-[var(--zf-bg)]/60"
                 }`}
               >
-                <span className="inline-block rounded-full border border-white/15 bg-black/30 px-2.5 py-0.5 text-[11px] font-bold text-[var(--zf-orange-hi)]">
+                <span className="inline-block rounded-full border border-[var(--zf-ink)]/15 bg-[var(--zf-sunk)]/30 px-2.5 py-0.5 text-[11px] font-bold text-[var(--zf-orange-text)]">
                   {card.badge}
                 </span>
                 <h3 className="mt-2.5 text-base font-extrabold text-[var(--zf-text)]">
