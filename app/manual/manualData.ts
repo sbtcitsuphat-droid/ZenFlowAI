@@ -1,4 +1,4 @@
-// Built by scripts/build-manual-data.py from ZenFlowAI_User_Manual_TH.html (v1.8.1). Do not edit by hand.
+// Built by scripts/build-manual-data.py from ZenFlowAI_User_Manual_TH.html (v1.8.2). Do not edit by hand.
 export type InlineRun =
   | { t: 'text'; v: string }
   | { t: 'k'; v: string }
@@ -519,7 +519,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
   {
     "id": "whats-new",
     "no": "✦",
-    "title": "มีอะไรใหม่ใน v1.8.0",
+    "title": "มีอะไรใหม่ใน v1.8.0 – v1.8.2",
     "summary": "หน้าตาใหม่ทั้งโปรแกรม ใช้งานง่ายขึ้น งาน บัญชี และการตั้งค่าเดิมอยู่ครบ",
     "blocks": [
       {
@@ -834,6 +834,72 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
+            "v": "เพิ่มใน v1.8.2"
+          }
+        ]
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "steps": false,
+        "items": [
+          [
+            {
+              "t": "bold",
+              "v": "สินค้าจากรายการ Shopee ตรงกับที่เลือก"
+            },
+            {
+              "t": "text",
+              "v": " บางลิงก์เคยได้หน้าเข้าสู่ระบบของ Shopee มาแทนสินค้า ตอนนี้โปรแกรมใช้ชื่อและรูปของสินค้าที่คุณเลือก งานเก่าที่ข้อมูลผิดจะหยุดและบอกให้สร้างใหม่"
+            }
+          ],
+          [
+            {
+              "t": "bold",
+              "v": "สลับ AI ได้ในหน้าสร้างงาน"
+            },
+            {
+              "t": "text",
+              "v": " คลิปเลือก Google Flow หรือ Meta AI ส่วนรูปโฆษณาเลือก ChatGPT, Gemini หรือ Muse Image ตัวที่ยังไม่พร้อมจะเป็นสีเทาและบอกสาเหตุ (บทที่ 5)"
+            }
+          ],
+          [
+            {
+              "t": "bold",
+              "v": "เตือนเมื่อบทพูดสั้นไป"
+            },
+            {
+              "t": "text",
+              "v": " ตัวนับใต้ช่องเขียนบทเองบอกว่าควรเพิ่มกี่พยางค์ เพื่อไม่ให้ท้ายคลิปเงียบ (บทที่ 5)"
+            }
+          ],
+          [
+            {
+              "t": "bold",
+              "v": "หมวดสินค้า Shopee เพิ่ม 4 หมวด"
+            },
+            {
+              "t": "text",
+              "v": " ไอที · มือถือและอุปกรณ์เสริม · อุปกรณ์รถยนต์ · ของแม่และเด็ก (บทที่ 6)"
+            }
+          ],
+          [
+            {
+              "t": "bold",
+              "v": "คอมเมนต์ลิงก์บน Facebook"
+            },
+            {
+              "t": "text",
+              "v": " โปรแกรมตรวจว่าเป็นคลิปของคุณก่อนคอมเมนต์ทุกครั้ง ถ้าไม่แน่ใจจะไม่คอมเมนต์ และแจ้งไว้ที่การ์ดงาน"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "h3",
+        "runs": [
+          {
+            "t": "text",
             "v": "เมนูเดิมย้ายไปอยู่ตรงไหน"
           }
         ]
@@ -1109,7 +1175,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "ZenFlowAI_Trial_3Days_v1.8.1.exe"
+                  "v": "ZenFlowAI_Trial_3Days_v1.8.2.exe"
                 }
               ]
             },
@@ -1129,7 +1195,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "Setup_Shopee_Affiliate_Automation_v1.8.1.exe"
+                  "v": "Setup_Shopee_Affiliate_Automation_v1.8.2.exe"
                 }
               ]
             },
@@ -4972,9 +5038,9 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "img": {
           "src": "/manual/meta_length_job.jpg",
           "w": 1016,
-          "h": 509,
+          "h": 521,
           "alt": "เลือกตัวสร้างวิดีโอและความยาวคลิป",
-          "caption": "เลือก Meta AI แล้วเลือกความยาวคลิปของงานนี้ได้ข้าง ๆ",
+          "caption": "กดสลับเป็น Meta AI แล้วเลือกความยาวคลิปของงานนี้ได้ข้าง ๆ",
           "sizeMode": "mid"
         }
       },
@@ -4983,6 +5049,36 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "ordered": false,
         "steps": false,
         "items": [
+          [
+            {
+              "t": "text",
+              "v": "กดปุ่มสลับที่ "
+            },
+            {
+              "t": "bold",
+              "v": "สร้างคลิป"
+            },
+            {
+              "t": "text",
+              "v": " เพื่อเลือก "
+            },
+            {
+              "t": "bold",
+              "v": "Google Flow"
+            },
+            {
+              "t": "text",
+              "v": " หรือ "
+            },
+            {
+              "t": "bold",
+              "v": "Meta AI"
+            },
+            {
+              "t": "text",
+              "v": " สำหรับงานนี้"
+            }
+          ],
           [
             {
               "t": "bold",
@@ -5048,7 +5144,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           [
             {
               "t": "text",
-              "v": "ถ้าเลือก "
+              "v": "ถ้าไม่ได้เปลี่ยน จะใช้ "
             },
             {
               "t": "bold",
@@ -5056,7 +5152,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
             },
             {
               "t": "text",
-              "v": " จะใช้ตามหน้าตั้งค่า (หัวข้อ 4.4) แบบ "
+              "v": " ตามหน้าตั้งค่า (หัวข้อ 4.4) แบบ "
             },
             {
               "t": "bold",
@@ -5065,6 +5161,37 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
             {
               "t": "text",
               "v": " ยาว 15 วินาทีเสมอ"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "ตัวที่เป็น"
+            },
+            {
+              "t": "bold",
+              "v": "สีเทา"
+            },
+            {
+              "t": "text",
+              "v": "และขึ้นว่า "
+            },
+            {
+              "t": "bold",
+              "v": "ไม่พร้อมใช้งาน"
+            },
+            {
+              "t": "text",
+              "v": " กดเพื่อดูสาเหตุ เช่น ยังไม่ได้เข้าสู่ระบบ หรือเครดิตหมด แล้วกดปุ่มแก้ได้ทันที หรือกด "
+            },
+            {
+              "t": "ui",
+              "v": "เลือก … ไว้ก่อน",
+              "o": false
+            },
+            {
+              "t": "text",
+              "v": " แล้วค่อยไปแก้ทีหลัง"
             }
           ],
           [
@@ -5082,6 +5209,17 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
             }
           ]
         ]
+      },
+      {
+        "kind": "figure",
+        "img": {
+          "src": "/manual/image_engine_job.jpg",
+          "w": 1016,
+          "h": 398,
+          "alt": "เลือกตัวสร้างรูปโฆษณา",
+          "caption": "งานที่มีรูปโฆษณา เลือกตัวสร้างรูปได้: ChatGPT (แนะนำ) · Gemini · Muse Image",
+          "sizeMode": "mid"
+        }
       },
       {
         "kind": "h4",
@@ -5146,7 +5284,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "img": {
           "src": "/manual/wiz3.jpg",
           "w": 750,
-          "h": 1100,
+          "h": 1124,
           "alt": "ขั้นที่ 2 ส่วนพรีเซนเตอร์และบทพูด",
           "caption": "พรีเซนเตอร์ และกล่อง “เขียนบทเอง” เมื่อกดเปิด",
           "sizeMode": "mid"
@@ -5206,7 +5344,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
             },
             {
               "t": "text",
-              "v": " ตัวนับใต้ช่องบอกว่าบทพูดทันในความยาวคลิปหรือไม่"
+              "v": " ตัวนับใต้ช่องบอกว่าบทพูดพอดีกับความยาวคลิปหรือไม่ ถ้ายาวไปเสียงท้ายอาจขาด ถ้าสั้นไปช่วงท้ายจะเงียบ และบอกจำนวนพยางค์ที่ควรตัดหรือเพิ่ม"
             }
           ],
           [
@@ -5972,7 +6110,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           [
             {
               "t": "text",
-              "v": "เลือกหมวด (ค่าคอมพิเศษ สินค้าขายดี ฯลฯ) พิมพ์คำค้นแล้วกด "
+              "v": "เลือกหมวด เช่น ค่าคอมพิเศษ สินค้าขายดี ไอที มือถือและอุปกรณ์เสริม อุปกรณ์รถยนต์ หรือของแม่และเด็ก แล้วพิมพ์คำค้นแล้วกด "
             },
             {
               "t": "ui",

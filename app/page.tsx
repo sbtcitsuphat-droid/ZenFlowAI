@@ -202,7 +202,7 @@ export default function ZenFlowHomePage() {
                   <DownloadButton label="ดาวน์โหลดสำหรับ Windows" className="zf-btn zf-glow-btn" />
                 </div>
                 <p className="mt-3 text-sm text-[var(--zf-text-2)]">
-                  รุ่น {INSTALLER_VERSION} ขนาด 181 MB สำหรับ Windows 10 / 11{" "}
+                  รุ่น {INSTALLER_VERSION} ขนาด 182 MB สำหรับ Windows 10 / 11{" "}
                   <Link href="/manual#whats-new" className="font-semibold text-[var(--zf-orange-text)] underline underline-offset-4">
                     ดูของใหม่
                   </Link>
