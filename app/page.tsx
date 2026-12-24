@@ -225,7 +225,7 @@ export default function ZenFlowHomePage() {
 
               <article
                 id="download-android"
-                className="flex scroll-mt-24 flex-col rounded-[20px] border border-[var(--zf-line)] bg-[var(--zf-bg)] p-6 sm:p-8"
+                className="flex scroll-mt-24 flex-col rounded-[20px] border border-[var(--zf-orange-line)] bg-[var(--zf-bg)] p-6 sm:p-8"
               >
                 <Icon name="phone" className="h-9 w-9 text-[var(--zf-orange-text)]" />
                 <h3 className="mt-4 text-2xl font-bold leading-snug">แอปมือถือ Android</h3>
@@ -233,7 +233,7 @@ export default function ZenFlowHomePage() {
                   ทำคลิปและรูปโฆษณา ใส่เพลงกับข้อความ และผูกสินค้า Shopee / TikTok Shop ได้จากมือถือ
                 </p>
                 <div className="mt-6">
-                  <AndroidDownloadButton label="ดาวน์โหลดสำหรับ Android" className="zf-btn zf-ghost-btn" />
+                  <AndroidDownloadButton label="ดาวน์โหลดสำหรับ Android" className="zf-btn zf-glow-btn" />
                 </div>
                 <p className="mt-3 text-sm text-[var(--zf-text-2)]">
                   รุ่น {ANDROID_VERSION} ขนาด {ANDROID_APK_SIZE} สำหรับ Android 8.0 ขึ้นไป
