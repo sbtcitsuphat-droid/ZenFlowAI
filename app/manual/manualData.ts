@@ -1,4 +1,4 @@
-// Built by scripts/build-manual-data.py from new.html (v1.8.0). Do not edit by hand.
+// Built by scripts/build-manual-data.py from ZenFlowAI_User_Manual_TH.html (v1.8.1). Do not edit by hand.
 export type InlineRun =
   | { t: 'text'; v: string }
   | { t: 'k'; v: string }
@@ -773,7 +773,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "text",
-                  "v": "YouTube และ Instagram (ทดลองใช้)"
+                  "v": "YouTube และ Instagram"
                 }
               ]
             },
@@ -1109,7 +1109,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "ZenFlowAI_Trial_3Days_v1.8.0.exe"
+                  "v": "ZenFlowAI_Trial_3Days_v1.8.1.exe"
                 }
               ]
             },
@@ -1129,7 +1129,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "Setup_Shopee_Affiliate_Automation_v1.8.0.exe"
+                  "v": "Setup_Shopee_Affiliate_Automation_v1.8.1.exe"
                 }
               ]
             },
@@ -3354,7 +3354,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "text",
-                  "v": "Instagram Reels · YouTube Shorts (ทดลองใช้)"
+                  "v": "Instagram Reels · YouTube Shorts"
                 }
               ]
             },
@@ -3767,7 +3767,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           },
           {
             "t": "text",
-            "v": " แบบเดิม ส่วน Threads ใช้โทเคนอย่างเดียว ช่องใส่โทเคนอยู่ในกล่อง "
+            "v": " แบบเดิม ส่วน Threads ใช้โทเคนอย่างเดียว ปุ่มเข้าสู่ระบบและการมองเห็นคลิปอยู่ในกล่อง "
           },
           {
             "t": "bold",
@@ -3775,7 +3775,15 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           },
           {
             "t": "text",
-            "v": " ใต้สวิตช์ช่องทาง (กด "
+            "v": " ใต้สวิตช์ช่องทาง ช่องใส่โทเคนพับอยู่ใต้หัวข้อ "
+          },
+          {
+            "t": "bold",
+            "v": "ขั้นสูง: ใช้โทเคนแทนการเข้าสู่ระบบ"
+          },
+          {
+            "t": "text",
+            "v": " ส่วนกล่อง Threads ต้องสลับหน้าตั้งค่าเป็น "
           },
           {
             "t": "ui",
@@ -3784,7 +3792,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           },
           {
             "t": "text",
-            "v": " ก่อนจึงจะเห็น)"
+            "v": " ก่อนจึงจะเห็น"
           }
         ]
       },
@@ -3810,10 +3818,10 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "kind": "figure",
               "img": {
                 "src": "/manual/social.jpg",
-                "w": 1100,
-                "h": 955,
+                "w": 1200,
+                "h": 1219,
                 "alt": "บัญชีโพสต์ Instagram YouTube Threads",
-                "caption": "ช่องกรอกข้อมูล Instagram / YouTube / Threads",
+                "caption": "เข้าสู่ระบบ Instagram / YouTube และช่องกรอกข้อมูล Threads",
                 "sizeMode": "full"
               }
             }
@@ -3852,7 +3860,17 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
             },
             {
               "t": "text",
-              "v": " ใส่ OAuth Client ID, Client Secret และ Refresh Token แล้วเลือกการมองเห็นคลิป (ส่วนตัว / ไม่เป็นสาธารณะ / สาธารณะ)"
+              "v": " ใส่ OAuth Client ID, Client Secret และ Refresh Token"
+            }
+          ],
+          [
+            {
+              "t": "bold",
+              "v": "การมองเห็นคลิปของ YouTube"
+            },
+            {
+              "t": "text",
+              "v": " เลือก ส่วนตัว / ไม่เป็นสาธารณะ / สาธารณะ ใช้กับทั้งแบบเข้าสู่ระบบและแบบโทเคน"
             }
           ],
           [
@@ -3874,15 +3892,15 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           [
             {
               "t": "text",
-              "v": "มุมขวาของแต่ละกล่องบอกว่า "
+              "v": "มุมขวาของกล่อง Instagram และ YouTube บอกว่า "
             },
             {
               "t": "bold",
-              "v": "ยังขาดอะไร"
+              "v": "เข้าสู่ระบบแล้วหรือยัง"
             },
             {
               "t": "text",
-              "v": " คีย์ที่บันทึกแล้วจะแสดงแบบปิดบัง เว้นช่องว่างไว้เพื่อใช้ค่าเดิม หรือกด "
+              "v": " ส่วนกล่อง Threads บอกว่ายังขาดอะไร คีย์ที่บันทึกแล้วจะแสดงแบบปิดบัง เว้นช่องว่างไว้เพื่อใช้ค่าเดิม หรือกด "
             },
             {
               "t": "ui",
@@ -3901,11 +3919,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
-            "v": "เข้าสู่ระบบ YouTube และ Instagram โดยไม่ใช้โทเคน "
-          },
-          {
-            "t": "badge",
-            "v": "ทดลองใช้"
+            "v": "เข้าสู่ระบบ YouTube และ Instagram โดยไม่ใช้โทเคน"
           }
         ],
         "faq": false
@@ -3914,8 +3928,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/web_login.jpg",
-          "w": 670,
-          "h": 614,
+          "w": 609,
+          "h": 705,
           "alt": "การ์ด Instagram Reels และ YouTube Shorts ในหน้าบัญชี",
           "caption": "บัญชี → Instagram Reels และ YouTube Shorts",
           "sizeMode": "mid"
@@ -3976,15 +3990,24 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           [
             {
               "t": "text",
-              "v": "YouTube ตั้งคลิปเป็น "
+              "v": "YouTube โพสต์คลิปเป็น "
             },
             {
               "t": "bold",
-              "v": "ส่วนตัว"
+              "v": "สาธารณะ"
             },
             {
               "t": "text",
-              "v": " ไว้ก่อน เปลี่ยนได้ที่ "
+              "v": " ถ้ายังไม่เคยตั้งค่าไว้ ถ้าค่าที่บันทึกไว้เป็นส่วนตัว การ์ดจะบอกและมีปุ่ม "
+            },
+            {
+              "t": "ui",
+              "v": "เปลี่ยนเป็นสาธารณะ",
+              "o": false
+            },
+            {
+              "t": "text",
+              "v": " เปลี่ยนได้ที่ "
             },
             {
               "t": "ui",
@@ -8682,6 +8705,23 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
                 "v": " ตามประเภทงาน พร้อมดูพรีวิวจอสด (Live Browser Preview) ระหว่างสแกนและโพสต์ได้ทันที"
               }
             ]
+          },
+          {
+            "kind": "p",
+            "runs": [
+              {
+                "t": "text",
+                "v": "กลุ่มที่สแกนเจอใหม่จะ "
+              },
+              {
+                "t": "bold",
+                "v": "ปิดไว้ก่อน"
+              },
+              {
+                "t": "text",
+                "v": " ค้นหาชื่อแล้วเปิดเฉพาะกลุ่มที่ต้องการโพสต์ เปิดหรือปิดทีละหลายกลุ่มได้"
+              }
+            ]
           }
         ]
       },
@@ -10873,7 +10913,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           [
             {
               "t": "text",
-              "v": "Instagram / YouTube / Threads ยังกรอกข้อมูลไม่ครบ ดูมุมขวาของกล่องว่า “ยังขาด” อะไร"
+              "v": "Instagram / YouTube ยังไม่ได้เข้าสู่ระบบ หรือ Threads ยังกรอกข้อมูลไม่ครบ ดูที่มุมขวาของกล่อง"
             }
           ],
           [
