@@ -280,6 +280,11 @@ async function checkLiveEndpoints(meta) {
   await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/tutorial-v1.8.3b.mp4`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/live-demo-v1.8.3b.mp4`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/schedule-demo-v1.8.3b.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/android-guide-v0.9.19.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/setup-smartscreen-gemini-v1.8.4.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/creative-studio-v1.8.4.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/batch-shopee-v1.8.4.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/license-move-guide-v1.8.4.mp4`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_User_Manual_TH.pdf`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_AI_Quota_Estimate_v1.8.3_TH.pdf`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_Details_Pricing_v1.8.3_TH.pdf`, { expectedStatuses: [200] });
