@@ -42,8 +42,6 @@ export const CHRISTMAS_THEME_ENABLED = true;
 // Last moment the ZFA100 code works (Asia/Bangkok UTC+7)
 export const PROMO_END_ISO = "2026-12-31T23:59:59+07:00";
 export const PROMO_END_LABEL = "ถึง 31 ธ.ค. 2569";
-// Lifetime costs 999 THB until this moment and 1,490 THB from 12 January 2027. The shop Worker must switch at the same time.
-export const LIFETIME_PROMO_END_ISO = "2027-01-11T23:59:59+07:00";
 
 // Online checkout (Stripe: card + PromptPay). The license Worker opens the payment page,
 // issues the key after payment and shows it on its own success page.
@@ -109,16 +107,11 @@ export interface PricingTier {
   name: string;
   subtitle: string;
   priceText: string;
-  /** The normal price. Crossed out until LIFETIME_PROMO_END_ISO, then it is the price. */
-  originalPriceText?: string;
-  promoBadge?: string;
   periodLabel: string;
   featured: boolean;
   ctaLabel: string;
   /** Plan id the shop Worker sells: 1m, 3m, 6m or life. */
   buyPlan: string;
-  /** Shown only until LIFETIME_PROMO_END_ISO. */
-  promoHighlight?: string;
   highlights: string[];
 }
 
@@ -201,7 +194,7 @@ export const HIGHLIGHT_CARDS: HighlightCardSpec[] = [
   {
     id: "pricing-privacy",
     badge: "04 · ปลอดภัย & คุ้มค่า",
-    title: "ข้อมูลอยู่ในเครื่อง 100% · โปรขายขาด ฿999",
+    title: "ข้อมูลอยู่ในเครื่อง 100% · ขายขาด ฿999",
     summary: "รองรับทั้ง Windows และ Android สำรองข้อมูลและเข้ารหัสคีย์ในเครื่อง ทดลองฟรี 3 วัน หรือใช้โค้ด ZFA100 ลดเพิ่ม ฿100",
     imageSrc: "/showcase/highlight-pricing-privacy.jpg",
     alt: "ZenFlowAI เริ่มต้นใช้งานง่าย ข้อมูลอยู่ในเครื่องคุณ 100% ทดลองฟรี 3 วัน PRO ตลอดชีพ 999 บาท โค้ด ZFA100 เหลือ 899 บาท",
@@ -654,13 +647,10 @@ export const PRICING_TIERS: PricingTier[] = [
     name: "ขายขาด (Lifetime)",
     subtitle: "จ่ายครั้งเดียวจบ ใช้ได้ตลอดชีพ พร้อมอัปเดตฟรีทุกเวอร์ชัน",
     priceText: "฿999",
-    originalPriceText: "฿1,490",
-    promoBadge: "ลด 33% · ประหยัด ฿491 · ถึง 11 ม.ค. 70",
     periodLabel: "บาท ครั้งเดียว · ไม่มีรายเดือนอีกต่อไป · 1 คีย์ 1 เครื่อง",
     featured: true,
-    ctaLabel: "รับโปร ฿999 ตอนนี้",
+    ctaLabel: "ซื้อขายขาด ฿999",
     buyPlan: "life",
-    promoHighlight: "โปร ฿999 จากปกติ ฿1,490 (ประหยัด ฿491 · ถึง 11 ม.ค. 2570)",
     highlights: [
       ...DESKTOP_FEATURES,
       "อัปเดตเวอร์ชันใหม่ฟรีทุกเวอร์ชันในอนาคต",
@@ -723,13 +713,10 @@ export const MOBILE_PRICING_TIERS: PricingTier[] = [
     name: "ขายขาด (Android ตลอดชีพ)",
     subtitle: "จ่ายครั้งเดียวจบ ใช้บนมือถือ Android ได้ตลอดชีพ พร้อมอัปเดตฟรีทุกเวอร์ชัน",
     priceText: "฿999",
-    originalPriceText: "฿1,490",
-    promoBadge: "ลด 33% · ประหยัด ฿491 · ถึง 11 ม.ค. 70",
     periodLabel: "บาท ครั้งเดียว · ไม่มีรายเดือนอีกต่อไป · 1 คีย์ 1 เครื่อง Android",
     featured: true,
-    ctaLabel: "รับโปร ฿999 ตอนนี้",
+    ctaLabel: "ซื้อขายขาด ฿999",
     buyPlan: "mlife",
-    promoHighlight: "โปร ฿999 จากปกติ ฿1,490 (ประหยัด ฿491 · ถึง 11 ม.ค. 2570)",
     highlights: [
       "จ่ายครั้งเดียว ใช้ได้ตลอดไม่มีรายเดือน",
       "ได้อัปเดตฟรีทุกเวอร์ชันในแอป Android",

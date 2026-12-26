@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   assetUrl,
-  LIFETIME_PROMO_END_ISO,
   PROMO_END_ISO,
   PROMO_END_LABEL,
   SHOP_URL,
@@ -17,7 +16,6 @@ const PROMO_CODE = "ZFA100";
 
 export function PromoSpotlight() {
   const daysLeft = usePromoDaysLeft(PROMO_END_ISO);
-  const lifetimePromoActive = usePromoDaysLeft(LIFETIME_PROMO_END_ISO) !== 0;
   const [productTab, setProductTab] = useState<"desktop" | "mobile">("desktop");
   const [copied, setCopied] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -47,7 +45,7 @@ export function PromoSpotlight() {
 
   const plan3m = productTab === "mobile" ? "m3m" : "3m";
   const planLife = productTab === "mobile" ? "mlife" : "life";
-  const lifePromoPrice = lifetimePromoActive ? "฿899" : "฿1,390";
+  const lifePromoPrice = "฿899";
 
   function handleCopy() {
     navigator.clipboard?.writeText(PROMO_CODE).catch(() => {});
@@ -168,7 +166,7 @@ export function PromoSpotlight() {
                       {lifePromoPrice}
                     </span>
                     <span className="text-sm text-[var(--zf-text-2)]">
-                      จากปกติ <s>฿1,490</s>
+                      จาก <s>฿999</s>
                     </span>
                   </p>
                   <p className="mt-1 text-xs text-[var(--zf-text-2)]">
