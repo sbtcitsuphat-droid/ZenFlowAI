@@ -294,7 +294,7 @@ export function PricingSection() {
         </ul>
 
         <p className="mt-6 text-sm text-[var(--zf-text-2)]">
-          ชำระเงินผ่าน Stripe หากมีปัญหาทัก{" "}
+          ชำระเงินปลอดภัยผ่าน QR พร้อมเพย์หรือบัตร หากมีปัญหาทัก{" "}
           <a
             href={LINE_SUPPORT_URL}
             target="_blank"

@@ -28,7 +28,7 @@ export function AiQuotaSection() {
         <span>
           โควตา AI และจำนวนคลิปที่ทำได้ต่อวัน
           <span className="mt-0.5 block text-sm font-normal text-[var(--zf-text-2)]">
-            Google Flow, Gemini, Meta AI และ ChatGPT ข้อมูลจากหน้าเว็บทางการ อัปเดต 13 ธ.ค. 2569
+            Google Flow, Gemini, Meta AI และ ChatGPT อ้างอิงจากหน้าเว็บทางการ
           </span>
         </span>
         <Icon name="down" />

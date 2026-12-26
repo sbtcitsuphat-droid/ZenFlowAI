@@ -321,7 +321,7 @@ export function KeyPortal() {
         >
           <h2 className="text-lg font-bold text-[var(--zf-text)]">ส่ง License Key ซ้ำเข้าอีเมลเดิม</h2>
           <p className="mt-1 text-xs leading-relaxed text-[var(--zf-text-2)]">
-            กรอกอีเมลที่คุณกรอกไว้ตอนชำระเงินผ่าน Stripe หากมีคำสั่งซื้อที่ยังใช้งานได้ ระบบจะส่งรหัสคีย์ให้ทางอีเมลเดิมทันที (เพื่อความปลอดภัยจำกัดส่งซ้ำได้ 1 ครั้งทุก 10 นาที)
+            กรอกอีเมลที่ใช้ตอนสั่งซื้อ หากมีคำสั่งซื้อที่ยังใช้งานได้ ระบบจะส่งรหัสคีย์ให้ทางอีเมลเดิมทันที
           </p>
 
           <form onSubmit={handleResend} className="mt-5 flex flex-col gap-3 sm:flex-row">
