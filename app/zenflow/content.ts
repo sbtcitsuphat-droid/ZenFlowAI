@@ -1,6 +1,6 @@
-export const APP_VERSION = "v1.8.2";
-export const MANUAL_VERSION = "v1.8.2";
-export const INSTALLER_VERSION = "v1.8.2";
+export const APP_VERSION = "v1.8.3";
+export const MANUAL_VERSION = "v1.8.3";
+export const INSTALLER_VERSION = "v1.8.3";
 export const ANDROID_VERSION = "v0.9.17";
 export const ANDROID_VERSION_CODE = 28;
 export const ANDROID_APK_SIZE = "12.1 MB";
@@ -23,7 +23,7 @@ export function assetUrl(rawPath: string): string {
 }
 
 export const DOWNLOAD_URL =
-  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.8.2.exe";
+  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.8.3.exe";
 export const ANDROID_DOWNLOAD_URL =
   "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/mobile/ZenFlowAI-0.9.17.apk";
 
