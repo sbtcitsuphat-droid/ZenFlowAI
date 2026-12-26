@@ -5,6 +5,7 @@ import { CSSProperties, useEffect, useRef, useState } from "react";
 import { ANDROID_VERSION, assetUrl, CHRISTMAS_THEME_ENABLED, HERO_METRICS, INSTALLER_VERSION, SAMPLE_REELS } from "../content";
 import { ChannelIcon, channelName, POST_CHANNELS } from "./ChannelIcon";
 import { DownloadButton } from "./DownloadButton";
+import { FestiveHeroCorners } from "./FestiveDecor";
 import { Icon } from "./Icon";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -77,8 +78,9 @@ export function HeroSection() {
     "inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-black/70 px-3 text-sm font-semibold text-white hover:bg-black/90";
 
   return (
-    <section>
-      <div className="zf-wrap grid gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[2.4fr_1fr] lg:gap-x-14 xl:gap-x-20">
+    <section className="relative overflow-x-clip">
+      <FestiveHeroCorners />
+      <div className="zf-wrap relative z-10 grid gap-8 pt-12 pb-10 sm:pt-16 sm:pb-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[2.4fr_1fr] lg:gap-x-14 xl:gap-x-20">
         <div className="lg:self-end">
           {CHRISTMAS_THEME_ENABLED && (
             <p style={step(0)} className="zf-hero-step mb-4">
@@ -96,7 +98,9 @@ export function HeroSection() {
             <br />
             แล้วโพสต์ Affiliate
             <br />
-            <span className="text-[var(--zf-orange-text)]">ให้อัตโนมัติ</span>
+            <span className={CHRISTMAS_THEME_ENABLED ? "zf-festive-headline" : "text-[var(--zf-orange-text)]"}>
+              ให้อัตโนมัติ
+            </span>
           </h1>
           <p
             style={step(1)}

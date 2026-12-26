@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { assetUrl, CHRISTMAS_THEME_ENABLED, FACEBOOK_PAGE_URL, LINE_SUPPORT_URL } from "../content";
-import { SantaHatBadge } from "./FestiveDecor";
+import { FestiveFooterBorder, SantaHatBadge } from "./FestiveDecor";
 
 const GROUPS = [
   {
@@ -48,7 +48,8 @@ const LINK_CLASS =
 export function SiteFooter() {
   return (
     <footer className="border-t border-[var(--zf-line)]">
-      <div className="zf-wrap grid gap-10 pt-12 pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:pb-12">
+      <FestiveFooterBorder />
+      <div className="zf-wrap grid gap-10 pt-8 pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:pb-12">
         <div>
           <Link href="/#top" className="inline-flex items-center gap-3">
             <span className="relative inline-flex">
