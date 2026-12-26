@@ -549,7 +549,7 @@ export default function ManualPage() {
           <div>
             <h1 className="zf-h2 text-[clamp(2rem,1.5rem+2vw,3rem)]!">คู่มือ<span className="whitespace-nowrap">การใช้งาน</span> ZenFlowAI</h1>
             <p className="zf-lead">
-              มือใหม่เริ่มจากวิดีโอสอน 3 นาที แล้วเลือกอ่านทีละบท หรือค้นหาเรื่องที่ติดได้ในหน้านี้
+              มือใหม่เริ่มจากวิดีโอสอน 4 นาที แล้วเลือกอ่านทีละบท หรือค้นหาเรื่องที่ติดได้ในหน้านี้
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#manual-reader" className="zf-btn zf-glow-btn">
