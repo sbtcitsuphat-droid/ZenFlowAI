@@ -10,7 +10,6 @@ const GROUPS = [
       { href: "/#samples", label: "ผลงานจริง" },
       { href: "/#features", label: "ความสามารถ" },
       { href: "/#platforms", label: "ช่องทางโพสต์" },
-      { href: "/#reviews", label: "รีวิว & ความมั่นใจ" },
       { href: "/#pricing", label: "ราคา" },
       { href: "/#download", label: "ดาวน์โหลด" },
     ],
