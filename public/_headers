@@ -37,3 +37,15 @@
 
 /ZenFlowAI_User_Manual_TH.pdf
   Cache-Control: public, max-age=3600, must-revalidate
+
+/zenflow-logo.jpg
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=86400
+
+/checkout/*
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=86400
+
+/og-image.png
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=86400
