@@ -705,15 +705,15 @@ export const MOBILE_PRICING_TIERS: PricingTier[] = [
   {
     id: "mobile-half-year",
     name: "6 เดือน (Android)",
-    subtitle: "ประหยัดกว่า 850 บาทเมื่อเทียบกับแพ็กเกจ 1 เดือน",
-    priceText: "฿890",
+    subtitle: "ประหยัดกว่า 1,050 บาทเมื่อเทียบกับแพ็กเกจ 1 เดือน",
+    priceText: "฿690",
     periodLabel: "บาท / 180 วัน · 1 คีย์ 1 เครื่อง Android",
     featured: false,
     ctaLabel: "ซื้อคีย์มือถือ รับคีย์ทันที",
     buyPlan: "m6m",
     highlights: [
       "ใช้ได้ครบทุกฟีเจอร์ในแอปมือถือ ZenFlowAI",
-      "ประหยัด 850 บาท เทียบแพ็กเกจ 1 เดือน",
+      "ประหยัด 1,050 บาท เทียบแพ็กเกจ 1 เดือน",
       "ได้อัปเดตฟรีตลอดอายุแพ็กเกจ",
       "คีย์มือถือแยกจากคีย์คอมพิวเตอร์ Windows",
     ],
