@@ -597,6 +597,13 @@ export const PLATFORM_SPECS: PlatformSpec[] = [
   },
 ];
 
+/** Every paid Windows plan has the same features, so every card lists them. */
+const DESKTOP_FEATURES = [
+  "ใช้ได้ครบทุกฟีเจอร์ใน ZenFlowAI",
+  "สรุปผลรายวันเข้า Telegram / Discord",
+  "ย้ายเครื่องด้วยตัวเองได้ 2 ครั้ง / 30 วัน",
+];
+
 export const PRICING_TIERS: PricingTier[] = [
   {
     id: "monthly",
@@ -608,10 +615,8 @@ export const PRICING_TIERS: PricingTier[] = [
     ctaLabel: "ซื้อเลย รับคีย์ทันที",
     buyPlan: "1m",
     highlights: [
-      "ใช้ได้ครบทุกฟีเจอร์ใน ZenFlowAI",
-      "สรุปผลรายวันเข้า Telegram / Discord",
-      "อัปเดตเวอร์ชันใหม่ฟรี",
-      "ย้ายเครื่องด้วยตัวเองได้ 2 ครั้ง / 30 วัน",
+      ...DESKTOP_FEATURES,
+      "อัปเดตเวอร์ชันใหม่ฟรีตลอดอายุแพ็กเกจ",
     ],
   },
   {
@@ -624,26 +629,24 @@ export const PRICING_TIERS: PricingTier[] = [
     ctaLabel: "ซื้อเลย รับคีย์ทันที",
     buyPlan: "3m",
     highlights: [
-      "ใช้ได้ครบทุกฟีเจอร์ใน ZenFlowAI",
+      ...DESKTOP_FEATURES,
+      "อัปเดตเวอร์ชันใหม่ฟรีตลอดอายุแพ็กเกจ",
       "ประหยัด 480 บาท เทียบแพ็กเกจ 1 เดือน",
-      "สรุปผลรายวันเข้า Telegram / Discord",
-      "ย้ายเครื่องด้วยตัวเองได้ 2 ครั้ง / 30 วัน",
     ],
   },
   {
     id: "half-year",
     name: "6 เดือน",
-    subtitle: "ประหยัดกว่า 850 บาทเมื่อเทียบกับแพ็กเกจ 1 เดือน",
-    priceText: "฿890",
+    subtitle: "ประหยัดกว่า 1,050 บาทเมื่อเทียบกับแพ็กเกจ 1 เดือน",
+    priceText: "฿690",
     periodLabel: "บาท / 180 วัน · 1 คีย์ 1 เครื่อง",
     featured: false,
     ctaLabel: "ซื้อเลย รับคีย์ทันที",
     buyPlan: "6m",
     highlights: [
-      "ใช้ได้ครบทุกฟีเจอร์ใน ZenFlowAI",
-      "ประหยัด 850 บาท เทียบแพ็กเกจ 1 เดือน",
-      "ได้อัปเดตฟรีตลอดอายุแพ็กเกจ",
-      "ย้ายเครื่องด้วยตัวเองได้ 2 ครั้ง / 30 วัน",
+      ...DESKTOP_FEATURES,
+      "อัปเดตเวอร์ชันใหม่ฟรีตลอดอายุแพ็กเกจ",
+      "ประหยัด 1,050 บาท เทียบแพ็กเกจ 1 เดือน",
     ],
   },
   {
@@ -659,10 +662,9 @@ export const PRICING_TIERS: PricingTier[] = [
     buyPlan: "life",
     promoHighlight: "โปร ฿999 จากปกติ ฿1,490 (ประหยัด ฿491 · ถึง 11 ม.ค. 2570)",
     highlights: [
+      ...DESKTOP_FEATURES,
+      "อัปเดตเวอร์ชันใหม่ฟรีทุกเวอร์ชันในอนาคต",
       "จ่ายครั้งเดียว ใช้ได้ตลอดไม่มีรายเดือน",
-      "ได้อัปเดตฟรีทุกเวอร์ชันในอนาคต",
-      "สรุปผลรายวันเข้า Telegram / Discord",
-      "ย้ายเครื่องด้วยตัวเองได้ 2 ครั้ง / 30 วัน",
     ],
   },
 ];

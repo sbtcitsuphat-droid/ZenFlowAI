@@ -104,6 +104,8 @@ export function PricingSection() {
     }
   }
 
+  // While some cards carry the new-customer line, all cards keep its height so the buttons stay level.
+  const showNewCustomerNote = promoActive && purchaseMode === "new" && productTab === "desktop";
   const activeTiers = productTab === "mobile" ? MOBILE_PRICING_TIERS : PRICING_TIERS;
 
   function selectProduct(next: "desktop" | "mobile") {
@@ -237,11 +239,20 @@ export function PricingSection() {
                   )}
                 </div>
 
-                <p className="mt-4 flex flex-wrap items-baseline gap-x-3">
+                <p
+                  className={`mt-4 flex flex-wrap content-start items-baseline gap-x-3 ${
+                    showNewCustomerNote ? "xl:min-h-[87px]" : ""
+                  }`}
+                >
                   <span className="text-5xl font-bold leading-tight tabular-nums">{priceText}</span>
                   {lifetimePromoActive && tier.originalPriceText && (
                     <span className="text-base text-[var(--zf-text-2)]">
                       ปกติ <s>{tier.originalPriceText}</s>
+                    </span>
+                  )}
+                  {promoPrice && showNewCustomerNote && (
+                    <span className="text-base font-semibold text-[var(--zf-orange-text)]">
+                      ลูกค้าใหม่ลด ฿100 เหลือ {promoPrice}
                     </span>
                   )}
                 </p>
