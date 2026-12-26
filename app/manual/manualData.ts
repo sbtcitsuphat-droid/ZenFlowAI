@@ -2083,7 +2083,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "img": {
                 "src": "/manual/license_buy.jpg",
                 "w": 1100,
-                "h": 945,
+                "h": 951,
                 "alt": "หน้าต่างซื้อ / ต่ออายุ License",
                 "caption": "หน้าต่าง “ซื้อ / ต่ออายุ License” (ภาพถ่ายเดือนธันวาคม 2569 แบบตลอดชีพ ฿999 ถึง 11 ม.ค. 2570 และ ฿1,490 ตั้งแต่ 12 ม.ค. 2570)",
                 "sizeMode": "full"
