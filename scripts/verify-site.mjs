@@ -276,8 +276,8 @@ async function checkLiveEndpoints(meta) {
   ]) {
     await checkRemoteUrl(`${LIVE_SITE_URL}${route}`, { expectedStatuses: [200] });
   }
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/beginner-v1.8.1.mp4`, { expectedStatuses: [200] });
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/tutorial-v1.8.1.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/beginner-v1.8.3.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/tutorial-v1.8.3.mp4`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/live-demo-v1.8.0.mp4`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/schedule-demo-v1.8.0.mp4`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_User_Manual_TH.pdf`, { expectedStatuses: [200] });
