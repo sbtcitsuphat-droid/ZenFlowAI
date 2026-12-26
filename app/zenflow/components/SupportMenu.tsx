@@ -125,7 +125,7 @@ export function SupportMenu({ placement }: { placement: "header" | "floating" })
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        aria-label="ถามแอดมินหรือขอความช่วยเหลือ"
+        aria-label="ช่วยเหลือและติดต่อทีมงาน"
         className={`inline-flex items-center justify-center gap-2 border border-[var(--zf-line-strong)] text-[var(--zf-text)] hover:border-[var(--zf-orange-line)] ${
           inHeader
             ? "h-11 min-w-11 whitespace-nowrap rounded-[10px] px-3 text-base font-medium"
@@ -133,7 +133,7 @@ export function SupportMenu({ placement }: { placement: "header" | "floating" })
         }`}
       >
         <Icon name="chat" />
-        <span className={inHeader ? "hidden xl:inline" : "hidden sm:inline"}>ถามแอดมิน</span>
+        <span className={inHeader ? "hidden xl:inline" : "hidden sm:inline"}>ช่วยเหลือ</span>
       </button>
     </div>
   );

@@ -155,7 +155,7 @@ export function Navbar() {
               className="zf-btn zf-ghost-btn col-span-2"
             >
               <Icon name="chat" />
-              ถามแอดมินทาง LINE
+              ช่วยเหลือทาง LINE
             </a>
           </div>
         </nav>

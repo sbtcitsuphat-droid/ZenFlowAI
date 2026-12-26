@@ -7,7 +7,7 @@ export function FaqAccordion() {
       <div className="zf-wrap grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div>
           <h2 className="zf-h2">คำถามที่พบบ่อย</h2>
-          <p className="zf-lead">ไม่เจอคำตอบ กดปุ่มถามแอดมินที่เมนูด้านบนได้ทุกหน้า</p>
+          <p className="zf-lead">ไม่เจอคำตอบ กดปุ่มช่วยเหลือที่เมนูด้านบนได้ทุกหน้า</p>
         </div>
         <div className="divide-y divide-[var(--zf-line)] border-y border-[var(--zf-line)]">
           {FAQ_ENTRIES.map((faq) => (
