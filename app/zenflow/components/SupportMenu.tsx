@@ -36,16 +36,16 @@ export function SupportMenu({ placement }: { placement: "header" | "floating" })
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
-    const onPointerDown = (e: MouseEvent) => {
+    const onPointerDown = (e: PointerEvent) => {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("pointerdown", onPointerDown);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("pointerdown", onPointerDown);
     };
   }, [open]);
 
@@ -64,7 +64,7 @@ export function SupportMenu({ placement }: { placement: "header" | "floating" })
         <div
           role="dialog"
           aria-label="เมนูลัดช่วยเหลือและสอบถาม"
-          className={`${inHeader ? "absolute right-0 top-full mt-2" : "mb-3"} w-72 rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-surface)] p-4 shadow-[0_18px_48px_rgba(0,0,0,calc(0.75*var(--zf-shade)))]`}
+          className={`${inHeader ? "absolute right-0 top-full z-50 mt-2" : "mb-3"} w-72 rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-surface)] p-4 shadow-[0_18px_48px_rgba(0,0,0,calc(0.75*var(--zf-shade)))]`}
         >
           <div className="flex items-center justify-between border-b border-[var(--zf-line)] pb-2.5">
             <div>
@@ -126,7 +126,7 @@ export function SupportMenu({ placement }: { placement: "header" | "floating" })
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label="ช่วยเหลือและติดต่อทีมงาน"
-        className={`inline-flex items-center justify-center gap-2 border border-[var(--zf-line-strong)] text-[var(--zf-text)] hover:border-[var(--zf-orange-line)] ${
+        className={`inline-flex cursor-pointer items-center justify-center gap-2 border border-[var(--zf-line-strong)] text-[var(--zf-text)] hover:border-[var(--zf-orange-line)] ${
           inHeader
             ? "h-11 min-w-11 whitespace-nowrap rounded-[10px] px-3 text-base font-medium"
             : "h-12 min-w-12 rounded-xl bg-[var(--zf-surface)] px-3 text-sm font-semibold shadow-lg sm:px-4"

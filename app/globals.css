@@ -166,6 +166,11 @@ select {
   transition-timing-function: var(--ease-enter);
 }
 
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
 :focus-visible {
   outline: 2px solid var(--zf-orange-text);
   outline-offset: 2px;
