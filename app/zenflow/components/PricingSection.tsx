@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
+  assetUrl,
   LIFETIME_PROMO_END_ISO,
   LINE_SUPPORT_URL,
   MOBILE_PRICING_TIERS,
@@ -177,13 +179,28 @@ export function PricingSection() {
           </div>
         ) : promoActive ? (
           <div
-            id="promo-zfa100"
-            className="mt-5 flex scroll-mt-24 flex-col gap-3 rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-5 py-4 md:flex-row md:items-center md:justify-between"
+            id="pricing-promo"
+            className="mt-5 flex scroll-mt-24 flex-col gap-4 rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-5 py-4 md:flex-row md:items-center md:justify-between"
           >
-            <p className="text-base text-[var(--zf-text)]">
-              <strong className="font-semibold">ลูกค้าใหม่ลดเพิ่ม ฿100</strong> ด้วยโค้ด {PROMO_ZFA100_CODE}{" "}
-              สำหรับแพ็ก 3 เดือนและขายขาด ใช้ได้{PROMO_END_LABEL} กดซื้อจากปุ่มในแพ็กเกจ ระบบใส่โค้ดให้เอง
-            </p>
+            <div className="flex items-center gap-4">
+              <a
+                href="#promo-zfa100"
+                aria-label="ดูโปสเตอร์โปรเด็ด ZenFlowAI โค้ด ZFA100 ขนาดใหญ่"
+                className="hidden h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[var(--zf-orange-line)] shadow-sm transition-transform hover:scale-105 sm:block"
+              >
+                <Image
+                  src={assetUrl("/showcase/promo-zfa100.jpg")}
+                  alt="โปรเด็ด ZenFlowAI โค้ด ZFA100 ลดทันที ฿100"
+                  width={128}
+                  height={128}
+                  className="h-full w-full object-cover"
+                />
+              </a>
+              <p className="text-base text-[var(--zf-text)]">
+                <strong className="font-semibold">ลูกค้าใหม่ลดเพิ่ม ฿100</strong> ด้วยโค้ด {PROMO_ZFA100_CODE}{" "}
+                สำหรับแพ็ก 3 เดือนและขายขาด ใช้ได้{PROMO_END_LABEL} กดซื้อจากปุ่มในแพ็กเกจ ระบบใส่โค้ดให้เอง
+              </p>
+            </div>
             <button
               type="button"
               onClick={handleCopyPromo}

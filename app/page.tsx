@@ -11,6 +11,7 @@ import { HeroSection } from "./zenflow/components/HeroSection";
 import { Icon } from "./zenflow/components/Icon";
 import { Navbar } from "./zenflow/components/Navbar";
 import { PricingSection } from "./zenflow/components/PricingSection";
+import { PromoSpotlight } from "./zenflow/components/PromoSpotlight";
 import { ProgramScreens } from "./zenflow/components/ProgramScreens";
 import { SampleGallery } from "./zenflow/components/SampleGallery";
 import { SiteFooter } from "./zenflow/components/SiteFooter";
@@ -89,6 +90,7 @@ export default function ZenFlowHomePage() {
 
       <main>
         <HeroSection />
+        <PromoSpotlight />
         <SampleGallery />
         <ProgramScreens />
 

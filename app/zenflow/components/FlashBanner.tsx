@@ -22,7 +22,7 @@ export function FlashBanner() {
           {PROMO_END_LABEL}
           {daysLeft !== null && ` (เหลือ ${daysLeft} วัน)`}
         </span>
-        <span className="font-semibold underline underline-offset-4">ดูราคา</span>
+        <span className="font-semibold underline underline-offset-4">ดูโปรส่วนลด</span>
       </span>
     </Link>
   );
