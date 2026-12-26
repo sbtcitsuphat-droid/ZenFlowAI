@@ -780,7 +780,7 @@ export const PROGRAM_SCREENS: ProgramScreen[] = [
   { id: "results", tab: "ผลลัพธ์", caption: "ดูยอดวิว คำสั่งซื้อ และค่าคอมมิชชันของแต่ละคลิป" },
 ];
 
-export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
+const ALL_TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
   {
     id: "beginner-v1.8.3",
     tabLabel: "มือใหม่เริ่มใช้ (03:41)",
@@ -1307,6 +1307,10 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     ],
   },
 ];
+
+/** Off the page until they are remade: their pictures or steps do not match the real app. */
+const HIDDEN_TUTORIAL_IDS = ["android-guide-v0.9.19", "creative-studio-v1.8.4"];
+export const TUTORIAL_VIDEOS = ALL_TUTORIAL_VIDEOS.filter((v) => !HIDDEN_TUTORIAL_IDS.includes(v.id));
 
 export const TUTORIAL_VIDEO: TutorialVideoSpec = TUTORIAL_VIDEOS[0];
 
