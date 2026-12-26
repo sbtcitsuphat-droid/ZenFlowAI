@@ -28,10 +28,10 @@ export const ANDROID_DOWNLOAD_URL =
   "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/mobile/ZenFlowAI-0.9.17.apk";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
-export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.8.2_TH.pdf";
-export const DETAILS_PRICING_PDF_URL = "/ZenFlowAI_Details_Pricing_v1.8.2_TH.pdf";
-export const SALES_SUMMARY_PDF_URL = "/ZenFlowAI_Sales_Summary_v1.8.2_TH.pdf";
-export const SUPPORT_GUIDE_PDF_URL = "/ZenFlowAI_Error_Support_Guide_v1.8.2_TH.pdf";
+export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.8.3_TH.pdf";
+export const DETAILS_PRICING_PDF_URL = "/ZenFlowAI_Details_Pricing_v1.8.3_TH.pdf";
+export const SALES_SUMMARY_PDF_URL = "/ZenFlowAI_Sales_Summary_v1.8.3_TH.pdf";
+export const SUPPORT_GUIDE_PDF_URL = "/ZenFlowAI_Error_Support_Guide_v1.8.3_TH.pdf";
 
 export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
 export const FACEBOOK_PAGE_URL = "https://www.facebook.com/ZenFlowAIByTEPYLIX";

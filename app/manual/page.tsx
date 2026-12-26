@@ -32,9 +32,9 @@ import {
 } from "./manualData";
 
 export const metadata: Metadata = {
-  title: `คู่มือการใช้งาน ZenFlowAI ${MANUAL_VERSION} · ติดตั้งจนโพสต์คลิปแรก (78 หน้า)`,
+  title: `คู่มือการใช้งาน ZenFlowAI ${MANUAL_VERSION} · ติดตั้งจนโพสต์คลิปแรก (82 หน้า)`,
   description:
-    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${MANUAL_VERSION} (78 หน้า บทที่ 00–12) หน้าจอใหม่ทั้งโปรแกรม ตั้งแต่ติดตั้ง ซื้อหรือต่ออายุคีย์ สร้างงานใน 3 ขั้น ดูการทำงานสด คิวงาน ปฏิทินโพสต์ Creative Studio โพสต์ Facebook, TikTok, Instagram, YouTube Shorts, Threads และ Shopee Video รายงานยอดขาย สำรองข้อมูล และวิธีแก้ปัญหาที่พบบ่อย`,
+    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${MANUAL_VERSION} (82 หน้า บทที่ 00–12) หน้าจอใหม่ทั้งโปรแกรม ตั้งแต่ติดตั้ง ซื้อหรือต่ออายุคีย์ สร้างงานใน 3 ขั้น ดูการทำงานสด คิวงาน ปฏิทินโพสต์ Creative Studio โพสต์ Facebook, TikTok, Instagram, YouTube Shorts, Threads และ Shopee Video รายงานยอดขาย สำรองข้อมูล และวิธีแก้ปัญหาที่พบบ่อย`,
   alternates: { canonical: `${SITE_URL}/manual` },
 };
 
@@ -480,7 +480,7 @@ function resolveCategory(id: string): Exclude<ManualCategoryKey, "all"> {
 export default function ManualPage() {
   const pdfResources = [
     {
-      title: `คู่มือฉบับเต็ม (78 หน้า)`,
+      title: `คู่มือฉบับเต็ม (82 หน้า)`,
       desc: "อธิบายครบทุกเมนูตั้งแต่ติดตั้งจนโพสต์จริง",
       href: assetUrl(MANUAL_PDF_URL),
     },
