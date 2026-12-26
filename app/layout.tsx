@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Anuphan, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { FestiveSnowfall } from "./zenflow/components/FestiveDecor";
+import "./season/season.css";
 import { HashScroll } from "./zenflow/components/HashScroll";
 import { SiteAnalytics } from "./zenflow/components/SiteAnalytics";
 import { SourceGuard } from "./zenflow/components/SourceGuard";
 import { SupportMenu } from "./zenflow/components/SupportMenu";
 import { assetUrl, CHRISTMAS_THEME_ENABLED, SITE_URL } from "./zenflow/content";
-import { THEME_COLORS, THEME_INIT_SCRIPT } from "./zenflow/theme";
+import { SEASON_INIT_SCRIPT, THEME_COLORS, THEME_INIT_SCRIPT } from "./zenflow/theme";
 
 const anuphan = Anuphan({
   variable: "--font-anuphan",
@@ -74,7 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${anuphan.variable} ${jakarta.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: CHRISTMAS_THEME_ENABLED ? THEME_INIT_SCRIPT + SEASON_INIT_SCRIPT : THEME_INIT_SCRIPT }} />
       </head>
       <body
         suppressHydrationWarning
@@ -82,7 +82,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       >
         <HashScroll />
         <SourceGuard />
-        <FestiveSnowfall />
         {children}
         <SupportMenu placement="floating" />
         <SiteAnalytics />

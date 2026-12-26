@@ -5,7 +5,7 @@ import { CSSProperties, useEffect, useRef, useState } from "react";
 import { ANDROID_VERSION, assetUrl, CHRISTMAS_THEME_ENABLED, HERO_METRICS, INSTALLER_VERSION, SAMPLE_REELS } from "../content";
 import { ChannelIcon, channelName, POST_CHANNELS } from "./ChannelIcon";
 import { DownloadButton } from "./DownloadButton";
-import { FestiveHeroCorners } from "./FestiveDecor";
+import { ClipSnowCap, HeroSky, HeroSnowGround, HeroTree } from "./FestiveDecor";
 import { Icon } from "./Icon";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -78,16 +78,13 @@ export function HeroSection() {
     "inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-black/70 px-3 text-sm font-semibold text-white hover:bg-black/90";
 
   return (
-    <section className="relative overflow-x-clip">
-      <FestiveHeroCorners />
-      <div className="zf-wrap relative z-10 grid gap-8 pt-12 pb-10 sm:pt-16 sm:pb-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[2.4fr_1fr] lg:gap-x-14 xl:gap-x-20">
+    <section className="zf-hero relative overflow-x-clip">
+      <HeroSky />
+      <div className="zf-hero-body zf-wrap relative z-10 grid gap-8 pt-12 pb-10 sm:pt-16 sm:pb-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[2.4fr_1fr] lg:gap-x-14 xl:gap-x-20">
         <div className="lg:self-end">
           {CHRISTMAS_THEME_ENABLED && (
-            <p style={step(0)} className="zf-hero-step mb-4">
-              <span className="zf-festive-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold">
-                <span aria-hidden="true">🎄</span>
-                <span>Christmas &amp; Year-End · Windows {INSTALLER_VERSION} &amp; Android {ANDROID_VERSION}</span>
-              </span>
+            <p style={step(0)} className="zf-season zf-season-note zf-hero-step mb-3 text-base font-semibold">
+              Christmas &amp; Year-End · Windows {INSTALLER_VERSION} &amp; Android {ANDROID_VERSION}
             </p>
           )}
           <h1
@@ -98,9 +95,7 @@ export function HeroSection() {
             <br />
             แล้วโพสต์ Affiliate
             <br />
-            <span className={CHRISTMAS_THEME_ENABLED ? "zf-festive-headline" : "text-[var(--zf-orange-text)]"}>
-              ให้อัตโนมัติ
-            </span>
+            <span className="text-[var(--zf-headline,var(--zf-orange-text))]">ให้อัตโนมัติ</span>
           </h1>
           <p
             style={step(1)}
@@ -122,9 +117,12 @@ export function HeroSection() {
         </div>
 
         {/* The clips are real output, so they get the room: one large player and the others beside it. */}
-        <figure className="mx-auto w-full max-w-[420px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:w-auto lg:max-w-none">
+        <figure className="relative mx-auto w-full max-w-[420px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:w-auto lg:max-w-none">
+          <HeroTree />
           <div className="flex flex-col gap-3 lg:flex-row">
-          <div className="zf-stage relative aspect-[9/16] w-full overflow-hidden rounded-[20px] bg-black lg:h-[min(760px,calc(100dvh-206px))] lg:min-h-[520px] lg:w-auto">
+          <div className="relative">
+          <ClipSnowCap />
+          <div className="zf-clip zf-stage relative aspect-[9/16] w-full overflow-hidden rounded-[20px] bg-black lg:h-[min(760px,calc(100dvh-206px))] lg:min-h-[520px] lg:w-auto">
             <video
               ref={videoRef}
               src={assetUrl(reel.videoSrc)}
@@ -140,7 +138,7 @@ export function HeroSection() {
               onPause={() => setIsPlaying(false)}
               className="h-full w-full object-cover"
             />
-            <div className="absolute inset-x-3 top-3 flex justify-between gap-2">
+            <div className="zf-clip-buttons absolute inset-x-3 top-3 flex justify-between gap-2">
               <button type="button" onClick={togglePlay} className={controlClass}>
                 <Icon name={isPlaying ? "pause" : "play"} />
                 {isPlaying ? "หยุด" : "เล่น"}
@@ -151,11 +149,12 @@ export function HeroSection() {
               </button>
             </div>
           </div>
+          </div>
 
           <div
             role="group"
             aria-label="เลือกคลิปตัวอย่าง"
-            className="grid grid-cols-5 gap-2 lg:h-[min(760px,calc(100dvh-206px))] lg:min-h-[520px] lg:grid-cols-1 lg:grid-rows-5"
+            className="zf-clip-list grid grid-cols-5 gap-2 lg:h-[min(760px,calc(100dvh-206px))] lg:min-h-[520px] lg:grid-cols-1 lg:grid-rows-5"
           >
             {SAMPLE_REELS.map((item, idx) => (
               <button
@@ -181,12 +180,12 @@ export function HeroSection() {
             ))}
           </div>
           </div>
-          <figcaption className="mt-3 text-base text-[var(--zf-text-2)] lg:max-w-[500px] lg:truncate">
+          <figcaption className="zf-clip-caption mt-3 text-base text-[var(--zf-text-2)] lg:max-w-[500px] lg:truncate">
             <span className="font-semibold text-[var(--zf-text)]">คลิปจริงจากโปรแกรม</span> {reel.title}
           </figcaption>
         </figure>
 
-        <div style={step(3)} className="zf-hero-step border-t lg:self-start border-[var(--zf-line)] pt-5">
+        <div style={step(3)} className="zf-hero-channels zf-hero-step border-t lg:self-start border-[var(--zf-line)] pt-5">
           <p className="text-sm text-[var(--zf-text-3)]">โพสต์ได้ที่</p>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-3 2xl:gap-x-7">
             {POST_CHANNELS.map((id) => (
@@ -199,7 +198,8 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="zf-band">
+      <HeroSnowGround />
+      <div className="zf-snowfield zf-band">
         <dl className="zf-wrap grid grid-cols-2 gap-x-6 gap-y-6 py-7 md:grid-cols-3 lg:grid-cols-5">
           {HERO_METRICS.map((metric) => (
             <div key={metric.label} className="flex flex-col last:max-md:col-span-2">

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { assetUrl, LINE_SUPPORT_URL } from "../content";
-import { FestiveLights, SantaHatBadge } from "./FestiveDecor";
+import { SantaHatBadge } from "./FestiveDecor";
 import { Icon } from "./Icon";
 import { SupportMenu } from "./SupportMenu";
 import { ThemeToggle } from "./ThemeToggle";
@@ -164,7 +164,6 @@ export function Navbar() {
           </div>
         </nav>
       )}
-      <FestiveLights />
     </header>
   );
 }

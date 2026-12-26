@@ -62,7 +62,7 @@ export function PromoSpotlight() {
   return (
     <section id="promo-zfa100" className="zf-section zf-band scroll-mt-20">
       <div className="zf-wrap">
-        <div className="overflow-hidden rounded-[24px] border-2 border-[var(--zf-orange-line)] bg-[var(--zf-bg)] p-5 shadow-[0_20px_55px_rgba(249,115,22,0.12)] sm:p-7 lg:p-8">
+        <div className="zf-gift overflow-hidden rounded-[24px] border-2 border-[var(--zf-orange-line)] bg-[var(--zf-bg)] p-5 shadow-[0_20px_55px_rgba(249,115,22,0.12)] sm:p-7 lg:p-8">
           <div className="grid items-center gap-7 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,480px)_minmax(0,1fr)] lg:gap-10">
             {/* Poster visual highlight */}
             <div className="mx-auto w-full max-w-[460px] lg:max-w-none">
@@ -90,11 +90,10 @@ export function PromoSpotlight() {
             {/* Promo details & 1-click checkout */}
             <div className="flex flex-col">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#dc2626] via-[#ea580c] to-[#f97316] px-3.5 py-1 text-xs font-bold text-white shadow-sm">
-                  <span aria-hidden="true">🎄</span>
+                <span className="inline-flex items-center rounded-full bg-[#f6c667] px-3.5 py-1 text-xs font-bold text-[#3a0a12]">
                   โปรคริสต์มาส &amp; ส่งท้ายปี · ลดทันที ฿100
                 </span>
-                <span className="zf-festive-pill inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold">
+                <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] px-3 py-1 text-xs font-semibold">
                   {PROMO_END_LABEL}
                   {daysLeft !== null && ` · เหลือ ${daysLeft} วัน`}
                 </span>

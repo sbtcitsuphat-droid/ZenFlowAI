@@ -1,0 +1,305 @@
+/* ============================================================
+   Christmas look: a spruce-green night, warm lights, and snow.
+   All of it hangs on <html data-season="christmas">, so without that attribute the site looks as usual.
+   Pictures: scripts/season-art/render.py
+   ============================================================ */
+.zf-season {
+  display: none;
+}
+
+:root[data-season="christmas"] .zf-season {
+  display: block;
+}
+
+:root[data-season="christmas"],
+:root[data-season="christmas"] .zf-stage {
+  --zf-bg: #0b241d;
+  --zf-surface: #113028;
+  --zf-surface-2: #183c32;
+  --zf-surface-3: #22493e;
+  --zf-well: #0b241d;
+  --zf-sunk: #04130e;
+  --zf-line: rgba(216, 240, 229, 0.14);
+  --zf-line-strong: rgba(216, 240, 229, 0.26);
+  --zf-text-2: #bccbc5;
+  --zf-text-3: #a0b3ab;
+  --zf-orange-soft: #40291b; /* opaque: a see-through orange turns olive on green */
+  --zf-fade-1: rgba(9, 32, 26, 0.96);
+  --zf-fade-2: rgba(12, 38, 31, 0.92);
+  --zf-fade-3: rgba(9, 32, 26, 0.92);
+  --zf-candle: #ffd382;
+  --zf-headline: #ffd382;
+}
+
+:root[data-season="christmas"] {
+  --zf-cranberry: #a3182a;
+  --zf-sky: linear-gradient(180deg, #071a14 0%, #0d2c24 52%, #1a4a3d 100%);
+  --zf-snow: #e6f0ee;
+  --zf-flake: rgba(255, 255, 255, 0.8);
+}
+
+:root[data-season="christmas"][data-theme="light"] {
+  --zf-bg: #f1f7f5;
+  --zf-surface: #ffffff;
+  --zf-surface-2: #e7f0ed;
+  --zf-surface-3: #d8e5e0;
+  --zf-well: #f1f7f5;
+  --zf-sunk: #cbdad5;
+  --zf-line: rgba(12, 52, 41, 0.14);
+  --zf-line-strong: rgba(12, 52, 41, 0.3);
+  --zf-text: #10291f;
+  --zf-text-2: #42584f;
+  --zf-text-3: #52675f;
+  --zf-orange-soft: rgba(249, 115, 22, 0.11);
+  --zf-fade-1: rgba(255, 255, 255, 0.96);
+  --zf-fade-2: rgba(255, 255, 255, 0.92);
+  --zf-fade-3: rgba(255, 255, 255, 0.92);
+  --zf-candle: #a3182a;
+  --zf-headline: #b01c2e;
+  --zf-sky: linear-gradient(180deg, #cfe3df 0%, #e4f0ed 55%, #f6faf9 100%);
+  --zf-snow: #ffffff;
+  --zf-flake: rgba(255, 255, 255, 0.95);
+}
+
+.zf-season-note {
+  color: var(--zf-candle);
+}
+
+.zf-festive-banner {
+  background: var(--zf-cranberry, #a3182a);
+  color: #ffffff;
+}
+
+/* ---------- Hero ---------- */
+:root[data-season="christmas"] .zf-hero {
+  --hang: 104px; /* room for the garland above the text */
+  --ground: 96px; /* room for the firs under it */
+  background: var(--zf-sky);
+}
+
+:root[data-season="christmas"] .zf-hero-body {
+  padding-top: var(--hang);
+  padding-bottom: calc(var(--ground) + 28px);
+}
+
+.zf-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.zf-garland {
+  position: absolute;
+  inset: -4px 0 auto;
+  height: 116px;
+  background: url("./garland.webp") center top / 400px auto repeat-x;
+}
+
+.zf-garland-glow {
+  position: absolute;
+  inset: 0;
+  background: url("./garland-glow-a.webp") center top / 400px auto repeat-x;
+  animation: zf-season-twinkle 5s ease-in-out infinite;
+}
+
+.zf-garland-glow-b {
+  background-image: url("./garland-glow-b.webp");
+  animation-delay: -2.5s;
+}
+
+.zf-snowcap {
+  position: absolute;
+  z-index: 1;
+  top: -14px;
+  left: -5px;
+  width: calc(100% + 10px);
+  aspect-ratio: 440 / 62;
+  background: url("./snowcap.webp") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.zf-tree {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: url("./tree.webp") center / contain no-repeat;
+}
+
+.zf-tree-glow {
+  position: absolute;
+  inset: 0;
+  background: url("./tree-glow.webp") center / contain no-repeat;
+  animation: zf-season-twinkle 5s ease-in-out infinite;
+}
+
+.zf-ground {
+  position: relative;
+  height: 0;
+  pointer-events: none;
+}
+
+.zf-ground::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--ground);
+  background: url("./forest.webp") center bottom / auto 100% repeat-x;
+}
+
+:root[data-theme="light"] .zf-ground::before {
+  opacity: 0.8;
+}
+
+.zf-drift {
+  position: absolute;
+  z-index: 11; /* in front of the foot of the tree */
+  inset: auto 0 -1px;
+  width: 100%;
+  height: 40px;
+  fill: var(--zf-snow);
+}
+
+/* The snow hangs over the top of the clip, so its buttons sit a little lower. */
+:root[data-season="christmas"] .zf-clip-buttons {
+  top: 26px;
+}
+
+/* The figures are written on the snow, so this strip is light in both themes. */
+:root[data-season="christmas"] .zf-snowfield {
+  --zf-text: #0f2a21;
+  --zf-text-2: #3f564d;
+  position: relative;
+  z-index: 11; /* the foot of the tree is buried in it */
+  border: 0;
+  background: var(--zf-snow);
+}
+
+@media (max-width: 1279px) {
+  .zf-tree {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root[data-season="christmas"] .zf-hero {
+    --hang: 138px;
+    --ground: 132px;
+  }
+
+  .zf-garland {
+    height: 158px;
+    background-size: 540px auto;
+  }
+
+  .zf-garland-glow {
+    background-size: 540px auto;
+  }
+
+  /* The garland takes some height, so the clip gives it back and still fits the first screen. */
+  :root[data-season="christmas"] :is(.zf-clip, .zf-clip-list) {
+    height: min(740px, calc(100dvh - 268px));
+  }
+}
+
+@media (min-width: 1280px) {
+  /* Keeps the channel names clear of the tree. */
+  :root[data-season="christmas"] .zf-hero-channels {
+    max-width: 640px;
+  }
+
+  /* The tree reaches behind the caption, so the caption gets its own ground. */
+  :root[data-season="christmas"] .zf-clip-caption {
+    width: fit-content;
+    border-radius: 10px;
+    background: var(--zf-bg);
+    padding: 6px 12px;
+  }
+
+  .zf-tree {
+    bottom: calc(-42px - var(--ground));
+    left: 0;
+    width: min(560px, 60dvh);
+    aspect-ratio: 620 / 900;
+    transform: translateX(-54%);
+  }
+}
+
+/* ---------- Offer card and footer ---------- */
+:root[data-season="christmas"] .zf-gift {
+  --zf-bg: #4a0d18;
+  --zf-surface: #5e1523;
+  --zf-surface-2: #70202f;
+  --zf-line: rgba(255, 224, 208, 0.18);
+  --zf-line-strong: rgba(255, 224, 208, 0.34);
+  --zf-text: #fff7ef;
+  --zf-text-2: #f0d4cb;
+  --zf-text-3: #dfb8b0;
+  --zf-orange-text: #ffcf8a;
+  --zf-orange-soft: rgba(255, 196, 110, 0.14);
+  --zf-orange-line: rgba(255, 207, 138, 0.5);
+  color: var(--zf-text);
+  box-shadow: none;
+}
+
+:root[data-season="christmas"] .zf-footer {
+  --ground: 120px;
+  --zf-snow: var(--zf-surface);
+  margin-top: 96px;
+  border-color: transparent;
+  background: var(--zf-surface);
+}
+
+/* ---------- Motion: snow drifts down, lights breathe ---------- */
+/* No flakes behind the text: a white dot next to a Thai letter reads as part of the word. */
+.zf-snowfall {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 60px, transparent 104px);
+}
+
+@media (min-width: 1280px) {
+  .zf-snowfall {
+    mask-image: linear-gradient(#000 90px, transparent 138px), linear-gradient(90deg, transparent 47%, #000 54%);
+  }
+}
+
+.zf-snow {
+  position: absolute;
+  inset: -480px 0 0;
+  animation: zf-season-snow 26s linear infinite;
+  background-image:
+    radial-gradient(circle at 40px 60px, var(--zf-flake) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 210px 150px, var(--zf-flake) 0 1.1px, transparent 1.9px),
+    radial-gradient(circle at 330px 40px, var(--zf-flake) 0 1.9px, transparent 2.9px),
+    radial-gradient(circle at 120px 310px, var(--zf-flake) 0 1.3px, transparent 2.1px),
+    radial-gradient(circle at 390px 260px, var(--zf-flake) 0 1.7px, transparent 2.6px),
+    radial-gradient(circle at 270px 420px, var(--zf-flake) 0 1.2px, transparent 2px);
+  background-size: 440px 480px;
+}
+
+.zf-snow-far {
+  background-size: 300px 480px;
+  background-position: 130px 0;
+  opacity: 0.4;
+  animation-duration: 44s;
+}
+
+@keyframes zf-season-snow {
+  to {
+    transform: translate3d(0, 480px, 0);
+  }
+}
+
+@keyframes zf-season-twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zf-snow {
+    display: none;
+  }
+}

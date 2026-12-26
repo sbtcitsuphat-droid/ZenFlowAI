@@ -36,8 +36,12 @@ export const SUPPORT_GUIDE_PDF_URL = "/ZenFlowAI_Error_Support_Guide_v1.8.3_TH.p
 export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
 export const FACEBOOK_PAGE_URL = "https://www.facebook.com/ZenFlowAIByTEPYLIX";
 
-/** Toggle seasonal Christmas styling across the whole site (easy 1-line off-switch after New Year). */
+/**
+ * Christmas look (app/season). It goes away by itself after CHRISTMAS_THEME_END_ISO, without a new deploy.
+ * Set the switch to false to take it off sooner.
+ */
 export const CHRISTMAS_THEME_ENABLED = true;
+export const CHRISTMAS_THEME_END_ISO = "2027-01-03T23:59:59+07:00";
 
 // Last moment the ZFA100 code works (Asia/Bangkok UTC+7)
 export const PROMO_END_ISO = "2026-12-31T23:59:59+07:00";

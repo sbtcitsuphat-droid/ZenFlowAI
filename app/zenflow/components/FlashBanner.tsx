@@ -20,7 +20,6 @@ export function FlashBanner() {
     >
       <span className="zf-wrap flex min-h-11 flex-wrap items-center justify-center gap-x-2 py-2 text-center text-sm font-medium">
         <span>
-          {CHRISTMAS_THEME_ENABLED && <span aria-hidden="true">🎄 </span>}
           โปรคริสต์มาส &amp; ส่งท้ายปี · ลูกค้าใหม่ใช้โค้ด{" "}
           <strong className={CHRISTMAS_THEME_ENABLED ? "rounded bg-black/25 px-1.5 py-0.5 font-mono text-[#fef08a]" : "text-[var(--zf-orange-text)]"}>
             ZFA100

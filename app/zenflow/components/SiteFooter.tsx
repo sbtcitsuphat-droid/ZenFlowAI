@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { assetUrl, CHRISTMAS_THEME_ENABLED, FACEBOOK_PAGE_URL, LINE_SUPPORT_URL } from "../content";
-import { FestiveFooterBorder, SantaHatBadge } from "./FestiveDecor";
+import { FooterForest } from "./FestiveDecor";
 
 const GROUPS = [
   {
@@ -47,8 +47,8 @@ const LINK_CLASS =
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[var(--zf-line)]">
-      <FestiveFooterBorder />
+    <footer className="zf-footer border-t border-[var(--zf-line)]">
+      <FooterForest />
       <div className="zf-wrap grid gap-10 pt-8 pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:pb-12">
         <div>
           <Link href="/#top" className="inline-flex items-center gap-3">
@@ -60,18 +60,14 @@ export function SiteFooter() {
                 height={48}
                 className="h-12 w-12 rounded-xl object-cover"
               />
-              <SantaHatBadge />
             </span>
             <span className="text-2xl font-extrabold tracking-tight">
               ZenFlow<span className="text-[var(--zf-orange-text)]">AI</span>
             </span>
           </Link>
           {CHRISTMAS_THEME_ENABLED && (
-            <p className="mt-4">
-              <span className="zf-festive-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold">
-                <span aria-hidden="true">🎄</span>
-                สุขสันต์วันคริสต์มาส &amp; สวัสดีปีใหม่ 2570 จากทีมงาน ZenFlowAI
-              </span>
+            <p className="zf-season zf-season-note mt-4 text-base font-semibold">
+              สุขสันต์วันคริสต์มาส &amp; สวัสดีปีใหม่ 2570 จากทีมงาน ZenFlowAI
             </p>
           )}
           <p className="mt-4 max-w-[46ch] text-base text-[var(--zf-text-2)]">
