@@ -5,6 +5,7 @@ import { AndroidPlayProtectGuide } from "./zenflow/components/AndroidPlayProtect
 import { ChannelIcon } from "./zenflow/components/ChannelIcon";
 import { DownloadButton } from "./zenflow/components/DownloadButton";
 import { FaqAccordion } from "./zenflow/components/FaqAccordion";
+import { FeatureHighlightGallery } from "./zenflow/components/FeatureHighlightGallery";
 import { FlashBanner } from "./zenflow/components/FlashBanner";
 import { GuideTabs } from "./zenflow/components/GuideTabs";
 import { HeroSection } from "./zenflow/components/HeroSection";
@@ -97,7 +98,9 @@ export default function ZenFlowHomePage() {
         <section id="features" className="zf-section zf-band">
           <div className="zf-wrap">
             <h2 className="zf-h2">ทำแทนคุณตั้งแต่เลือกสินค้าจนดูยอดขาย</h2>
-            <ul className="mt-8 grid gap-x-12 md:grid-cols-2 xl:grid-cols-3">
+            <p className="zf-lead">สรุปจุดเด่นครบใน 4 ภาพ กดที่แต่ละภาพเพื่อขยายดูรายละเอียดเต็มจอ</p>
+            <FeatureHighlightGallery />
+            <ul className="mt-10 grid gap-x-12 md:grid-cols-2 xl:grid-cols-3">
               {FEATURE_SPECS.map((feature) => (
                 <li key={feature.id} className="border-t border-[var(--zf-line-strong)] py-6">
                   <h3 className="text-xl font-semibold leading-snug">{feature.shortTitle}</h3>

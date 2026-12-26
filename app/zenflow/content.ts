@@ -153,6 +153,60 @@ export interface SamplePosterSpec {
   summary: string;
 }
 
+export interface HighlightCardSpec {
+  id: string;
+  badge: string;
+  title: string;
+  summary: string;
+  imageSrc: string;
+  alt: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+export const HIGHLIGHT_CARDS: HighlightCardSpec[] = [
+  {
+    id: "all-in-one",
+    badge: "01 · ครบจบในแอปเดียว",
+    title: "เลือกสินค้า → ทำคลิป → โพสต์อัตโนมัติ",
+    summary: "ดึงสินค้าจาก Shopee & TikTok Shop สร้างชุดงานสูงสุด 200 งาน พร้อมเสียงพากย์ไทยและตรวจกฎก่อนโพสต์",
+    imageSrc: "/showcase/highlight-all-in-one.jpg",
+    alt: "ZenFlowAI ครบจบในโปรแกรมเดียว เลือกสินค้าจากเว็บในแอป AI สร้างคลิป 10-30 วิ พากย์ไทย ตรวจกฎ โพสต์อัตโนมัติ",
+    ctaLabel: "ลองโหลดฟรี 3 วัน",
+    ctaHref: "#download",
+  },
+  {
+    id: "post-channels",
+    badge: "02 · 6+ ช่องทาง",
+    title: "สร้างคลิป & โพสต์อัตโนมัติทุกแพลตฟอร์ม",
+    summary: "Facebook Reels, TikTok Studio, Instagram Reels, YouTube Shorts, Threads และ Shopee Video ปักสูงสุด 6 ชิ้นพร้อม Sub ID",
+    imageSrc: "/showcase/highlight-post-channels.jpg",
+    alt: "ZenFlowAI สร้างคลิปและโพสต์อัตโนมัติ 6+ ช่องทาง Facebook Reels, TikTok Studio, Instagram Reels, YouTube Shorts, Shopee Video และ Threads",
+    ctaLabel: "ดูวิธีโพสต์แต่ละช่องทาง",
+    ctaHref: "#platforms",
+  },
+  {
+    id: "review-studio",
+    badge: "03 · ตรวจงาน & สตูดิโอ",
+    title: "ตรวจคลิปเทียบสินค้าจริง + Creative Studio",
+    summary: "เช็กภาพ-เสียง ตรวจกฎ AI แก้แคปชัน ตัดต่อ IN/OUT พากย์ทับ ซับไทย 10 ฟอนต์ และภาพซ้อน PiP จบในหน้าเดียว",
+    imageSrc: "/showcase/highlight-review-studio.jpg",
+    alt: "ZenFlowAI ตรวจคลิปเทียบสินค้าจริง แก้ไขจบก่อนปล่อยโพสต์ พร้อม Creative Studio 6 ขั้น และ ZenMix",
+    ctaLabel: "ดูรูปแบบงานที่ทำได้",
+    ctaHref: "#showcase",
+  },
+  {
+    id: "pricing-privacy",
+    badge: "04 · ปลอดภัย & คุ้มค่า",
+    title: "ข้อมูลอยู่ในเครื่อง 100% · โปรขายขาด ฿999",
+    summary: "รองรับทั้ง Windows และ Android สำรอง .db เข้ารหัสคีย์ในเครื่อง ทดลองฟรี 3 วัน หรือใช้โค้ด ZFA100 ลดเพิ่ม ฿100",
+    imageSrc: "/showcase/highlight-pricing-privacy.jpg",
+    alt: "ZenFlowAI เริ่มต้นใช้งานง่าย ข้อมูลอยู่ในเครื่องคุณ 100% ทดลองฟรี 3 วัน PRO ตลอดชีพ 999 บาท โค้ด ZFA100 เหลือ 899 บาท",
+    ctaLabel: "ดูแพ็กเกจราคา",
+    ctaHref: "#pricing",
+  },
+];
+
 export interface TutorialChapterSpec {
   id: string;
   number: string;
