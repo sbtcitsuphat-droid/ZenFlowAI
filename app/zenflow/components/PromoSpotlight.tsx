@@ -92,10 +92,11 @@ export function PromoSpotlight() {
             {/* Promo details & 1-click checkout */}
             <div className="flex flex-col">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--zf-orange)] px-3 py-1 text-xs font-bold text-[#17120d]">
-                  โปรเด็ดลูกค้าใหม่ · ลดทันที ฿100
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#dc2626] via-[#ea580c] to-[#f97316] px-3.5 py-1 text-xs font-bold text-white shadow-sm">
+                  <span aria-hidden="true">🎄</span>
+                  โปรคริสต์มาส &amp; ส่งท้ายปี · ลดทันที ฿100
                 </span>
-                <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-1 text-xs font-semibold text-[var(--zf-orange-text)]">
+                <span className="zf-festive-pill inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold">
                   {PROMO_END_LABEL}
                   {daysLeft !== null && ` · เหลือ ${daysLeft} วัน`}
                 </span>

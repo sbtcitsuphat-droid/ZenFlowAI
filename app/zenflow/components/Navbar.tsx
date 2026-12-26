@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { assetUrl, LINE_SUPPORT_URL } from "../content";
+import { FestiveLights, SantaHatBadge } from "./FestiveDecor";
 import { Icon } from "./Icon";
 import { SupportMenu } from "./SupportMenu";
 import { ThemeToggle } from "./ThemeToggle";
@@ -71,14 +72,17 @@ export function Navbar() {
           onClick={() => setMobileOpen(false)}
           className="flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap"
         >
-          <Image
-            src={assetUrl("/zenflow-logo.jpg")}
-            alt=""
-            width={40}
-            height={40}
-            className="h-10 w-10 rounded-[10px] object-cover"
-            priority
-          />
+          <span className="relative inline-flex">
+            <Image
+              src={assetUrl("/zenflow-logo.jpg")}
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-[10px] object-cover"
+              priority
+            />
+            <SantaHatBadge />
+          </span>
           <span className="text-xl font-extrabold tracking-tight max-[359px]:hidden">
             ZenFlow<span className="text-[var(--zf-orange-text)]">AI</span>
           </span>
@@ -160,6 +164,7 @@ export function Navbar() {
           </div>
         </nav>
       )}
+      <FestiveLights />
     </header>
   );
 }

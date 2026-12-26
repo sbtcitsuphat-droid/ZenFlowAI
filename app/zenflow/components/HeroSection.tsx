@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { CSSProperties, useEffect, useRef, useState } from "react";
-import { assetUrl, HERO_METRICS, SAMPLE_REELS } from "../content";
+import { ANDROID_VERSION, assetUrl, CHRISTMAS_THEME_ENABLED, HERO_METRICS, INSTALLER_VERSION, SAMPLE_REELS } from "../content";
 import { ChannelIcon, channelName, POST_CHANNELS } from "./ChannelIcon";
 import { DownloadButton } from "./DownloadButton";
 import { Icon } from "./Icon";
@@ -80,6 +80,14 @@ export function HeroSection() {
     <section>
       <div className="zf-wrap grid gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[2.4fr_1fr] lg:gap-x-14 xl:gap-x-20">
         <div className="lg:self-end">
+          {CHRISTMAS_THEME_ENABLED && (
+            <p style={step(0)} className="zf-hero-step mb-4">
+              <span className="zf-festive-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold">
+                <span aria-hidden="true">🎄</span>
+                <span>Christmas &amp; Year-End · Windows {INSTALLER_VERSION} &amp; Android {ANDROID_VERSION}</span>
+              </span>
+            </p>
+          )}
           <h1
             style={step(0)}
             className="zf-hero-step text-[clamp(2.125rem,1.3rem+3.1vw,4rem)] font-bold leading-[1.28] text-[var(--zf-text)]"

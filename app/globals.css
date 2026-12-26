@@ -482,3 +482,124 @@ video {
 :root:not([data-theme="light"]) .zf-only-light {
   display: none;
 }
+
+/* ============================================================
+   Seasonal Christmas & Year-End Theme (dark + light compatible)
+   ============================================================ */
+:root[data-season="christmas"] {
+  --zf-xmas-red: #ef4444;
+  --zf-xmas-red-deep: #b91c1c;
+  --zf-xmas-pine: #22c55e;
+  --zf-xmas-gold: #fbbf24;
+  --zf-xmas-wire: rgba(255, 255, 255, 0.22);
+  --zf-xmas-snow: rgba(255, 255, 255, 0.72);
+  --zf-xmas-pill-bg: rgba(220, 38, 38, 0.16);
+  --zf-xmas-pill-border: rgba(248, 113, 113, 0.45);
+  --zf-xmas-pill-text: #fecaca;
+  --zf-xmas-banner-bg: linear-gradient(90deg, rgba(153, 27, 27, 0.92) 0%, rgba(194, 65, 12, 0.92) 52%, rgba(22, 101, 52, 0.9) 100%);
+  --zf-xmas-banner-text: #ffffff;
+}
+
+:root[data-season="christmas"][data-theme="light"] {
+  --zf-bg: #f5f9fd;
+  --zf-surface: #ffffff;
+  --zf-surface-2: #edf4fb;
+  --zf-xmas-red: #c81e1e;
+  --zf-xmas-red-deep: #991b1b;
+  --zf-xmas-pine: #15803d;
+  --zf-xmas-gold: #b45309;
+  --zf-xmas-wire: rgba(120, 53, 15, 0.28);
+  --zf-xmas-snow: rgba(56, 132, 196, 0.48);
+  --zf-xmas-pill-bg: rgba(220, 38, 38, 0.1);
+  --zf-xmas-pill-border: rgba(185, 28, 28, 0.32);
+  --zf-xmas-pill-text: #991b1b;
+  --zf-xmas-banner-bg: linear-gradient(90deg, #b91c1c 0%, #ea580c 52%, #15803d 100%);
+  --zf-xmas-banner-text: #ffffff;
+}
+
+:root[data-season="christmas"] body {
+  background-image:
+    radial-gradient(62rem 28rem at 12% -6%, rgba(220, 38, 38, 0.14), transparent 62%),
+    radial-gradient(56rem 28rem at 88% -4%, rgba(249, 115, 22, 0.13), transparent 60%),
+    radial-gradient(48rem 26rem at 50% 4%, rgba(34, 197, 94, 0.08), transparent 65%);
+  background-repeat: no-repeat;
+}
+
+:root[data-season="christmas"][data-theme="light"] body {
+  background-image:
+    radial-gradient(66rem 32rem at 14% -6%, rgba(147, 197, 253, 0.34), transparent 62%),
+    radial-gradient(58rem 30rem at 86% -4%, rgba(254, 215, 170, 0.42), transparent 60%),
+    radial-gradient(44rem 24rem at 50% 0%, rgba(254, 202, 202, 0.2), transparent 65%);
+  background-repeat: no-repeat;
+}
+
+:root[data-season="christmas"] .zf-band {
+  border-top-color: var(--zf-orange-line);
+}
+
+.zf-festive-pill {
+  border: 1px solid var(--zf-xmas-pill-border, var(--zf-orange-line));
+  background: var(--zf-xmas-pill-bg, var(--zf-orange-soft));
+  color: var(--zf-xmas-pill-text, var(--zf-orange-text));
+}
+
+.zf-festive-banner {
+  background: var(--zf-xmas-banner-bg, var(--zf-orange-soft));
+  color: var(--zf-xmas-banner-text, var(--zf-text));
+}
+
+.zf-snowflake {
+  position: absolute;
+  top: -2rem;
+  color: var(--zf-xmas-snow);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: zf-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes zf-snow-fall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0) rotate(180deg);
+    opacity: 0.34;
+  }
+  90% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(-14px, 104vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.zf-bulb-even {
+  animation: zf-twinkle 2.8s ease-in-out infinite;
+}
+
+.zf-bulb-odd {
+  animation: zf-twinkle 2.8s ease-in-out 1.4s infinite;
+}
+
+@keyframes zf-twinkle {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zf-snow-layer {
+    display: none;
+  }
+}

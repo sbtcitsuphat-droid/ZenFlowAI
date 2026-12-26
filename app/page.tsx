@@ -16,6 +16,7 @@ import { PromoSpotlight } from "./zenflow/components/PromoSpotlight";
 import { ProgramScreens } from "./zenflow/components/ProgramScreens";
 import { SampleGallery } from "./zenflow/components/SampleGallery";
 import { SiteFooter } from "./zenflow/components/SiteFooter";
+import { SocialProofSection } from "./zenflow/components/SocialProofSection";
 import { StudioShowcase } from "./zenflow/components/StudioShowcase";
 import { TutorialSection } from "./zenflow/components/TutorialSection";
 import {
@@ -189,6 +190,7 @@ export default function ZenFlowHomePage() {
 
         <TutorialSection />
         <GuideTabs />
+        <SocialProofSection />
         <PricingSection />
 
         <section id="download" className="zf-section zf-band">

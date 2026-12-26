@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { assetUrl, FACEBOOK_PAGE_URL, LINE_SUPPORT_URL } from "../content";
+import { assetUrl, CHRISTMAS_THEME_ENABLED, FACEBOOK_PAGE_URL, LINE_SUPPORT_URL } from "../content";
+import { SantaHatBadge } from "./FestiveDecor";
 
 const GROUPS = [
   {
@@ -9,6 +10,7 @@ const GROUPS = [
       { href: "/#samples", label: "ผลงานจริง" },
       { href: "/#features", label: "ความสามารถ" },
       { href: "/#platforms", label: "ช่องทางโพสต์" },
+      { href: "/#reviews", label: "รีวิว & ความมั่นใจ" },
       { href: "/#pricing", label: "ราคา" },
       { href: "/#download", label: "ดาวน์โหลด" },
     ],
@@ -50,17 +52,28 @@ export function SiteFooter() {
       <div className="zf-wrap grid gap-10 pt-12 pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:pb-12">
         <div>
           <Link href="/#top" className="inline-flex items-center gap-3">
-            <Image
-              src={assetUrl("/zenflow-logo.jpg")}
-              alt=""
-              width={48}
-              height={48}
-              className="h-12 w-12 rounded-xl object-cover"
-            />
+            <span className="relative inline-flex">
+              <Image
+                src={assetUrl("/zenflow-logo.jpg")}
+                alt=""
+                width={48}
+                height={48}
+                className="h-12 w-12 rounded-xl object-cover"
+              />
+              <SantaHatBadge />
+            </span>
             <span className="text-2xl font-extrabold tracking-tight">
               ZenFlow<span className="text-[var(--zf-orange-text)]">AI</span>
             </span>
           </Link>
+          {CHRISTMAS_THEME_ENABLED && (
+            <p className="mt-4">
+              <span className="zf-festive-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold">
+                <span aria-hidden="true">🎄</span>
+                สุขสันต์วันคริสต์มาส &amp; สวัสดีปีใหม่ 2570 จากทีมงาน ZenFlowAI
+              </span>
+            </p>
+          )}
           <p className="mt-4 max-w-[46ch] text-base text-[var(--zf-text-2)]">
             โปรแกรมบน Windows และแอป Android สำหรับทำคลิปขายของ และโพสต์ Affiliate ให้อัตโนมัติ
           </p>
