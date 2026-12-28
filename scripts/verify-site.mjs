@@ -164,6 +164,11 @@ async function checkOfflineBuild() {
   };
 }
 
+// The site serves installers through /download, the manifests keep the r2.dev links: compare file names.
+function fileName(url) {
+  return new URL(url).pathname.split("/").pop();
+}
+
 async function checkRemoteUrl(url, { expectedStatuses = [200], followRedirects = true, checkRedirectHost = null } = {}) {
   const res = await fetch(url, {
     method: "HEAD",
@@ -190,11 +195,11 @@ async function checkLiveEndpoints(meta) {
   if (meta.downloadUrl) {
     await checkRemoteUrl(meta.downloadUrl, { expectedStatuses: [200] });
     try {
-      const trialUrl = new URL("/version-trial.json", meta.downloadUrl).toString();
+      const trialUrl = `${R2_PUBLIC_URL}/version-trial.json`;
       const res = await fetch(trialUrl, { signal: AbortSignal.timeout(15000) });
       if (res.ok) {
         const manifest = await res.json();
-        if (manifest?.download_url && manifest.download_url !== meta.downloadUrl) {
+        if (manifest?.download_url && fileName(manifest.download_url) !== fileName(meta.downloadUrl)) {
           fail("version-trial.json sync", `website uses ${meta.downloadUrl} but R2 manifest points to ${manifest.download_url}`);
         } else {
           pass("version-trial.json sync", `matches DOWNLOAD_URL (v${manifest?.version || "?"})`);
@@ -210,11 +215,11 @@ async function checkLiveEndpoints(meta) {
   if (meta.androidDownloadUrl) {
     await checkRemoteUrl(meta.androidDownloadUrl, { expectedStatuses: [200] });
     try {
-      const mobileManifestUrl = new URL("/mobile/manifest.json", meta.androidDownloadUrl).toString();
+      const mobileManifestUrl = `${R2_PUBLIC_URL}/mobile/manifest.json`;
       const res = await fetch(mobileManifestUrl, { signal: AbortSignal.timeout(15000) });
       if (res.ok) {
         const manifest = await res.json();
-        if (manifest?.apk_url && manifest.apk_url !== meta.androidDownloadUrl) {
+        if (manifest?.apk_url && fileName(manifest.apk_url) !== fileName(meta.androidDownloadUrl)) {
           fail("mobile/manifest.json sync", `website uses ${meta.androidDownloadUrl} but R2 manifest points to ${manifest.apk_url}`);
         } else {
           pass("mobile/manifest.json sync", `matches ANDROID_DOWNLOAD_URL (v${manifest?.version || "?"})`);

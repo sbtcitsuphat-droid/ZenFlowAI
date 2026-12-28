@@ -22,10 +22,11 @@ export function assetUrl(rawPath: string): string {
   return `${BASE_PATH}${normalized}`;
 }
 
+// Served from R2 by worker/download.js. For a new release change only the file name here.
 export const DOWNLOAD_URL =
-  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/ZenFlowAI_Trial_3Days_v1.8.7.exe";
+  "https://zenflowai.reelflow-studio.workers.dev/download/ZenFlowAI_Trial_3Days_v1.8.7.exe";
 export const ANDROID_DOWNLOAD_URL =
-  "https://pub-3ac1f53135e1429db9c3d3a0bd540314.r2.dev/mobile/ZenFlowAI-0.9.21.apk";
+  "https://zenflowai.reelflow-studio.workers.dev/download/mobile/ZenFlowAI-0.9.21.apk";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
 export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.8.3_TH.pdf";
