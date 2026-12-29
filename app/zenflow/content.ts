@@ -41,7 +41,7 @@ export const FACEBOOK_PAGE_URL = "https://www.facebook.com/ZenFlowAIByTEPYLIX";
  * Christmas look (app/season). It goes away by itself after CHRISTMAS_THEME_END_ISO, without a new deploy.
  * Set the switch to false to take it off sooner.
  */
-export const CHRISTMAS_THEME_ENABLED = true;
+export const CHRISTMAS_THEME_ENABLED = false;
 export const CHRISTMAS_THEME_END_ISO = "2027-01-03T23:59:59+07:00";
 
 // Last moment the ZFA100 code works (Asia/Bangkok UTC+7)

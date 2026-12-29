@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   assetUrl,
+  CHRISTMAS_THEME_ENABLED,
   PROMO_END_ISO,
   PROMO_END_LABEL,
   SHOP_URL,
@@ -90,8 +91,14 @@ export function PromoSpotlight() {
             {/* Promo details & 1-click checkout */}
             <div className="flex flex-col">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center rounded-full bg-[#f6c667] px-3.5 py-1 text-xs font-bold text-[#3a0a12]">
-                  โปรคริสต์มาส &amp; ส่งท้ายปี · ลดทันที ฿100
+                <span
+                  className={
+                    CHRISTMAS_THEME_ENABLED
+                      ? "inline-flex items-center rounded-full bg-[#f6c667] px-3.5 py-1 text-xs font-bold text-[#3a0a12]"
+                      : "inline-flex items-center rounded-full bg-[var(--zf-orange)] px-3.5 py-1 text-xs font-bold text-white"
+                  }
+                >
+                  {CHRISTMAS_THEME_ENABLED ? "โปรคริสต์มาส & ส่งท้ายปี" : "โปรส่งท้ายปี"} · ลดทันที ฿100
                 </span>
                 <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] px-3 py-1 text-xs font-semibold">
                   {PROMO_END_LABEL}
