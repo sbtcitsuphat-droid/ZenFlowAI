@@ -1,11 +1,11 @@
 export const APP_VERSION = "v1.8.7";
 export const MANUAL_VERSION = "v1.8.3";
 export const INSTALLER_VERSION = "v1.8.7";
-export const ANDROID_VERSION = "v0.9.22";
-export const ANDROID_VERSION_CODE = 33;
-export const ANDROID_APK_SIZE = "12.2 MB";
+export const ANDROID_VERSION = "v0.9.23";
+export const ANDROID_VERSION_CODE = 34;
+export const ANDROID_APK_SIZE = "12.4 MB";
 export const ANDROID_SHA256 =
-  "af3b9083a388cbe5bd21258f5b277612df2ef5327c5a9a51b326dfb59463b198";
+  "40a7aca1775c66dfdc94063a9ebe6efc014df07d0f5c47fb593b4b993ba98845";
 
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
 export const SITE_URL = (
@@ -26,7 +26,7 @@ export function assetUrl(rawPath: string): string {
 export const DOWNLOAD_URL =
   "https://zenflowai.reelflow-studio.workers.dev/download/ZenFlowAI_Trial_3Days_v1.8.7.exe";
 export const ANDROID_DOWNLOAD_URL =
-  "https://zenflowai.reelflow-studio.workers.dev/download/mobile/ZenFlowAI-0.9.22.apk";
+  "https://zenflowai.reelflow-studio.workers.dev/download/mobile/ZenFlowAI-0.9.23.apk";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
 export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.8.3_TH.pdf";
