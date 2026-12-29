@@ -1,17 +1,14 @@
 export const APP_VERSION = "v1.8.7";
 export const MANUAL_VERSION = "v1.8.3";
 export const INSTALLER_VERSION = "v1.8.7";
-export const ANDROID_VERSION = "v0.9.25";
-export const ANDROID_VERSION_CODE = 36;
+export const ANDROID_VERSION = "v0.9.26";
+export const ANDROID_VERSION_CODE = 37;
 export const ANDROID_APK_SIZE = "12.4 MB";
 export const ANDROID_SHA256 =
-  "952c66cb5156440546da92fbfbaa2fc67b3a6d2216ca65e1712a66cb1606fa6c";
+  "c552d346165603da8e434c606e07203f072bc50b6a9d7f68b9381de7e1958f75";
 export const ANDROID_WHATS_NEW: string[] = [
-  "คลิปหัวชาร์จและสายชาร์จ: คงรูปทรงขาปลั๊กและหัวสายตามรูปสินค้า และไม่ให้มือเสียบหรือถอดสายในคลิป",
-  "คลิปหัวชาร์จแบบไม่เห็นหน้าคน: ใช้เสียงพากย์นอกจอ ไม่ให้มีคนพูดอยู่ข้างหลัง",
-  "ใส่คีย์ Gemini แล้ว AI จะช่วยบรรยายขาปลั๊กและหัวสายจากรูปจริงลงในบทให้ด้วย",
-  "ตรวจจับผลอัปโหลดแม่นขึ้น: ไม่นับแถบโพสต์เก่าว่าเป็นคลิปที่กำลังอัปโหลดอยู่",
-  "คิวอัตโนมัติปลอดภัยขึ้น: งานที่อาจเสียเครดิตไปแล้วหรือกำลังส่งโพสต์ จะไม่ถูกสั่งทำซ้ำเอง",
+  "หน้าใหม่ \"ประวัติการอัปเดต\" ที่หน้าตั้งค่า: ย้อนอ่านได้ว่าแต่ละเวอร์ชันเพิ่มหรือแก้อะไรบ้าง อ่านได้แม้ไม่มีเน็ต",
+  "หน้าต่างแจ้งอัปเดตบอกครบทุกเวอร์ชันที่ข้ามมา ไม่ใช่แค่เวอร์ชันล่าสุด เริ่มเห็นตั้งแต่การอัปเดตครั้งถัดไป",
 ];
 
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
@@ -33,7 +30,7 @@ export function assetUrl(rawPath: string): string {
 export const DOWNLOAD_URL =
   "https://zenflowai.reelflow-studio.workers.dev/download/ZenFlowAI_Trial_3Days_v1.8.7.exe";
 export const ANDROID_DOWNLOAD_URL =
-  "https://zenflowai.reelflow-studio.workers.dev/download/mobile/ZenFlowAI-0.9.25.apk";
+  "https://zenflowai.reelflow-studio.workers.dev/download/mobile/ZenFlowAI-0.9.26.apk";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
 export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.8.3_TH.pdf";
