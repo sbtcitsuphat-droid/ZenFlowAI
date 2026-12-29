@@ -6,6 +6,13 @@ export const ANDROID_VERSION_CODE = 36;
 export const ANDROID_APK_SIZE = "12.4 MB";
 export const ANDROID_SHA256 =
   "952c66cb5156440546da92fbfbaa2fc67b3a6d2216ca65e1712a66cb1606fa6c";
+export const ANDROID_WHATS_NEW: string[] = [
+  "คลิปหัวชาร์จและสายชาร์จ: คงรูปทรงขาปลั๊กและหัวสายตามรูปสินค้า และไม่ให้มือเสียบหรือถอดสายในคลิป",
+  "คลิปหัวชาร์จแบบไม่เห็นหน้าคน: ใช้เสียงพากย์นอกจอ ไม่ให้มีคนพูดอยู่ข้างหลัง",
+  "ใส่คีย์ Gemini แล้ว AI จะช่วยบรรยายขาปลั๊กและหัวสายจากรูปจริงลงในบทให้ด้วย",
+  "ตรวจจับผลอัปโหลดแม่นขึ้น: ไม่นับแถบโพสต์เก่าว่าเป็นคลิปที่กำลังอัปโหลดอยู่",
+  "คิวอัตโนมัติปลอดภัยขึ้น: งานที่อาจเสียเครดิตไปแล้วหรือกำลังส่งโพสต์ จะไม่ถูกสั่งทำซ้ำเอง",
+];
 
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
 export const SITE_URL = (
@@ -664,6 +671,15 @@ export const PRICING_TIERS: PricingTier[] = [
   },
 ];
 
+const MOBILE_FEATURES = [
+  "ค้นหาสินค้า Shopee วางลิงก์ หรือนำเข้าเป็นชุดจากไฟล์ CSV (สูงสุด 20 ลิงก์/รอบ)",
+  "AI เขียนบทพากย์ไทย แคปชัน และตรวจคำเสี่ยงผิดกฎ (รองรับ AI 7 ค่าย)",
+  "สร้างคลิปพากย์ไทย 10–30 วิ (Google Flow / Meta AI) รูปโฆษณา 9:16 พร้อมตัดต่อและใส่เพลง BGM",
+  "ช่วยโพสต์ 6 ช่องทาง: Shopee Video (ปักหลายชิ้น + Sub ID), TikTok Showcase, Facebook Reels/กลุ่ม, IG Reels, YouTube Shorts",
+  "ตั้งคิวทยอยโพสต์ กำหนดเพดานต่อวัน และเลือกหยุดให้ตรวจก่อนกดโพสต์แยกทีละช่องได้",
+  "คีย์มือถือแยกจากคีย์คอมพิวเตอร์ Windows (ย้ายเครื่องเองได้ 2 ครั้ง / 30 วัน)",
+];
+
 export const MOBILE_PRICING_TIERS: PricingTier[] = [
   {
     id: "mobile-monthly",
@@ -675,10 +691,8 @@ export const MOBILE_PRICING_TIERS: PricingTier[] = [
     ctaLabel: "ซื้อคีย์มือถือ รับคีย์ทันที",
     buyPlan: "m1m",
     highlights: [
-      "สร้างคลิป Reels (Google Flow / Meta AI 10–30 วิ) และรูปโฆษณา 9:16 บนมือถือ",
-      "ตัดต่อใส่เพลง BGM ข้อความหัวข้อ และผูกสินค้า Shopee / TikTok Shop",
-      "อัปเดตเวอร์ชันใหม่ในแอปฟรี",
-      "คีย์มือถือแยกจากคีย์คอมพิวเตอร์ Windows",
+      ...MOBILE_FEATURES,
+      "อัปเดตเวอร์ชันใหม่ในแอปฟรีตลอดอายุแพ็กเกจ",
     ],
   },
   {
@@ -691,10 +705,9 @@ export const MOBILE_PRICING_TIERS: PricingTier[] = [
     ctaLabel: "ซื้อคีย์มือถือ รับคีย์ทันที",
     buyPlan: "m3m",
     highlights: [
-      "ใช้ได้ครบทุกฟีเจอร์ในแอปมือถือ ZenFlowAI",
+      ...MOBILE_FEATURES,
+      "อัปเดตเวอร์ชันใหม่ในแอปฟรีตลอดอายุแพ็กเกจ",
       "ประหยัด 480 บาท เทียบแพ็กเกจ 1 เดือน",
-      "อัปเดตเวอร์ชันใหม่ในแอปฟรี",
-      "คีย์มือถือแยกจากคีย์คอมพิวเตอร์ Windows",
     ],
   },
   {
@@ -707,10 +720,9 @@ export const MOBILE_PRICING_TIERS: PricingTier[] = [
     ctaLabel: "ซื้อคีย์มือถือ รับคีย์ทันที",
     buyPlan: "m6m",
     highlights: [
-      "ใช้ได้ครบทุกฟีเจอร์ในแอปมือถือ ZenFlowAI",
+      ...MOBILE_FEATURES,
+      "อัปเดตเวอร์ชันใหม่ในแอปฟรีตลอดอายุแพ็กเกจ",
       "ประหยัด 1,050 บาท เทียบแพ็กเกจ 1 เดือน",
-      "ได้อัปเดตฟรีตลอดอายุแพ็กเกจ",
-      "คีย์มือถือแยกจากคีย์คอมพิวเตอร์ Windows",
     ],
   },
   {
@@ -723,9 +735,9 @@ export const MOBILE_PRICING_TIERS: PricingTier[] = [
     ctaLabel: "ซื้อขายขาด ฿999",
     buyPlan: "mlife",
     highlights: [
+      ...MOBILE_FEATURES,
+      "อัปเดตเวอร์ชันใหม่ในแอป Android ฟรีตลอดชีพ",
       "จ่ายครั้งเดียว ใช้ได้ตลอดไม่มีรายเดือน",
-      "ได้อัปเดตฟรีทุกเวอร์ชันในแอป Android",
-      "คีย์มือถือแยกจากคีย์คอมพิวเตอร์ Windows",
     ],
   },
 ];
@@ -1327,6 +1339,12 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     question: "โพสต์ลงช่องทางไหนได้บ้าง ตั้งตารางรายวันและดูยอดขายได้ไหม?",
     answer:
       "โพสต์ได้ครบ Facebook Page/Profile/Groups, TikTok Studio (ตั้งเห็นเฉพาะฉันเทสต์ก่อน + ปักตะกร้า), IG Reels, YouTube Shorts, Threads และ Shopee Video ผ่านมือถือ Android (เชื่อมต่อได้ทั้ง USB และ Wi-Fi ช่วยกันโพสต์ได้หลายเครื่อง) พร้อมรายงานยอดขายและยอดวิวในหน้าเดียว",
+  },
+  {
+    id: "android-standalone",
+    question: "ไม่มีคอมพิวเตอร์ ใช้แอปมือถือ Android อย่างเดียวทำอะไรได้บ้าง?",
+    answer:
+      "ทำได้ครบในมือถือ Android 8.0 ขึ้นไปเครื่องเดียว: ค้นหาสินค้า Shopee วางลิงก์ หรือนำเข้า CSV สูงสุด 20 ลิงก์/รอบ ให้ AI (รองรับ 7 ค่าย) เขียนบทและตรวจคำเสี่ยง สร้างคลิป 10–30 วิ ด้วย Google Flow / Meta AI หรือรูปโฆษณา 9:16 ตัดต่อใส่เพลง BGM แล้วจัดคิวช่วยโพสต์ 6 ช่องทาง (Shopee Video ปักหลายชิ้น + Sub ID, TikTok Showcase, Facebook Reels/กลุ่ม, IG Reels, YouTube Shorts) พร้อมเลือกหยุดให้ตรวจก่อนกดโพสต์ได้ ทดลองใช้ฟรี 3 วันไม่ต้องผูกบัตร (คีย์มือถือแยกจากคีย์ Windows)",
   },
   {
     id: "license-update",

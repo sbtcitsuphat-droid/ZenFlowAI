@@ -21,6 +21,7 @@ import { TutorialSection } from "./zenflow/components/TutorialSection";
 import {
   ANDROID_APK_SIZE,
   ANDROID_VERSION,
+  ANDROID_WHATS_NEW,
   FEATURE_SPECS,
   INSTALLER_VERSION,
   LINE_SUPPORT_URL,
@@ -44,7 +45,10 @@ const SYSTEM_REQUIREMENTS = [
       { label: "บัญชีสร้างคลิป/รูป", value: "Google (Google Flow) หรือ Meta AI · ChatGPT" },
       { label: "AI คิดบท", value: "Gemini (แนะนำ · มีโควตาฟรี) หรือค่ายอื่น ๆ รวม 10 ค่าย" },
       { label: "บัญชีร้านค้า", value: "Shopee Affiliate และ TikTok Shop (โชว์เคส)" },
-      { label: "มือถือ Android", value: "เฉพาะเวลาต้องการโพสต์ Shopee Video ผ่านมือถือ" },
+      {
+        label: "มือถือ Android",
+        value: "Android 8.0 ขึ้นไป (ใช้แอปมือถือเดี่ยว ๆ ไม่ต้องมีคอม หรือเชื่อมคอมโพสต์ Shopee Video)",
+      },
       { label: "สิทธิ์การใช้งาน", value: "1 คีย์ต่อ 1 เครื่อง · ย้ายเครื่องเองได้ 2 ครั้ง / 30 วัน" },
     ],
   },
@@ -235,14 +239,27 @@ export default function ZenFlowHomePage() {
                 <Icon name="phone" className="h-9 w-9 text-[var(--zf-orange-text)]" />
                 <h3 className="mt-4 text-2xl font-bold leading-snug">แอปมือถือ Android</h3>
                 <p className="mt-2 text-base text-[var(--zf-text-2)]">
-                  ทำคลิปและรูปโฆษณา ใส่เพลงกับข้อความ และผูกสินค้า Shopee / TikTok Shop ได้จากมือถือ
+                  ทำคลิปพากย์ไทย 10–30 วิ (Google Flow / Meta AI) และรูปโฆษณา 9:16 ตัดต่อใส่เพลง BGM นำเข้าลิงก์ CSV
+                  แล้วจัดคิวช่วยโพสต์ครบ 6 ช่องทาง (Shopee Video ปักหลายชิ้น + Sub ID, TikTok Showcase, Facebook
+                  Reels/กลุ่ม, IG Reels, YouTube Shorts) จบในมือถือไม่ต้องมีคอม
                 </p>
                 <div className="mt-6">
                   <AndroidDownloadButton label="ดาวน์โหลดสำหรับ Android" className="zf-btn zf-glow-btn" />
                 </div>
                 <p className="mt-3 text-sm text-[var(--zf-text-2)]">
-                  รุ่น {ANDROID_VERSION} ขนาด {ANDROID_APK_SIZE} สำหรับ Android 8.0 ขึ้นไป
+                  รุ่น {ANDROID_VERSION} ขนาด {ANDROID_APK_SIZE} สำหรับ Android 8.0 ขึ้นไป · ทดลองฟรี 3 วัน
                 </p>
+                <details className="zf-fold mt-5 border-t border-[var(--zf-line)]">
+                  <summary>
+                    ของใหม่ในแอป Android {ANDROID_VERSION}
+                    <Icon name="down" />
+                  </summary>
+                  <ul className="list-disc space-y-2 pb-2 pl-5 text-base text-[var(--zf-text-2)]">
+                    {ANDROID_WHATS_NEW.map((note) => (
+                      <li key={note}>{note}</li>
+                    ))}
+                  </ul>
+                </details>
                 <AndroidPlayProtectGuide />
               </article>
             </div>
