@@ -49,7 +49,7 @@ export function ProgramScreens() {
             type="button"
             onClick={() => setIsOpen(true)}
             aria-label={`ดูภาพหน้า${screen.tab}เต็มจอ`}
-            className="mt-4 block w-full overflow-hidden rounded-2xl border border-[var(--zf-line-strong)] hover:border-[var(--zf-orange)]"
+            className="zf-card-elevated mt-4 block w-full overflow-hidden rounded-2xl border border-[var(--zf-line-strong)] hover:border-[var(--zf-orange)]"
           >
             {THEMES.map((theme) => (
               <span key={`${screen.id}-${theme}`} className={`zf-only-${theme}`}>

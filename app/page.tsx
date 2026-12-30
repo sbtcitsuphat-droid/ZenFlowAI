@@ -201,7 +201,7 @@ export default function ZenFlowHomePage() {
             <p className="zf-lead">ไม่ต้องผูกบัตรหรือจ่ายก่อน ติดตั้งแล้วกดทดลองใช้ฟรีในโปรแกรมได้ทันที</p>
 
             <div className="mt-8 grid gap-4 lg:grid-cols-2">
-              <article className="flex flex-col rounded-[20px] border border-[var(--zf-orange-line)] bg-[var(--zf-bg)] p-6 sm:p-8">
+              <article className="zf-card-elevated flex flex-col rounded-[22px] border border-[var(--zf-orange-line)] bg-[var(--zf-bg)] p-6 sm:p-8">
                 <Icon name="computer" className="h-9 w-9 text-[var(--zf-orange-text)]" />
                 <h3 className="mt-4 text-2xl font-bold leading-snug">โปรแกรม Windows</h3>
                 <p className="mt-2 text-base text-[var(--zf-text-2)]">
@@ -234,7 +234,7 @@ export default function ZenFlowHomePage() {
 
               <article
                 id="download-android"
-                className="flex scroll-mt-24 flex-col rounded-[20px] border border-[var(--zf-orange-line)] bg-[var(--zf-bg)] p-6 sm:p-8"
+                className="zf-card-elevated flex scroll-mt-24 flex-col rounded-[22px] border border-[var(--zf-orange-line)] bg-[var(--zf-bg)] p-6 sm:p-8"
               >
                 <Icon name="phone" className="h-9 w-9 text-[var(--zf-orange-text)]" />
                 <h3 className="mt-4 text-2xl font-bold leading-snug">แอปมือถือ Android</h3>

@@ -220,16 +220,16 @@ export function PricingSection() {
             return (
               <li
                 key={tier.id}
-                className={`flex flex-col rounded-[20px] bg-[var(--zf-surface)] p-6 ${
+                className={`flex flex-col rounded-[22px] p-6 ${
                   tier.featured
-                    ? "border-2 border-[var(--zf-orange)] max-xl:order-first"
-                    : "border border-[var(--zf-line)]"
+                    ? "zf-card-featured border-2 border-[var(--zf-orange)] max-xl:order-first"
+                    : "zf-card-elevated border border-[var(--zf-line)] bg-[var(--zf-surface)]"
                 }`}
               >
                 <div className="flex min-h-8 items-center justify-between gap-2">
                   <h3 className="text-lg font-semibold">{tier.name}</h3>
                   {tier.featured && (
-                    <span className="shrink-0 rounded-lg bg-[var(--zf-orange-soft)] px-2.5 py-1 text-sm font-semibold text-[var(--zf-orange-text)]">
+                    <span className="shrink-0 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-0.5 text-sm font-semibold text-[var(--zf-orange-text)]">
                       คุ้มที่สุด
                     </span>
                   )}

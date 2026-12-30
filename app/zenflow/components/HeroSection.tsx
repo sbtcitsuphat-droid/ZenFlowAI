@@ -75,27 +75,35 @@ export function HeroSection() {
   }
 
   const controlClass =
-    "inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-black/70 px-3 text-sm font-semibold text-white hover:bg-black/90";
+    "inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-black/80";
 
   return (
-    <section className="zf-hero relative overflow-x-clip">
+    <section className="zf-hero zf-hero-studio relative overflow-x-clip">
       <HeroSky />
-      <div className="zf-hero-body zf-wrap relative z-10 grid gap-8 pt-12 pb-10 sm:pt-16 sm:pb-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[2.4fr_1fr] lg:gap-x-14 xl:gap-x-20">
+      <div className="zf-hero-body zf-wrap relative z-10 grid gap-8 pt-10 pb-10 sm:pt-12 sm:pb-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[2.3fr_1fr] lg:gap-x-14 xl:gap-x-20">
         <div className="lg:self-end">
-          {CHRISTMAS_THEME_ENABLED && (
+          {CHRISTMAS_THEME_ENABLED ? (
             <p style={step(0)} className="zf-season zf-season-note zf-hero-step mb-3 text-base font-semibold">
               Christmas &amp; Year-End · Windows {INSTALLER_VERSION} &amp; Android {ANDROID_VERSION}
+            </p>
+          ) : (
+            <p
+              style={step(0)}
+              className="zf-hero-step mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3.5 py-1 text-sm font-semibold text-[var(--zf-orange-text)]"
+            >
+              <span className="h-2 w-2 rounded-full bg-[var(--zf-ok)]" aria-hidden="true" />
+              Windows {INSTALLER_VERSION} · Android {ANDROID_VERSION}
             </p>
           )}
           <h1
             style={step(0)}
-            className="zf-hero-step text-[clamp(2.125rem,1.3rem+3.1vw,4rem)] font-bold leading-[1.28] text-[var(--zf-text)]"
+            className="zf-hero-step text-[clamp(2.125rem,1.3rem+3.1vw,4rem)] font-bold leading-[1.22] tracking-[-0.02em] text-[var(--zf-text)]"
           >
             สร้างคลิปขายของ
             <br />
             แล้วโพสต์ Affiliate
             <br />
-            <span className="text-[var(--zf-headline,var(--zf-orange-text))]">ให้อัตโนมัติ</span>
+            <span className="zf-headline-accent">ให้อัตโนมัติ</span>
           </h1>
           <p
             style={step(1)}
@@ -122,7 +130,7 @@ export function HeroSection() {
           <div className="flex flex-col gap-3 lg:flex-row">
           <div className="relative">
           <ClipSnowCap />
-          <div className="zf-clip zf-stage relative aspect-[9/16] w-full overflow-hidden rounded-[20px] bg-black lg:h-[min(760px,calc(100dvh-206px))] lg:min-h-[520px] lg:w-auto">
+          <div className="zf-clip zf-clip-frame zf-stage relative aspect-[9/16] w-full overflow-hidden rounded-[22px] bg-black lg:h-[min(680px,calc(100dvh-232px))] lg:min-h-[500px] lg:w-auto">
             <video
               ref={videoRef}
               src={assetUrl(reel.videoSrc)}
@@ -154,7 +162,7 @@ export function HeroSection() {
           <div
             role="group"
             aria-label="เลือกคลิปตัวอย่าง"
-            className="zf-clip-list grid grid-cols-5 gap-2 lg:h-[min(760px,calc(100dvh-206px))] lg:min-h-[520px] lg:grid-cols-1 lg:grid-rows-5"
+            className="zf-clip-list grid grid-cols-5 gap-2.5 lg:h-[min(680px,calc(100dvh-232px))] lg:min-h-[500px] lg:grid-cols-1 lg:grid-rows-5"
           >
             {SAMPLE_REELS.map((item, idx) => (
               <button
@@ -163,10 +171,10 @@ export function HeroSection() {
                 onClick={() => selectReel(idx)}
                 aria-pressed={idx === activeIdx}
                 aria-label={`ดูคลิป ${item.title}`}
-                className={`relative min-h-0 overflow-hidden rounded-xl max-lg:aspect-[3/4] lg:aspect-square ${
+                className={`relative min-h-0 overflow-hidden rounded-xl transition-all duration-200 max-lg:aspect-[3/4] lg:aspect-square ${
                   idx === activeIdx
-                    ? "outline-3 outline-offset-[-3px] outline-[var(--zf-orange)]"
-                    : "opacity-75 hover:opacity-100"
+                    ? "scale-[1.03] shadow-lg outline-3 outline-offset-[-3px] outline-[var(--zf-orange)]"
+                    : "opacity-70 ring-1 ring-[var(--zf-line)] hover:scale-[1.02] hover:opacity-100"
                 }`}
               >
                 <Image
@@ -186,10 +194,13 @@ export function HeroSection() {
         </figure>
 
         <div style={step(3)} className="zf-hero-channels zf-hero-step border-t lg:self-start border-[var(--zf-line)] pt-5">
-          <p className="text-sm text-[var(--zf-text-3)]">โพสต์ได้ที่</p>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-3 2xl:gap-x-7">
+          <p className="text-sm font-medium text-[var(--zf-text-3)]">รองรับโพสต์อัตโนมัติ</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
             {POST_CHANNELS.map((id) => (
-              <li key={id} className="flex items-center gap-2 text-base font-medium text-[var(--zf-text)]">
+              <li
+                key={id}
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--zf-line)] bg-[var(--zf-surface)] px-3.5 py-1.5 text-sm font-medium text-[var(--zf-text)] shadow-xs"
+              >
                 <ChannelIcon id={id} />
                 {channelName(id)}
               </li>
@@ -200,11 +211,11 @@ export function HeroSection() {
 
       <HeroSnowGround />
       <div className="zf-snowfield zf-band">
-        <dl className="zf-wrap grid grid-cols-2 gap-x-6 gap-y-6 py-7 md:grid-cols-3 lg:grid-cols-5">
+        <dl className="zf-wrap grid grid-cols-2 gap-x-6 gap-y-6 py-7 md:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-[var(--zf-line)]">
           {HERO_METRICS.map((metric) => (
-            <div key={metric.label} className="flex flex-col last:max-md:col-span-2">
-              <dt className="order-2 mt-0.5 text-base font-semibold text-[var(--zf-text)]">{metric.label}</dt>
-              <dd className="order-1 text-3xl font-bold tabular-nums text-[var(--zf-text)]">{metric.value}</dd>
+            <div key={metric.label} className="flex flex-col last:max-md:col-span-2 lg:px-6 lg:first:pl-0 lg:last:pr-0">
+              <dt className="order-2 mt-1 text-base font-semibold text-[var(--zf-text)]">{metric.label}</dt>
+              <dd className="order-1 text-3xl font-bold tracking-tight tabular-nums text-[var(--zf-orange-text)]">{metric.value}</dd>
               <dd className="order-3 mt-0.5 text-sm text-[var(--zf-text-2)]">{metric.detail}</dd>
             </div>
           ))}

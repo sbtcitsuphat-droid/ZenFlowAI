@@ -88,14 +88,16 @@ export function SampleGallery() {
                   onClick={() => setLightboxIndex(idx)}
                   className="group block w-full rounded-2xl text-left"
                 >
-                  <Image
-                    src={assetUrl(poster.imageSrc)}
-                    alt=""
-                    width={576}
-                    height={1024}
-                    loading="lazy"
-                    className="aspect-[9/16] w-full rounded-2xl border border-[var(--zf-line)] object-cover"
-                  />
+                  <span className="zf-card-elevated block overflow-hidden rounded-2xl border border-[var(--zf-line)]">
+                    <Image
+                      src={assetUrl(poster.imageSrc)}
+                      alt=""
+                      width={576}
+                      height={1024}
+                      loading="lazy"
+                      className="aspect-[9/16] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </span>
                   <span className="mt-2.5 line-clamp-2 text-base font-semibold leading-snug group-hover:text-[var(--zf-orange-text)]">
                     {poster.title}
                   </span>

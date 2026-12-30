@@ -65,7 +65,7 @@ export function Navbar() {
   }, [page]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--zf-line)] bg-[var(--zf-bg)]">
+    <header className="zf-header-glass sticky top-0 z-50 border-b border-[var(--zf-line)]">
       <div className="zf-wrap flex h-[68px] items-center justify-between gap-3">
         <Link
           href="/#top"
@@ -78,7 +78,7 @@ export function Navbar() {
               alt=""
               width={40}
               height={40}
-              className="h-10 w-10 rounded-[10px] object-cover"
+              className="h-10 w-10 rounded-[11px] object-cover ring-1 ring-[var(--zf-line-strong)]"
               priority
             />
             <SantaHatBadge />
