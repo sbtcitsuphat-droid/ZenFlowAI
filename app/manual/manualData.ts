@@ -3255,7 +3255,23 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
-            "v": "รองรับ Gemini, KIE, DeepSeek, Typhoon, Cloudflare, OpenAI, Claude, Qwen, Grok และ OpenRouter ส่วน "
+            "v": "รองรับ Gemini, KIE, DeepSeek, Typhoon, Cloudflare, OpenAI, Claude, Qwen, Grok, OpenRouter รวมถึง "
+          },
+          {
+            "t": "bold",
+            "v": "AiPASS Bridge"
+          },
+          {
+            "t": "text",
+            "v": " และ "
+          },
+          {
+            "t": "bold",
+            "v": "Custom API (OpenAI-Compatible)"
+          },
+          {
+            "t": "text",
+            "v": " ส่วน "
           },
           {
             "t": "bold",
@@ -3272,6 +3288,172 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           {
             "t": "text",
             "v": " มีปุ่มไปใส่คีย์ ElevenLabs / Fish Audio ใน Creative Studio (ไม่บังคับ)"
+          }
+        ]
+      },
+      {
+        "kind": "h4",
+        "runs": [
+          {
+            "t": "text",
+            "v": "เชื่อมต่อ AiPASS ด้วยตัวเชื่อมในตัว ZenFlowAI (ไม่ต้องลง Node.js)"
+          }
+        ],
+        "faq": false
+      },
+      {
+        "kind": "p",
+        "runs": [
+          {
+            "t": "text",
+            "v": "ZenFlowAI มีเซิร์ฟเวอร์ "
+          },
+          {
+            "t": "bold",
+            "v": "AiPASS Bridge ฝังอยู่ในตัวโปรแกรมแล้ว"
+          },
+          {
+            "t": "text",
+            "v": " ลูกค้าไม่ต้องติดตั้ง Node.js และไม่ต้องเปิดจอคำสั่งแยก เพียงติดตั้งส่วนขยาย Chrome ชื่อ "
+          },
+          {
+            "t": "bold",
+            "v": "ZenFlowAI AiPASS Connector"
+          },
+          {
+            "t": "text",
+            "v": " ครั้งเดียวแล้วเปิดหน้า AiPASS ทิ้งไว้ ก็ใช้งานโมเดลในบัญชี AiPASS ของคุณได้ทันที"
+          }
+        ]
+      },
+      {
+        "kind": "list",
+        "ordered": true,
+        "steps": true,
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "เปิดโปรแกรม ZenFlowAI ไปที่หน้าตั้งค่า AI → ในข้อ 2 กดเลือกค่าย "
+            },
+            {
+              "t": "bold",
+              "v": "AiPASS"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "กดปุ่ม "
+            },
+            {
+              "t": "ui",
+              "v": "เปิดโฟลเดอร์ Extension",
+              "o": false
+            },
+            {
+              "t": "text",
+              "v": " ในโปรแกรม หรือดาวน์โหลดไฟล์ส่วนขยายโดยตรงจากหน้าเว็บที่ "
+            },
+            {
+              "t": "link",
+              "v": "ZenFlowAI-AiPASS-Connector-Extension.zip",
+              "href": "/ZenFlowAI-AiPASS-Connector-Extension.zip"
+            },
+            {
+              "t": "text",
+              "v": " แล้วแตกไฟล์ไว้ในเครื่อง"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "เปิด Google Chrome พิมพ์ "
+            },
+            {
+              "t": "bold",
+              "v": "chrome://extensions"
+            },
+            {
+              "t": "text",
+              "v": " → เปิดสวิตช์ "
+            },
+            {
+              "t": "bold",
+              "v": "โหมดนักพัฒนา (Developer mode)"
+            },
+            {
+              "t": "text",
+              "v": " มุมขวาบน → กด "
+            },
+            {
+              "t": "ui",
+              "v": "โหลดส่วนขยายที่แตกไฟล์แล้ว",
+              "o": false
+            },
+            {
+              "t": "text",
+              "v": " แล้วเลือกโฟลเดอร์ "
+            },
+            {
+              "t": "bold",
+              "v": "zenflow_aipass_connector"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "เปิดแท็บ "
+            },
+            {
+              "t": "link",
+              "v": "https://de.aipass.net/chat",
+              "href": "https://de.aipass.net/chat"
+            },
+            {
+              "t": "text",
+              "v": " และล็อกอินบัญชี AiPASS ของคุณทิ้งไว้ (กดไอคอนส่วนขยายบนแถบ Chrome เพื่อตรวจไฟสีเขียว 2 ดวง: เชื่อมโปรแกรม ZenFlowAI แล้ว และพบแท็บ AiPASS แล้ว)"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "กลับมาที่หน้าตั้งค่า AiPASS ใน ZenFlowAI กด "
+            },
+            {
+              "t": "ui",
+              "v": "ใช้ Bridge ในตัวอัตโนมัติ",
+              "o": true
+            },
+            {
+              "t": "text",
+              "v": " → กด "
+            },
+            {
+              "t": "ui",
+              "v": "ทดสอบคีย์ของค่ายนี้",
+              "o": false
+            },
+            {
+              "t": "text",
+              "v": " เพื่อดึงรายชื่อโมเดลสดจากบัญชีของคุณ แล้วกดบันทึกเพื่อเริ่มใช้งานได้ทันที"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "box",
+        "tone": "note",
+        "title": "ความปลอดภัยและการใช้งานร่วมกับ Bridge เดิม",
+        "blocks": [
+          {
+            "kind": "p",
+            "runs": [
+              {
+                "t": "text",
+                "v": "ตัวเชื่อมทำงานเฉพาะบนเครื่องของคุณ (127.0.0.1) โดยใช้สิทธิ์ล็อกอินของเบราว์เซอร์ Chrome โดยตรง ไม่เก็บและไม่ส่งต่อรหัสผ่าน และระบบจะสร้างห้องแชทชั่วคราวอัตโนมัติเพื่อไม่ให้ประวัติแชทใน AiPASS ของคุณรก หากคุณรัน AiPASS Bridge แยกบนพอร์ต 8787 หรือมี Custom OpenAI API อยู่แล้ว ก็ยังพิมพ์ URL ของคุณเองได้ตามปกติ"
+              }
+            ]
           }
         ]
       },
