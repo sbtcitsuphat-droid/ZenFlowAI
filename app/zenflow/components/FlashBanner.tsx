@@ -20,17 +20,20 @@ export function FlashBanner() {
     >
       <span className="zf-wrap flex min-h-11 flex-wrap items-center justify-center gap-x-2 py-2 text-center text-sm font-medium">
         <span>
-          {CHRISTMAS_THEME_ENABLED ? "โปรคริสต์มาส & ส่งท้ายปี" : "โปรต้อนรับปีใหม่"} · ลูกค้าใหม่ใช้โค้ด{" "}
+          {CHRISTMAS_THEME_ENABLED ? "โปรคริสต์มาส & ส่งท้ายปี" : "โปรต้อนรับปีใหม่"} · โค้ด{" "}
           <strong className={CHRISTMAS_THEME_ENABLED ? "rounded bg-black/25 px-1.5 py-0.5 font-mono text-[#fef08a]" : "text-[var(--zf-orange-text)]"}>
             ZFA100
           </strong>{" "}
-          ลดเพิ่ม ฿100
+          ลดทันที ฿100 ·{" "}
+          <strong className={CHRISTMAS_THEME_ENABLED ? "text-[#fef08a]" : "text-[var(--zf-text)]"}>
+            ขายขาดตลอดชีพเหลือ ฿899
+          </strong>
         </span>
         <span className={CHRISTMAS_THEME_ENABLED ? "hidden text-white/90 md:inline" : "hidden text-[var(--zf-text-2)] md:inline"}>
           {PROMO_END_LABEL}
           {daysLeft !== null && ` (เหลือ ${daysLeft} วัน)`}
         </span>
-        <span className="font-bold underline underline-offset-4">ดูโปรส่วนลด</span>
+        <span className="font-bold underline underline-offset-4">รับสิทธิ์เลย</span>
       </span>
     </Link>
   );

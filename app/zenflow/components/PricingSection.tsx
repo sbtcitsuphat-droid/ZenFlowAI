@@ -102,7 +102,7 @@ export function PricingSection() {
   }
 
   // While some cards carry the new-customer line, all cards keep its height so the buttons stay level.
-  const showNewCustomerNote = promoActive && purchaseMode === "new" && productTab === "desktop";
+  const showNewCustomerNote = promoActive && purchaseMode === "new";
   const activeTiers = productTab === "mobile" ? MOBILE_PRICING_TIERS : PRICING_TIERS;
 
   function selectProduct(next: "desktop" | "mobile") {
@@ -196,8 +196,9 @@ export function PricingSection() {
                 />
               </a>
               <p className="text-base text-[var(--zf-text)]">
-                <strong className="font-semibold">ลูกค้าใหม่ลดเพิ่ม ฿100</strong> ด้วยโค้ด {PROMO_ZFA100_CODE}{" "}
-                สำหรับแพ็ก 3 เดือนและขายขาด ใช้ได้{PROMO_END_LABEL} กดซื้อจากปุ่มในแพ็กเกจ ระบบใส่โค้ดให้เอง
+                <strong className="font-semibold">ลูกค้าใหม่ลดทันที ฿100</strong> ด้วยโค้ด {PROMO_ZFA100_CODE}{" "}
+                <strong className="font-semibold text-[var(--zf-orange-text)]">ขายขาดตลอดชีพเหลือ ฿899</strong>{" "}
+                หรือแพ็ก 3 เดือนเหลือ ฿290 ใช้ได้{PROMO_END_LABEL} กดซื้อจากปุ่มในแพ็กเกจ ระบบใส่โค้ดให้เอง
               </p>
             </div>
             <button
@@ -211,85 +212,143 @@ export function PricingSection() {
           </div>
         ) : null}
 
-        <ul className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4 xl:items-stretch">
           {activeTiers.map((tier) => {
             const promoPrice = promoActive && purchaseMode === "new" ? PROMO_PRICES[tier.buyPlan] : undefined;
             const isLifetime = tier.buyPlan === "life" || tier.buyPlan === "mlife";
             const mainButton = `zf-btn w-full ${tier.featured ? "zf-glow-btn" : "zf-ghost-btn"}`;
+            const orderedHighlights = isLifetime
+              ? [...tier.highlights.slice(-2).reverse(), ...tier.highlights.slice(0, -2)]
+              : tier.highlights;
 
             return (
               <li
                 key={tier.id}
-                className={`flex flex-col rounded-[22px] p-6 ${
+                className={`relative flex flex-col overflow-hidden rounded-[22px] ${
                   tier.featured
-                    ? "zf-card-featured border-2 border-[var(--zf-orange)] max-xl:order-first"
+                    ? "zf-card-featured border-2 border-[var(--zf-orange)] max-xl:order-first xl:-my-3 xl:z-10"
                     : "zf-card-elevated border border-[var(--zf-line)] bg-[var(--zf-surface)]"
                 }`}
               >
-                <div className="flex min-h-8 items-center justify-between gap-2">
-                  <h3 className="text-lg font-semibold">{tier.name}</h3>
-                  {tier.featured && (
-                    <span className="shrink-0 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-0.5 text-sm font-semibold text-[var(--zf-orange-text)]">
-                      คุ้มที่สุด
+                {tier.featured && (
+                  <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-[#fb923c] to-[#f97316] px-6 py-2.5 text-xs font-bold text-[#17120d]">
+                    <span>ยอดนิยม · คุ้มที่สุด</span>
+                    <span className="rounded-full bg-black/15 px-2.5 py-0.5 font-mono text-xs font-bold text-[#17120d]">
+                      {promoPrice ? `โค้ด ${PROMO_ZFA100_CODE} ลด ฿100` : "จ่ายครั้งเดียวจบ"}
                     </span>
-                  )}
-                </div>
+                  </div>
+                )}
 
-                <p
-                  className={`mt-4 flex flex-wrap content-start items-baseline gap-x-3 ${
-                    showNewCustomerNote ? "xl:min-h-[87px]" : ""
-                  }`}
-                >
-                  <span className="text-5xl font-bold leading-tight tabular-nums">{tier.priceText}</span>
-                  {promoPrice && showNewCustomerNote && (
-                    <span className="text-base font-semibold text-[var(--zf-orange-text)]">
-                      ลูกค้าใหม่ลด ฿100 เหลือ {promoPrice}
-                    </span>
-                  )}
-                </p>
-                <p className="mt-1 text-sm text-[var(--zf-text-2)] xl:min-h-12">{tier.periodLabel}</p>
-                <div className="mt-5 flex flex-col gap-1 xl:min-h-[96px]">
-                  {purchaseMode === "renew" ? (
-                    <button
-                      type="button"
-                      disabled={renewBusyPlan !== null}
-                      onClick={() => handleRenewCheckout(tier.buyPlan)}
-                      className={`${mainButton} disabled:opacity-60`}
-                    >
-                      {renewBusyPlan === tier.buyPlan
-                        ? "กำลังเปิดหน้าชำระเงิน..."
-                        : isLifetime
-                          ? `อัปเกรดเป็นขายขาด ${tier.priceText}`
-                          : `ต่ออายุ ${tier.name}`}
-                    </button>
-                  ) : promoPrice ? (
-                    <>
-                      <a
-                        href={`${SHOP_URL}/buy?plan=${tier.buyPlan}&promo=${PROMO_ZFA100_CODE}`}
-                        rel="noopener noreferrer"
-                        className={mainButton}
-                      >
-                        ลูกค้าใหม่ ซื้อ {promoPrice}
-                      </a>
-                      <a href={buyUrl(tier.buyPlan)} rel="noopener noreferrer" className="zf-link justify-center text-sm">
-                        เคยซื้อแล้ว ซื้อราคา {tier.priceText}
-                      </a>
-                    </>
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex min-h-8 items-center justify-between gap-2">
+                    <h3 className={tier.featured ? "text-xl font-bold text-[var(--zf-text)]" : "text-lg font-semibold"}>
+                      {tier.name}
+                    </h3>
+                    {tier.featured && (
+                      <span className="shrink-0 rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3 py-0.5 text-xs font-bold text-[var(--zf-orange-text)]">
+                        แนะนำ
+                      </span>
+                    )}
+                  </div>
+
+                  {tier.featured && promoPrice ? (
+                    <div className="mt-4 xl:min-h-[87px]">
+                      <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                        <span className="text-5xl font-extrabold leading-none tabular-nums text-[var(--zf-orange-text)]">
+                          {promoPrice}
+                        </span>
+                        <span className="text-xl font-semibold tabular-nums text-[var(--zf-text-3)]">
+                          <s>{tier.priceText}</s>
+                        </span>
+                      </p>
+                      <p className="mt-2 inline-flex items-center rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--zf-orange-text)]">
+                        ลูกค้าใหม่ประหยัดทันที ฿100
+                      </p>
+                    </div>
                   ) : (
-                    <a href={buyUrl(tier.buyPlan)} rel="noopener noreferrer" className={mainButton}>
-                      ซื้อ {tier.priceText}
-                    </a>
+                    <p
+                      className={`mt-4 flex flex-wrap content-start items-baseline gap-x-3 ${
+                        showNewCustomerNote ? "xl:min-h-[87px]" : ""
+                      }`}
+                    >
+                      <span className="text-5xl font-bold leading-tight tabular-nums">{tier.priceText}</span>
+                      {promoPrice && showNewCustomerNote && (
+                        <span className="text-base font-semibold text-[var(--zf-orange-text)]">
+                          ลูกค้าใหม่ลด ฿100 เหลือ {promoPrice}
+                        </span>
+                      )}
+                    </p>
                   )}
-                </div>
 
-                <ul className="mt-4 space-y-2.5 border-t border-[var(--zf-line)] pt-5">
-                  {tier.highlights.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--zf-text-2)]">
-                      <Icon name="check" className="mt-0.5 h-5 w-5 text-[var(--zf-ok-text)]" />
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
+                  <p className="mt-1.5 text-sm text-[var(--zf-text-2)] xl:min-h-12">{tier.periodLabel}</p>
+
+                  {tier.featured && (
+                    <div className="mt-4 rounded-xl border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-3.5 py-2.5 text-xs leading-relaxed">
+                      <p className="font-bold text-[var(--zf-text)]">จ่ายครั้งเดียว ใช้ได้ตลอดชีพ ไม่มีรายเดือน</p>
+                      <p className="mt-0.5 text-[var(--zf-text-2)]">
+                        {promoPrice
+                          ? "เพิ่มจากแพ็ก 6 เดือนแค่ ฿209 ได้อัปเดตเวอร์ชันใหม่ฟรีตลอดไป"
+                          : "คุ้มกว่าต่อแพ็ก 6 เดือน 2 รอบ พร้อมอัปเดตฟรีทุกเวอร์ชัน"}
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="mt-5 flex flex-col gap-1 xl:min-h-[96px]">
+                    {purchaseMode === "renew" ? (
+                      <button
+                        type="button"
+                        disabled={renewBusyPlan !== null}
+                        onClick={() => handleRenewCheckout(tier.buyPlan)}
+                        className={`${mainButton} disabled:opacity-60`}
+                      >
+                        {renewBusyPlan === tier.buyPlan
+                          ? "กำลังเปิดหน้าชำระเงิน..."
+                          : isLifetime
+                            ? `อัปเกรดเป็นขายขาด ${tier.priceText}`
+                            : `ต่ออายุ ${tier.name}`}
+                      </button>
+                    ) : promoPrice ? (
+                      <>
+                        <a
+                          href={`${SHOP_URL}/buy?plan=${tier.buyPlan}&promo=${PROMO_ZFA100_CODE}`}
+                          rel="noopener noreferrer"
+                          className={mainButton}
+                        >
+                          {isLifetime ? `ซื้อขายขาดตลอดชีพ ${promoPrice}` : `ลูกค้าใหม่ ซื้อ ${promoPrice}`}
+                        </a>
+                        <a href={buyUrl(tier.buyPlan)} rel="noopener noreferrer" className="zf-link justify-center text-sm">
+                          เคยซื้อแล้ว ซื้อราคา {tier.priceText}
+                        </a>
+                      </>
+                    ) : (
+                      <a href={buyUrl(tier.buyPlan)} rel="noopener noreferrer" className={mainButton}>
+                        {isLifetime ? `ซื้อขายขาดตลอดชีพ ${tier.priceText}` : `ซื้อ ${tier.priceText}`}
+                      </a>
+                    )}
+                  </div>
+
+                  <ul className="mt-4 space-y-2.5 border-t border-[var(--zf-line)] pt-5">
+                    {orderedHighlights.map((bullet, idx) => {
+                      const highlightLifetimePerk = isLifetime && idx < 2;
+                      return (
+                        <li
+                          key={bullet}
+                          className={`flex items-start gap-2.5 text-sm leading-relaxed ${
+                            highlightLifetimePerk ? "font-semibold text-[var(--zf-text)]" : "text-[var(--zf-text-2)]"
+                          }`}
+                        >
+                          <Icon
+                            name="check"
+                            className={`mt-0.5 h-5 w-5 shrink-0 ${
+                              highlightLifetimePerk ? "text-[var(--zf-orange-text)]" : "text-[var(--zf-ok-text)]"
+                            }`}
+                          />
+                          {bullet}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               </li>
             );
           })}

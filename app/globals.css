@@ -56,8 +56,8 @@
   --zf-hero-glow-2: rgba(251, 146, 60, 0.06);
   --zf-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
   --zf-card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.4), 0 22px 44px -14px rgba(0, 0, 0, 0.65);
-  --zf-featured-bg: radial-gradient(120% 80% at 50% 0%, rgba(249, 115, 22, 0.13) 0%, rgba(23, 24, 27, 0) 60%), var(--zf-surface);
-  --zf-featured-shadow: 0 0 0 1px rgba(249, 115, 22, 0.35), 0 20px 50px -16px rgba(249, 115, 22, 0.24);
+  --zf-featured-bg: radial-gradient(120% 85% at 50% 0%, rgba(249, 115, 22, 0.2) 0%, rgba(23, 24, 27, 0) 64%), var(--zf-surface);
+  --zf-featured-shadow: 0 0 0 1px rgba(249, 115, 22, 0.45), 0 24px 58px -16px rgba(249, 115, 22, 0.34);
   --zf-shade: 1;
   --zf-scheme: dark;
 }
@@ -110,8 +110,8 @@
   --zf-hero-glow-2: rgba(249, 115, 22, 0.04);
   --zf-card-shadow: 0 1px 2px rgba(20, 20, 28, 0.05), 0 10px 26px -12px rgba(20, 20, 28, 0.1);
   --zf-card-shadow-hover: 0 4px 10px rgba(20, 20, 28, 0.07), 0 20px 40px -16px rgba(20, 20, 28, 0.16);
-  --zf-featured-bg: radial-gradient(120% 80% at 50% 0%, rgba(249, 115, 22, 0.1) 0%, rgba(255, 255, 255, 0) 60%), var(--zf-surface);
-  --zf-featured-shadow: 0 0 0 1px rgba(234, 88, 12, 0.35), 0 18px 42px -16px rgba(234, 88, 12, 0.22);
+  --zf-featured-bg: radial-gradient(120% 85% at 50% 0%, rgba(249, 115, 22, 0.15) 0%, rgba(255, 255, 255, 0) 62%), var(--zf-surface);
+  --zf-featured-shadow: 0 0 0 1px rgba(234, 88, 12, 0.42), 0 22px 50px -16px rgba(234, 88, 12, 0.28);
   --zf-shade: 0.22;
   --zf-scheme: light;
 }
@@ -407,7 +407,8 @@ button:not(:disabled),
 }
 
 .zf-card-featured:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.58), 0 28px 64px -16px rgba(249, 115, 22, 0.38);
 }
 
 .zf-glow-btn {

@@ -109,10 +109,13 @@ export function PromoSpotlight() {
               <h2 className="mt-4 text-[clamp(1.625rem,1.25rem+1.6vw,2.5rem)] font-bold leading-[1.24] text-[var(--zf-text)]">
                 ใช้โค้ด{" "}
                 <span className="text-[var(--zf-orange-text)]">{PROMO_CODE}</span>{" "}
-                จ่ายราคาเท่า 1 เดือน ใช้ยาว 3 เดือน
+                ซื้อขายขาดตลอดชีพ{" "}
+                <span className="text-[var(--zf-orange-text)]">{lifePromoPrice}</span>{" "}
+                จ่ายครั้งเดียวจบ
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[var(--zf-text-2)]">
-                รองรับทั้ง <strong className="font-semibold text-[var(--zf-text)]">คอม Windows</strong> และ{" "}
+                ไม่มีค่าบริการรายเดือน อัปเดตเวอร์ชันใหม่ฟรีตลอดชีพ รองรับทั้ง{" "}
+                <strong className="font-semibold text-[var(--zf-text)]">คอม Windows</strong> และ{" "}
                 <strong className="font-semibold text-[var(--zf-text)]">แอปมือถือ Android</strong>{" "}
                 กดสมัครจากปุ่มด้านล่าง ระบบใส่โค้ดส่วนลดให้อัตโนมัติทันทีบนหน้าชำระเงิน
               </p>
@@ -138,45 +141,61 @@ export function PromoSpotlight() {
                 <span className="text-xs text-[var(--zf-text-3)]">คีย์คอมและคีย์มือถือแยกกัน</span>
               </div>
 
-              {/* Two highlighted price cards */}
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border-2 border-[var(--zf-orange)] bg-[var(--zf-orange-soft)] p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold text-[var(--zf-text)]">แพ็ก 3 เดือน</span>
-                    <span className="rounded-md bg-[var(--zf-orange)] px-2 py-0.5 text-[11px] font-bold text-[#17120d]">
-                      คุ้มสุด
+              {/* Two highlighted price cards: Lifetime leads */}
+              <div className="mt-5 grid gap-3.5 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)]">
+                <div className="zf-card-featured rounded-2xl border-2 border-[var(--zf-orange)] p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-base font-bold text-[var(--zf-text)]">ขายขาด (ตลอดชีพ)</span>
+                    <span className="rounded-full bg-[var(--zf-orange)] px-2.5 py-0.5 text-xs font-bold text-[#17120d]">
+                      คุ้มที่สุด · แนะนำ
                     </span>
                   </div>
-                  <p className="mt-2 flex items-baseline gap-2">
-                    <span className="text-3xl font-extrabold tabular-nums text-[var(--zf-orange-text)]">
-                      ฿290
-                    </span>
-                    <span className="text-sm text-[var(--zf-text-2)]">
-                      จาก <s>฿390</s>
-                    </span>
-                  </p>
-                  <p className="mt-1 text-xs text-[var(--zf-text-2)]">
-                    จ่ายเท่าแพ็ก 1 เดือน ใช้ยาว 90 วัน (เฉลี่ย ฿97/เดือน)
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold text-[var(--zf-text)]">ขายขาด (ตลอดชีพ)</span>
-                    <span className="rounded-md border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--zf-orange-text)]">
-                      จ่ายครั้งเดียวจบ
-                    </span>
-                  </div>
-                  <p className="mt-2 flex items-baseline gap-2">
-                    <span className="text-3xl font-extrabold tabular-nums text-[var(--zf-text)]">
+                  <p className="mt-2.5 flex flex-wrap items-baseline gap-2.5">
+                    <span className="text-4xl font-extrabold tabular-nums text-[var(--zf-orange-text)]">
                       {lifePromoPrice}
                     </span>
-                    <span className="text-sm text-[var(--zf-text-2)]">
+                    <span className="text-base text-[var(--zf-text-2)]">
                       จาก <s>฿999</s>
                     </span>
+                    <span className="rounded-full border border-[var(--zf-orange-line)] bg-[var(--zf-orange-soft)] px-2 py-0.5 text-xs font-bold text-[var(--zf-orange-text)]">
+                      ประหยัด ฿100
+                    </span>
                   </p>
-                  <p className="mt-1 text-xs text-[var(--zf-text-2)]">
-                    ใช้ได้ตลอดชีพ ไม่มีรายเดือน อัปเดตเวอร์ชั่นใหม่ฟรี
+                  <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-[var(--zf-text-2)]">
+                    <li className="flex items-start gap-2">
+                      <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--zf-orange-text)]" />
+                      <span><strong className="font-semibold text-[var(--zf-text)]">จ่ายครั้งเดียวจบ</strong> ไม่มีรายเดือนอีกต่อไป</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--zf-orange-text)]" />
+                      <span>อัปเดตเวอร์ชันใหม่และฟีเจอร์ใหม่ฟรีตลอดชีพ</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--zf-orange-text)]" />
+                      <span>เพิ่มจากแพ็ก 6 เดือนแค่ ฿209 ใช้ได้ตลอดไป</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="flex flex-col justify-between rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] p-5">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-sm font-bold text-[var(--zf-text)]">แพ็ก 3 เดือน</span>
+                      <span className="rounded-full border border-[var(--zf-line-strong)] bg-[var(--zf-surface-2)] px-2.5 py-0.5 text-xs font-semibold text-[var(--zf-text-2)]">
+                        เริ่มลอง 90 วัน
+                      </span>
+                    </div>
+                    <p className="mt-2.5 flex items-baseline gap-2">
+                      <span className="text-3xl font-extrabold tabular-nums text-[var(--zf-text)]">
+                        ฿290
+                      </span>
+                      <span className="text-sm text-[var(--zf-text-2)]">
+                        จาก <s>฿390</s>
+                      </span>
+                    </p>
+                  </div>
+                  <p className="mt-3 text-xs leading-relaxed text-[var(--zf-text-2)]">
+                    จ่ายเท่าแพ็ก 1 เดือน ใช้ยาว 90 วัน (เฉลี่ย ฿97/เดือน) ครบทุกฟีเจอร์
                   </p>
                 </div>
               </div>
@@ -199,21 +218,21 @@ export function PromoSpotlight() {
                 </button>
               </div>
 
-              {/* Direct checkout buttons */}
+              {/* Direct checkout buttons: Lifetime leads */}
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href={`${SHOP_URL}/buy?plan=${plan3m}&promo=${PROMO_CODE}`}
-                  rel="noopener noreferrer"
-                  className="zf-btn zf-glow-btn flex-1"
-                >
-                  สมัคร 3 เดือน ฿290 (ลดแล้ว)
-                </a>
                 <a
                   href={`${SHOP_URL}/buy?plan=${planLife}&promo=${PROMO_CODE}`}
                   rel="noopener noreferrer"
-                  className="zf-btn zf-ghost-btn flex-1"
+                  className="zf-btn zf-glow-btn flex-1"
                 >
-                  ซื้อขายขาด {lifePromoPrice}
+                  ซื้อขายขาดตลอดชีพ {lifePromoPrice} (ลดแล้ว)
+                </a>
+                <a
+                  href={`${SHOP_URL}/buy?plan=${plan3m}&promo=${PROMO_CODE}`}
+                  rel="noopener noreferrer"
+                  className="zf-btn zf-ghost-btn sm:w-auto"
+                >
+                  สมัคร 3 เดือน ฿290
                 </a>
               </div>
 
@@ -274,18 +293,18 @@ export function PromoSpotlight() {
 
             <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
               <a
-                href={`${SHOP_URL}/buy?plan=${plan3m}&promo=${PROMO_CODE}`}
+                href={`${SHOP_URL}/buy?plan=${planLife}&promo=${PROMO_CODE}`}
                 rel="noopener noreferrer"
                 className="zf-btn zf-glow-btn flex-1"
               >
-                สมัคร 3 เดือน ฿290 ({productTab === "mobile" ? "Android" : "Windows"})
+                ซื้อขายขาดตลอดชีพ {lifePromoPrice} ({productTab === "mobile" ? "Android" : "Windows"})
               </a>
               <a
-                href={`${SHOP_URL}/buy?plan=${planLife}&promo=${PROMO_CODE}`}
+                href={`${SHOP_URL}/buy?plan=${plan3m}&promo=${PROMO_CODE}`}
                 rel="noopener noreferrer"
-                className="zf-btn zf-ghost-btn flex-1"
+                className="zf-btn zf-ghost-btn sm:w-auto"
               >
-                ซื้อขายขาด {lifePromoPrice} ({productTab === "mobile" ? "Android" : "Windows"})
+                สมัคร 3 เดือน ฿290 ({productTab === "mobile" ? "Android" : "Windows"})
               </a>
             </div>
           </div>
