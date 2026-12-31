@@ -18,6 +18,7 @@ import { SampleGallery } from "./zenflow/components/SampleGallery";
 import { SiteFooter } from "./zenflow/components/SiteFooter";
 import { StudioShowcase } from "./zenflow/components/StudioShowcase";
 import { TutorialSection } from "./zenflow/components/TutorialSection";
+import { WindowsSmartScreenGuide } from "./zenflow/components/WindowsSmartScreenGuide";
 import {
   ANDROID_APK_SIZE,
   ANDROID_VERSION,
@@ -216,20 +217,7 @@ export default function ZenFlowHomePage() {
                     ดูของใหม่
                   </Link>
                 </p>
-                <details className="zf-fold mt-5 border-t border-[var(--zf-line)]">
-                  <summary>
-                    ถ้า Windows ขึ้นหน้าจอสีฟ้า SmartScreen
-                    <Icon name="down" />
-                  </summary>
-                  <ol className="list-decimal space-y-2 pb-2 pl-5 text-base text-[var(--zf-text-2)]">
-                    <li>
-                      กดคำว่า <strong className="text-[var(--zf-text)]">More info (ข้อมูลเพิ่มเติม)</strong>
-                    </li>
-                    <li>
-                      กดปุ่ม <strong className="text-[var(--zf-text)]">Run anyway</strong> ที่มุมขวาล่างเพื่อติดตั้ง
-                    </li>
-                  </ol>
-                </details>
+                <WindowsSmartScreenGuide />
               </article>
 
               <article

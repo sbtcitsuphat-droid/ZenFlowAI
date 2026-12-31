@@ -72,6 +72,8 @@ async function checkOfflineBuild() {
     "zenflow-logo.jpg",
     "zenflow-wordmark.png",
     path.join("showcase", "promo-zfa100.jpg"),
+    path.join("windows", "smartscreen", "step1_more_info.jpg"),
+    path.join("windows", "smartscreen", "step2_run_anyway.jpg"),
     path.join("mobile", "playprotect", "step1_profile.jpg"),
     path.join("mobile", "playprotect", "step2_menu.jpg"),
     path.join("mobile", "playprotect", "step3_gear.jpg"),
