@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { assetUrl, LINE_SUPPORT_URL } from "../content";
 import { Icon } from "./Icon";
 
@@ -171,45 +172,47 @@ export function AndroidPlayProtectGuide() {
       </details>
 
       {/* Click-to-zoom screenshot lightbox */}
-      {zoomed && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={zoomed.caption}
-          onClick={() => setZoomed(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-        >
+      {zoomed &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[92vh] max-w-sm flex-col overflow-hidden rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-surface)] shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label={zoomed.caption}
+            onClick={() => setZoomed(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-[var(--zf-line)] px-4 py-2.5">
-              <span className="text-xs font-bold text-[var(--zf-orange-text)]">
-                ขั้น {zoomed.step}
-              </span>
-              <button
-                type="button"
-                onClick={() => setZoomed(null)}
-                className="min-h-11 rounded-[10px] border border-[var(--zf-line)] px-4 text-sm font-semibold text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
-              >
-                ปิด
-              </button>
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative flex max-h-[92vh] max-w-sm flex-col overflow-hidden rounded-2xl border border-[var(--zf-orange-line)] bg-[var(--zf-surface)] shadow-2xl"
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-[var(--zf-line)] px-4 py-2.5">
+                <span className="text-xs font-bold text-[var(--zf-orange-text)]">
+                  ขั้น {zoomed.step}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setZoomed(null)}
+                  className="min-h-11 rounded-[10px] border border-[var(--zf-line)] px-4 text-sm font-semibold text-[var(--zf-text-2)] hover:text-[var(--zf-text)]"
+                >
+                  ปิด
+                </button>
+              </div>
+              <div className="overflow-y-auto bg-[var(--zf-sunk)]/50 p-2">
+                <Image
+                  src={assetUrl(zoomed.src)}
+                  alt={zoomed.alt}
+                  width={540}
+                  height={1170}
+                  className="mx-auto h-auto max-h-[72vh] w-auto rounded-lg object-contain"
+                />
+              </div>
+              <p className="border-t border-[var(--zf-line)] px-4 py-2.5 text-center text-xs text-[var(--zf-text)]">
+                {zoomed.caption}
+              </p>
             </div>
-            <div className="overflow-y-auto bg-[var(--zf-sunk)]/50 p-2">
-              <Image
-                src={assetUrl(zoomed.src)}
-                alt={zoomed.alt}
-                width={540}
-                height={1170}
-                className="mx-auto h-auto max-h-[72vh] w-auto rounded-lg object-contain"
-              />
-            </div>
-            <p className="border-t border-[var(--zf-line)] px-4 py-2.5 text-center text-xs text-[var(--zf-text)]">
-              {zoomed.caption}
-            </p>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }

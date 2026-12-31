@@ -399,6 +399,10 @@ button:not(:disabled),
   box-shadow: var(--zf-card-shadow-hover);
 }
 
+.zf-card-elevated:has(details[open]):hover {
+  transform: none;
+}
+
 .zf-card-featured {
   background: var(--zf-featured-bg);
   box-shadow: var(--zf-featured-shadow);
