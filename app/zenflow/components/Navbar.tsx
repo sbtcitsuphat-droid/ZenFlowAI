@@ -66,11 +66,11 @@ export function Navbar() {
 
   return (
     <header className="zf-header-glass sticky top-0 z-50 border-b border-[var(--zf-line)]">
-      <div className="zf-wrap flex h-[68px] items-center justify-between gap-3">
+      <div className="zf-wrap flex h-[68px] items-center justify-between gap-3 max-[399px]:gap-2">
         <Link
           href="/#top"
           onClick={() => setMobileOpen(false)}
-          className="flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap"
+          className="flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap max-[399px]:gap-1.5"
         >
           <span className="relative inline-flex">
             <Image
@@ -83,7 +83,7 @@ export function Navbar() {
             />
             <SantaHatBadge />
           </span>
-          <span className="text-xl font-extrabold tracking-tight max-[359px]:hidden">
+          <span className="text-xl font-extrabold tracking-tight max-[399px]:text-base max-[359px]:hidden">
             ZenFlow<span className="text-[var(--zf-orange-text)]">AI</span>
           </span>
         </Link>
@@ -108,13 +108,13 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2 max-[399px]:gap-1.5">
           <SupportMenu placement="header" />
           <ThemeToggle />
           <Link
             href="/#download"
             onClick={() => setMobileOpen(false)}
-            className="zf-glow-btn inline-flex h-11 items-center whitespace-nowrap rounded-[10px] px-3.5 text-sm sm:px-5 sm:text-base"
+            className="zf-glow-btn inline-flex h-11 items-center whitespace-nowrap rounded-[10px] px-3.5 text-sm max-[399px]:px-2.5 sm:px-5 sm:text-base"
           >
             ทดลองฟรี<span className="hidden sm:inline">&nbsp;3 วัน</span>
           </Link>
