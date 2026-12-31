@@ -1,4 +1,4 @@
-// Built by scripts/build-manual-data.py from ZenFlowAI_User_Manual_TH.html (v1.8.3). Do not edit by hand.
+// Built by scripts/build-manual-data.py from ZenFlowAI_User_Manual_TH.html (v1.9.0). Do not edit by hand.
 export type InlineRun =
   | { t: 'text'; v: string }
   | { t: 'k'; v: string }
@@ -45,8 +45,8 @@ export interface ManualChapter {
 
 export const MANUAL_OVERVIEW_IMAGE: ManualFigure = {
   "src": "/manual/overview.jpg",
-  "w": 1100,
-  "h": 756,
+  "w": 1500,
+  "h": 1031,
   "alt": "หน้าแรกของ ZenFlowAI",
   "caption": "",
   "sizeMode": "full"
@@ -295,7 +295,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "text",
-                  "v": "สูงสุด 5 งาน"
+                  "v": "สูงสุด 10 งาน"
                 }
               ]
             },
@@ -548,8 +548,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
   {
     "id": "whats-new",
     "no": "✦",
-    "title": "มีอะไรใหม่ใน v1.8.0 – v1.8.3",
-    "summary": "หน้าตาใหม่ทั้งโปรแกรม ใช้งานง่ายขึ้น งาน บัญชี และการตั้งค่าเดิมอยู่ครบ",
+    "title": "มีอะไรใหม่ใน v1.9.0",
+    "summary": "งาน บัญชี และการตั้งค่าเดิมอยู่ครบหลังอัปเดต",
     "blocks": [
       {
         "kind": "grid",
@@ -560,10 +560,10 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "kind": "figure",
               "img": {
                 "src": "/manual/appearance_light.jpg",
-                "w": 1100,
-                "h": 716,
+                "w": 1500,
+                "h": 977,
                 "alt": "หน้าตาโปรแกรมแบบสว่าง",
-                "caption": "ธีมสว่าง",
+                "caption": "ธีมสว่าง (ค่าเริ่มต้น)",
                 "sizeMode": "full"
               }
             }
@@ -573,10 +573,10 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "kind": "figure",
               "img": {
                 "src": "/manual/appearance_dark.jpg",
-                "w": 1100,
-                "h": 716,
+                "w": 1500,
+                "h": 977,
                 "alt": "หน้าตาโปรแกรมแบบมืด",
-                "caption": "ธีมมืด (ค่าเริ่มต้น)",
+                "caption": "ธีมมืด",
                 "sizeMode": "full"
               }
             }
@@ -588,7 +588,379 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
-            "v": "สิ่งที่เปลี่ยน"
+            "v": "ของใหม่ที่ควรลองก่อน"
+          }
+        ]
+      },
+      {
+        "kind": "table",
+        "headers": [
+          "เรื่อง",
+          "ใช้ทำอะไร"
+        ],
+        "rows": [
+          [
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "AI ตัดต่อให้"
+                }
+              ]
+            },
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "เพิ่มฟุตเทจที่ถ่ายเอง แล้ว AI เลือกช็อต เขียนบท พากย์ ใส่ซับ พาดหัว และเพลงให้ คลิปที่เสร็จจะรอให้ตรวจก่อนโพสต์ (บทที่ 5 · ต้องมีคีย์ Gemini)"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "ข้อความ Hook"
+                }
+              ]
+            },
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "ใส่ข้อความช่วงต้นคลิป ใช้ชื่อสินค้าหรือพิมพ์เอง มีการ์ดให้เลือก 8 แบบ และลากวางตำแหน่งเองได้ (บทที่ 5)"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "จับคู่มือถือด้วย QR"
+                }
+              ]
+            },
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "เชื่อมมือถือสำหรับ Shopee Video แบบไร้สาย ไม่ต้องใช้สายและไม่ต้องกรอกรหัส ใช้ได้กับ Android 11 ขึ้นไป (บทที่ 8)"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "Sub ID ของตัวเอง"
+                }
+              ]
+            },
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "ใส่ได้ 5 ช่องในลิงก์ Shopee ใช้กับทุกงานหรือเฉพาะงาน (บทที่ 7)"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "ป้ายโฆษณา TikTok"
+                }
+              ]
+            },
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "เลือกครั้งเดียวว่าคลิปขายของเป็นแบบไหน แล้วโปรแกรมติดป้ายให้ก่อนโพสต์ (บทที่ 8)"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "ทำซ้ำเปลี่ยนแนว"
+                }
+              ]
+            },
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "ทำคลิปสินค้าเดิมอีกครั้งด้วยแนวใหม่ ใช้เพจและลิงก์เดิม และรอให้ตรวจก่อนโพสต์ (บทที่ 7)"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "AiPASS"
+                }
+              ]
+            },
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "ใช้เป็น AI ตัวหลักได้ผ่าน Bridge ในตัวกับ Chrome Extension โปรดอ่านคำเตือนก่อนใช้ (หัวข้อ 4.1)"
+                }
+              ]
+            }
+          ],
+          [
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "Proxy แยกต่อบัญชี"
+                }
+              ]
+            },
+            {
+              "tone": "normal",
+              "runs": [
+                {
+                  "t": "text",
+                  "v": "ให้เบราว์เซอร์ของแต่ละบัญชีออกเน็ตผ่าน Proxy ที่คุณเช่าไว้ (หัวข้อ 4.3)"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "h3",
+        "runs": [
+          {
+            "t": "text",
+            "v": "สร้างงานและบทพูด"
+          }
+        ]
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "steps": false,
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "เลือกชุดคำสั่งจากการ์ดที่มีรูปและหมวดหมู่ มีชุดใหม่ 2 แบบคือ "
+            },
+            {
+              "t": "bold",
+              "v": "Podcast"
+            },
+            {
+              "t": "text",
+              "v": " และ "
+            },
+            {
+              "t": "bold",
+              "v": "Viral Process"
+            },
+            {
+              "t": "text",
+              "v": " และเตือนเมื่อแนวที่เลือกไม่เข้ากับพรีเซนเตอร์หรือเสียงพูด"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "บทพูดทุกโทนเขียนใหม่ให้ฟังเหมือนคนคุยกัน และยาวพอดีคลิป (ต้องมีคีย์ Gemini)"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "กรอกราคาที่จะแสดงได้ แล้วราคาจะอยู่ในรูปโฆษณาและแคปชัน Facebook"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "ดึงชื่อและรูปสินค้าจากลิงก์ TikTok Shop ได้"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "เปิดเพิ่มได้ในหน้าตั้งค่า: ลูกศรหรือวงกลมชี้สินค้าช่วงต้นคลิป · ล็อกภาพแรกของพรีเซนเตอร์กับสินค้า · เลือกแนวคลิปจากแนวที่เคยขายได้"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "ร่ม หมวก เสื้อ และของใช้ที่ชื่อมีคำว่า “กันแดด” ไม่ถูกทำคลิปแบบเครื่องสำอางอีก"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "h3",
+        "runs": [
+          {
+            "t": "text",
+            "v": "คลิปและคิวงาน"
+          }
+        ]
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "steps": false,
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "ตัวตรวจคลิปเตือนเพิ่มเมื่อมีสินค้าซ้ำในภาพ หรือมีชิ้นส่วนที่ไม่มีในรูปสินค้า และบอกช่วงวินาทีที่พูดซ้ำ"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Google Flow ค้างไม่ตอบ งานจะหยุดเองและไม่ค้างทั้งคิว ถ้าสั่งทำคลิปไปแล้วจะไม่สั่งซ้ำ"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "แก้ลิงก์สินค้าในงานที่ไม่สำเร็จหรือรอล็อกอินได้ โดยไม่ต้องสร้างงานใหม่"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "ถ้า ChatGPT ยังไม่ได้ล็อกอินตอนทำปก โปรแกรมทำปกด้วย Gemini แทนและทำงานต่อ"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "h3",
+        "runs": [
+          {
+            "t": "text",
+            "v": "โพสต์และบัญชี"
+          }
+        ]
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "steps": false,
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "กันโพสต์ซ้ำและเสียเครดิตซ้ำได้ดีขึ้น เมื่อยังไม่แน่ใจว่าโพสต์ขึ้นแล้วหรือโปรแกรมถูกปิดกลางคัน"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "แก้การโพสต์รูปลงเพจ Facebook ไม่สำเร็จ และ Reel ที่โพสต์แล้วแต่ขึ้นว่าไม่สำเร็จ"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "Shopee Video ผ่านมือถือ เลือกแฮชแท็กที่คนดูเยอะและตรงกับสินค้าได้ (ปิดไว้ก่อน เปิดได้ในตั้งค่า)"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "ปิดหน้าต่างล็อกอินแล้วสถานะบัญชีอัปเดตเอง"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "เสียงพูดภาษาไทยแจ้งเมื่อคิวเริ่ม เสร็จ หยุด หรือบัญชีต้องล็อกอิน (เปิดได้ในตั้งค่า)"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "ถ้าเคยเปิดตอบคอมเมนต์อัตโนมัติไว้ในรุ่นเก่า หน้าตั้งค่าจะเตือนให้กดบันทึก 1 ครั้งเพื่อให้เริ่มตอบ"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "h3",
+        "runs": [
+          {
+            "t": "text",
+            "v": "ทั่วไป"
+          }
+        ]
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "steps": false,
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "หน้าต่างโปรแกรมขึ้นภายในไม่กี่วินาที แม้ใช้งานมานานและมีคลิปเยอะ"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "ใช้ธีมสว่างเป็นค่าเริ่มต้นสำหรับคนที่ยังไม่เคยเลือกธีม"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "รุ่นทดลองสร้างงานได้วันละ 10 งาน (เดิม 5)"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "h3",
+        "runs": [
+          {
+            "t": "text",
+            "v": "จาก v1.8.0: หน้าตาใหม่ทั้งโปรแกรม"
           }
         ]
       },
@@ -1517,7 +1889,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "ZenFlowAI_Trial_3Days_v1.8.3.exe"
+                  "v": "ZenFlowAI_Trial_3Days_v1.9.0.exe"
                 }
               ]
             },
@@ -1537,7 +1909,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "runs": [
                 {
                   "t": "mono",
-                  "v": "Setup_Shopee_Affiliate_Automation_v1.8.3.exe"
+                  "v": "Setup_Shopee_Affiliate_Automation_v1.9.0.exe"
                 }
               ]
             },
@@ -1721,8 +2093,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "kind": "figure",
               "img": {
                 "src": "/manual/welcome.jpg",
-                "w": 1100,
-                "h": 786,
+                "w": 1200,
+                "h": 857,
                 "alt": "หน้าแนะนำฟีเจอร์",
                 "caption": "หน้าแนะนำโปรแกรมตอนเปิดครั้งแรก",
                 "sizeMode": "full"
@@ -1932,7 +2304,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
                 [
                   {
                     "t": "text",
-                    "v": "สร้างได้สูงสุด 5 งานต่อวัน"
+                    "v": "สร้างได้สูงสุด 10 งานต่อวัน"
                   }
                 ],
                 [
@@ -2262,8 +2634,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/license.jpg",
-          "w": 1100,
-          "h": 481,
+          "w": 1485,
+          "h": 650,
           "alt": "หน้า License และเครื่อง",
           "caption": "ตั้งค่า → License และเครื่อง: อายุคีย์ จำนวนเครื่อง สถานะการซิงก์ และ Device ID",
           "sizeMode": "full"
@@ -2511,8 +2883,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "kind": "figure",
               "img": {
                 "src": "/manual/sidebar.jpg",
-                "w": 279,
-                "h": 1100,
+                "w": 342,
+                "h": 1350,
                 "alt": "เมนูซ้าย",
                 "caption": "เมนูซ้าย แบ่งเป็น 3 กลุ่ม",
                 "sizeMode": "narrow"
@@ -2875,8 +3247,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/onboarding.jpg",
-          "w": 1100,
-          "h": 365,
+          "w": 1400,
+          "h": 464,
           "alt": "เริ่มใช้งาน 4 ขั้น",
           "caption": "รายการเริ่มใช้งานบนหน้าแรก บอกว่าทำไปแล้วกี่ขั้น พร้อมปุ่ม “ตัวช่วยตั้งค่า”",
           "sizeMode": "full"
@@ -3092,8 +3464,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/gemini.jpg",
-          "w": 1100,
-          "h": 803,
+          "w": 1500,
+          "h": 1095,
           "alt": "หน้า LLM และคีย์ AI",
           "caption": "ข้อ 1 AI ตัวหลัก · ข้อ 2 กดชื่อค่ายทางซ้ายเพื่อใส่คีย์ของค่ายนั้นทางขวา",
           "sizeMode": "full"
@@ -3296,202 +3668,6 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
-            "v": "เชื่อมต่อ AiPASS ด้วยตัวเชื่อมในตัว ZenFlowAI (ไม่ต้องลง Node.js)"
-          }
-        ],
-        "faq": false
-      },
-      {
-        "kind": "p",
-        "runs": [
-          {
-            "t": "text",
-            "v": "ZenFlowAI มีเซิร์ฟเวอร์ "
-          },
-          {
-            "t": "bold",
-            "v": "AiPASS Bridge ฝังอยู่ในตัวโปรแกรมแล้ว"
-          },
-          {
-            "t": "text",
-            "v": " ลูกค้าไม่ต้องติดตั้ง Node.js และไม่ต้องเปิดจอคำสั่งแยก เพียงติดตั้งส่วนขยาย Chrome ชื่อ "
-          },
-          {
-            "t": "bold",
-            "v": "ZenFlowAI AiPASS Connector"
-          },
-          {
-            "t": "text",
-            "v": " ครั้งเดียวแล้วเปิดหน้า AiPASS ทิ้งไว้ ก็ใช้งานโมเดลในบัญชี AiPASS ของคุณได้ทันที"
-          }
-        ]
-      },
-      {
-        "kind": "box",
-        "tone": "warn",
-        "title": "อ่านก่อนใช้: ข้อกำหนดของ AiPASS",
-        "blocks": [
-          {
-            "kind": "p",
-            "runs": [
-              {
-                "t": "link",
-                "v": "ข้อกำหนดการใช้งานของ AiPASS",
-                "href": "https://aipass.go.th/term-and-cond-th"
-              },
-              {
-                "t": "text",
-                "v": " (ฉบับ 9 พฤศจิกายน 2569) ข้อ 3.4 ห้ามเข้าใช้งานผ่านโปรแกรมที่ทำงานแทนคนหรือซอฟต์แวร์ที่ไม่ได้รับอนุมัติ และข้อ 7.2 ให้สิทธิ์ระงับบัญชีชั่วคราวหรือถาวรได้โดยไม่ต้องแจ้งล่วงหน้า"
-              }
-            ]
-          },
-          {
-            "kind": "p",
-            "runs": [
-              {
-                "t": "text",
-                "v": "ZenFlowAI ไม่ใช่โปรแกรมของ AiPASS และไม่ได้รับการรับรองจาก AiPASS การใช้ตัวเชื่อมนี้จึงมีความเสี่ยงที่บัญชีของคุณจะถูกระงับ กรุณาอ่านข้อกำหนดและตัดสินใจเองก่อนใช้ ถ้าไม่ต้องการรับความเสี่ยงนี้ ให้เลือก Gemini หรือค่ายอื่นที่มี API Key เป็น AI หลักแทน"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "kind": "list",
-        "ordered": true,
-        "steps": true,
-        "items": [
-          [
-            {
-              "t": "text",
-              "v": "เปิดโปรแกรม ZenFlowAI ไปที่หน้าตั้งค่า AI → ในข้อ 2 กดเลือกค่าย "
-            },
-            {
-              "t": "bold",
-              "v": "AiPASS"
-            }
-          ],
-          [
-            {
-              "t": "text",
-              "v": "กดปุ่ม "
-            },
-            {
-              "t": "ui",
-              "v": "เปิดโฟลเดอร์ Extension",
-              "o": false
-            },
-            {
-              "t": "text",
-              "v": " ในโปรแกรม หรือดาวน์โหลดไฟล์ส่วนขยายโดยตรงจากหน้าเว็บที่ "
-            },
-            {
-              "t": "link",
-              "v": "ZenFlowAI-AiPASS-Connector-Extension.zip",
-              "href": "/ZenFlowAI-AiPASS-Connector-Extension.zip"
-            },
-            {
-              "t": "text",
-              "v": " แล้วแตกไฟล์ไว้ในเครื่อง"
-            }
-          ],
-          [
-            {
-              "t": "text",
-              "v": "เปิด Google Chrome พิมพ์ "
-            },
-            {
-              "t": "bold",
-              "v": "chrome://extensions"
-            },
-            {
-              "t": "text",
-              "v": " → เปิดสวิตช์ "
-            },
-            {
-              "t": "bold",
-              "v": "โหมดนักพัฒนา (Developer mode)"
-            },
-            {
-              "t": "text",
-              "v": " มุมขวาบน → กด "
-            },
-            {
-              "t": "ui",
-              "v": "โหลดส่วนขยายที่แตกไฟล์แล้ว",
-              "o": false
-            },
-            {
-              "t": "text",
-              "v": " แล้วเลือกโฟลเดอร์ "
-            },
-            {
-              "t": "bold",
-              "v": "zenflow_aipass_connector"
-            }
-          ],
-          [
-            {
-              "t": "text",
-              "v": "เปิดแท็บ "
-            },
-            {
-              "t": "link",
-              "v": "https://de.aipass.net/chat",
-              "href": "https://de.aipass.net/chat"
-            },
-            {
-              "t": "text",
-              "v": " และล็อกอินบัญชี AiPASS ของคุณทิ้งไว้ (กดไอคอนส่วนขยายบนแถบ Chrome เพื่อตรวจไฟสีเขียว 2 ดวง: เชื่อมโปรแกรม ZenFlowAI แล้ว และพบแท็บ AiPASS แล้ว)"
-            }
-          ],
-          [
-            {
-              "t": "text",
-              "v": "กลับมาที่หน้าตั้งค่า AiPASS ใน ZenFlowAI กด "
-            },
-            {
-              "t": "ui",
-              "v": "ใช้ Bridge ในตัวอัตโนมัติ",
-              "o": true
-            },
-            {
-              "t": "text",
-              "v": " → กด "
-            },
-            {
-              "t": "ui",
-              "v": "ทดสอบคีย์ของค่ายนี้",
-              "o": false
-            },
-            {
-              "t": "text",
-              "v": " เพื่อดึงรายชื่อโมเดลสดจากบัญชีของคุณ แล้วกดบันทึกเพื่อเริ่มใช้งานได้ทันที"
-            }
-          ]
-        ]
-      },
-      {
-        "kind": "box",
-        "tone": "note",
-        "title": "ความปลอดภัยและการใช้งานร่วมกับ Bridge เดิม",
-        "blocks": [
-          {
-            "kind": "p",
-            "runs": [
-              {
-                "t": "text",
-                "v": "ตัวเชื่อมทำงานเฉพาะบนเครื่องของคุณ (127.0.0.1) โดยใช้สิทธิ์ล็อกอินของเบราว์เซอร์ Chrome โดยตรง ไม่เก็บและไม่ส่งต่อรหัสผ่าน และระบบจะสร้างห้องแชทชั่วคราวอัตโนมัติเพื่อไม่ให้ประวัติแชทใน AiPASS ของคุณรก หากคุณรัน AiPASS Bridge แยกบนพอร์ต 8787 หรือมี Custom OpenAI API อยู่แล้ว ก็ยังพิมพ์ URL ของคุณเองได้ตามปกติ"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "kind": "h4",
-        "runs": [
-          {
-            "t": "text",
             "v": "ให้ AI ช่วยหาปุ่มเมื่อเว็บเปลี่ยนหน้าตา"
           }
         ],
@@ -3501,8 +3677,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/selector_heal.jpg",
-          "w": 1100,
-          "h": 382,
+          "w": 1485,
+          "h": 516,
           "alt": "ให้ AI ช่วยหาปุ่มเมื่อเว็บเปลี่ยนหน้าตา",
           "caption": "ข้อ 1 AI ตัวหลัก: ช่อง “ให้ AI ช่วยหาปุ่มเมื่อเว็บเปลี่ยนหน้าตา”",
           "sizeMode": "full"
@@ -3567,6 +3743,217 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         ]
       },
       {
+        "kind": "h4",
+        "runs": [
+          {
+            "t": "text",
+            "v": "เชื่อมต่อ AiPASS ด้วยตัวเชื่อมในตัว ZenFlowAI (ไม่ต้องลง Node.js) "
+          },
+          {
+            "t": "badge",
+            "v": "NEW"
+          }
+        ],
+        "faq": false
+      },
+      {
+        "kind": "box",
+        "tone": "warn",
+        "title": "อ่านก่อนใช้: ข้อกำหนดของ AiPASS",
+        "blocks": [
+          {
+            "kind": "p",
+            "runs": [
+              {
+                "t": "link",
+                "v": "ข้อกำหนดการใช้งานของ AiPASS",
+                "href": "https://aipass.go.th/term-and-cond-th"
+              },
+              {
+                "t": "text",
+                "v": " (ฉบับ 9 พฤศจิกายน 2569) ข้อ 3.4 ห้ามเข้าใช้งานผ่านโปรแกรมที่ทำงานแทนคนหรือซอฟต์แวร์ที่ไม่ได้รับอนุมัติ และข้อ 7.2 ให้สิทธิ์ระงับบัญชีชั่วคราวหรือถาวรได้โดยไม่ต้องแจ้งล่วงหน้า"
+              }
+            ]
+          },
+          {
+            "kind": "p",
+            "runs": [
+              {
+                "t": "text",
+                "v": "ZenFlowAI ไม่ใช่โปรแกรมของ AiPASS และไม่ได้รับการรับรองจาก AiPASS การใช้ตัวเชื่อมนี้จึงมีความเสี่ยงที่บัญชีของคุณจะถูกระงับ กรุณาอ่านข้อกำหนดและตัดสินใจเองก่อนใช้ ถ้าไม่ต้องการรับความเสี่ยงนี้ ให้เลือก Gemini หรือค่ายอื่นที่มี API Key เป็น AI หลักแทน"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "p",
+        "runs": [
+          {
+            "t": "text",
+            "v": "ตัวเชื่อมอยู่ในโปรแกรมแล้ว เพียงติดตั้งส่วนขยาย Chrome ชื่อ "
+          },
+          {
+            "t": "bold",
+            "v": "ZenFlowAI AiPASS Connector"
+          },
+          {
+            "t": "text",
+            "v": " ครั้งเดียว แล้วเปิดหน้า AiPASS ทิ้งไว้"
+          }
+        ]
+      },
+      {
+        "kind": "figure",
+        "img": {
+          "src": "/manual/aipass.jpg",
+          "w": 1035,
+          "h": 281,
+          "alt": "ตัวเชื่อม AiPASS ในตัว ZenFlowAI",
+          "caption": "ตั้งค่า → LLM และคีย์ AI → ข้อ 2 → AiPASS",
+          "sizeMode": "full"
+        }
+      },
+      {
+        "kind": "list",
+        "ordered": true,
+        "steps": true,
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "ไปที่ "
+            },
+            {
+              "t": "path",
+              "v": "ตั้งค่า → LLM และคีย์ AI"
+            },
+            {
+              "t": "text",
+              "v": " ในข้อ 2 เลือกค่าย "
+            },
+            {
+              "t": "bold",
+              "v": "AiPASS"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "กด "
+            },
+            {
+              "t": "ui",
+              "v": "เปิดโฟลเดอร์ Extension",
+              "o": false
+            },
+            {
+              "t": "text",
+              "v": " หรือโหลด "
+            },
+            {
+              "t": "link",
+              "v": "ZenFlowAI-AiPASS-Connector-Extension.zip",
+              "href": "https://zenflowai.reelflow-studio.workers.dev/ZenFlowAI-AiPASS-Connector-Extension.zip"
+            },
+            {
+              "t": "text",
+              "v": " แล้วแตกไฟล์ไว้ในเครื่อง"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "เปิด Google Chrome พิมพ์ "
+            },
+            {
+              "t": "mono",
+              "v": "chrome://extensions"
+            },
+            {
+              "t": "text",
+              "v": " เปิดสวิตช์ "
+            },
+            {
+              "t": "bold",
+              "v": "โหมดนักพัฒนา (Developer mode)"
+            },
+            {
+              "t": "text",
+              "v": " มุมขวาบน กด "
+            },
+            {
+              "t": "ui",
+              "v": "โหลดส่วนขยายที่แตกไฟล์แล้ว",
+              "o": false
+            },
+            {
+              "t": "text",
+              "v": " แล้วเลือกโฟลเดอร์ "
+            },
+            {
+              "t": "bold",
+              "v": "zenflow_aipass_connector"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "เปิดแท็บ "
+            },
+            {
+              "t": "link",
+              "v": "https://de.aipass.net/chat",
+              "href": "https://de.aipass.net/chat"
+            },
+            {
+              "t": "text",
+              "v": " และล็อกอินบัญชี AiPASS ทิ้งไว้ กดไอคอนส่วนขยายบนแถบ Chrome ต้องเห็นไฟเขียว 2 ดวง"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "กลับมาที่โปรแกรม กด "
+            },
+            {
+              "t": "ui",
+              "v": "ใช้ Bridge ในตัวอัตโนมัติ",
+              "o": true
+            },
+            {
+              "t": "text",
+              "v": " → "
+            },
+            {
+              "t": "ui",
+              "v": "ทดสอบคีย์ของค่ายนี้",
+              "o": false
+            },
+            {
+              "t": "text",
+              "v": " แล้วกดบันทึก"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "box",
+        "tone": "note",
+        "title": "ความปลอดภัยและการใช้งานร่วมกับ Bridge เดิม",
+        "blocks": [
+          {
+            "kind": "p",
+            "runs": [
+              {
+                "t": "text",
+                "v": "ตัวเชื่อมทำงานเฉพาะบนเครื่องของคุณ (127.0.0.1) ใช้การล็อกอินใน Chrome ไม่เก็บและไม่ส่งต่อรหัสผ่าน และใช้ห้องแชทชั่วคราวเพื่อไม่ให้ประวัติแชทรก ถ้ารัน AiPASS Bridge แยกบนพอร์ต 8787 หรือมี Custom OpenAI API อยู่แล้ว ยังพิมพ์ URL ของคุณเองได้"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "kind": "h3",
         "runs": [
           {
@@ -3616,8 +4003,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/open_api.jpg",
-          "w": 1100,
-          "h": 288,
+          "w": 1485,
+          "h": 389,
           "alt": "Shopee Affiliate Open API",
           "caption": "ข้อ 4 ในหน้า LLM และคีย์ AI",
           "sizeMode": "full"
@@ -4065,8 +4452,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/fb_settings.jpg",
-          "w": 1100,
-          "h": 524,
+          "w": 1500,
+          "h": 759,
           "alt": "ค้นหาเพจ Facebook ของฉัน",
           "caption": "ตั้งค่า → เพจและกลุ่ม Facebook",
           "sizeMode": "full"
@@ -4121,6 +4508,58 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "v": "รายการเพจที่เชื่อมต่อแล้ว"
             }
           ]
+        ]
+      },
+      {
+        "kind": "h4",
+        "runs": [
+          {
+            "t": "text",
+            "v": "อินเทอร์เน็ตแยกต่อบัญชี (Proxy) "
+          },
+          {
+            "t": "badge",
+            "v": "NEW"
+          }
+        ],
+        "faq": false
+      },
+      {
+        "kind": "figure",
+        "img": {
+          "src": "/manual/proxy.jpg",
+          "w": 1200,
+          "h": 292,
+          "alt": "ตั้ง Proxy แยกแต่ละบัญชี",
+          "caption": "ด้านล่างของหน้าบัญชี",
+          "sizeMode": "full"
+        }
+      },
+      {
+        "kind": "p",
+        "runs": [
+          {
+            "t": "text",
+            "v": "ใช้เมื่อคุณเช่า Proxy ไว้ เลือกบัญชี ใส่ที่อยู่ Proxy กด "
+          },
+          {
+            "t": "ui",
+            "v": "ทดสอบ",
+            "o": false
+          },
+          {
+            "t": "text",
+            "v": " แล้วกด "
+          },
+          {
+            "t": "ui",
+            "v": "บันทึก",
+            "o": true
+          },
+          {
+            "t": "text",
+            "v": " ถ้า Proxy ใช้ไม่ได้ งานของบัญชีนั้นจะหยุดและบอกเหตุผล ไม่ใช้เน็ตเครื่องแทน ไม่มี Proxy ก็ไม่ต้องตั้ง"
+          }
         ]
       },
       {
@@ -4202,8 +4641,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/settings_simple.jpg",
-          "w": 1100,
-          "h": 803,
+          "w": 1500,
+          "h": 1095,
           "alt": "ตั้งค่าเริ่มต้นและโพสต์ แบบง่าย",
           "caption": "หมวดอยู่ทางซ้าย มุมมอง แบบง่าย แสดงเฉพาะค่าที่ใช้บ่อย ปุ่มบันทึกอยู่ด้านล่างเสมอ",
           "sizeMode": "full"
@@ -4475,8 +4914,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "kind": "figure",
               "img": {
                 "src": "/manual/defaults.jpg",
-                "w": 1100,
-                "h": 803,
+                "w": 1200,
+                "h": 876,
                 "alt": "ค่าเริ่มต้นและสวิตช์ช่องทาง",
                 "caption": "มุมมองขั้นสูง: โมเดลเริ่มต้น การโพสต์ ป้าย AI และสวิตช์ช่องทาง",
                 "sizeMode": "full"
@@ -4747,8 +5186,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "kind": "figure",
               "img": {
                 "src": "/manual/notify.jpg",
-                "w": 1100,
-                "h": 405,
+                "w": 1200,
+                "h": 442,
                 "alt": "แจ้งเตือนเข้ามือถือและสรุปผลประจำวัน",
                 "caption": "กล่องแจ้งเตือนเข้ามือถือ (มุมมองขั้นสูง)",
                 "sizeMode": "full"
@@ -4949,8 +5388,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/presets_presenter.jpg",
-          "w": 1100,
-          "h": 923,
+          "w": 1500,
+          "h": 1258,
           "alt": "คลังตั้งต้น พรีเซนเตอร์",
           "caption": "คลังตั้งต้น → พรีเซนเตอร์",
           "sizeMode": "full"
@@ -5136,8 +5575,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/presets_prompts.jpg",
-          "w": 1100,
-          "h": 820,
+          "w": 1500,
+          "h": 1210,
           "alt": "คลังตั้งต้น ชุดคำสั่ง",
           "caption": "คลังตั้งต้น → ชุดคำสั่ง: เก็บคำสั่งวิดีโอและรูปโฆษณา พร้อมตัวแปร {ชื่อสินค้า} และส่งออก/นำเข้า JSON",
           "sizeMode": "full"
@@ -5147,8 +5586,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/presets_script.jpg",
-          "w": 1100,
-          "h": 757,
+          "w": 1500,
+          "h": 1089,
           "alt": "คลังตั้งต้น บทพูด",
           "caption": "คลังตั้งต้น → บทพูด: สร้างและเลือกสไตล์บทพากย์เริ่มต้นสำหรับ AI",
           "sizeMode": "full"
@@ -5163,8 +5602,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "kind": "figure",
               "img": {
                 "src": "/manual/presets_style.jpg",
-                "w": 1100,
-                "h": 697,
+                "w": 1500,
+                "h": 1089,
                 "alt": "คลังตั้งต้น สไตล์",
                 "caption": "สไตล์และโทนโฆษณาเริ่มต้น",
                 "sizeMode": "full"
@@ -5176,8 +5615,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "kind": "figure",
               "img": {
                 "src": "/manual/presets_watermark.jpg",
-                "w": 1100,
-                "h": 710,
+                "w": 1500,
+                "h": 968,
                 "alt": "คลังตั้งต้น ลายน้ำ",
                 "caption": "ลายน้ำเริ่มต้น",
                 "sizeMode": "full"
@@ -5195,11 +5634,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           },
           {
             "t": "text",
-            "v": "หน้าตาโปรแกรม: ธีม ขนาดตัวอักษร และการเคลื่อนไหว "
-          },
-          {
-            "t": "badge",
-            "v": "NEW"
+            "v": "หน้าตาโปรแกรม: ธีม ขนาดตัวอักษร และการเคลื่อนไหว"
           }
         ]
       },
@@ -5224,8 +5659,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/appearance_light.jpg",
-          "w": 1100,
-          "h": 716,
+          "w": 1500,
+          "h": 977,
           "alt": "หน้าตาโปรแกรม",
           "caption": "ตั้งค่า → หน้าตาโปรแกรม (ตัวอย่างธีมสว่าง)",
           "sizeMode": "mid"
@@ -5393,8 +5828,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/wiz1.jpg",
-          "w": 1100,
-          "h": 1020,
+          "w": 1500,
+          "h": 1391,
           "alt": "ขั้นที่ 1 เลือกสินค้า",
           "caption": "วางลิงก์ Shopee หรือกดเลือกจากสินค้าที่บันทึกไว้ สรุปงานอยู่ด้านขวา",
           "sizeMode": "full"
@@ -5541,8 +5976,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/wiz2.jpg",
-          "w": 1100,
-          "h": 1020,
+          "w": 1500,
+          "h": 1391,
           "alt": "ขั้นที่ 2 คลิปและบทพูด",
           "caption": "ค่าเริ่มต้นตั้งไว้ให้แล้ว เปลี่ยนเฉพาะที่ต้องการ หรือกดถัดไปได้เลย",
           "sizeMode": "full"
@@ -5845,11 +6280,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
-            "v": "ความคมชัดของคลิป Google Flow "
-          },
-          {
-            "t": "badge",
-            "v": "NEW"
+            "v": "ความคมชัดของคลิป Google Flow"
           }
         ],
         "faq": false
@@ -5958,11 +6389,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
-            "v": "ฉากหลังตรงกับสินค้า "
-          },
-          {
-            "t": "badge",
-            "v": "NEW"
+            "v": "ฉากหลังตรงกับสินค้า"
           }
         ],
         "faq": false
@@ -6015,8 +6442,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/wiz3.jpg",
-          "w": 750,
-          "h": 1124,
+          "w": 1016,
+          "h": 2216,
           "alt": "ขั้นที่ 2 ส่วนพรีเซนเตอร์และบทพูด",
           "caption": "พรีเซนเตอร์ และกล่อง “เขียนบทเอง” เมื่อกดเปิด",
           "sizeMode": "mid"
@@ -6138,11 +6565,81 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
-            "v": "พากย์เสียงทับคลิป (ทดลองใช้) "
+            "v": "ข้อความ Hook ช่วงต้นคลิป "
           },
           {
             "t": "badge",
             "v": "NEW"
+          }
+        ],
+        "faq": false
+      },
+      {
+        "kind": "figure",
+        "img": {
+          "src": "/manual/hook_text.jpg",
+          "w": 1016,
+          "h": 1160,
+          "alt": "ข้อความ Hook บนคลิป",
+          "caption": "ขั้นที่ 2: เลือก “พิมพ์เอง” แล้วเลือกแบบการ์ด",
+          "sizeMode": "mid"
+        }
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "steps": false,
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "เลือก "
+            },
+            {
+              "t": "bold",
+              "v": "ใช้ชื่อสินค้า"
+            },
+            {
+              "t": "text",
+              "v": " · "
+            },
+            {
+              "t": "bold",
+              "v": "พิมพ์เอง"
+            },
+            {
+              "t": "text",
+              "v": " (ไม่เกิน 80 ตัวอักษร) หรือ "
+            },
+            {
+              "t": "bold",
+              "v": "ไม่ใส่"
+            },
+            {
+              "t": "text",
+              "v": " ข้อความแสดง 4.5 วินาทีแรกของคลิป"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "มีการ์ด 8 แบบ ลากการ์ดในจอตัวอย่างขึ้นลงเพื่อกำหนดตำแหน่ง หรือพิมพ์ตัวเลข 3 ถึง 70 เว้นว่างไว้จะอยู่ด้านบน"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "ถ้ามีคำที่เสี่ยงผิดกฎแพลตฟอร์ม โปรแกรมจะเตือนใต้ช่อง"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "h4",
+        "runs": [
+          {
+            "t": "text",
+            "v": "พากย์เสียงทับคลิป (ทดลองใช้)"
           }
         ],
         "faq": false
@@ -6245,8 +6742,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/wiz4_channels.jpg",
-          "w": 371,
-          "h": 738,
+          "w": 800,
+          "h": 1636,
           "alt": "ขั้นที่ 3 โพสต์ที่ไหน เมื่อไร",
           "caption": "เปิดช่องทาง เลือกป้าย AI และตั้งเวลา ในหน้าเดียว",
           "sizeMode": "narrow"
@@ -6457,8 +6954,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/post_media.jpg",
-          "w": 1100,
-          "h": 1020,
+          "w": 1500,
+          "h": 1391,
           "alt": "ใช้คลิปหรือรูปที่มีแล้ว",
           "caption": "+ สร้างงานใหม่ → ใช้คลิปที่มีแล้ว: เลือกไฟล์ ใส่ข้อมูลสินค้า แล้วเลือกช่องทาง ในหน้าเดียว",
           "sizeMode": "full"
@@ -6548,8 +7045,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/creative_studio.jpg",
-          "w": 1100,
-          "h": 758,
+          "w": 1500,
+          "h": 1034,
           "alt": "ZenFlow Creative Studio",
           "caption": "แถบ 6 ขั้นด้านบน ตั้งค่าทางซ้าย และดูตัวอย่างคลิปขนาดใหญ่ทางขวา",
           "sizeMode": "full"
@@ -6597,7 +7094,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
             },
             {
               "t": "text",
-              "v": " เลือกฟอนต์ ขนาด ตำแหน่ง หรือลบซับเดิมในคลิป"
+              "v": " เลือกจากสไตล์ซับ 12 แบบ ฟอนต์ ขนาด ตำแหน่ง หรือลบซับเดิมในคลิป"
             }
           ],
           [
@@ -6640,8 +7137,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "kind": "figure",
               "img": {
                 "src": "/manual/creative_studio_voice.jpg",
-                "w": 1100,
-                "h": 758,
+                "w": 1500,
+                "h": 1034,
                 "alt": "Creative Studio ขั้นเสียงและเพลง",
                 "caption": "ขั้นที่ 3 เสียงและเพลง",
                 "sizeMode": "full"
@@ -6653,14 +7150,101 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "kind": "figure",
               "img": {
                 "src": "/manual/creative_studio_subtitle.jpg",
-                "w": 1100,
-                "h": 758,
+                "w": 1500,
+                "h": 1034,
                 "alt": "Creative Studio ขั้นซับไตเติล",
                 "caption": "ขั้นที่ 4 ซับไตเติล เห็นตำแหน่งจริงบนคลิป",
                 "sizeMode": "full"
               }
             }
           ]
+        ]
+      },
+      {
+        "kind": "h4",
+        "runs": [
+          {
+            "t": "text",
+            "v": "AI ตัดต่อให้ "
+          },
+          {
+            "t": "badge",
+            "v": "NEW"
+          }
+        ],
+        "faq": false
+      },
+      {
+        "kind": "figure",
+        "img": {
+          "src": "/manual/ai_edit.jpg",
+          "w": 1500,
+          "h": 1146,
+          "alt": "Creative Studio แท็บ AI ตัดต่อให้",
+          "caption": "Creative Studio → AI ตัดต่อให้",
+          "sizeMode": "full"
+        }
+      },
+      {
+        "kind": "list",
+        "ordered": true,
+        "steps": true,
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "กด "
+            },
+            {
+              "t": "ui",
+              "v": "+ เพิ่มฟุตเทจ",
+              "o": true
+            },
+            {
+              "t": "text",
+              "v": " แล้วเลือกคลิปที่ถ่ายเอง (.mp4 .mov .webm) สูงสุด 10 คลิป ไฟล์ละไม่เกิน 250 MB รวมไม่เกิน 10 นาที"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "ใส่ชื่อสินค้า ลิงก์ และจุดเด่นที่อยากให้พูด (ไม่บังคับ) แล้วเลือกความยาวประมาณ 15, 30 หรือ 60 วินาที เสียงพากย์ สไตล์ซับ และพาดหัว"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "เลือกช่องทางที่จะโพสต์หลังตรวจแล้ว: Facebook Reels, TikTok Studio หรือ Shopee Video (มือถือ)"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "กด "
+            },
+            {
+              "t": "ui",
+              "v": "ให้ AI ตัดต่อ",
+              "o": true
+            },
+            {
+              "t": "text",
+              "v": " ระหว่างรอไปทำหน้าอื่นได้ คลิปที่เสร็จจะรอใน "
+            },
+            {
+              "t": "path",
+              "v": "คิวงาน → รอตรวจ"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "p",
+        "runs": [
+          {
+            "t": "text",
+            "v": "ต้องมีคีย์ Gemini ค่าใช้จ่ายหรือโควตาเป็นไปตามคีย์ของคุณ"
+          }
         ]
       },
       {
@@ -6944,8 +7528,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/catalog_tiktok.jpg",
-          "w": 1100,
-          "h": 893,
+          "w": 1500,
+          "h": 1218,
           "alt": "สินค้า TikTok",
           "caption": "สินค้า → TikTok Shop",
           "sizeMode": "full"
@@ -7241,8 +7825,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/batch_time.jpg",
-          "w": 1100,
-          "h": 879,
+          "w": 1500,
+          "h": 1199,
           "alt": "สร้างงานแบบชุด",
           "caption": "เลือกสินค้าด้านบน แล้วตั้งรูปแบบงาน เวลาโพสต์งานแรก และระยะห่างระหว่างงาน",
           "sizeMode": "full"
@@ -7396,11 +7980,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
-            "v": "ดูสด: เห็นว่าโปรแกรมกำลังทำอะไร "
-          },
-          {
-            "t": "badge",
-            "v": "NEW"
+            "v": "ดูสด: เห็นว่าโปรแกรมกำลังทำอะไร"
           }
         ]
       },
@@ -7443,8 +8023,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/overview.jpg",
-          "w": 1100,
-          "h": 756,
+          "w": 1500,
+          "h": 1031,
           "alt": "หน้าแรกแสดงงานที่กำลังทำ",
           "caption": "หน้าแรก: จำนวนงานแต่ละสถานะ หน้าจอการทำงานสด และขั้นที่กำลังทำ",
           "sizeMode": "full"
@@ -7463,8 +8043,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/queue.jpg",
-          "w": 1100,
-          "h": 944,
+          "w": 1500,
+          "h": 1287,
           "alt": "คิวงาน",
           "caption": "คิวงาน: กดงานทางซ้าย รายละเอียดและความคืบหน้าขึ้นทางขวา",
           "sizeMode": "full"
@@ -7792,11 +8372,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
-            "v": "ทำสินค้านี้อีกครั้ง "
-          },
-          {
-            "t": "badge",
-            "v": "NEW"
+            "v": "ทำสินค้านี้อีกครั้ง"
           }
         ],
         "faq": false
@@ -7805,8 +8381,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/repeat_job.jpg",
-          "w": 693,
-          "h": 278,
+          "w": 690,
+          "h": 364,
           "alt": "ปุ่มทำสินค้านี้อีกครั้ง",
           "caption": "งานที่โพสต์แล้ว: ปุ่มอยู่ใต้ผลการโพสต์",
           "sizeMode": "mid"
@@ -7870,6 +8446,47 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         ]
       },
       {
+        "kind": "h4",
+        "runs": [
+          {
+            "t": "text",
+            "v": "ทำซ้ำเปลี่ยนแนว "
+          },
+          {
+            "t": "badge",
+            "v": "NEW"
+          }
+        ],
+        "faq": false
+      },
+      {
+        "kind": "p",
+        "runs": [
+          {
+            "t": "text",
+            "v": "ในงานที่เสร็จหรือโพสต์แล้ว กด "
+          },
+          {
+            "t": "ui",
+            "v": "คำสั่งเพิ่มเติม ▾",
+            "o": false
+          },
+          {
+            "t": "text",
+            "v": " แล้วเลือก "
+          },
+          {
+            "t": "ui",
+            "v": "↻ ทำซ้ำเปลี่ยนแนว (Remix)",
+            "o": false
+          },
+          {
+            "t": "text",
+            "v": " โปรแกรมสร้างงานใหม่ของสินค้าเดิมด้วยแนวคลิปใหม่ทันที ใช้เพจและลิงก์เดิม และรอให้ตรวจก่อนโพสต์ ถ้างานเดิมใช้คำสั่งคลิปที่คุณเขียนเอง คำสั่งนั้นจะถูกใช้เหมือนเดิม"
+          }
+        ]
+      },
+      {
         "kind": "h3",
         "runs": [
           {
@@ -7882,8 +8499,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/queue_fix.jpg",
-          "w": 1100,
-          "h": 738,
+          "w": 1500,
+          "h": 1007,
           "alt": "งานที่ล้มเหลวพร้อมปุ่มแก้ปัญหา",
           "caption": "ตัวอย่าง: เครดิต Google Flow หมด มีปุ่ม “ลองใหม่ด้วย Meta AI” และ “เติม/สลับบัญชีเครดิต”",
           "sizeMode": "full"
@@ -8194,8 +8811,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/queue_review.jpg",
-          "w": 1100,
-          "h": 758,
+          "w": 1500,
+          "h": 1034,
           "alt": "ตรวจคลิปในหน้าคิวงาน",
           "caption": "คิวงาน → รอคุณตรวจ: ดูคลิป แก้แคปชัน และอนุมัติได้ในหน้าเดียว",
           "sizeMode": "full"
@@ -8385,11 +9002,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
-            "v": "ตรวจภาพและเสียงทั้งคลิป "
-          },
-          {
-            "t": "badge",
-            "v": "NEW"
+            "v": "ตรวจภาพและเสียงทั้งคลิป"
           }
         ]
       },
@@ -8495,8 +9108,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/report.jpg",
-          "w": 1049,
-          "h": 1100,
+          "w": 1500,
+          "h": 1573,
           "alt": "ยอดขายและยอดดู",
           "caption": "ผลลัพธ์ → ยอดขายและยอดดู: ค่าคอมมิชชัน คำสั่งซื้อ ยอดดู และการมีส่วนร่วม (ตัวเลขในภาพเป็นตัวอย่าง)",
           "sizeMode": "full"
@@ -8699,11 +9312,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
-            "v": "รู้ว่าออเดอร์มาจากคลิปและเพจไหน (Sub ID) "
-          },
-          {
-            "t": "badge",
-            "v": "NEW"
+            "v": "รู้ว่าออเดอร์มาจากคลิปและเพจไหน (Sub ID)"
           }
         ]
       },
@@ -8712,7 +9321,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "img": {
           "src": "/manual/report_clips.jpg",
           "w": 1300,
-          "h": 357,
+          "h": 310,
           "alt": "ยอดขายแยกตามคลิปและเพจ",
           "caption": "ยอดขายแยกตามคลิปและเพจ (ตัวเลขในภาพเป็นตัวอย่าง)",
           "sizeMode": "full"
@@ -8741,6 +9350,58 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           [
             {
               "t": "text",
+              "v": "อยากใช้ Sub ID ของตัวเอง "
+            },
+            {
+              "t": "badge",
+              "v": "NEW"
+            },
+            {
+              "t": "text",
+              "v": " ใส่ได้ 5 ช่องที่ "
+            },
+            {
+              "t": "path",
+              "v": "ตั้งค่า → Sub ID ของ Shopee"
+            },
+            {
+              "t": "text",
+              "v": " ใช้กับทุกงาน หรือเปลี่ยนเฉพาะงานที่ช่อง "
+            },
+            {
+              "t": "ui",
+              "v": "Sub ID ในลิงก์ Shopee",
+              "o": false
+            },
+            {
+              "t": "text",
+              "v": " ตอนสร้างงาน"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "เปิด "
+            },
+            {
+              "t": "ui",
+              "v": "Sub ID 2 อัตโนมัติ",
+              "o": false
+            },
+            {
+              "t": "text",
+              "v": " แล้วแต่ละลิงก์จะได้ค่าไม่ซ้ำกัน เช่น nut28122026aa01, nut28122026aa02 เริ่มนับใหม่ทุกวัน"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "เว้นไว้อย่างน้อย 1 ช่อง หรือเปิด Sub ID 2 อัตโนมัติ เพื่อให้รายงานยังแยกตามคลิปและเพจได้"
+            }
+          ],
+          [
+            {
+              "t": "text",
               "v": "ลิงก์ที่คุณใส่ Sub ID เองมาแล้ว ระบบไม่เปลี่ยน"
             }
           ],
@@ -8757,10 +9418,21 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
             },
             {
               "t": "path",
-              "v": "ตั้งค่า → กฎการโพสต์และแจ้งเตือน → ใส่ Sub ID ในลิงก์ Shopee"
+              "v": "ตั้งค่า → Sub ID ของ Shopee → ใส่ค่าบอกคลิปและเพจ"
             }
           ]
         ]
+      },
+      {
+        "kind": "figure",
+        "img": {
+          "src": "/manual/sub_id.jpg",
+          "w": 1200,
+          "h": 525,
+          "alt": "ตั้ง Sub ID ในลิงก์ Shopee",
+          "caption": "ตั้งค่า → Sub ID ของ Shopee: วางลิงก์สินค้าแล้วกดทดสอบได้ก่อนใช้จริง",
+          "sizeMode": "full"
+        }
       },
       {
         "kind": "h3",
@@ -8792,8 +9464,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/results_summary.jpg",
-          "w": 909,
-          "h": 1100,
+          "w": 1400,
+          "h": 1694,
           "alt": "ผลการโพสต์แบบรายสัปดาห์",
           "caption": "ผลการโพสต์แบบรายสัปดาห์: จำนวนคลิปที่โพสต์ งานที่ล้มเหลว กราฟรายวัน สาเหตุที่ล้มเหลว และคลิปที่โพสต์แล้ว",
           "sizeMode": "mid"
@@ -8992,8 +9664,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/library.jpg",
-          "w": 1100,
-          "h": 887,
+          "w": 1500,
+          "h": 1210,
           "alt": "คลังสื่อทั้งหมด",
           "caption": "แท็บช่องทางพร้อมตัวเลขจำนวนสื่อ และป้ายช่องทางบนการ์ดแต่ละใบ",
           "sizeMode": "full"
@@ -9058,8 +9730,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/library_fb.jpg",
-          "w": 1100,
-          "h": 1065,
+          "w": 1500,
+          "h": 1452,
           "alt": "คลังสื่อ Facebook",
           "caption": "แท็บ Facebook แยกสถานะทีละเพจ พร้อมลิงก์ “ดูโพสต์”",
           "sizeMode": "full"
@@ -9312,11 +9984,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
-            "v": "ปฏิทินโพสต์ "
-          },
-          {
-            "t": "badge",
-            "v": "NEW"
+            "v": "ปฏิทินโพสต์"
           }
         ]
       },
@@ -9349,8 +10017,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/calendar.jpg",
-          "w": 1100,
-          "h": 716,
+          "w": 1500,
+          "h": 977,
           "alt": "ปฏิทินโพสต์",
           "caption": "กด ‹ ก่อนหน้า หรือ ถัดไป › เพื่อดูสัปดาห์อื่น",
           "sizeMode": "full"
@@ -9386,8 +10054,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/posting_schedule.jpg",
-          "w": 1060,
-          "h": 1100,
+          "w": 1064,
+          "h": 1104,
           "alt": "ตารางโพสต์รายวัน",
           "caption": "โพสต์ → ปฏิทินและรอบโพสต์: ตั้งรอบเวลาโพสต์รายวันและจำนวนคลิปต่อรอบ",
           "sizeMode": "full"
@@ -9852,8 +10520,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/publishing.jpg",
-          "w": 1100,
-          "h": 436,
+          "w": 1500,
+          "h": 624,
           "alt": "ช่องทางโพสต์",
           "caption": "การ์ดช่องทางโพสต์ทั้งหมด พร้อมปุ่มลัดไปดูคิวและตั้งค่าของแต่ละช่องทาง",
           "sizeMode": "full"
@@ -10290,8 +10958,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/tiktok.jpg",
-          "w": 1100,
-          "h": 887,
+          "w": 1500,
+          "h": 1210,
           "alt": "TikTok Studio",
           "caption": "โพสต์ → TikTok Studio: ดูคลิป แก้แคปชัน เลือกความเป็นส่วนตัว ตั้งเวลา แล้วโพสต์",
           "sizeMode": "full"
@@ -10369,6 +11037,108 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         ]
       },
       {
+        "kind": "h4",
+        "runs": [
+          {
+            "t": "text",
+            "v": "ป้ายโฆษณา TikTok "
+          },
+          {
+            "t": "badge",
+            "v": "NEW"
+          }
+        ],
+        "faq": false
+      },
+      {
+        "kind": "figure",
+        "img": {
+          "src": "/manual/tiktok_label.jpg",
+          "w": 690,
+          "h": 899,
+          "alt": "เลือกป้ายโฆษณา TikTok",
+          "caption": "เลือกครั้งเดียว ใช้กับทุกคลิป TikTok ที่มีลิงก์สินค้า",
+          "sizeMode": "mid"
+        }
+      },
+      {
+        "kind": "list",
+        "ordered": false,
+        "steps": false,
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "เลือก "
+            },
+            {
+              "t": "bold",
+              "v": "ได้ค่าคอมจากการแนะนำสินค้า"
+            },
+            {
+              "t": "text",
+              "v": " · "
+            },
+            {
+              "t": "bold",
+              "v": "ขายแบรนด์ของตัวเอง"
+            },
+            {
+              "t": "text",
+              "v": " หรือ "
+            },
+            {
+              "t": "bold",
+              "v": "ไม่ติดป้าย"
+            },
+            {
+              "t": "text",
+              "v": " แล้วโปรแกรมติดป้ายให้ก่อนโพสต์"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "แก้ได้ที่ "
+            },
+            {
+              "t": "path",
+              "v": "โพสต์ → TikTok Studio"
+            },
+            {
+              "t": "text",
+              "v": " กด "
+            },
+            {
+              "t": "ui",
+              "v": "เพิ่มเติม ▾",
+              "o": false
+            },
+            {
+              "t": "text",
+              "v": " แล้วกด "
+            },
+            {
+              "t": "ui",
+              "v": "ป้ายโฆษณา TikTok",
+              "o": false
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "คลิปที่ติดป้าย “พันธมิตรแบบชำระเงิน” ตั้งเป็นส่วนตัวไม่ได้ และเปลี่ยนป้ายหลังโพสต์ไม่ได้"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "ถ้ายังไม่ได้เลือกสินค้า TikTok Shop โปรแกรมจะบอกว่าคลิปจะไม่มีตะกร้า"
+            }
+          ]
+        ]
+      },
+      {
         "kind": "h3",
         "runs": [
           {
@@ -10381,8 +11151,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/devices.jpg",
-          "w": 1100,
-          "h": 736,
+          "w": 1500,
+          "h": 1004,
           "alt": "มือถือสำหรับโพสต์",
           "caption": "",
           "sizeMode": "mid"
@@ -10550,11 +11320,98 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
-            "v": "ปักสินค้าหลายชิ้นในคลิปเดียว "
+            "v": "เชื่อมมือถือแบบไร้สายด้วย QR "
           },
           {
             "t": "badge",
             "v": "NEW"
+          }
+        ],
+        "faq": false
+      },
+      {
+        "kind": "figure",
+        "img": {
+          "src": "/manual/qr_pairing.jpg",
+          "w": 1500,
+          "h": 761,
+          "alt": "จับคู่มือถือด้วย QR",
+          "caption": "สแกน QR ครั้งเดียว ไม่ต้องใช้สายและไม่ต้องกรอกรหัส (Android 11 ขึ้นไป)",
+          "sizeMode": "mid"
+        }
+      },
+      {
+        "kind": "list",
+        "ordered": true,
+        "steps": true,
+        "items": [
+          [
+            {
+              "t": "text",
+              "v": "ให้มือถือกับคอมต่อ "
+            },
+            {
+              "t": "bold",
+              "v": "Wi-Fi วงเดียวกัน"
+            },
+            {
+              "t": "text",
+              "v": " แล้วกด "
+            },
+            {
+              "t": "ui",
+              "v": "สร้าง QR",
+              "o": true
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "บนมือถือ เปิด "
+            },
+            {
+              "t": "bold",
+              "v": "ตัวเลือกสำหรับนักพัฒนา"
+            },
+            {
+              "t": "text",
+              "v": " แตะที่ชื่อเมนู "
+            },
+            {
+              "t": "bold",
+              "v": "การแก้ไขข้อบกพร่องผ่าน Wi-Fi (Wireless debugging)"
+            },
+            {
+              "t": "text",
+              "v": " เพื่อเข้าไปข้างใน แล้วแตะ "
+            },
+            {
+              "t": "bold",
+              "v": "จับคู่อุปกรณ์ด้วยคิวอาร์โค้ด"
+            },
+            {
+              "t": "text",
+              "v": " กล้องจะเปิดเอง"
+            }
+          ],
+          [
+            {
+              "t": "text",
+              "v": "สแกน QR บนจอคอม แล้วรอจนขึ้นว่า "
+            },
+            {
+              "t": "bold",
+              "v": "เชื่อมต่อแล้ว"
+            }
+          ]
+        ]
+      },
+      {
+        "kind": "h4",
+        "runs": [
+          {
+            "t": "text",
+            "v": "ปักสินค้าหลายชิ้นในคลิปเดียว"
           }
         ],
         "faq": false
@@ -10612,11 +11469,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
-            "v": "รูปปกของงานใน Shopee Video "
-          },
-          {
-            "t": "badge",
-            "v": "NEW"
+            "v": "รูปปกของงานใน Shopee Video"
           }
         ],
         "faq": false
@@ -10647,6 +11500,41 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           {
             "t": "bold",
             "v": "ใช้รูปปกของงานเป็นปกใน Shopee Video"
+          }
+        ]
+      },
+      {
+        "kind": "h4",
+        "runs": [
+          {
+            "t": "text",
+            "v": "เลือกแฮชแท็กที่คนดูเยอะใน Shopee "
+          },
+          {
+            "t": "badge",
+            "v": "NEW"
+          }
+        ],
+        "faq": false
+      },
+      {
+        "kind": "p",
+        "runs": [
+          {
+            "t": "text",
+            "v": "เมื่อโพสต์ผ่านมือถือ Android โปรแกรมดูยอดคนดูของแฮชแท็กที่ตรงกับสินค้าในแอป Shopee แล้วใช้อันที่คนดูเยอะก่อน ปิดไว้เป็นค่าเริ่มต้น เปิดได้ที่ "
+          },
+          {
+            "t": "path",
+            "v": "ตั้งค่า → กฎการโพสต์และแจ้งเตือน"
+          },
+          {
+            "t": "text",
+            "v": " → "
+          },
+          {
+            "t": "bold",
+            "v": "เลือกแฮชแท็กที่คนดูเยอะใน Shopee"
           }
         ]
       },
@@ -10699,8 +11587,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/comments.jpg",
-          "w": 1100,
-          "h": 887,
+          "w": 1500,
+          "h": 1210,
           "alt": "หน้าคอมเมนต์",
           "caption": "คอมเมนต์และคำตอบที่ AI ร่างไว้ แก้ได้ก่อนส่ง (ชื่อและข้อความในภาพเป็นตัวอย่าง)",
           "sizeMode": "full"
@@ -10797,8 +11685,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/update.jpg",
-          "w": 1100,
-          "h": 439,
+          "w": 1400,
+          "h": 559,
           "alt": "สำรองข้อมูลและอัปเดตระบบ",
           "caption": "ตั้งค่า → สำรองและอัปเดต",
           "sizeMode": "full"
@@ -11097,8 +11985,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/help.jpg",
-          "w": 1100,
-          "h": 983,
+          "w": 1500,
+          "h": 1340,
           "alt": "ตรวจเครื่องและช่วยเหลือ",
           "caption": "ช่วยเหลือ → ตรวจเครื่องและแจ้งปัญหา: ตรวจ 6 รายการทางซ้าย ส่งข้อมูลให้ทีมงานทางขวา",
           "sizeMode": "full"
@@ -11331,8 +12219,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
               "kind": "figure",
               "img": {
                 "src": "/manual/support_sent.jpg",
-                "w": 589,
-                "h": 1100,
+                "w": 749,
+                "h": 1400,
                 "alt": "ส่งข้อมูลให้ทีมงานพร้อมเลขเคส",
                 "caption": "กด “ส่งข้อมูลให้ทีมงาน” ทีมงานได้รับแจ้งทันที พร้อมเลขเคสไว้อ้างอิง",
                 "sizeMode": "narrow"
@@ -11513,11 +12401,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "runs": [
           {
             "t": "text",
-            "v": "3. ถามผู้ช่วย AI "
-          },
-          {
-            "t": "badge",
-            "v": "NEW"
+            "v": "3. ถามผู้ช่วย AI"
           }
         ]
       },
@@ -11655,8 +12539,8 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         "kind": "figure",
         "img": {
           "src": "/manual/support_cases.jpg",
-          "w": 1100,
-          "h": 563,
+          "w": 1200,
+          "h": 614,
           "alt": "การ์ดเคสที่คุณส่งไว้",
           "caption": "การ์ด “เคสที่คุณส่งไว้” บอกสถานะของแต่ละเคส ถ้าแก้แล้วจะบอกเวอร์ชันและสาเหตุ",
           "sizeMode": "full"

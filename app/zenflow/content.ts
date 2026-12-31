@@ -1,5 +1,5 @@
 export const APP_VERSION = "v1.9.0";
-export const MANUAL_VERSION = "v1.8.3";
+export const MANUAL_VERSION = "v1.9.0";
 export const INSTALLER_VERSION = "v1.9.0";
 export const ANDROID_VERSION = "v0.9.27";
 export const ANDROID_VERSION_CODE = 38;
@@ -35,10 +35,10 @@ export const ANDROID_DOWNLOAD_URL =
   "https://zenflowai.reelflow-studio.workers.dev/download/mobile/ZenFlowAI-0.9.27.apk";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
-export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.8.3_TH.pdf";
-export const DETAILS_PRICING_PDF_URL = "/ZenFlowAI_Details_Pricing_v1.8.3_TH.pdf";
-export const SALES_SUMMARY_PDF_URL = "/ZenFlowAI_Sales_Summary_v1.8.3_TH.pdf";
-export const SUPPORT_GUIDE_PDF_URL = "/ZenFlowAI_Error_Support_Guide_v1.8.3_TH.pdf";
+export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.9.0_TH.pdf";
+export const DETAILS_PRICING_PDF_URL = "/ZenFlowAI_Details_Pricing_v1.9.0_TH.pdf";
+export const SALES_SUMMARY_PDF_URL = "/ZenFlowAI_Sales_Summary_v1.9.0_TH.pdf";
+export const SUPPORT_GUIDE_PDF_URL = "/ZenFlowAI_Error_Support_Guide_v1.9.0_TH.pdf";
 
 export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
 export const FACEBOOK_PAGE_URL = "https://www.facebook.com/ZenFlowAIByTEPYLIX";
@@ -176,7 +176,7 @@ export const HIGHLIGHT_CARDS: HighlightCardSpec[] = [
     id: "all-in-one",
     badge: "01 · ครบจบในแอปเดียว",
     title: "เลือกสินค้า → ทำคลิป → โพสต์อัตโนมัติ",
-    summary: "ดึงสินค้าจาก Shopee & TikTok Shop สร้างชุดงานสูงสุด 200 งาน พร้อมเสียงพากย์ไทยและตรวจกฎก่อนโพสต์",
+    summary: "ดึงสินค้าจาก Shopee & TikTok Shop สร้างชุดงานสูงสุด 500 งาน พร้อมเสียงพากย์ไทยและตรวจกฎก่อนโพสต์",
     imageSrc: "/showcase/highlight-all-in-one.jpg",
     alt: "ZenFlowAI ครบจบในโปรแกรมเดียว เลือกสินค้าจากเว็บในแอป AI สร้างคลิป 10-30 วิ พากย์ไทย ตรวจกฎ โพสต์อัตโนมัติ",
     ctaLabel: "ลองโหลดฟรี 3 วัน",
@@ -457,7 +457,7 @@ export const JOB_MODES: JobModeSpec[] = [
     title: "ใช้คลิป / รูปของฉัน",
     badge: "อัปโหลดสื่อเอง",
     description:
-      "มีคลิปรีวิวหรือรูปที่ถ่ายไว้แล้ว อัปโหลดเข้าโปรแกรมได้ทีละหลายไฟล์เพื่อคิดแคปชันและโพสต์ให้อัตโนมัติ",
+      "มีคลิปรีวิวหรือรูปที่ถ่ายไว้แล้ว อัปโหลดได้ทีละหลายไฟล์เพื่อคิดแคปชันและโพสต์ให้อัตโนมัติ หรือให้ AI ตัดต่อฟุตเทจเป็นคลิปพร้อมบท เสียงพากย์ ซับ และเพลง",
     bullets: [
       "ใส่ลายน้ำหรือชื่อช่องด้านล่างคลิปให้อัตโนมัติ พร้อมเตือนก่อนสร้างถ้ายังไม่ได้ใส่ลิงก์ Shopee",
       "คลิปที่ถ่ายเองจะไม่ติดป้าย AI เป็นค่าเริ่มต้น และซ่อนช่องพรีเซนเตอร์/Prompt ที่ไม่ได้ใช้ให้อัตโนมัติ",
@@ -484,11 +484,11 @@ export const FEATURE_SPECS: FeatureSpec[] = [
     id: "market-batch",
     shortTitle: "ดึงสินค้าทีละเยอะ",
     short:
-      "ดึงสินค้า Shopee ได้ครั้งละ 1,000 รายการ ข้ามสินค้าที่ทำไปแล้วใน 7 วัน และสร้างงานพร้อมกันได้สูงสุด 200 งาน",
-    badge: "Shopee & TikTok · สูงสุด 200 งาน",
+      "ดึงสินค้า Shopee ได้ครั้งละ 1,000 รายการ ข้ามสินค้าที่ทำไปแล้วใน 7 วัน และสร้างงานพร้อมกันได้สูงสุด 500 งาน",
+    badge: "Shopee & TikTok · สูงสุด 500 งาน",
     title: "ดึงสินค้า Shopee & TikTok และสร้างงานทีละหลายสิบชิ้น",
     description:
-      "ดึงสินค้า Shopee ได้สูงสุดครั้งละ 1,000 รายการ (สะสม 5,000) เลือกเรียง 5 แบบ รู้ว่าชิ้นไหนทำคลิปแล้ว ข้ามสินค้าซ้ำใน 7 วัน และตั้งเวลาสร้างงานแบบชุดได้สูงสุด 200 งานต่อครั้ง",
+      "ดึงสินค้า Shopee ได้สูงสุดครั้งละ 1,000 รายการ (สะสม 5,000) เลือกเรียง 5 แบบ รู้ว่าชิ้นไหนทำคลิปแล้ว ข้ามสินค้าซ้ำใน 7 วัน และตั้งเวลาสร้างงานแบบชุดได้สูงสุด 500 งานต่อครั้ง",
   },
   {
     id: "ai-script-search",
@@ -747,7 +747,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     tabLabel: "ขั้นที่ 1 · สินค้า",
     heading: "เลือกสินค้าจาก Shopee, TikTok Shop หรือกรอกข้อมูลเอง",
     summary:
-      "วางลิงก์ Shopee เลือกจากสินค้าที่บันทึกไว้ ดึงจาก TikTok Showcase หรือกรอกเอง ถ้ามีหลายชิ้น ทำพร้อมกันได้สูงสุด 200 งาน",
+      "วางลิงก์ Shopee เลือกจากสินค้าที่บันทึกไว้ ดึงจาก TikTok Showcase หรือกรอกเอง ถ้ามีหลายชิ้น ทำพร้อมกันได้สูงสุด 500 งาน",
     checklist: [
       "ค้นหาสินค้า Shopee กรองค่าคอมขั้นต่ำ และซ่อนสินค้าที่ทำไปแล้วใน 7 วัน",
       "ดึงสินค้า TikTok Shop เพื่อปักตะกร้าให้อัตโนมัติตอนโพสต์ลง TikTok",
@@ -1532,7 +1532,7 @@ export const AI_ACCOUNT_STRATEGIES: AiStrategyCard[] = [
   },
   {
     id: "scale-batch",
-    badge: "Batch 200 งาน · ผลิตหนัก",
+    badge: "Batch 500 งาน · ผลิตหนัก",
     title: "ผลิต 20–30+ คลิป/วัน เปิดยาวทั้งเดือน",
     target: "ยิงหลายเพจ + Shopee + TikTok",
     accent: "neutral",
