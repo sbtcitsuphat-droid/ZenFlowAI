@@ -799,8 +799,8 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     title: "มือใหม่เริ่มใช้: เปิดโปรแกรมจนโพสต์คลิปแรก",
     subtitle:
       "ทำตามได้ทีละขั้น ตั้งแต่เปิดโปรแกรม เชื่อมบัญชี สร้างคลิปแรกใน 3 ขั้น ตรวจคลิปก่อนโพสต์ ไปจนถึงขอความช่วยเหลือเมื่อติดปัญหา",
-    videoSrc: `${R2_PUBLIC_URL}/showcase/beginner-v1.9.0.mp4`,
-    posterSrc: "/showcase/beginner-v1.9.0-poster.jpg",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/beginner-v1.9.0b.mp4`,
+    posterSrc: "/showcase/beginner-v1.9.0b-poster.jpg",
     durationLabel: "03:39 นาที · 5 บท",
     resolutionLabel: "Full HD 1080p",
     chapters: [
@@ -852,8 +852,8 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     title: "สอนครบทุกเมนูของ ZenFlowAI 1.9.0",
     subtitle:
       "พาดูทุกเมนูของหน้าจอใหม่ เลือกดูเฉพาะบทที่ต้องการได้ ตั้งแต่เชื่อมบัญชี หาสินค้า สร้างงาน คิวงาน Creative Studio ปฏิทินโพสต์ คอมเมนต์ ยอดขาย จนถึงการสำรองข้อมูล",
-    videoSrc: `${R2_PUBLIC_URL}/showcase/tutorial-v1.9.0.mp4`,
-    posterSrc: "/showcase/tutorial-v1.9.0-poster.jpg",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/tutorial-v1.9.0b.mp4`,
+    posterSrc: "/showcase/tutorial-v1.9.0b-poster.jpg",
     durationLabel: "09:58 นาที · 12 บท",
     resolutionLabel: "Full HD 1080p",
     chapters: [
@@ -961,8 +961,8 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     title: "จากลิงก์สินค้า จนคลิปขึ้น TikTok, YouTube Shorts และ Shopee Video",
     subtitle:
       "ดูงานหนึ่งชิ้นตั้งแต่ต้นจนจบ ตั้งแต่เลือกสินค้า สร้างคลิป ตรวจงาน จนคลิปขึ้นจริงบน TikTok, YouTube Shorts และ Shopee Video",
-    videoSrc: `${R2_PUBLIC_URL}/showcase/live-demo-v1.9.0.mp4`,
-    posterSrc: "/showcase/live-demo-v1.9.0-poster.jpg",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/live-demo-v1.9.0b.mp4`,
+    posterSrc: "/showcase/live-demo-v1.9.0b-poster.jpg",
     durationLabel: "03:10 นาที · 8 บท",
     resolutionLabel: "Full HD 1080p",
     chapters: [
@@ -1038,8 +1038,8 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     title: "ตั้งเวลาโพสต์ล่วงหน้า: ทำคลิปก่อน แล้วโพสต์เองตามเวลา",
     subtitle:
       "ใส่เวลาโพสต์ให้หนึ่งคลิป ดูปฏิทินทั้งสัปดาห์ จัดการงานที่เลยเวลา และตั้งรอบประจำทุกวัน",
-    videoSrc: `${R2_PUBLIC_URL}/showcase/schedule-demo-v1.9.0.mp4`,
-    posterSrc: "/showcase/schedule-demo-v1.9.0-poster.jpg",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/schedule-demo-v1.9.0b.mp4`,
+    posterSrc: "/showcase/schedule-demo-v1.9.0b-poster.jpg",
     durationLabel: "01:52 นาที · 4 บท",
     resolutionLabel: "Full HD 1080p",
     chapters: [
@@ -1083,8 +1083,8 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     title: "สอนใช้แอปมือถือ Android ตั้งแต่ติดตั้งจนโพสต์",
     subtitle:
       "ติดตั้งแอปจากหน้าเว็บ เริ่มทดลองฟรี 3 วัน สร้างคลิปแรก เลือกสไตล์จากการ์ดที่ขยับให้ดูจริง แล้วโพสต์หลายช่องทางจากมือถือเครื่องเดียว",
-    videoSrc: `${R2_PUBLIC_URL}/showcase/android-guide-v0.9.27.mp4`,
-    posterSrc: "/showcase/android-guide-v0.9.27-poster.jpg",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/android-guide-v0.9.27b.mp4`,
+    posterSrc: "/showcase/android-guide-v0.9.27b-poster.jpg",
     durationLabel: "02:59 นาที · 5 บท",
     resolutionLabel: "Full HD 1080p",
     chapters: [
@@ -1136,8 +1136,8 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     title: "ติดตั้งครั้งแรกบน Windows และขอคีย์ Gemini ฟรี",
     subtitle:
       "ตั้งแต่ดาวน์โหลด ผ่านหน้าจอสีฟ้าของ Windows ตั้งค่า 4 ขั้น ขอคีย์ Gemini ฟรี จนเชื่อม Google Flow หรือ Meta AI พร้อมทำคลิปแรก",
-    videoSrc: `${R2_PUBLIC_URL}/showcase/setup-gemini-v1.9.0.mp4`,
-    posterSrc: "/showcase/setup-gemini-v1.9.0-poster.jpg",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/setup-gemini-v1.9.0b.mp4`,
+    posterSrc: "/showcase/setup-gemini-v1.9.0b-poster.jpg",
     durationLabel: "02:20 นาที · 4 บท",
     resolutionLabel: "Full HD 1080p",
     chapters: [
@@ -1181,8 +1181,8 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     title: "ใช้ Creative Studio ใส่เสียงพากย์ เพลง ซับ และโลโก้",
     subtitle:
       "ใช้คลิปที่มีอยู่แล้วทำคลิปใหม่ใน 6 ขั้น ไม่ใช้เครดิตทำวิดีโอและไม่มีลายน้ำ พร้อมให้ AI ตัดต่อให้ทั้งคลิป และวิธีใช้ ZenMix",
-    videoSrc: `${R2_PUBLIC_URL}/showcase/creative-studio-v1.9.0.mp4`,
-    posterSrc: "/showcase/creative-studio-v1.9.0-poster.jpg",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/creative-studio-v1.9.0b.mp4`,
+    posterSrc: "/showcase/creative-studio-v1.9.0b-poster.jpg",
     durationLabel: "02:31 นาที · 5 บท",
     resolutionLabel: "Full HD 1080p",
     chapters: [
@@ -1234,8 +1234,8 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     title: "ทำคลิปทีเดียวหลายสินค้า และปัก Shopee Video ได้ 6 ชิ้น",
     subtitle:
       "เลือกสินค้าหลายชิ้น สั่งทำทั้งชุด ตั้งเวลาให้ทยอยโพสต์ แล้วปักสินค้าใน Shopee Video ได้สูงสุด 6 ชิ้นต่อคลิป",
-    videoSrc: `${R2_PUBLIC_URL}/showcase/batch-shopee-v1.9.0.mp4`,
-    posterSrc: "/showcase/batch-shopee-v1.9.0-poster.jpg",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/batch-shopee-v1.9.0b.mp4`,
+    posterSrc: "/showcase/batch-shopee-v1.9.0b-poster.jpg",
     durationLabel: "01:49 นาที · 4 บท",
     resolutionLabel: "Full HD 1080p",
     chapters: [
@@ -1279,8 +1279,8 @@ export const TUTORIAL_VIDEOS: TutorialVideoSpec[] = [
     title: "วิธีซื้อคีย์ เช็กวันหมดอายุ และย้ายเครื่อง",
     subtitle:
       "เลือกแพ็กเกจให้ตรงกับอุปกรณ์ จ่ายแล้วรับคีย์บนหน้าจอ ใส่คีย์ในโปรแกรม เช็กวันหมดอายุ และย้ายไปเครื่องใหม่ด้วยตัวเอง",
-    videoSrc: `${R2_PUBLIC_URL}/showcase/license-move-v1.9.0.mp4`,
-    posterSrc: "/showcase/license-move-v1.9.0-poster.jpg",
+    videoSrc: `${R2_PUBLIC_URL}/showcase/license-move-v1.9.0b.mp4`,
+    posterSrc: "/showcase/license-move-v1.9.0b-poster.jpg",
     durationLabel: "01:39 นาที · 4 บท",
     resolutionLabel: "Full HD 1080p",
     chapters: [
