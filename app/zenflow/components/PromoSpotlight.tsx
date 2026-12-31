@@ -98,7 +98,7 @@ export function PromoSpotlight() {
                       : "inline-flex items-center rounded-full bg-[var(--zf-orange)] px-3.5 py-1 text-xs font-bold text-white"
                   }
                 >
-                  {CHRISTMAS_THEME_ENABLED ? "โปรคริสต์มาส & ส่งท้ายปี" : "โปรส่งท้ายปี"} · ลดทันที ฿100
+                  {CHRISTMAS_THEME_ENABLED ? "โปรคริสต์มาส & ส่งท้ายปี" : "โปรต้อนรับปีใหม่"} · ลดทันที ฿100
                 </span>
                 <span className="inline-flex items-center rounded-full border border-[var(--zf-orange-line)] px-3 py-1 text-xs font-semibold">
                   {PROMO_END_LABEL}

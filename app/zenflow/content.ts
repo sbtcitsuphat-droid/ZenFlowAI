@@ -51,8 +51,8 @@ export const CHRISTMAS_THEME_ENABLED = false;
 export const CHRISTMAS_THEME_END_ISO = "2027-01-03T23:59:59+07:00";
 
 // Last moment the ZFA100 code works (Asia/Bangkok UTC+7)
-export const PROMO_END_ISO = "2026-12-31T23:59:59+07:00";
-export const PROMO_END_LABEL = "ถึง 31 ธ.ค. 2569";
+export const PROMO_END_ISO = "2027-01-31T23:59:59+07:00";
+export const PROMO_END_LABEL = "ถึง 31 ม.ค. 2570";
 
 // Online checkout (Stripe: card + PromptPay). The license Worker opens the payment page,
 // issues the key after payment and shows it on its own success page.
