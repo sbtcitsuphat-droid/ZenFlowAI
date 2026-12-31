@@ -1,14 +1,16 @@
 export const APP_VERSION = "v1.8.7";
 export const MANUAL_VERSION = "v1.8.3";
 export const INSTALLER_VERSION = "v1.8.7";
-export const ANDROID_VERSION = "v0.9.26";
-export const ANDROID_VERSION_CODE = 37;
-export const ANDROID_APK_SIZE = "12.4 MB";
+export const ANDROID_VERSION = "v0.9.27";
+export const ANDROID_VERSION_CODE = 38;
+export const ANDROID_APK_SIZE = "9.6 MB";
 export const ANDROID_SHA256 =
-  "c552d346165603da8e434c606e07203f072bc50b6a9d7f68b9381de7e1958f75";
+  "11945401ced31935ded4e9e52d89f7af126fcf5bace92e9507e2d979c0217b15";
 export const ANDROID_WHATS_NEW: string[] = [
-  "หน้าใหม่ \"ประวัติการอัปเดต\" ที่หน้าตั้งค่า: ย้อนอ่านได้ว่าแต่ละเวอร์ชันเพิ่มหรือแก้อะไรบ้าง อ่านได้แม้ไม่มีเน็ต",
-  "หน้าต่างแจ้งอัปเดตบอกครบทุกเวอร์ชันที่ข้ามมา ไม่ใช่แค่เวอร์ชันล่าสุด เริ่มเห็นตั้งแต่การอัปเดตครั้งถัดไป",
+  "การ์ดสไตล์คลิปทั้ง 12 แบบขยับได้ เห็นตัวอย่างคลิปสั้น ๆ ก่อนเลือก กดขยายดูใหญ่ได้ และไม่ใช้เน็ต",
+  "Instagram: ถ้าแอปเปิดไปหน้าแรกแทนหน้าโพสต์ จะเปิดหน้าโพสต์ให้ใหม่เองหนึ่งครั้ง",
+  "บทพูดและแฮชแท็กของโคมไฟ พัดลม และเครื่องใช้ไฟฟ้าในบ้าน ไม่เรียกว่าเป็นของสายแกดเจ็ตแล้ว",
+  "ขนาดแอปเล็กลง จากราว 13 MB เหลือราว 10 MB",
 ];
 
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
@@ -30,7 +32,7 @@ export function assetUrl(rawPath: string): string {
 export const DOWNLOAD_URL =
   "https://zenflowai.reelflow-studio.workers.dev/download/ZenFlowAI_Trial_3Days_v1.8.7.exe";
 export const ANDROID_DOWNLOAD_URL =
-  "https://zenflowai.reelflow-studio.workers.dev/download/mobile/ZenFlowAI-0.9.26.apk";
+  "https://zenflowai.reelflow-studio.workers.dev/download/mobile/ZenFlowAI-0.9.27.apk";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
 export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.8.3_TH.pdf";
