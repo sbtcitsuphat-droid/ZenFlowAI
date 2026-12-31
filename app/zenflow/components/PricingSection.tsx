@@ -231,10 +231,10 @@ export function PricingSection() {
                 }`}
               >
                 {tier.featured && (
-                  <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-[#fb923c] to-[#f97316] px-6 py-2.5 text-xs font-bold text-[#17120d]">
-                    <span>ยอดนิยม · คุ้มที่สุด</span>
-                    <span className="rounded-full bg-black/15 px-2.5 py-0.5 font-mono text-xs font-bold text-[#17120d]">
-                      {promoPrice ? `โค้ด ${PROMO_ZFA100_CODE} ลด ฿100` : "จ่ายครั้งเดียวจบ"}
+                  <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-[#fb923c] to-[#f97316] px-5 py-2.5 text-xs font-bold text-[#17120d]">
+                    <span className="whitespace-nowrap">ยอดนิยม · คุ้มสุด</span>
+                    <span className="whitespace-nowrap rounded-full bg-black/15 px-2.5 py-0.5 font-mono text-xs font-bold text-[#17120d]">
+                      {promoPrice ? `${PROMO_ZFA100_CODE} ลด ฿100` : "จ่ายครั้งเดียวจบ"}
                     </span>
                   </div>
                 )}
