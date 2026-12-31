@@ -29,7 +29,7 @@ const CATEGORY_TABS: { id: VideoCategory; label: string }[] = [
 ];
 
 const VIDEO_META: Record<string, VideoCardMeta> = {
-  "beginner-v1.8.3": {
+  "beginner-v1.9.0": {
     category: "start",
     badge: "เริ่มจากคลิปนี้",
     badgeTone: "orange",
@@ -37,7 +37,7 @@ const VIDEO_META: Record<string, VideoCardMeta> = {
     shortTitle: "มือใหม่เริ่มใช้: จนโพสต์คลิปแรก",
     shortHint: "เปิดโปรแกรม เชื่อมบัญชี สร้างคลิป 3 ขั้น ตรวจก่อนโพสต์",
   },
-  "full-manual-v1.8.3": {
+  "full-manual-v1.9.0": {
     category: "pc",
     badge: "ฉบับเต็ม 12 บท",
     badgeTone: "neutral",
@@ -45,7 +45,7 @@ const VIDEO_META: Record<string, VideoCardMeta> = {
     shortTitle: "สอนครบทุกเมนู 12 บท",
     shortHint: "เจาะลึกทุกเมนูบนคอม ตั้งแต่หาสินค้าจนดูยอดขาย",
   },
-  "live-demo-v1.8.3": {
+  "live-demo-v1.9.0": {
     category: "pc",
     badge: "ตัวอย่างจริง",
     badgeTone: "neutral",
@@ -53,7 +53,7 @@ const VIDEO_META: Record<string, VideoCardMeta> = {
     shortTitle: "โพสต์จริงให้ดูตั้งแต่ต้นจนจบ",
     shortHint: "จาก 1 ลิงก์สินค้า จนคลิปขึ้น TikTok, Shorts และ Shopee",
   },
-  "schedule-demo-v1.8.3": {
+  "schedule-demo-v1.9.0": {
     category: "pc",
     badge: "คอม Windows",
     badgeTone: "neutral",
@@ -61,7 +61,7 @@ const VIDEO_META: Record<string, VideoCardMeta> = {
     shortTitle: "ตั้งเวลาโพสต์ล่วงหน้า",
     shortHint: "จัดปฏิทินโพสต์ทั้งสัปดาห์ และตั้งรอบลงประจำทุกวัน",
   },
-  "android-guide-v0.9.20": {
+  "android-guide-v0.9.27": {
     category: "android",
     badge: "มือถือ Android",
     badgeTone: "green",
@@ -69,7 +69,7 @@ const VIDEO_META: Record<string, VideoCardMeta> = {
     shortTitle: "แอป Android: ติดตั้งจนโพสต์จริง",
     shortHint: "ผ่าน Play Protect ทดลองฟรี 3 วัน สร้างคลิปและปักสินค้า",
   },
-  "setup-gemini-v1.8.4b": {
+  "setup-gemini-v1.9.0": {
     category: "start",
     badge: "ติดตั้งครั้งแรก",
     badgeTone: "blue",
@@ -77,15 +77,15 @@ const VIDEO_META: Record<string, VideoCardMeta> = {
     shortTitle: "ติดตั้ง Windows + ขอคีย์ Gemini ฟรี",
     shortHint: "ผ่านหน้าจอฟ้า SmartScreen ขอคีย์ฟรี และเชื่อม Google Flow",
   },
-  "creative-studio-v1.8.4b": {
+  "creative-studio-v1.9.0": {
     category: "pc",
     badge: "ตัดต่อในเครื่อง",
     badgeTone: "neutral",
     badgeIcon: "computer",
     shortTitle: "Creative Studio & ตัดต่อ",
-    shortHint: "พากย์ไทย ใส่เพลง ซับ 10 ฟอนต์ โลโก้ และ ZenMix ไม่มีลายน้ำ",
+    shortHint: "ให้ AI ตัดต่อทั้งคลิป หรือใส่เสียง เพลง ซับ โลโก้เอง ไม่มีลายน้ำ",
   },
-  "batch-shopee-v1.8.4b": {
+  "batch-shopee-v1.9.0": {
     category: "pc",
     badge: "สายปั่นหลายคลิป",
     badgeTone: "neutral",
@@ -93,7 +93,7 @@ const VIDEO_META: Record<string, VideoCardMeta> = {
     shortTitle: "หลายสินค้า + ปัก Shopee 6 ชิ้น",
     shortHint: "สั่งสร้างคลิปทั้งชุด ต่อมือถือ Android ปักตะกร้า 6 ชิ้น",
   },
-  "license-move-v1.8.4b": {
+  "license-move-v1.9.0": {
     category: "start",
     badge: "คีย์ & ย้ายเครื่อง",
     badgeTone: "amber",
