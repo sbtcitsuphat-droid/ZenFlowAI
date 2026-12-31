@@ -48,18 +48,6 @@ export function WindowsSmartScreenGuide() {
         </summary>
 
         <div className="space-y-4 pb-2 text-sm leading-relaxed text-[var(--zf-text-2)]">
-          <div className="rounded-xl border border-[var(--zf-orange-line)]/50 bg-[var(--zf-orange-soft)]/40 p-3.5 text-xs leading-relaxed text-[var(--zf-text)]">
-            <p className="font-bold text-[var(--zf-orange-text)]">
-              ทำไม Windows ถึงขึ้นหน้าต่างสีฟ้า “Windows protected your PC”
-            </p>
-            <p className="mt-1 text-[var(--zf-text-2)]">
-              โปรแกรมที่อัปเดตเวอร์ชันใหม่ล่าสุดจะยังไม่ถูกบันทึกในฐานข้อมูลของ Microsoft ทันที
-              ระบบ Windows จึงแจ้งเตือนไว้ก่อนตามปกติ{" "}
-              <strong className="text-[var(--zf-text)]">ไฟล์จากหน้าเว็บทางการปลอดภัย ไม่ใช่ไวรัส</strong>{" "}
-              กดผ่านได้ใน 2 ขั้นตอนด้านล่าง
-            </p>
-          </div>
-
           <ol className="list-decimal space-y-1.5 pl-5 text-sm text-[var(--zf-text-2)]">
             <li>
               กดคำว่า <strong className="text-[var(--zf-text)]">More info (ข้อมูลเพิ่มเติม)</strong>
@@ -71,7 +59,7 @@ export function WindowsSmartScreenGuide() {
 
           <div>
             <p className="text-xs text-[var(--zf-text-3)]">
-              ภาพตัวอย่างทีละขั้น (แตะที่ภาพเพื่อขยาย)
+              แตะที่ภาพเพื่อขยาย
             </p>
             <div className="mt-2.5 grid gap-3 sm:grid-cols-2">
               {SMARTSCREEN_SHOTS.map((shot) => (
@@ -103,20 +91,17 @@ export function WindowsSmartScreenGuide() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface)]/40 px-4 py-3 text-xs">
-            <span>
-              ติดปัญหาติดตั้งไม่ได้? ทักแอดมินพร้อมส่งภาพหน้าจอที่ขึ้นทาง LINE OA{" "}
-              <strong className="text-[var(--zf-text)]">@845lmspf</strong>
-            </span>
+          <p className="text-xs text-[var(--zf-text-3)]">
+            ติดปัญหาติดตั้งไม่ได้ ทัก{" "}
             <a
               href={LINE_SUPPORT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center font-bold text-[var(--zf-orange-text)] underline underline-offset-2 hover:text-[var(--zf-text)]"
+              className="font-semibold text-[var(--zf-orange-text)] underline underline-offset-2"
             >
-              ทักแอดมินทาง LINE
+              LINE @845lmspf
             </a>
-          </div>
+          </p>
         </div>
       </details>
 

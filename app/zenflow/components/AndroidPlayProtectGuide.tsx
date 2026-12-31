@@ -78,55 +78,22 @@ export function AndroidPlayProtectGuide() {
           <Icon name="down" />
         </summary>
 
-        <div className="space-y-5 pb-2 text-sm leading-relaxed text-[var(--zf-text-2)]">
-          {/* Why Play Protect blocks */}
-          <div className="rounded-xl border border-[var(--zf-orange-line)]/50 bg-[var(--zf-orange-soft)]/40 p-3.5 text-xs leading-relaxed text-[var(--zf-text)]">
-            <p className="font-bold text-[var(--zf-orange-text)]">
-              ถ้าติดตั้งแล้วขึ้น “แอปถูกบล็อกเพื่อปกป้องอุปกรณ์ของคุณ” ที่มีแค่ปุ่ม “รับทราบ”
-            </p>
-            <p className="mt-1 text-[var(--zf-text-2)]">
-              <strong className="text-[var(--zf-text)]">สาเหตุ:</strong> แอป ZenFlowAI ต้องขอสิทธิ์{" "}
-              <strong className="text-[var(--zf-text)]">“การช่วยเหลือพิเศษ”</strong>{" "}
-              เพื่อช่วยกรอกโพสต์ให้อัตโนมัติ ระบบของ Google จึงบล็อกแอปที่โหลดนอก Play Store ไว้ก่อน{" "}
-              <strong className="text-[var(--zf-text)]">แอปปลอดภัย ไม่ได้เป็นอันตราย</strong>
-            </p>
-          </div>
-
-          {/* Before starting */}
-          <div>
-            <h4 className="font-bold text-[var(--zf-text)]">ก่อนเริ่ม</h4>
-            <ul className="mt-1.5 list-disc space-y-1 pl-5">
-              <li>
-                โหลดแอปจากลิงก์ทางการของ ZenFlowAI เท่านั้น แอปของจริงมีไอคอนโลโก้{" "}
-                <strong className="text-[var(--zf-orange-text)]">ZenFlowAI สีส้ม</strong>{" "}
-                ถ้าเห็นไอคอนเป็นหุ่น Android สีเขียวหรือสีฟ้า แปลว่าไม่ใช่ไฟล์ของเรา ให้ลบทิ้ง
-              </li>
-              <li>
-                ถ้าเคยติดตั้งไม่สำเร็จ ให้ลบไฟล์ติดตั้งเก่าในโฟลเดอร์{" "}
-                <strong className="text-[var(--zf-text)]">ดาวน์โหลด</strong> ก่อน
-              </li>
-            </ul>
-          </div>
-
+        <div className="space-y-4 pb-2 text-sm leading-relaxed text-[var(--zf-text-2)]">
           {/* Step 1: Pause Play Protect */}
           <div>
             <h4 className="font-bold text-[var(--zf-text)]">
-              ขั้นที่ 1: หยุดการสแกนของ Play Protect ชั่วคราว
+              ขั้นที่ 1: หยุดการสแกน Play Protect ชั่วคราว
             </h4>
             <ol className="mt-1.5 list-decimal space-y-1 pl-5">
-              <li>เปิดแอป <strong className="text-[var(--zf-text)]">Google Play Store</strong></li>
-              <li>แตะ <strong className="text-[var(--zf-text)]">รูปโปรไฟล์</strong> มุมขวาบน</li>
-              <li>แตะ <strong className="text-[var(--zf-text)]">Play Protect</strong></li>
-              <li>แตะ <strong className="text-[var(--zf-text)]">ฟันเฟือง (การตั้งค่า)</strong> มุมขวาบน</li>
+              <li>เปิด <strong className="text-[var(--zf-text)]">Google Play Store</strong> → แตะรูปโปรไฟล์มุมขวาบน → <strong className="text-[var(--zf-text)]">Play Protect</strong> → ฟันเฟือง</li>
               <li>
-                แตะสวิตช์ <strong className="text-[var(--zf-text)]">“สแกนแอปด้วย Play Protect”</strong> ที่เปิดอยู่
-                แล้วกด <strong className="text-[var(--zf-orange-text)]">หยุดชั่วคราว</strong>{" "}
-                (การสแกนจะเปิดกลับเองอัตโนมัติในวันพรุ่งนี้)
+                ปิดสวิตช์ <strong className="text-[var(--zf-text)]">“สแกนแอปด้วย Play Protect”</strong> แล้วกด{" "}
+                <strong className="text-[var(--zf-orange-text)]">หยุดชั่วคราว</strong> (ระบบจะเปิดกลับเองวันพรุ่งนี้)
               </li>
             </ol>
 
             <p className="mt-3 text-xs text-[var(--zf-text-3)]">
-              ภาพตัวอย่างทีละขั้น (แตะที่ภาพเพื่อขยาย)
+              แตะที่ภาพเพื่อขยาย
             </p>
             <div className="mt-2.5 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {STEP1_SHOTS.map((shot) => (
@@ -161,29 +128,13 @@ export function AndroidPlayProtectGuide() {
           {/* Step 2: Install APK */}
           <div className="grid gap-4 rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface)]/70 p-4 sm:grid-cols-12 sm:items-center">
             <div className="sm:col-span-8">
-              <h4 className="font-bold text-[var(--zf-text)]">ขั้นที่ 2: ติดตั้งแอป</h4>
-              <ol className="mt-2 list-decimal space-y-1.5 pl-5">
-                <li>
-                  เปิดไฟล์ติดตั้ง ZenFlowAI ที่โหลดมา (จากแถบแจ้งเตือน หรือแอป ไฟล์ของฉัน / ดาวน์โหลด)
-                </li>
-                <li>
-                  ถ้ามือถือถามเรื่อง “ติดตั้งแอปที่ไม่รู้จัก” ให้แตะ{" "}
-                  <strong className="text-[var(--zf-text)]">การตั้งค่า</strong> แล้วเปิด{" "}
-                  <strong className="text-[var(--zf-text)]">อนุญาตจากแหล่งที่มานี้</strong> จากนั้นกดย้อนกลับ
-                </li>
-                <li>
-                  กด <strong className="text-[var(--zf-text)]">ติดตั้ง</strong> รอจนขึ้นว่าติดตั้งแล้ว
-                </li>
-                <li>
-                  ถ้าขึ้นหน้า “นักพัฒนาแอปที่ไม่ได้รับการยืนยัน” ให้กด{" "}
-                  <strong className="text-[var(--zf-orange-text)]">ติดตั้งต่อไป</strong>
-                </li>
+              <h4 className="font-bold text-[var(--zf-text)]">ขั้นที่ 2: เปิดไฟล์ติดตั้งแอป</h4>
+              <ol className="mt-2 list-decimal space-y-1 pl-5">
+                <li>เปิดไฟล์ติดตั้ง ZenFlowAI ที่โหลดมา แล้วอนุญาต “ติดตั้งแอปที่ไม่รู้จัก” ถ้าเครื่องถาม</li>
+                <li>กด <strong className="text-[var(--zf-text)]">ติดตั้ง</strong> (ถ้าขึ้นแจ้งเตือนให้กด <strong className="text-[var(--zf-orange-text)]">ติดตั้งต่อไป</strong>)</li>
               </ol>
-              <p className="mt-2 text-xs text-[var(--zf-text-3)]">
-                ไอคอนในหน้าต่างติดตั้งต้องเป็นโลโก้ ZenFlowAI สีส้ม
-              </p>
             </div>
-            <div className="mx-auto w-40 sm:col-span-4 sm:w-full sm:max-w-[170px]">
+            <div className="mx-auto w-36 sm:col-span-4 sm:w-full sm:max-w-[150px]">
               <button
                 type="button"
                 onClick={() => setZoomed(STEP2_SHOT)}
@@ -199,61 +150,23 @@ export function AndroidPlayProtectGuide() {
                   />
                 </div>
                 <div className="bg-[var(--zf-surface)] px-2 py-1.5 text-center text-xs font-semibold text-[var(--zf-orange-text)]">
-                  แตะเพื่อดูภาพขยาย
+                  แตะเพื่อขยาย
                 </div>
               </button>
             </div>
           </div>
 
-          {/* Step 3 & Step 4 */}
-          <div className="grid gap-4">
-            <div className="rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface)]/50 p-4">
-              <h4 className="font-bold text-[var(--zf-text)]">
-                ขั้นที่ 3: เปิดการสแกนกลับ (ถ้าไม่อยากรอถึงพรุ่งนี้)
-              </h4>
-              <ol className="mt-2 list-decimal space-y-1 pl-5">
-                <li>กลับไปที่ Play Store → รูปโปรไฟล์ → Play Protect → ฟันเฟือง</li>
-                <li>เปิดสวิตช์ “สแกนแอปด้วย Play Protect” กลับเหมือนเดิม</li>
-              </ol>
-              <p className="mt-2 text-xs text-[var(--zf-text-3)]">
-                ถ้าภายหลัง Play Protect แจ้งเตือนเรื่องแอป ZenFlowAI ให้เลือก <strong className="text-[var(--zf-text)]">เก็บแอปไว้</strong> (ไม่ต้องถอนการติดตั้ง)
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface)]/50 p-4">
-              <h4 className="font-bold text-[var(--zf-text)]">ขั้นที่ 4: เริ่มใช้แอป</h4>
-              <ol className="mt-2 list-decimal space-y-1 pl-5">
-                <li>
-                  เปิดแอป ZenFlowAI แล้วกด <strong className="text-[var(--zf-text)]">ทดลองใช้ฟรี 3 วัน</strong>{" "}
-                  หรือใส่คีย์แอปมือถือ (คีย์โปรแกรมคอมใช้ในแอปมือถือไม่ได้)
-                </li>
-                <li>
-                  ไปที่ <strong className="text-[var(--zf-text)]">ตั้งค่า → คีย์ AI</strong> วางคีย์ Gemini แล้วกด{" "}
-                  <strong className="text-[var(--zf-text)]">ทดสอบคีย์</strong>
-                </li>
-                <li>
-                  ถ้าจะให้แอปกรอกโพสต์อัตโนมัติ ให้เปิดสิทธิ์{" "}
-                  <strong className="text-[var(--zf-text)]">การช่วยเหลือพิเศษ</strong> ให้ ZenFlowAI ตามที่แอปบอก
-                </li>
-              </ol>
-            </div>
-          </div>
-
-          {/* Help footer */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--zf-line)] bg-[var(--zf-surface)]/40 px-4 py-3 text-xs">
-            <span>
-              ติดปัญหาติดตั้งไม่ได้? ทักแอดมินพร้อมส่งภาพหน้าจอที่ขึ้นทาง LINE OA{" "}
-              <strong className="text-[var(--zf-text)]">@845lmspf</strong>
-            </span>
+          <p className="text-xs text-[var(--zf-text-3)]">
+            ติดปัญหาติดตั้งไม่ได้ ทัก{" "}
             <a
               href={LINE_SUPPORT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center font-bold text-[var(--zf-orange-text)] underline underline-offset-2 hover:text-[var(--zf-text)]"
+              className="font-semibold text-[var(--zf-orange-text)] underline underline-offset-2"
             >
-              ทักแอดมินทาง LINE
+              LINE @845lmspf
             </a>
-          </div>
+          </p>
         </div>
       </details>
 

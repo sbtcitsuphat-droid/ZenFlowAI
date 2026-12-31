@@ -22,7 +22,6 @@ import { WindowsSmartScreenGuide } from "./zenflow/components/WindowsSmartScreen
 import {
   ANDROID_APK_SIZE,
   ANDROID_VERSION,
-  ANDROID_WHATS_NEW,
   FEATURE_SPECS,
   INSTALLER_VERSION,
   LINE_SUPPORT_URL,
@@ -201,7 +200,7 @@ export default function ZenFlowHomePage() {
             <h2 className="zf-h2">ดาวน์โหลด แล้วทดลองฟรี 3 วัน</h2>
             <p className="zf-lead">ไม่ต้องผูกบัตรหรือจ่ายก่อน ติดตั้งแล้วกดทดลองใช้ฟรีในโปรแกรมได้ทันที</p>
 
-            <div className="mt-8 grid gap-4 lg:grid-cols-2">
+            <div className="mt-8 grid items-start gap-4 lg:grid-cols-2">
               <article className="zf-card-elevated flex flex-col rounded-[22px] border border-[var(--zf-orange-line)] bg-[var(--zf-bg)] p-6 sm:p-8">
                 <Icon name="computer" className="h-9 w-9 text-[var(--zf-orange-text)]" />
                 <h3 className="mt-4 text-2xl font-bold leading-snug">โปรแกรม Windows</h3>
@@ -227,9 +226,7 @@ export default function ZenFlowHomePage() {
                 <Icon name="phone" className="h-9 w-9 text-[var(--zf-orange-text)]" />
                 <h3 className="mt-4 text-2xl font-bold leading-snug">แอปมือถือ Android</h3>
                 <p className="mt-2 text-base text-[var(--zf-text-2)]">
-                  ทำคลิปพากย์ไทย 10–30 วิ (Google Flow / Meta AI) และรูปโฆษณา 9:16 ตัดต่อใส่เพลง BGM นำเข้าลิงก์ CSV
-                  แล้วจัดคิวช่วยโพสต์ครบ 6 ช่องทาง (Shopee Video ปักหลายชิ้น + Sub ID, TikTok Showcase, Facebook
-                  Reels/กลุ่ม, IG Reels, YouTube Shorts) จบในมือถือไม่ต้องมีคอม
+                  ทำคลิปพากย์ไทย 10–30 วิ ทำรูปโฆษณา 9:16 และจัดคิวช่วยโพสต์ครบ 6 ช่องทาง จบในมือถือไม่ต้องมีคอม
                 </p>
                 <div className="mt-6">
                   <AndroidDownloadButton label="ดาวน์โหลดสำหรับ Android" className="zf-btn zf-glow-btn" />
@@ -237,17 +234,6 @@ export default function ZenFlowHomePage() {
                 <p className="mt-3 text-sm text-[var(--zf-text-2)]">
                   รุ่น {ANDROID_VERSION} ขนาด {ANDROID_APK_SIZE} สำหรับ Android 8.0 ขึ้นไป · ทดลองฟรี 3 วัน
                 </p>
-                <details className="zf-fold mt-5 border-t border-[var(--zf-line)]">
-                  <summary>
-                    ของใหม่ในแอป Android {ANDROID_VERSION}
-                    <Icon name="down" />
-                  </summary>
-                  <ul className="list-disc space-y-2 pb-2 pl-5 text-base text-[var(--zf-text-2)]">
-                    {ANDROID_WHATS_NEW.map((note) => (
-                      <li key={note}>{note}</li>
-                    ))}
-                  </ul>
-                </details>
                 <AndroidPlayProtectGuide />
               </article>
             </div>
