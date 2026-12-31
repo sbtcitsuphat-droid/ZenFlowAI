@@ -75,9 +75,9 @@ export function PromoSpotlight() {
               >
                 <Image
                   src={assetUrl("/showcase/promo-zfa100.jpg")}
-                  alt="โปรเด็ด ZenFlowAI โค้ดลูกค้าใหม่ ZFA100 ลดทันที ฿100 แพ็ก 3 เดือนเหลือ ฿290 หรือตลอดชีพ ฿899 รองรับ Windows และ Android"
-                  width={1400}
-                  height={1400}
+                  alt="โปรพิเศษรับปีใหม่ 2027 ZenFlowAI ขยายเวลาโค้ดลูกค้าใหม่ ZFA100 ลดทันที ฿100 แพ็ก 3 เดือนเหลือ ฿290 หรือขายขาดตลอดชีพ ฿899 รองรับ Windows และ Android ใช้ได้ถึง 31 ม.ค. 2570"
+                  width={1024}
+                  height={1024}
                   priority
                   className="aspect-square h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
@@ -265,9 +265,9 @@ export function PromoSpotlight() {
             <div className="overflow-y-auto rounded-2xl border border-[var(--zf-line)]">
               <Image
                 src={assetUrl("/showcase/promo-zfa100.jpg")}
-                alt="โปสเตอร์โปรเด็ด ZenFlowAI โค้ดลูกค้าใหม่ ZFA100 ลดทันที ฿100"
-                width={1400}
-                height={1400}
+                alt="โปสเตอร์โปรพิเศษรับปีใหม่ 2027 ZenFlowAI โค้ดลูกค้าใหม่ ZFA100 ลดทันที ฿100 ใช้ได้ถึง 31 ม.ค. 2570"
+                width={1024}
+                height={1024}
                 className="h-auto w-full object-contain"
               />
             </div>
