@@ -16,7 +16,9 @@ declare global {
   }
 }
 
-const CF_BEACON_TOKEN = (process.env.NEXT_PUBLIC_CF_BEACON_TOKEN || "").trim();
+// Public client-side Cloudflare Web Analytics beacon token for zenflowai.reelflow-studio.workers.dev
+const DEFAULT_CF_BEACON_TOKEN = "e1a2ccc0318b407497995ef69f8ee288";
+const CF_BEACON_TOKEN = (process.env.NEXT_PUBLIC_CF_BEACON_TOKEN || DEFAULT_CF_BEACON_TOKEN).trim();
 const META_PIXEL_ID = (process.env.NEXT_PUBLIC_META_PIXEL_ID || "").trim();
 const VALID_PIXEL_ID = /^\d{6,24}$/.test(META_PIXEL_ID) ? META_PIXEL_ID : "";
 const VALID_CF_TOKEN = /^[a-f0-9]{16,64}$/i.test(CF_BEACON_TOKEN) ? CF_BEACON_TOKEN : "";

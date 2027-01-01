@@ -3,6 +3,7 @@ import { AiQuotaSection } from "./zenflow/components/AiQuotaSection";
 import { AndroidDownloadButton } from "./zenflow/components/AndroidDownloadButton";
 import { AndroidPlayProtectGuide } from "./zenflow/components/AndroidPlayProtectGuide";
 import { ChannelIcon } from "./zenflow/components/ChannelIcon";
+import { DeviceCompareSection } from "./zenflow/components/DeviceCompareSection";
 import { DownloadButton } from "./zenflow/components/DownloadButton";
 import { FaqAccordion } from "./zenflow/components/FaqAccordion";
 import { FeatureHighlightGallery } from "./zenflow/components/FeatureHighlightGallery";
@@ -10,6 +11,7 @@ import { FlashBanner } from "./zenflow/components/FlashBanner";
 import { GuideTabs } from "./zenflow/components/GuideTabs";
 import { HeroSection } from "./zenflow/components/HeroSection";
 import { Icon } from "./zenflow/components/Icon";
+import { JsonLdSchema } from "./zenflow/components/JsonLdSchema";
 import { Navbar } from "./zenflow/components/Navbar";
 import { PricingSection } from "./zenflow/components/PricingSection";
 import { PromoSpotlight } from "./zenflow/components/PromoSpotlight";
@@ -90,6 +92,7 @@ const FREE_PROMPT_CATEGORIES = [
 export default function ZenFlowHomePage() {
   return (
     <div id="top" className="min-h-screen bg-[var(--zf-bg)] text-[var(--zf-text)]">
+      <JsonLdSchema />
       <FlashBanner />
       <Navbar />
 
@@ -193,6 +196,7 @@ export default function ZenFlowHomePage() {
 
         <TutorialSection />
         <GuideTabs />
+        <DeviceCompareSection />
         <PricingSection />
 
         <section id="download" className="zf-section zf-band">
