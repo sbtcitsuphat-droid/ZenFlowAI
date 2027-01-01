@@ -1,6 +1,6 @@
-export const APP_VERSION = "v1.9.1";
+export const APP_VERSION = "v1.9.2";
 export const MANUAL_VERSION = "v1.9.0";
-export const INSTALLER_VERSION = "v1.9.1";
+export const INSTALLER_VERSION = "v1.9.2";
 export const ANDROID_VERSION = "v0.9.28";
 export const ANDROID_VERSION_CODE = 39;
 export const ANDROID_APK_SIZE = "9.6 MB";
@@ -31,7 +31,7 @@ export function assetUrl(rawPath: string): string {
 
 // Served from R2 by worker/download.js. For a new release change only the file name here.
 export const DOWNLOAD_URL =
-  "https://zenflowai.reelflow-studio.workers.dev/download/ZenFlowAI_Trial_3Days_v1.9.1.exe";
+  "https://zenflowai.reelflow-studio.workers.dev/download/ZenFlowAI_Trial_3Days_v1.9.2.exe";
 export const ANDROID_DOWNLOAD_URL =
   "https://zenflowai.reelflow-studio.workers.dev/download/mobile/ZenFlowAI-0.9.28.apk";
 
