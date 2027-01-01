@@ -1,9 +1,16 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { FACEBOOK_PAGE_URL, LINE_SUPPORT_URL } from "../content";
+import {
+  assetUrl,
+  FACEBOOK_PAGE_URL,
+  LINE_ADD_FRIEND_IMG,
+  LINE_ADD_FRIEND_URL,
+  LINE_QR_IMG,
+} from "../content";
 import { Icon } from "./Icon";
 
 /**
@@ -81,16 +88,35 @@ export function SupportMenu({ placement }: { placement: "header" | "floating" })
             </button>
           </div>
 
-          <div className="mt-3 space-y-2 text-xs">
-            <a
-              href={LINE_SUPPORT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-between rounded-xl bg-[#06c755] min-h-11 px-3.5 py-2.5 font-bold text-[#06210f] shadow-sm hover:brightness-105"
-            >
-              <span>ทักแชท LINE @845lmspf</span>
-            </a>
+          <div className="mt-3 space-y-2.5 text-xs">
+            <div className="flex flex-col items-center rounded-xl border border-[var(--zf-line)] bg-[var(--zf-bg)] p-3 text-center">
+              <div className="rounded-xl bg-white p-2 shadow-sm">
+                <Image
+                  src={assetUrl(LINE_QR_IMG)}
+                  alt="สแกน QR Code เพิ่มเพื่อน LINE @845lmspf"
+                  width={136}
+                  height={136}
+                  className="h-[136px] w-[136px] object-contain"
+                />
+              </div>
+              <p className="mt-2 text-xs font-semibold text-[var(--zf-text)]">สแกนเพิ่มเพื่อน LINE @845lmspf</p>
+              <a
+                href={LINE_ADD_FRIEND_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                aria-label="เพิ่มเพื่อน LINE @845lmspf"
+                className="mt-2 inline-flex items-center justify-center rounded-lg transition-transform hover:scale-[1.02] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--zf-orange)]"
+              >
+                <Image
+                  src={assetUrl(LINE_ADD_FRIEND_IMG)}
+                  alt="เพิ่มเพื่อน"
+                  width={116}
+                  height={36}
+                  className="h-9 w-auto"
+                />
+              </a>
+            </div>
 
             <a
               href={FACEBOOK_PAGE_URL}

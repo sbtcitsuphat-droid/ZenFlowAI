@@ -41,6 +41,9 @@ export const SALES_SUMMARY_PDF_URL = "/ZenFlowAI_Sales_Summary_v1.9.0_TH.pdf";
 export const SUPPORT_GUIDE_PDF_URL = "/ZenFlowAI_Error_Support_Guide_v1.9.0_TH.pdf";
 
 export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
+export const LINE_ADD_FRIEND_URL = "https://lin.ee/8fbDbwS";
+export const LINE_ADD_FRIEND_IMG = "/line/add-friend-th.png";
+export const LINE_QR_IMG = "/line/qr-845lmspf.png";
 export const FACEBOOK_PAGE_URL = "https://www.facebook.com/ZenFlowAIByTEPYLIX";
 
 /**

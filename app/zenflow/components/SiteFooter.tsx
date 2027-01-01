@@ -1,6 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { assetUrl, CHRISTMAS_THEME_ENABLED, FACEBOOK_PAGE_URL, LINE_SUPPORT_URL } from "../content";
+import {
+  assetUrl,
+  CHRISTMAS_THEME_ENABLED,
+  FACEBOOK_PAGE_URL,
+  LINE_ADD_FRIEND_IMG,
+  LINE_ADD_FRIEND_URL,
+  LINE_QR_IMG,
+} from "../content";
 import { FooterForest } from "./FestiveDecor";
 
 const GROUPS = [
@@ -29,7 +36,7 @@ const GROUPS = [
     links: [
       { href: "/key", label: "เช็กคีย์ / กู้คีย์" },
       { href: "/#faq", label: "คำถามที่พบบ่อย" },
-      { href: LINE_SUPPORT_URL, label: "LINE @845lmspf" },
+      { href: LINE_ADD_FRIEND_URL, label: "LINE @845lmspf" },
       { href: FACEBOOK_PAGE_URL, label: "เพจ Facebook" },
     ],
   },
@@ -73,6 +80,38 @@ export function SiteFooter() {
           <p className="mt-4 max-w-[46ch] text-base text-[var(--zf-text-2)]">
             โปรแกรมบน Windows และแอป Android สำหรับทำคลิปขายของ และโพสต์ Affiliate ให้อัตโนมัติ
           </p>
+
+          <div className="mt-5 inline-flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--zf-line-strong)] bg-[var(--zf-surface)] p-3.5">
+            <div className="shrink-0 rounded-xl bg-white p-1.5 shadow-sm">
+              <Image
+                src={assetUrl(LINE_QR_IMG)}
+                alt="QR Code เพิ่มเพื่อน LINE ทางการ ZenFlowAI (@845lmspf)"
+                width={96}
+                height={96}
+                className="h-24 w-24 object-contain"
+              />
+            </div>
+            <div className="flex flex-col items-start">
+              <p className="text-sm font-bold text-[var(--zf-text)]">ติดต่อทีมงานทาง LINE OA</p>
+              <p className="mt-0.5 text-xs text-[var(--zf-text-2)]">สแกน QR หรือกดปุ่มเพิ่มเพื่อน @845lmspf</p>
+              <a
+                href={LINE_ADD_FRIEND_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="เพิ่มเพื่อน LINE ทางการ ZenFlowAI @845lmspf"
+                className="mt-2.5 inline-flex items-center rounded-lg transition-transform hover:scale-[1.02] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--zf-orange)]"
+              >
+                <Image
+                  src={assetUrl(LINE_ADD_FRIEND_IMG)}
+                  alt="เพิ่มเพื่อน"
+                  width={116}
+                  height={36}
+                  className="h-9 w-auto"
+                />
+              </a>
+            </div>
+          </div>
+
           <p className="mt-4 text-sm text-[var(--zf-text-3)]">
             โปรแกรมนี้ไม่ได้เป็นของหรือรับรองโดย Shopee, Meta, Google หรือ TikTok
           </p>

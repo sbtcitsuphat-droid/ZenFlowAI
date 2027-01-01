@@ -44,7 +44,7 @@ export function SiteAnalytics() {
         window.fbq("track", "Lead", { content_name: "ZenFlowAI Android APK" });
       } else if (href.startsWith(`${SHOP_URL}/buy`)) {
         window.fbq("track", "InitiateCheckout", { content_name: href });
-      } else if (href === LINE_SUPPORT_URL || href.includes("line.me")) {
+      } else if (href === LINE_SUPPORT_URL || href.includes("line.me") || href.includes("lin.ee")) {
         window.fbq("track", "Contact", { content_name: "LINE @845lmspf" });
       }
     };
