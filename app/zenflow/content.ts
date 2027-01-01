@@ -1,16 +1,17 @@
 export const APP_VERSION = "v1.9.1";
 export const MANUAL_VERSION = "v1.9.0";
 export const INSTALLER_VERSION = "v1.9.1";
-export const ANDROID_VERSION = "v0.9.27";
-export const ANDROID_VERSION_CODE = 38;
+export const ANDROID_VERSION = "v0.9.28";
+export const ANDROID_VERSION_CODE = 39;
 export const ANDROID_APK_SIZE = "9.6 MB";
 export const ANDROID_SHA256 =
-  "11945401ced31935ded4e9e52d89f7af126fcf5bace92e9507e2d979c0217b15";
+  "fc8508aa824bda1bb910f8599fd5cec5816873a6b34e05b62dbe23a9e0a20c36";
 export const ANDROID_WHATS_NEW: string[] = [
-  "การ์ดสไตล์คลิปทั้ง 12 แบบขยับได้ เห็นตัวอย่างคลิปสั้น ๆ ก่อนเลือก กดขยายดูใหญ่ได้ และไม่ใช้เน็ต",
-  "Instagram: ถ้าแอปเปิดไปหน้าแรกแทนหน้าโพสต์ จะเปิดหน้าโพสต์ให้ใหม่เองหนึ่งครั้ง",
-  "บทพูดและแฮชแท็กของโคมไฟ พัดลม และเครื่องใช้ไฟฟ้าในบ้าน ไม่เรียกว่าเป็นของสายแกดเจ็ตแล้ว",
-  "ขนาดแอปเล็กลง จากราว 13 MB เหลือราว 10 MB",
+  "มือถือ Android 8 และ 9: แก้บันทึกคลิปลงเครื่องไม่สำเร็จ แอปจะขอสิทธิ์เก็บไฟล์ก่อนเริ่มทำคลิป แตะ อนุญาต ครั้งเดียว",
+  "ใช้เครดิต AI ของ Google ที่ซื้อเพิ่มทำคลิป Flow ได้ เมื่อเครดิต Flow ไม่พอ ปิดไว้ก่อน เปิดเองได้ที่หน้า ตั้งค่า",
+  "แอปแจ้งเตือนเมื่อทีมงานตอบเคสที่คุณส่งมา",
+  "มือถือ Android 13 ขึ้นไป: มีปุ่ม เปิดไม่ได้ บอกวิธีแก้เมื่อเปิดสิทธิ์ช่วยโพสต์ไม่ได้",
+  "ค้นหาสินค้า Shopee: ถ้า Shopee ไม่ให้เปิดหน้ารายการสินค้าชั่วคราว แอปบอกว่าต้องทำอะไรต่อ และแสดงสินค้าต่อเองหลังล็อกอินเสร็จ",
 ];
 
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
@@ -32,7 +33,7 @@ export function assetUrl(rawPath: string): string {
 export const DOWNLOAD_URL =
   "https://zenflowai.reelflow-studio.workers.dev/download/ZenFlowAI_Trial_3Days_v1.9.1.exe";
 export const ANDROID_DOWNLOAD_URL =
-  "https://zenflowai.reelflow-studio.workers.dev/download/mobile/ZenFlowAI-0.9.27.apk";
+  "https://zenflowai.reelflow-studio.workers.dev/download/mobile/ZenFlowAI-0.9.28.apk";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
 export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.9.0_TH.pdf";
