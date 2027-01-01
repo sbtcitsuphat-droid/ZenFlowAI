@@ -280,6 +280,9 @@ async function checkLiveEndpoints(meta) {
     "/ZenFlowAI_Details_Pricing_v1.9.0_TH.pdf",
     "/ZenFlowAI_Error_Support_Guide_v1.9.0_TH.pdf",
     "/ZenFlowAI_Sales_Summary_v1.9.0_TH.pdf",
+    "/manual/__next.manual.__PAGE__.txt",
+    "/free/__next.free.__PAGE__.txt",
+    "/key/__next.key.__PAGE__.txt",
   ]) {
     await checkRemoteUrl(`${LIVE_SITE_URL}${route}`, { expectedStatuses: [200] });
   }

@@ -1,8 +1,18 @@
 // Only published installers can be fetched; everything else falls through to the static site.
 const ALLOWED = /^\/download\/(ZenFlowAI_[A-Za-z0-9_.]+\.exe|mobile\/ZenFlowAI-[0-9.]+\.apk)$/;
-export default {
+// Next.js 16 static export writes per-route RSC payloads at /<route>/__next.<route>/__PAGE__.txt,
+// while client prefetch requests /<route>/__next.<route>.__PAGE__.txt. Rewrite cleanly to avoid 404s.
+const RSC_PAGE_RE = /^\/([a-z0-9_-]+)\/__next\.([a-z0-9_-]+)\.__PAGE__\.txt$/;
+
+const worker = {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const rscMatch = RSC_PAGE_RE.exec(url.pathname);
+    if (rscMatch) {
+      const rewritten = new URL(request.url);
+      rewritten.pathname = `/${rscMatch[1]}/__next.${rscMatch[2]}/__PAGE__.txt`;
+      return env.ASSETS.fetch(new Request(rewritten.toString(), request));
+    }
     const m = ALLOWED.exec(url.pathname);
     if (!m) return env.ASSETS.fetch(request);
     if (request.method !== "GET" && request.method !== "HEAD")
@@ -34,3 +44,5 @@ export default {
     return new Response(obj.body ?? null, { status, headers: h });
   },
 };
+
+export default worker;
