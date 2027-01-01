@@ -17,5 +17,12 @@
       "/terms/__next.*"
     ]
   },
-  "r2_buckets": [{ "binding": "FILES", "bucket_name": "shopee-affiliate" }]
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "shopee-affiliate" }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "reels-license-db",
+      "database_id": "7b213efb-e09a-4d20-8dd5-d25c37012638"
+    }
+  ]
 }
