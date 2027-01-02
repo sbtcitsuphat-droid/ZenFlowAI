@@ -32,9 +32,9 @@ import {
 } from "./manualData";
 
 export const metadata: Metadata = {
-  title: `คู่มือการใช้งาน ZenFlowAI ${MANUAL_VERSION} · ติดตั้งจนโพสต์คลิปแรก (87 หน้า)`,
+  title: `คู่มือการใช้งาน ZenFlowAI ${MANUAL_VERSION} · ติดตั้งจนโพสต์คลิปแรก (92 หน้า)`,
   description:
-    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${MANUAL_VERSION} (87 หน้า บทที่ 00–12) หน้าจอใหม่ทั้งโปรแกรม ตั้งแต่ติดตั้ง ซื้อหรือต่ออายุคีย์ สร้างงานใน 3 ขั้น ดูการทำงานสด คิวงาน ปฏิทินโพสต์ Creative Studio โพสต์ Facebook, TikTok, Instagram, YouTube Shorts, Threads และ Shopee Video รายงานยอดขาย สำรองข้อมูล และวิธีแก้ปัญหาที่พบบ่อย`,
+    `คู่มือภาษาไทยฉบับสมบูรณ์ของ ZenFlowAI ${MANUAL_VERSION} (92 หน้า บทที่ 00–12) หน้าจอใหม่ทั้งโปรแกรม ตั้งแต่ติดตั้ง ซื้อหรือต่ออายุคีย์ สร้างงานใน 3 ขั้น ดูการทำงานสด คิวงาน ปฏิทินโพสต์ Creative Studio โพสต์ Facebook, TikTok, Instagram, YouTube Shorts, Threads และ Shopee Video รายงานยอดขาย สำรองข้อมูล และวิธีแก้ปัญหาที่พบบ่อย`,
   alternates: { canonical: `${SITE_URL}/manual` },
 };
 
@@ -480,7 +480,7 @@ function resolveCategory(id: string): Exclude<ManualCategoryKey, "all"> {
 export default function ManualPage() {
   const pdfResources = [
     {
-      title: `คู่มือฉบับเต็ม (87 หน้า)`,
+      title: `คู่มือฉบับเต็ม (92 หน้า)`,
       desc: "อธิบายครบทุกเมนูตั้งแต่ติดตั้งจนโพสต์จริง",
       href: assetUrl(MANUAL_PDF_URL),
     },
@@ -560,7 +560,7 @@ export default function ManualPage() {
               </a>
             </div>
             <p className="mt-3 text-sm text-[var(--zf-text-3)]">
-              คู่มือรุ่น {MANUAL_VERSION} ธันวาคม 2569 โปรแกรมล่าสุด {INSTALLER_VERSION}
+              คู่มือรุ่น {MANUAL_VERSION} มกราคม 2570 โปรแกรมล่าสุด {INSTALLER_VERSION}
             </p>
           </div>
 

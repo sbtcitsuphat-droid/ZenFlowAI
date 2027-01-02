@@ -1,5 +1,5 @@
 export const APP_VERSION = "v1.9.3";
-export const MANUAL_VERSION = "v1.9.0";
+export const MANUAL_VERSION = "v1.9.3";
 export const INSTALLER_VERSION = "v1.9.3";
 export const ANDROID_VERSION = "v0.9.28";
 export const ANDROID_VERSION_CODE = 39;
@@ -36,10 +36,10 @@ export const ANDROID_DOWNLOAD_URL =
   "https://zenflowai.reelflow-studio.workers.dev/download/mobile/ZenFlowAI-0.9.28.apk";
 
 export const MANUAL_PDF_URL = "/ZenFlowAI_User_Manual_TH.pdf";
-export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.9.0_TH.pdf";
-export const DETAILS_PRICING_PDF_URL = "/ZenFlowAI_Details_Pricing_v1.9.0_TH.pdf";
-export const SALES_SUMMARY_PDF_URL = "/ZenFlowAI_Sales_Summary_v1.9.0_TH.pdf";
-export const SUPPORT_GUIDE_PDF_URL = "/ZenFlowAI_Error_Support_Guide_v1.9.0_TH.pdf";
+export const AI_QUOTA_PDF_URL = "/ZenFlowAI_AI_Quota_Estimate_v1.9.3_TH.pdf";
+export const DETAILS_PRICING_PDF_URL = "/ZenFlowAI_Details_Pricing_v1.9.3_TH.pdf";
+export const SALES_SUMMARY_PDF_URL = "/ZenFlowAI_Sales_Summary_v1.9.3_TH.pdf";
+export const SUPPORT_GUIDE_PDF_URL = "/ZenFlowAI_Error_Support_Guide_v1.9.3_TH.pdf";
 
 export const LINE_SUPPORT_URL = "https://line.me/R/ti/p/@845lmspf";
 export const LINE_ADD_FRIEND_URL = "https://lin.ee/8fbDbwS";

@@ -65,10 +65,10 @@ async function checkOfflineBuild() {
     "og-image.png",
     path.join(".well-known", "security.txt"),
     "ZenFlowAI_User_Manual_TH.pdf",
-    "ZenFlowAI_AI_Quota_Estimate_v1.9.0_TH.pdf",
-    "ZenFlowAI_Details_Pricing_v1.9.0_TH.pdf",
-    "ZenFlowAI_Error_Support_Guide_v1.9.0_TH.pdf",
-    "ZenFlowAI_Sales_Summary_v1.9.0_TH.pdf",
+    "ZenFlowAI_AI_Quota_Estimate_v1.9.3_TH.pdf",
+    "ZenFlowAI_Details_Pricing_v1.9.3_TH.pdf",
+    "ZenFlowAI_Error_Support_Guide_v1.9.3_TH.pdf",
+    "ZenFlowAI_Sales_Summary_v1.9.3_TH.pdf",
     "zenflow-logo.jpg",
     "zenflow-wordmark.png",
     path.join("line", "add-friend-th.png"),
@@ -280,10 +280,10 @@ async function checkLiveEndpoints(meta) {
     "/manual/overview.jpg",
     "/.well-known/security.txt",
     "/ZenFlowAI_User_Manual_TH.pdf",
-    "/ZenFlowAI_AI_Quota_Estimate_v1.9.0_TH.pdf",
-    "/ZenFlowAI_Details_Pricing_v1.9.0_TH.pdf",
-    "/ZenFlowAI_Error_Support_Guide_v1.9.0_TH.pdf",
-    "/ZenFlowAI_Sales_Summary_v1.9.0_TH.pdf",
+    "/ZenFlowAI_AI_Quota_Estimate_v1.9.3_TH.pdf",
+    "/ZenFlowAI_Details_Pricing_v1.9.3_TH.pdf",
+    "/ZenFlowAI_Error_Support_Guide_v1.9.3_TH.pdf",
+    "/ZenFlowAI_Sales_Summary_v1.9.3_TH.pdf",
     "/manual/__next.manual.__PAGE__.txt",
     "/free/__next.free.__PAGE__.txt",
     "/key/__next.key.__PAGE__.txt",
@@ -300,10 +300,10 @@ async function checkLiveEndpoints(meta) {
   await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/batch-shopee-v1.9.3.mp4`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/license-move-v1.9.3.mp4`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_User_Manual_TH.pdf`, { expectedStatuses: [200] });
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_AI_Quota_Estimate_v1.9.0_TH.pdf`, { expectedStatuses: [200] });
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_Details_Pricing_v1.9.0_TH.pdf`, { expectedStatuses: [200] });
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_Error_Support_Guide_v1.9.0_TH.pdf`, { expectedStatuses: [200] });
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_Sales_Summary_v1.9.0_TH.pdf`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_AI_Quota_Estimate_v1.9.3_TH.pdf`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_Details_Pricing_v1.9.3_TH.pdf`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_Error_Support_Guide_v1.9.3_TH.pdf`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_Sales_Summary_v1.9.3_TH.pdf`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${LIVE_SITE_URL}/nonexistent-qa-check-404`, { expectedStatuses: [404] });
 
   const isGitHubPages = new URL(LIVE_SITE_URL).hostname.endsWith(".github.io");
