@@ -290,15 +290,15 @@ async function checkLiveEndpoints(meta) {
   ]) {
     await checkRemoteUrl(`${LIVE_SITE_URL}${route}`, { expectedStatuses: [200] });
   }
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/beginner-v1.9.0b.mp4`, { expectedStatuses: [200] });
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/tutorial-v1.9.0b.mp4`, { expectedStatuses: [200] });
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/live-demo-v1.9.0b.mp4`, { expectedStatuses: [200] });
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/schedule-demo-v1.9.0b.mp4`, { expectedStatuses: [200] });
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/android-guide-v0.9.27b.mp4`, { expectedStatuses: [200] });
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/setup-gemini-v1.9.0b.mp4`, { expectedStatuses: [200] });
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/creative-studio-v1.9.0b.mp4`, { expectedStatuses: [200] });
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/batch-shopee-v1.9.0b.mp4`, { expectedStatuses: [200] });
-  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/license-move-v1.9.0b.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/beginner-v1.9.3.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/tutorial-v1.9.3.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/live-demo-v1.9.3.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/schedule-demo-v1.9.3.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/android-guide-v0.9.28.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/setup-gemini-v1.9.3.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/creative-studio-v1.9.3.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/batch-shopee-v1.9.3.mp4`, { expectedStatuses: [200] });
+  await checkRemoteUrl(`${R2_PUBLIC_URL}/showcase/license-move-v1.9.3.mp4`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_User_Manual_TH.pdf`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_AI_Quota_Estimate_v1.9.0_TH.pdf`, { expectedStatuses: [200] });
   await checkRemoteUrl(`${R2_PUBLIC_URL}/docs/ZenFlowAI_Details_Pricing_v1.9.0_TH.pdf`, { expectedStatuses: [200] });
